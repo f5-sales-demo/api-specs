@@ -468,6 +468,12 @@
       }
     },
     "f5-sales-demo/xcsh": {
+      ".github/workflows/macos-release-signing.yml": {
+        "sign-intel": {
+          "runs_on": "macos-26-intel",
+          "reason": "Intel release signing requires hosted Intel macOS"
+        }
+      },
       ".github/workflows/zig-cache-prime.yml": {
         "prime": {
           "runs_on": "matrix",

@@ -96,6 +96,17 @@ CANONICAL_SUPER_LINTER_INPUTS = {
     "container_build_runner_label": "${{ github.repository == 'f5-sales-demo/xcsh' && 'xcsh-container-build' || 'managed-container-build' }}",
 }
 XCSH_REPOSITORY = "f5-sales-demo/xcsh"
+XCSH_ARM64_SIGNING_WORKFLOW = ".github/workflows/macos-release-signing.yml"
+XCSH_ARM64_SIGNING_ROUTE = {
+    "group": "xcsh-imac-release",
+    "labels": "xcsh-imac-release-arm64",
+}
+XCSH_ARM64_SIGNING_GUARD = (
+    "${{ inputs.release_arch == 'arm64' && "
+    "github.repository == 'f5-sales-demo/xcsh' && "
+    "((github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) || "
+    "(github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')) }}"
+)
 XCSH_COMPUTE_WORKFLOW = ".github/workflows/compute-benchmark.yml"
 XCSH_MANUAL_COMPUTE_ROUTE_EXPRESSION = "${{ needs.prepare.outputs.runner_label }}"
 XCSH_MANUAL_COMPUTE_ROUTE_LABELS = {
@@ -1303,6 +1314,28 @@ def validate_job(_repository, workflow, job, spec, _default_profile, _routes):
     return errors
 
 
+def allows_xcsh_arm64_signing(repository, relative, job_id, job, workflow):
+    """Authorize only the release job in the protected xcsh reusable workflow."""
+    on = workflow_on(workflow)
+    condition = job.get("if")
+    return (
+        repository == XCSH_REPOSITORY
+        and relative == XCSH_ARM64_SIGNING_WORKFLOW
+        and job_id == "sign-arm64"
+        and isinstance(on, dict)
+        and set(on) == {"workflow_call"}
+        and job.get("runs-on") == XCSH_ARM64_SIGNING_ROUTE
+        and job.get("environment") == "release"
+        and job.get("permissions", workflow.get("permissions"))
+        == {
+            "actions": "read",
+            "contents": "read",
+        }
+        and isinstance(condition, str)
+        and " ".join(condition.split()) == XCSH_ARM64_SIGNING_GUARD
+    )
+
+
 # pylint: disable-next=too-many-locals
 def inventory(root, repository, policy, default_profile, routes):
     """Inventory jobs whose exact route is authorized by repository policy.
@@ -1330,6 +1363,20 @@ def inventory(root, repository, policy, default_profile, routes):
             if "uses" in job:
                 validate_reusable_runner_inputs(job, routes, default_profile, repository)  # fmt: skip
             runs_on = scoped_route_label(repository, relative, job_id, job.get("runs-on"))  # fmt: skip
+            if isinstance(runs_on, dict):
+                approved = allows_xcsh_arm64_signing(
+                    repository,
+                    relative,
+                    job_id,
+                    job,
+                    workflow,
+                )
+                if not approved:
+                    raise PolicyError(
+                        f"{relative}/{job_id}: unapproved runner group or source guard"
+                    )
+                actual[(relative, job_id)] = workflow
+                continue
             identity = (repository, relative, job_id)
             dynamic_route_labels = trusted_dynamic_route_labels(
                 repository,
@@ -1659,6 +1706,24 @@ def validate(findings, root, repository, policy_path, governance_path):
     latest_allowed = permitted_latest
     findings = [item for item in findings if not latest_allowed(item, root, repository)]
     if repository_routes["kind"] == "arc":
+        signing_job = (XCSH_ARM64_SIGNING_WORKFLOW, "sign-arm64")
+        if repository == XCSH_REPOSITORY and signing_job in actual:
+            matched = []
+            for finding in findings:
+                ident = finding.get("ident") if isinstance(finding, dict) else None
+                if ident != "self-hosted-runner":
+                    continue
+                locations = finding.get("locations")
+                if isinstance(locations, list) and len(locations) == 1:
+                    workflow, job, route = normalize_location(locations[0])
+                    if (workflow, job) == signing_job and route == [
+                        "jobs",
+                        job,
+                        "runs-on",
+                    ]:
+                        matched.append(finding)
+            if len(matched) == 1:
+                findings.remove(matched[0])
         if findings:
             raise PolicyError(
                 "unexpected Zizmor finding for internally validated ARC scalar routes: "

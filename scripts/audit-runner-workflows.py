@@ -105,15 +105,51 @@ CANONICAL_SUPER_LINTER_INPUTS = {
 }
 # fmt: on
 XCSH_REPOSITORY = "f5-sales-demo/xcsh"
-XCSH_IMAC_LABEL = "xcsh-imac-arm64"
-XCSH_IMAC_ROUTE = (
-    "matrix.os == 'xcode-27' && "
-    f"github.repository == '{XCSH_REPOSITORY}' && "
-    f"({DEFAULT_BRANCH_DOCKER_GUARD}) && '{XCSH_IMAC_LABEL}'"
+XCSH_ARM64_SIGNING_WORKFLOW = ".github/workflows/macos-release-signing.yml"
+XCSH_ARM64_SIGNING_ROUTE = {
+    "group": "xcsh-imac-release",
+    "labels": "xcsh-imac-release-arm64",
+}
+XCSH_ARM64_SIGNING_GUARD = (
+    "${{ inputs.release_arch == 'arm64' && "
+    "github.repository == 'f5-sales-demo/xcsh' && "
+    "((github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) || "
+    "(github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')) }}"
 )
-XCSH_IMAC_FALLBACKS = {
-    "image-runtime": "matrix.os",
-    "native": "matrix.runner || matrix.os",
+XCSH_IMAC_LABEL = "xcsh-imac-arm64"
+XCSH_IMAC_MATRIX_ROUTE = (
+    f"matrix.os == 'xcode-27' && github.repository == '{XCSH_REPOSITORY}' && "
+)  # fmt: skip
+XCSH_IMAC_TAG_GUARD = (
+    "(github.event_name == 'push' || github.event_name == 'workflow_dispatch') && "
+    "startsWith(github.ref, 'refs/tags/v')"
+)  # fmt: skip
+XCSH_IMAC_JOBS = {
+    (".github/workflows/ci.yml", "image-runtime"): (
+        DEFAULT_BRANCH_DOCKER_GUARD,
+        "matrix.os",
+    ),
+    (".github/workflows/ci.yml", "native"): (
+        DEFAULT_BRANCH_DOCKER_GUARD,
+        "matrix.runner || matrix.os",
+    ),
+    (".github/workflows/ci.yml", "verify-standalone-install"): (
+        XCSH_IMAC_TAG_GUARD,
+        "matrix.os",
+    ),
+    (".github/workflows/ci.yml", "verify-homebrew-install"): (
+        XCSH_IMAC_TAG_GUARD,
+        "matrix.os",
+    ),
+    (".github/workflows/release-homebrew-backfill.yml", "verify-homebrew-install"): (
+        "github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'",
+        "matrix.os",
+    ),
+    (".github/workflows/zig-cache-prime.yml", "prime"): (
+        "(github.event_name == 'push' || github.event_name == 'schedule' || "
+        "github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'",
+        "matrix.os",
+    ),
 }
 XCSH_COMPUTE_WORKFLOW = ".github/workflows/compute-benchmark.yml"
 XCSH_MANUAL_COMPUTE_ROUTE_EXPRESSION = "${{ needs.prepare.outputs.runner_label }}"
@@ -997,6 +1033,28 @@ def trigger_names(workflow):
     raise AuditError("workflow trigger is malformed")
 
 
+def allows_xcsh_arm64_signing(repository, relative, job_id, job, workflow):
+    """Authorize only the release job in the protected xcsh reusable workflow."""
+    on = workflow_on(workflow)
+    condition = job.get("if")
+    return (
+        repository == XCSH_REPOSITORY
+        and relative == XCSH_ARM64_SIGNING_WORKFLOW
+        and job_id == "sign-arm64"
+        and isinstance(on, dict)
+        and set(on) == {"workflow_call"}
+        and job.get("runs-on") == XCSH_ARM64_SIGNING_ROUTE
+        and job.get("environment") == "release"
+        and job.get("permissions", workflow.get("permissions"))
+        == {
+            "actions": "read",
+            "contents": "read",
+        }
+        and isinstance(condition, str)
+        and " ".join(condition.split()) == XCSH_ARM64_SIGNING_GUARD
+    )
+
+
 def audit_xcsh_imac_route(repository, relative, job_id, job):
     """Keep the personal iMac out of the hosted matrix's fallback routes."""
     runs_on = job.get("runs-on")
@@ -1004,15 +1062,12 @@ def audit_xcsh_imac_route(repository, relative, job_id, job):
         return "the xcsh iMac label cannot be supplied by a matrix"
     if XCSH_IMAC_LABEL not in json.dumps(runs_on).lower():
         return None
-    fallback = XCSH_IMAC_FALLBACKS.get(job_id)
-    if (
-        repository == XCSH_REPOSITORY
-        and relative == ".github/workflows/ci.yml"
-        and fallback is not None
-        and isinstance(runs_on, str)
-        and " ".join(runs_on.split()) == f"${{{{ {XCSH_IMAC_ROUTE} || {fallback} }}}}"
-    ):
-        return None
+    route = XCSH_IMAC_JOBS.get((relative, job_id))
+    if repository == XCSH_REPOSITORY and route and isinstance(runs_on, str):
+        guard, fallback = route
+        expected = f"${{{{ {XCSH_IMAC_MATRIX_ROUTE}({guard}) && '{XCSH_IMAC_LABEL}' || {fallback} }}}}"
+        if " ".join(runs_on.split()) == expected:
+            return None
     return "the xcsh iMac label requires an approved macOS matrix job and trust guard"
 
 
@@ -1170,7 +1225,16 @@ def audit_job(  # noqa: PLR0917
         return errors
     runs_on = scoped_route_label(repository, relative, job_id, job.get("runs-on"))
     exception = exception_for(exceptions, relative, job_id)
-    if exception is not None:
+    if isinstance(runs_on, dict):
+        if not allows_xcsh_arm64_signing(repository, relative, job_id, job, workflow):
+            message = "unapproved runner group or source guard"
+            errors.append(f"{relative}/{job_id}: {message}")
+        if any(map(step_requires_docker, job.get("steps", []))):
+            message = "the signing runner has no Docker socket"
+            errors.append(f"{relative}/{job_id}: {message}")
+        if any(map(step_has_privileged_package_install, job.get("steps", []))):
+            errors.append(f"{relative}/{job_id}: the signing runner cannot use sudo")
+    elif exception is not None:
         allowed = exception.get("runs_on") if isinstance(exception, dict) else None
         resolved_runs_on = canonical_route_label(runs_on, repository)
         try:
@@ -1332,6 +1396,9 @@ def audit_repository(root, repository, policy_path):
     route_labels = routes.get("profiles_by_label", {})
     if is_provider and PROVIDER_CANDIDATE_LABEL in route_labels:
         staged_exceptions.add((PROVIDER_BENCHMARK_WORKFLOW, "hosted-serial"))
+    signing_workflow_present = (root / XCSH_ARM64_SIGNING_WORKFLOW).is_file()
+    if repository == XCSH_REPOSITORY and not signing_workflow_present:
+        staged_exceptions.add((XCSH_ARM64_SIGNING_WORKFLOW, "sign-intel"))
     unused_exceptions = declared_exceptions - actual_exceptions - staged_exceptions
     for workflow, job_id in sorted(unused_exceptions):
         errors.append(f"unused hosted exception: {workflow}/{job_id}")

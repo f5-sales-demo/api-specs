@@ -105,6 +105,16 @@ CANONICAL_SUPER_LINTER_INPUTS = {
 }
 # fmt: on
 XCSH_REPOSITORY = "f5-sales-demo/xcsh"
+XCSH_IMAC_LABEL = "xcsh-imac-arm64"
+XCSH_IMAC_ROUTE = (
+    "matrix.os == 'xcode-27' && "
+    f"github.repository == '{XCSH_REPOSITORY}' && "
+    f"({DEFAULT_BRANCH_DOCKER_GUARD}) && '{XCSH_IMAC_LABEL}'"
+)
+XCSH_IMAC_FALLBACKS = {
+    "image-runtime": "matrix.os",
+    "native": "matrix.runner || matrix.os",
+}
 XCSH_COMPUTE_WORKFLOW = ".github/workflows/compute-benchmark.yml"
 XCSH_MANUAL_COMPUTE_ROUTE_EXPRESSION = "${{ needs.prepare.outputs.runner_label }}"
 XCSH_MANUAL_COMPUTE_ROUTE_LABELS = {
@@ -235,6 +245,8 @@ MANAGED_ARC_COHORT = frozenset(
         "client-side-defense",
         "custom-responses",
         "prompt-charity",
+        "ansible",
+        "order-of-operations",
         "ddos",
         "demo-resource-template",
         "demo-resources",
@@ -985,6 +997,25 @@ def trigger_names(workflow):
     raise AuditError("workflow trigger is malformed")
 
 
+def audit_xcsh_imac_route(repository, relative, job_id, job):
+    """Keep the personal iMac out of the hosted matrix's fallback routes."""
+    runs_on = job.get("runs-on")
+    if XCSH_IMAC_LABEL in json.dumps(job.get("strategy")).lower():
+        return "the xcsh iMac label cannot be supplied by a matrix"
+    if XCSH_IMAC_LABEL not in json.dumps(runs_on).lower():
+        return None
+    fallback = XCSH_IMAC_FALLBACKS.get(job_id)
+    if (
+        repository == XCSH_REPOSITORY
+        and relative == ".github/workflows/ci.yml"
+        and fallback is not None
+        and isinstance(runs_on, str)
+        and " ".join(runs_on.split()) == f"${{{{ {XCSH_IMAC_ROUTE} || {fallback} }}}}"
+    ):
+        return None
+    return "the xcsh iMac label requires an approved macOS matrix job and trust guard"
+
+
 def dependency_names(job):
     needs = job.get("needs") if isinstance(job, dict) else None
     if isinstance(needs, str):
@@ -1123,6 +1154,9 @@ def audit_job(  # noqa: PLR0917
     errors = []
     if not isinstance(job, dict):
         return [f"{relative}/{job_id}: job must be an object"]
+    imac_error = audit_xcsh_imac_route(repository, relative, job_id, job)
+    if imac_error is not None:
+        errors.append(f"{relative}/{job_id}: {imac_error}")
     if "uses" in job:
         try:
             remote_dependency(job["uses"])

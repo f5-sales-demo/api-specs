@@ -117,7 +117,6 @@ XCSH_INTEL_SIGNING_ROUTE = (
     "|| 'macos-26-intel' }}"
 )
 XCSH_ARM64_VERIFY_WORKFLOW = ".github/workflows/macos-release-verification.yml"
-XCSH_X64_QUALIFY_WORKFLOW = ".github/workflows/macos-x64-qualification.yml"
 XCSH_X64_CI_WORKFLOW = ".github/workflows/macos-x64-ci.yml"
 XCSH_X64_ROUTE = {"group": "xcsh-imac-x64", "labels": "xcsh-imac-x64"}
 XCSH_ARM64_VERIFY_GUARD = (
@@ -129,10 +128,6 @@ XCSH_ARM64_VERIFY_GUARD = (
     "'f5-sales-demo/xcsh/.github/workflows/macos-release-rehearsal.yml@refs/heads/main') || "
     "(!inputs.rehearsal && github.workflow_ref == "
     "'f5-sales-demo/xcsh/.github/workflows/release-github-backfill.yml@refs/heads/main')))) }}"
-)
-XCSH_X64_QUALIFY_GUARD = (
-    "github.repository == 'f5-sales-demo/xcsh' && github.event_name == 'workflow_dispatch' && "
-    "github.ref == 'refs/heads/main'"
 )
 XCSH_X64_CI_GUARD = (
     "${{ github.repository == 'f5-sales-demo/xcsh' && github.ref == 'refs/heads/main' && "
@@ -182,7 +177,6 @@ XCSH_RESTRICTED_MAC_JOBS = {
     *XCSH_ARM64_MDM_JOBS,
     (XCSH_ARM64_SIGNING_WORKFLOW, "sign-arm64"),
     (XCSH_ARM64_VERIFY_WORKFLOW, "verify"),
-    (XCSH_X64_QUALIFY_WORKFLOW, "rosetta"),
     (XCSH_X64_CI_WORKFLOW, "run"),
 }
 XCSH_COMPUTE_WORKFLOW = ".github/workflows/compute-benchmark.yml"
@@ -1485,12 +1479,6 @@ def allows_xcsh_read_only_mac(repository, relative, job_id, job, workflow):
             "workflow_call",
             XCSH_ARM64_VERIFY_GUARD,
             {"actions": "read", "contents": "read"},
-        ),
-        (XCSH_X64_QUALIFY_WORKFLOW, "rosetta"): (
-            XCSH_X64_ROUTE,
-            "workflow_dispatch",
-            XCSH_X64_QUALIFY_GUARD,
-            {"contents": "read"},
         ),
         (XCSH_X64_CI_WORKFLOW, "run"): (
             XCSH_X64_ROUTE,

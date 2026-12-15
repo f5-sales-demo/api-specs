@@ -117,7 +117,6 @@ XCSH_ARM64_SIGNING_GUARD = (
     "(github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')) }}"
 )
 XCSH_ARM64_VERIFY_WORKFLOW = ".github/workflows/macos-release-verification.yml"
-XCSH_X64_QUALIFY_WORKFLOW = ".github/workflows/macos-x64-qualification.yml"
 XCSH_X64_CI_WORKFLOW = ".github/workflows/macos-x64-ci.yml"
 XCSH_X64_ROUTE = {"group": "xcsh-imac-x64", "labels": "xcsh-imac-x64"}
 XCSH_ARM64_VERIFY_GUARD = (
@@ -129,10 +128,6 @@ XCSH_ARM64_VERIFY_GUARD = (
     "'f5-sales-demo/xcsh/.github/workflows/macos-release-rehearsal.yml@refs/heads/main') || "
     "(!inputs.rehearsal && github.workflow_ref == "
     "'f5-sales-demo/xcsh/.github/workflows/release-github-backfill.yml@refs/heads/main')))) }}"
-)
-XCSH_X64_QUALIFY_GUARD = (
-    "github.repository == 'f5-sales-demo/xcsh' && github.event_name == 'workflow_dispatch' && "
-    "github.ref == 'refs/heads/main'"
 )
 XCSH_X64_CI_GUARD = (
     "${{ github.repository == 'f5-sales-demo/xcsh' && github.ref == 'refs/heads/main' && "
@@ -1141,12 +1136,6 @@ def allows_xcsh_read_only_mac(repository, relative, job_id, job, workflow):
             XCSH_ARM64_VERIFY_GUARD,
             {"actions": "read", "contents": "read"},
         ),
-        (XCSH_X64_QUALIFY_WORKFLOW, "rosetta"): (
-            XCSH_X64_ROUTE,
-            "workflow_dispatch",
-            XCSH_X64_QUALIFY_GUARD,
-            {"contents": "read"},
-        ),
         (XCSH_X64_CI_WORKFLOW, "run"): (
             XCSH_X64_ROUTE,
             "workflow_call",
@@ -1536,9 +1525,6 @@ def audit_repository(root, repository, policy_path):
     signing_workflow_present = (root / XCSH_ARM64_SIGNING_WORKFLOW).is_file()
     if repository == XCSH_REPOSITORY and not signing_workflow_present:
         staged_exceptions.add((XCSH_ARM64_SIGNING_WORKFLOW, "sign-intel"))
-    x64_qualification_present = (root / XCSH_X64_QUALIFY_WORKFLOW).is_file()
-    if repository == XCSH_REPOSITORY and not x64_qualification_present:
-        staged_exceptions.add((XCSH_X64_QUALIFY_WORKFLOW, "hosted"))
     unused_exceptions = declared_exceptions - actual_exceptions - staged_exceptions
     for workflow, job_id in sorted(unused_exceptions):
         errors.append(f"unused hosted exception: {workflow}/{job_id}")

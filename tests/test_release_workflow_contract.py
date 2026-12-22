@@ -297,7 +297,7 @@ def test_dispatch_success_precedes_durable_exact_receipt_acknowledgement():
 
 def test_release_builder_toolchain_is_exact_locked_and_reproduced_in_fresh_environments():
     workflow = yaml.safe_load(WORKFLOW.read_text())
-    assert workflow["env"]["PYTHON_VERSION"] == "3.14.7"
+    assert workflow["env"]["PYTHON_VERSION"] == PYTHON_VERSION_FILE.read_text().strip()
     assert workflow["env"]["NODE_VERSION"] == "24.19.0"
     assert LOCKFILE.is_file()
     assert "uv.lock" in workflow[True]["push"]["paths"]
@@ -371,7 +371,7 @@ def test_every_direct_action_in_release_workflow_is_commit_pinned():
 
 def test_python_test_workflow_uses_the_same_locked_toolchain():
     workflow = yaml.safe_load(TEST_WORKFLOW.read_text())
-    assert workflow["env"]["PYTHON_VERSION"] == "3.14.7"
+    assert workflow["env"]["PYTHON_VERSION"] == PYTHON_VERSION_FILE.read_text().strip()
     assert workflow["env"]["UV_VERSION"] == "0.8.24"
     source = TEST_WORKFLOW.read_text()
     assert "uv sync --frozen --extra dev" in source
@@ -540,8 +540,13 @@ def test_profiled_jobs_use_only_the_managed_socketless_route():
 
 def test_python_runtime_metadata_matches_the_exact_ci_runtime():
     project = tomllib.loads(PYPROJECT.read_text())
-    assert PYTHON_VERSION_FILE.read_text().strip() == "3.14.7"
-    assert project["project"]["requires-python"] == ">=3.14,<3.15"
+    version = PYTHON_VERSION_FILE.read_text().strip()
+    assert version == "3.15.3"
+    for workflow in (TEST_WORKFLOW, WORKFLOW):
+        env = yaml.safe_load(workflow.read_text())["env"]
+        assert env["PYTHON_VERSION"] == env["UV_PYTHON"] == version
+    assert project["project"]["requires-python"] == ">=3.14,<3.16"
+    assert "Programming Language :: Python :: 3.15" in project["project"]["classifiers"]
     assert "Programming Language :: Python :: 3.14" in project["project"]["classifiers"]
     assert project["tool"]["ruff"]["target-version"] == "py314"
     assert project["tool"]["ruff"]["per-file-target-version"] == {"scripts/check_pii.py": "py311"}

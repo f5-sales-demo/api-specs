@@ -298,7 +298,7 @@ def test_dispatch_success_precedes_durable_exact_receipt_acknowledgement():
 def test_release_builder_toolchain_is_exact_locked_and_reproduced_in_fresh_environments():
     workflow = yaml.safe_load(WORKFLOW.read_text())
     assert workflow["env"]["PYTHON_VERSION"] == "3.14.7"
-    assert workflow["env"]["NODE_VERSION"] == "24.19.0"
+    assert workflow["env"]["NODE_VERSION"] == "26.15.1"
     assert LOCKFILE.is_file()
     assert "uv.lock" in workflow[True]["push"]["paths"]
 
@@ -746,7 +746,7 @@ def test_node24_action_hashes_are_strictly_enforced():
     expected_hashes = {
         "actions/checkout": "3d3c42e5aac5ba805825da76410c181273ba90b1",
         "actions/setup-python": "5fda3b95a4ea91299a34e894583c3862153e4b97",
-        "actions/setup-node": "820762786026740c76f36085b0efc47a31fe5020",
+        "actions/setup-node": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
         "actions/cache": "55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
         "actions/upload-artifact": "043fb46d1a93c77aae656e7c1c64a875d1fc6a0a",
     }

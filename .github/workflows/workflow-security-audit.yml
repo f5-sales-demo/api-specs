@@ -43,17 +43,24 @@ jobs:
     name: Workflow security audit
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    env:
+      UV_PYTHON: '3.15.3' # fleet-python-version
+      UV_PYTHON_DOWNLOADS: 'never'
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Set up pinned Python and uv
-        uses: astral-sh/setup-uv@ae62891fec2bb8e7d6c99fc78c9fec3a63790f8d # v10.0.0
+      - name: Set up pinned Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ env.UV_PYTHON }}
+
+      - name: Set up pinned uv
+        uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
         with:
           version: '0.8.24'
-          python-version: '3.13.7'
 
       - name: Reject every workflow security finding
         env:
@@ -62,6 +69,7 @@ jobs:
           set -euo pipefail
           shopt -s nullglob
           targets=(.github/workflows/ workflows/*.yml)
+          uv run --with 'PyYAML==6.0.5' --no-project python -c 'import os, platform, sys, yaml; assert platform.python_implementation() == "CPython" and platform.python_version() == os.environ["UV_PYTHON"] and sys.version_info.releaselevel == "final" and yaml.__version__ == "6.0.5"; print(platform.python_version(), sys.executable, yaml.__version__)'
           ZIZMOR_EXIT=0
           uvx --from 'zizmor==1.29.0' zizmor --no-config --no-ignores --persona=auditor --format=json "${targets[@]}" > zizmor-findings.json 2>zizmor-diagnostics.log || ZIZMOR_EXIT=$?
           case "$ZIZMOR_EXIT" in
@@ -72,13 +80,13 @@ jobs:
               exit 1
               ;;
           esac
-          uv run --with 'PyYAML==6.0.2' --no-project python scripts/workflow_security_validator.py \
+          uv run --with 'PyYAML==6.0.5' --no-project python scripts/workflow_security_validator.py \
             --repository "$AUDITED_REPOSITORY" \
             --policy .github/config/self-hosted-runner-policy.json \
             --governance .claude/governance.json \
             --zizmor-exit "$ZIZMOR_EXIT" \
             zizmor-findings.json
-          uv run --with 'PyYAML==6.0.2' --no-project python scripts/audit-runner-workflows.py \
+          uv run --with 'PyYAML==6.0.5' --no-project python scripts/audit-runner-workflows.py \
             --repository "$AUDITED_REPOSITORY" \
             --policy .github/config/self-hosted-runner-policy.json
 

@@ -745,7 +745,7 @@ def test_node24_action_hashes_are_strictly_enforced():
     """Verify that all checkouts, setup-python, setup-node, cache, and upload-artifact steps in release and test workflows use specific Node 24 hashes."""
     expected_hashes = {
         "actions/checkout": "3d3c42e5aac5ba805825da76410c181273ba90b1",
-        "actions/setup-python": "5fda3b95a4ea91299a34e894583c3862153e4b97",
+        "actions/setup-python": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
         "actions/setup-node": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
         "actions/cache": "55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
         "actions/upload-artifact": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",

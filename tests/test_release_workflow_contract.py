@@ -386,7 +386,7 @@ def _step(job: dict, name: str) -> dict:
 
 def _assert_profile_upload(step: dict, *, name: str, path: str) -> None:
     assert step["if"] == "always()"
-    assert step["uses"] == ("actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a")
+    assert step["uses"] == ("actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9")
     assert step["with"] == {
         "name": name,
         "path": path,
@@ -748,7 +748,7 @@ def test_node24_action_hashes_are_strictly_enforced():
         "actions/setup-python": "5fda3b95a4ea91299a34e894583c3862153e4b97",
         "actions/setup-node": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
         "actions/cache": "55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-        "actions/upload-artifact": "043fb46d1a93c77aae656e7c1c64a875d1fc6a0a",
+        "actions/upload-artifact": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
     }
 
     for workflow_path in (WORKFLOW, TEST_WORKFLOW):

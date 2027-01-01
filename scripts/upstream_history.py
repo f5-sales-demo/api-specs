@@ -119,19 +119,35 @@ def _display(field: Field) -> str:
 
 def render_details(old: Index, new: Index) -> str:
     """Render JSON Pointer changes including publishable before and after values."""
-    return "\n".join(
-        f"- {status.capitalize()} {_code(pointer or '""')} · {_display(before)} → {_display(after)}"
-        for status, pointer, before, after in changes(old, new)
-    )
+    lines = []
+    for status, pointer, before, after in changes(old, new):
+        heading = f"- {status.capitalize()} {_code(pointer or '""')}"
+        left, right = _display(before), _display(after)
+        line = f"{heading} · {left} → {right}"
+        if len(line) <= 150:
+            lines.append(line)
+            continue
+        lines.append(heading)
+        for label, field in (("Before", before), ("After", after)):
+            if len(field) < 2:
+                lines.append(f"  - {label} · {_display(field)}")
+                continue
+            value = canonical_json_bytes(field[1]).decode()
+            fence = "`" * max(3, 1 + max((len(run) for run in re.findall(r"`+", value)), default=0))
+            lines.extend([f"  - {label}", "", f"    {fence}json", f"    {value}", f"    {fence}", ""])
+    return "\n".join(lines)
 
 
-def _source(entry: dict | None) -> str:
+def _source(label: str, entry: dict | None) -> list[str]:
     if entry is None:
-        return "absent"
-    return (
-        f"[reference page]({entry['page_url']}) · "
-        f"[{entry['filename']}]({entry['spec_url']}) · `{entry['sha256']}`"
-    )
+        return [f"- {label} · absent"]
+    return [
+        f"- {label}",
+        f"  - [Reference page]({entry['page_url']})",
+        f"  - [Published JSON]({entry['spec_url']})",
+        f"  - Filename `{entry['filename']}`",
+        f"  - SHA-256 `{entry['sha256']}`",
+    ]
 
 
 def _report(
@@ -151,9 +167,10 @@ def _report(
                 "",
                 "### Baseline inventory",
                 "",
-                *(f"- `{slug}` · {_source(entry)}" for slug, entry in sorted(after.items())),
             ]
         )
+        for slug, entry in sorted(after.items()):
+            lines.extend(_source(f"`{slug}`", entry))
         return "\n".join(lines) + "\n", summary
 
     lines.extend([f"Previous snapshot SHA-256 `{old['snapshot_sha256']}`.", ""])
@@ -164,9 +181,7 @@ def _report(
             continue
         status = "added" if left is None else "removed" if right is None else "modified"
         summary[status].append(slug)
-        lines.extend(
-            [f"### {slug}", "", f"- Before · {_source(left)}", f"- After · {_source(right)}"]
-        )
+        lines.extend([f"### {slug}", "", *_source("Before", left), *_source("After", right)])
         if left and right and left["filename"] != right["filename"]:
             lines.append("- Upstream filename changed.")
         previous = _read_index(old_index / f"{slug}.jsonl") if left else {}

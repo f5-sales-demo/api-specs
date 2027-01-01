@@ -76,3 +76,26 @@ def test_publish_same_tag_verifies_without_writes(monkeypatch, tmp_path, capsys)
     prerelease.publish(REPOSITORY, TAG, COMMIT, tmp_path, tmp_path)
     assert calls == ["releases/latest", (REPOSITORY, TAG, COMMIT, tmp_path), "releases/latest"]
     assert f"Reused {TAG}" in capsys.readouterr().out
+
+
+def test_fresh_publish_passes_all_assets_to_github_cli_without_relisting(monkeypatch, tmp_path):
+    monkeypatch.setattr(prerelease, "_api", lambda *_args: {"tag_name": "v2027.01.01-1"})
+    lookups = []
+
+    def release_list(repository):
+        lookups.append(repository)
+        return []
+
+    commands = []
+    monkeypatch.setattr(prerelease, "_listed_releases", release_list)
+    monkeypatch.setattr(prerelease, "_gh", lambda *args: commands.append(args))
+    monkeypatch.setattr(prerelease, "verify", lambda *_args, **_kwargs: None)
+
+    prerelease.publish(REPOSITORY, TAG, COMMIT, tmp_path, tmp_path)
+
+    assert lookups == [REPOSITORY]
+    assert len(commands) == 1
+    command = commands[0]
+    assert command[:3] == ("release", "create", TAG)
+    assert "--prerelease" in command and "--latest=false" in command and "--draft" not in command
+    assert all(str(tmp_path / name) in command for name in prerelease._asset_names(TAG))

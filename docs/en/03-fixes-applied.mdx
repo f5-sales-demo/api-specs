@@ -17,8 +17,8 @@ Each downstream repository owns its compatibility changes and rollout using thos
 | String schema with `format: byte` | String schema with `contentEncoding: base64`. |
 | Converter test with boolean `exclusiveMinimum: true` alongside `minimum: 0` | Numeric `exclusiveMinimum: 0`. The exclusive maximum conversion follows the same rule. |
 | The health check list item's `metadata` property references an object schema | An `anyOf` accepts JSON `null` or a value that matches the original reference. |
-| Authentication prose contains `paramters` | The description uses `parameters`. Spelling rules apply to `description`, `summary`, `title`, and `x-displayname`. |
-| `fleetFlashBladeEndpoint` declares the property `lables` | The property is `labels`, the key recorded as verified for this API. |
+| Authentication prose contains `paramters` {/*codespell:ignore paramters*/} | The description uses `parameters`. Spelling rules apply to `description`, `summary`, `title`, and `x-displayname`. |
+| `fleetFlashBladeEndpoint` declares the property `lables` {/*codespell:ignore lables*/} | The property is `labels`, the key recorded as verified for this API. |
 | `fleetBlockedServicesListType` declares `blocked_sevice` | The schema presents `blocked_service` and records `x-f5xc-wire-name: blocked_sevice`. Consumers use the recorded key for API payloads. |
 | A domain repeats an `operationId` | A suffix makes each ID unique. `x-f5-source-operation-id` records the original ID on renamed operations. |
 | Two domains describe the same reviewed route | Both domain documents retain the operation. The aggregate publishes one operation after verifying that the source contracts agree and records both variants. |

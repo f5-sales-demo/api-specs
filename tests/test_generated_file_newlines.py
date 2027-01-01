@@ -15,7 +15,7 @@ import json
 import subprocess
 from pathlib import Path
 
-from scripts.download import save_metadata
+from scripts.download import DEFAULT_METADATA_FILE, write_json
 from scripts.reconcile import SpecReconciler
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -50,13 +50,9 @@ class TestSpecMetadataEndsWithNewline:
     """``download`` writes ``.spec_metadata.json``."""
 
     def test_save_metadata_writes_a_trailing_newline(self, tmp_path):
-        save_metadata(
-            output_dir=tmp_path,
-            etag='W/"test"',
-            last_modified="Fri, 24 Jul 2026 17:30:26 GMT",
-            file_count=3,
-            archive_sha256="a" * 64,
-            archive_size_bytes=123,
+        write_json(
+            tmp_path / DEFAULT_METADATA_FILE,
+            {"file_count": 3, "snapshot_sha256": "a" * 64},
         )
         written = (tmp_path / ".spec_metadata.json").read_text()
 
@@ -67,8 +63,7 @@ class TestSpecMetadataEndsWithNewline:
         assert not written.endswith("\n\n")
         # Still valid JSON, and the newline is the only change.
         assert json.loads(written)["file_count"] == 3
-        assert json.loads(written)["archive_sha256"] == "a" * 64
-        assert json.loads(written)["archive_size_bytes"] == 123
+        assert json.loads(written)["snapshot_sha256"] == "a" * 64
 
     def test_the_committed_metadata_conforms(self):
         committed = (REPO_ROOT / "release" / "specs" / ".spec_metadata.json").read_text()

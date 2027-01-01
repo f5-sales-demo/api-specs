@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import hashlib
 import json
 import zipfile
@@ -16,6 +17,7 @@ from scripts.semantic_release import (
     SemanticReleaseError,
     VerifiedLatestRelease,
     _latest_verified_snapshot,
+    _snapshot_from_entries,
     compare_snapshots,
     decide_publication,
     render_release_notes,
@@ -603,3 +605,51 @@ def test_provenance_regression_is_rejected(tmp_path: Path) -> None:
             source_commit=commit,
             current_provenance_timestamp="2026-09-01T15:44:33+00:00",
         )
+
+
+def test_raw_change_publishes_and_byte_identical_retry_recovers():
+    current = {
+        "semantic_digest": "same",
+        "domains": {},
+        "artifacts": {},
+        "source_snapshot_sha256": "a" * 64,
+    }
+    previous = VerifiedLatestRelease(
+        tag="v2027.01.01-1",
+        commit="b" * 40,
+        asset_name="api-specs-v2027.01.01-1.zip",
+        content=b"verified release",
+        snapshot={**current, "source_snapshot_sha256": "c" * 64},
+        receipt={},
+        delivery_acknowledged=False,
+        provenance_timestamp="2027-01-01T00:00:00+00:00",
+    )
+    options = {
+        "candidate_version": "2027.01.01-2",
+        "source_commit": "d" * 40,
+        "current_provenance_timestamp": "2027-01-01T00:00:00+00:00",
+    }
+    decision = decide_publication(current, previous, **options)
+    assert decision["publication_mode"] == "create"
+    assert decision["release_reason"] == "upstream-snapshot-change"
+    assert decision["changed"] is False
+
+    recovered = decide_publication(previous.snapshot, previous, **options)
+    assert recovered["publication_mode"] == "recover"
+    assert recovered["release_asset"] == previous.asset_name
+    assert recovered["release_commit"] == previous.commit
+
+    acknowledged = dataclasses.replace(previous, delivery_acknowledged=True)
+    assert (
+        decide_publication(previous.snapshot, acknowledged, **options)["publication_mode"] == "none"
+    )
+
+
+def test_snapshot_keeps_distinct_files_when_package_names_match():
+    first = "domains/docs-cloud-f5-com.0000.public.ves.io.schema.widgets.ves-swagger.json"
+    second = "domains/docs-cloud-f5-com.0001.public.ves.io.schema.widgets.ves-swagger.json"
+    document = b'{"openapi":"3.0.0","info":{"title":"Widgets","version":"1"},"paths":{}}'
+    snapshot = _snapshot_from_entries(
+        {first: document, second: document, "manifest.json": b'{"files":[]}'}
+    )
+    assert {item["path"] for item in snapshot["domains"].values()} == {first, second}

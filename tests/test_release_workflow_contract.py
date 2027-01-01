@@ -41,7 +41,7 @@ def test_release_is_verified_after_publication():
     assert "immutable-releases" in setting_command
     assert ".enabled == true" in setting_command
     create_command = release_steps[create_index]["run"]
-    assert '--target "${GITHUB_SHA}"' in create_command
+    assert '--target "${RELEASE_COMMIT}"' in create_command
     command = release_steps[verify_index]["run"]
     assert "python -m scripts.verify_release" in command
     assert '--repository "${GITHUB_REPOSITORY}"' in command
@@ -165,7 +165,10 @@ def test_release_recovery_verifies_and_dispatches_without_creating_a_new_release
     assert check["outputs"]["release_commit"] == "${{ steps.check.outputs.release_commit }}"
 
     release = _jobs()["release"]
-    assert release["if"] == "needs.check-release-needed.outputs.should_publish == 'true'"
+    assert "needs.check-release-needed.outputs.should_publish == 'true'" in release["if"]
+    assert "needs.commit-release-specs.result == 'success'" in release["if"]
+    assert "needs.check-release-needed.outputs.resume_publication == 'true'" in release["if"]
+    assert "!inputs.preview" in release["if"]
     steps = release["steps"]
     create = next(step for step in steps if step["name"] == "Create GitHub Release")
     verify = next(step for step in steps if step["name"] == "Verify immutable GitHub release")
@@ -216,13 +219,24 @@ def test_release_notes_render_the_measured_semantic_decision():
     assert "uv run --frozen" in command
     assert "semantic-release-decision.json" in command
     assert "new_release_required" in notes["if"]
+    assert '--report-commit "$REPORT_COMMIT"' in command
+    verify = next(
+        step
+        for step in release_steps
+        if step["name"] == "Verify the merged upstream report against the ZIP"
+    )
+    assert "CHANGELOG.md | cmp" in verify["run"]
     assert "Code changes resulted in updated output" not in command
     assert "Upstream F5 XC specs updated" not in command
 
 
 def test_release_validation_is_offline_and_never_reads_live_f5xc_credentials():
     workflow = yaml.safe_load(WORKFLOW.read_text())
+    assert set(workflow[True]) == {"workflow_dispatch"}
     dispatch = workflow[True]["workflow_dispatch"]
+    assert dispatch["inputs"]["preview"]["default"] is True
+    assert _jobs()["validate"]["if"] == "github.ref == 'refs/heads/main'"
+    assert not workflow["concurrency"]["cancel-in-progress"]
     assert "skip_live_tests" not in dispatch.get("inputs", {})
 
     validate_steps = _jobs()["validate"]["steps"]
@@ -250,7 +264,8 @@ def test_failure_tracker_tracks_pipeline_health_without_inferring_delivery_state
         "commit-release-specs",
     }
     assert "update-docs" not in tracker["needs"]
-    assert tracker["if"] == "${{ always() }}"
+    assert "always()" in tracker["if"]
+    assert "!inputs.preview" in tracker["if"]
 
     tracker_steps = tracker["steps"]
     reconcile = next(
@@ -300,7 +315,6 @@ def test_release_builder_toolchain_is_exact_locked_and_reproduced_in_fresh_envir
     assert workflow["env"]["PYTHON_VERSION"] == "3.14.7"
     assert workflow["env"]["NODE_VERSION"] == "26.15.1"
     assert LOCKFILE.is_file()
-    assert "uv.lock" in workflow[True]["push"]["paths"]
 
     jobs = _jobs()
     check = jobs["check-release-needed"]

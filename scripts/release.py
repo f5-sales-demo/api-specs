@@ -19,6 +19,7 @@ from typing import Any
 import yaml
 from rich.console import Console
 
+from scripts.download import DEFAULT_METADATA_FILE, snapshot_digest
 from scripts.utils.constraint_validator import Discrepancy, DiscrepancyType
 from scripts.utils.discrepancy_fingerprint import fingerprint
 from scripts.utils.openapi_aggregate import load_openapi_document, merge_openapi_documents
@@ -395,6 +396,22 @@ class ReleaseBuilder:
             "git_sha": get_git_sha(),
             "files": [],
         }
+
+        metadata_path = self.specs_dir / DEFAULT_METADATA_FILE
+        if metadata_path.is_file():
+            metadata = strict_json_loads(metadata_path.read_bytes(), str(metadata_path))
+            if "snapshot_sha256" in metadata:
+                snapshot = metadata["snapshot_sha256"]
+                if not isinstance(snapshot, str) or re.fullmatch(r"[0-9a-f]{64}", snapshot) is None:
+                    raise ValueError("invalid upstream snapshot SHA-256")
+                sources = metadata["sources"]
+                if snapshot_digest(sources) != snapshot:
+                    raise ValueError("upstream source inventory does not match its digest")
+                expected_names = {entry["filename"] for entry in sources.values()}
+                actual_names = {path.name for path in (staging_dir / "domains").iterdir()}
+                if len(expected_names) != len(sources) or actual_names != expected_names:
+                    raise ValueError("release domains do not match the verified source inventory")
+                manifest["source_snapshot_sha256"] = snapshot
 
         # List all files
         for filepath in sorted(staging_dir.rglob("*")):

@@ -32,6 +32,9 @@ IPV4_WITH_CIDR_RE = re.compile(
     r"(?![0-9.])"
 )
 SYNTHETIC_UUID_RE = re.compile(r"00000000-0000-4000-8000-[0-9a-f]{12}$")
+SIGNED_ONBOARDING_TOKEN_RE = re.compile(
+    r"(?<![A-Za-z0-9_-])[A-Za-z0-9_-]{100,}:[0-9a-fA-F]{64}(?![0-9a-fA-F])"
+)
 DOCUMENTATION_VALUE_KEYS = frozenset({"description", "example", "examples", "summary", "title"})
 # These values are published alongside their schemas as vendor validation
 # metadata.  They are not wire fields and must not retain realistic identifier
@@ -82,6 +85,7 @@ def _sanitize_text(value: str) -> str:
             return identifier
         return _synthetic_uuid(identifier)
 
+    value = SIGNED_ONBOARDING_TOKEN_RE.sub("example-token", value)
     value = UUID_RE.sub(replace_uuid, value)
 
     def replace_ipv4(match: re.Match[str]) -> str:
@@ -154,6 +158,8 @@ def find_unsafe_identifiers(spec: Any, policy: IdentifierPolicy) -> list[Identif
     for path, value in _walk_strings(spec):
         if path in policy.schema_constant_paths:
             continue
+        if SIGNED_ONBOARDING_TOKEN_RE.search(value):
+            findings.add(IdentifierFinding("signed-onboarding-token", path))
         for match in UUID_RE.finditer(value):
             if not SYNTHETIC_UUID_RE.fullmatch(match.group(0).lower()):
                 findings.add(IdentifierFinding("realistic-uuid", path))

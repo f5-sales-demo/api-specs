@@ -20,6 +20,7 @@ from scripts.utils.strict_data import (
 )
 
 MANIFEST_FIELDS = frozenset({"schema_version", "version", "generated_at", "git_sha", "files"})
+SNAPSHOT_MANIFEST_FIELDS = MANIFEST_FIELDS | {"source_snapshot_sha256"}
 FILE_FIELDS = frozenset({"path", "size", "sha256"})
 VERSION_PATTERN = re.compile(r"[0-9]{4}\.[0-9]{2}\.[0-9]{2}-[1-9][0-9]*")
 COMMIT_PATTERN = re.compile(r"[0-9a-f]{40}")
@@ -187,8 +188,13 @@ def _validate_manifest_identity(
 ) -> dict[str, Any]:
     if not isinstance(manifest, dict):
         raise ReleaseArchiveError("manifest.json must contain an object")
-    if set(manifest) != MANIFEST_FIELDS:
+    fields = set(manifest)
+    if fields not in (MANIFEST_FIELDS, SNAPSHOT_MANIFEST_FIELDS):
         raise ReleaseArchiveError("manifest.json must contain exact fields")
+    if fields == SNAPSHOT_MANIFEST_FIELDS:
+        digest = manifest["source_snapshot_sha256"]
+        if not isinstance(digest, str) or DIGEST_PATTERN.fullmatch(digest) is None:
+            raise ReleaseArchiveError("manifest upstream snapshot is not a SHA-256 digest")
     if manifest["schema_version"] != 1 or isinstance(manifest["schema_version"], bool):
         raise ReleaseArchiveError("manifest schema_version must be 1")
     version = _validate_version(manifest["version"], "manifest version")

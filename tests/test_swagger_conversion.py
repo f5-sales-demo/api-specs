@@ -1,0 +1,111 @@
+"""Check wire semantics on F5's Swagger shapes."""
+
+from scripts.utils.swagger import convert_swagger
+
+
+def test_conversion_preserves_refs_security_parameters_and_media():
+    operation = {
+        "operationId": "package.Service.Read",
+        "consumes": ["application/example+json"],
+        "parameters": [
+            {"name": "namespace", "in": "path", "type": "string", "required": True},
+            {"name": "names", "in": "query", "type": "array", "items": {"type": "string"}},
+            {
+                "name": "body",
+                "in": "body",
+                "required": True,
+                "schema": {"$ref": "#/definitions/Request"},
+                "x-body": True,
+            },
+        ],
+        "responses": {
+            "200": {
+                "description": "OK",
+                "schema": {"$ref": "#/definitions/Request"},
+                "headers": {"limit": {"type": "integer"}},
+                "examples": {"application/json": {"count": 1}},
+            },
+            "204": {"description": "Empty"},
+        },
+        "security": [],
+        "x-operation": {"status": "active"},
+    }
+    source = {
+        "swagger": "2.0",
+        "info": {"title": "XC", "version": ""},
+        "schemes": ["https"],
+        "host": "example.com",
+        "basePath": "/api",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "definitions": {
+            "Request": {
+                "type": "object",
+                "properties": {
+                    "count": {"type": "integer", "minimum": 0, "exclusiveMinimum": False},
+                },
+            }
+        },
+        "paths": {"/{namespace}": {"x-displayname": "Example", "post": operation}},
+        "x-ves-proto-package": "package",
+    }
+    result = convert_swagger(source)
+    assert result["openapi"] == "3.0.0"
+    assert result["servers"] == [{"url": "https://example.com/api"}]
+    assert result["x-ves-proto-package"] == source["x-ves-proto-package"]
+    path = result["paths"]["/{namespace}"]
+    assert path["x-displayname"] == "Example"
+    post = path["post"]
+    assert post["operationId"] == operation["operationId"]
+    assert post["x-operation"] == operation["x-operation"]
+    assert post["security"] == []
+    assert post["parameters"][0]["schema"] == {"type": "string"}
+    assert post["parameters"][1]["explode"] is False
+    assert post["requestBody"] == {
+        "content": {
+            "application/example+json": {"schema": {"$ref": "#/components/schemas/Request"}}
+        },
+        "required": True,
+        "x-body": True,
+    }
+    assert post["responses"]["200"]["content"]["application/json"]["example"] == {"count": 1}
+    assert post["responses"]["200"]["headers"]["limit"]["schema"] == {"type": "integer"}
+    assert post["responses"]["204"] == {"description": "Empty"}
+    assert source["swagger"] == "2.0"
+
+
+def test_reference_siblings_and_default_response_are_converted():
+    reference = {"$ref": "#/definitions/Message"}
+    result = convert_swagger(
+        {
+            "swagger": "2.0",
+            "info": {"title": "Example", "version": "1"},
+            "paths": {
+                "/example": {
+                    "get": {
+                        "responses": {
+                            "default": {"description": "Error", "schema": reference},
+                        }
+                    }
+                }
+            },
+            "definitions": {
+                "Message": {
+                    "type": "object",
+                    "properties": {
+                        "default": {**reference, "description": "Example", "x-license": "sample"},
+                    },
+                }
+            },
+        }
+    )
+    schema = result["components"]["schemas"]["Message"]["properties"]["default"]
+    assert schema == {
+        "allOf": [{"$ref": "#/components/schemas/Message"}],
+        "description": "Example",
+        "x-license": "sample",
+    }
+    response = result["paths"]["/example"]["get"]["responses"]["default"]
+    assert response["content"]["application/json"]["schema"] == {
+        "$ref": "#/components/schemas/Message"
+    }

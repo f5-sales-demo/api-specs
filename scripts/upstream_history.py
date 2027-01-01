@@ -68,13 +68,26 @@ def index_document(document: dict) -> Index:
     for line, (pointer, value) in enumerate(candidates, 1):
         if line not in withheld:
             index[pointer].append(value)
+
+    # The persisted JSON Lines records also have to pass the publication
+    # check. Flattened vendor examples can have different field context there.
+    pointers = sorted(index)
+    findings.clear()
+    persisted = "\n".join(_index_row(pointer, index[pointer]).decode() for pointer in pointers)
+    scan_text("upstream.jsonl", persisted, findings)
+    for finding in selected_findings(findings, "enforce"):
+        del index[pointers[finding.line - 1]][1:]
     return index
+
+
+def _index_row(pointer: str, field: Field) -> bytes:
+    return canonical_json_bytes([field[0], pointer, *field[1:]])
 
 
 def _write_index(path: Path, index: Index) -> None:
     with path.open("wb") as output:
         for pointer, field in sorted(index.items()):
-            output.write(canonical_json_bytes([field[0], pointer, *field[1:]]) + b"\n")
+            output.write(_index_row(pointer, field) + b"\n")
 
 
 def _read_index(path: Path) -> Index:
@@ -132,9 +145,18 @@ def render_details(old: Index, new: Index) -> str:
             if len(field) < 2:
                 lines.append(f"  - {label} · {_display(field)}")
                 continue
-            value = canonical_json_bytes(field[1]).decode()
-            fence = "`" * max(3, 1 + max((len(run) for run in re.findall(r"`+", value)), default=0))
-            lines.extend([f"  - {label}", "", f"    {fence}json", f"    {value}", f"    {fence}", ""])
+            value = field[1]
+            rendered = canonical_json_bytes(value).decode()
+            if isinstance(value, str) and len(rendered) > 140:
+                label += " (join the strings)"
+                parts = [value[offset : offset + 60] for offset in range(0, len(value), 60)]
+                rendered = json.dumps(parts, ensure_ascii=False, indent=2)
+            fence = "`" * max(
+                3, 1 + max((len(run) for run in re.findall(r"`+", rendered)), default=0)
+            )
+            lines.extend([f"  - {label}", "", f"    {fence}json"])
+            lines.extend(f"    {line}" for line in rendered.split("\n"))
+            lines.extend([f"    {fence}", ""])
     return "\n".join(lines)
 
 

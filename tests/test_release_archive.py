@@ -130,6 +130,16 @@ def test_valid_manifest_proves_every_member_size_digest_and_provenance() -> None
     assert set(validated.entries) == {*_content(), "manifest.json"}
 
 
+def test_manifest_binds_verified_upstream_snapshot():
+    digest = "b" * 64
+    validated = validate_release_archive_bytes(
+        _archive(mutate_manifest=lambda manifest: manifest.update(source_snapshot_sha256=digest)),
+        expected_version=VERSION,
+        expected_commit=COMMIT,
+    )
+    assert validated.manifest["source_snapshot_sha256"] == digest
+
+
 def test_verified_archive_installs_exact_bytes_atomically(tmp_path) -> None:
     archive = _archive()
     target = tmp_path / "installed"
@@ -532,6 +542,7 @@ def test_every_domain_and_aggregate_must_be_an_openapi_object() -> None:
         (lambda manifest: manifest.update(git_sha="b" * 40), "commit"),
         (lambda manifest: manifest.update(generated_at="not-a-time"), "generated_at"),
         (lambda manifest: manifest.update(extra=True), "exact fields"),
+        (lambda manifest: manifest.update(source_snapshot_sha256="invalid"), "snapshot"),
     ],
 )
 def test_manifest_lies_fail_closed(mutation: Callable[[dict], None], message: str) -> None:

@@ -16,13 +16,18 @@ from .check_pii import Finding, scan_text, selected_findings
 from .download import DEFAULT_METADATA_FILE, read_json, sha256, snapshot_digest, write_json
 from .example_identifier_safety import sanitize_identifier_examples
 from .pii_sanitizer import sanitize_pii_strings
+from .semantic_release import (
+    UPSTREAM_REPORT_HEADING,
+    UPSTREAM_REPORT_SEPARATOR,
+    _canonical_entry,
+    _latest_verified_snapshot,
+    _sha256,
+)
 from .utils.strict_data import canonical_json_bytes, strict_json_loads
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-REPORT_HEADING = "## Upstream Swagger changes"
-REPORT_SEPARATOR = f"\n\n{REPORT_HEADING}\n"
 INDEX_PATH = Path("release/upstream")
 HISTORY_PATH = Path("release/history")
 TAG = re.compile(r"v[0-9]{4}\.[0-9]{2}\.[0-9]{2}-[1-9][0-9]*")
@@ -178,7 +183,7 @@ def _report(
     old_index: Path,
     current_index: Path,
 ) -> tuple[str, dict[str, list[str]]]:
-    lines = [REPORT_HEADING, "", f"Snapshot SHA-256 `{current['snapshot_sha256']}`.", ""]
+    lines = [UPSTREAM_REPORT_HEADING, "", f"Snapshot SHA-256 `{current['snapshot_sha256']}`.", ""]
     after = current["sources"]
     summary: dict[str, list[str]] = {"baseline": [], "added": [], "removed": [], "modified": []}
     if old is None:
@@ -294,8 +299,6 @@ def prepare(raw: Path, output: Path, previous_index: Path, tag: str) -> None:
 
 
 def _legacy_comparison(tag: str, specs: Path, repository: str) -> str:
-    from .semantic_release import _canonical_entry, _latest_verified_snapshot, _sha256
-
     latest = _latest_verified_snapshot(repository, os.environ.get("GH_TOKEN"))
     if latest is None or latest.tag != tag:
         raise ValueError("legacy released baseline changed during validation")
@@ -338,7 +341,7 @@ def append_report(output: Path, specs: Path, repository: str) -> None:
     if summary["base_tag"] and summary["specs"]["baseline"]:
         report += "\n" + _legacy_comparison(summary["base_tag"], specs, repository)
     changelog = specs / "CHANGELOG.md"
-    original = changelog.read_text().split(REPORT_SEPARATOR, 1)[0].rstrip()
+    original = changelog.read_text().split(UPSTREAM_REPORT_SEPARATOR, 1)[0].rstrip()
     changelog.write_text(f"{original}\n\n{report}")
 
 

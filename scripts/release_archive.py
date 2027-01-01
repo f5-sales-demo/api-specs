@@ -189,7 +189,7 @@ def _validate_manifest_identity(
     if not isinstance(manifest, dict):
         raise ReleaseArchiveError("manifest.json must contain an object")
     fields = set(manifest)
-    if fields != MANIFEST_FIELDS and fields != SNAPSHOT_MANIFEST_FIELDS:
+    if fields not in (MANIFEST_FIELDS, SNAPSHOT_MANIFEST_FIELDS):
         raise ReleaseArchiveError("manifest.json must contain exact fields")
     if fields == SNAPSHOT_MANIFEST_FIELDS:
         digest = manifest["source_snapshot_sha256"]

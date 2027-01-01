@@ -12,12 +12,13 @@ import shutil
 import sys
 import tempfile
 import time
+from collections.abc import Callable, Mapping
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import Any
 from urllib.parse import urljoin
 from xml.etree import ElementTree
 
@@ -25,9 +26,6 @@ import requests
 import yaml
 
 from .utils.strict_data import canonical_json_bytes, strict_json_loads
-
-if TYPE_CHECKING:
-    from collections.abc import Callable, Mapping
 
 SITEMAP_URL = "https://docs.f5.com/sitemap.xml"
 PAGE_PATTERN = re.compile(r"https://docs\.f5\.com/api/distributed-cloud/([a-z0-9-]+)/")
@@ -50,7 +48,7 @@ class FetchResult:
     headers: Mapping[str, str]
 
 
-type Fetcher = Callable[[str, Mapping[str, str]], FetchResult]
+Fetcher = Callable[[str, Mapping[str, str]], FetchResult]
 
 
 def read_json(path: Path) -> Any:

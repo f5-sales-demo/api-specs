@@ -205,8 +205,7 @@ def convert_swagger(document: dict) -> dict:
             name: _security_scheme(scheme)
             for name, scheme in spec.pop("securityDefinitions").items()
         }
-    if components:
-        spec["components"] = components
+    spec["components"] = components
     for url, path in spec["paths"].items():
         if url.startswith("x-"):
             continue

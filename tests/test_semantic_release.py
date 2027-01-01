@@ -17,6 +17,7 @@ from scripts.semantic_release import (
     SemanticReleaseError,
     VerifiedLatestRelease,
     _latest_verified_snapshot,
+    _snapshot_from_entries,
     compare_snapshots,
     decide_publication,
     render_release_notes,
@@ -645,8 +646,6 @@ def test_raw_change_publishes_and_byte_identical_retry_recovers():
 
 
 def test_snapshot_keeps_distinct_files_when_package_names_match():
-    from scripts.semantic_release import _snapshot_from_entries
-
     first = "domains/docs-cloud-f5-com.0000.public.ves.io.schema.widgets.ves-swagger.json"
     second = "domains/docs-cloud-f5-com.0001.public.ves.io.schema.widgets.ves-swagger.json"
     document = b'{"openapi":"3.0.0","info":{"title":"Widgets","version":"1"},"paths":{}}'

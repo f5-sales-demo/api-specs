@@ -24,7 +24,6 @@ from scripts.release_archive import (
     ValidatedReleaseArchive,
     validate_release_archive_bytes,
 )
-from scripts.upstream_history import REPORT_SEPARATOR
 from scripts.verify_release import (
     ReleaseVerificationError,
     github_headers,
@@ -40,6 +39,8 @@ DOMAIN_SUFFIX = ".ves-swagger"
 RELEASE_ONLY_MANIFEST_FIELDS = frozenset(
     {"version", "generated_at", "git_sha", "source_snapshot_sha256"}
 )
+UPSTREAM_REPORT_HEADING = "## Upstream Swagger changes"
+UPSTREAM_REPORT_SEPARATOR = f"\n\n{UPSTREAM_REPORT_HEADING}\n"
 REPORT_GENERATED_LINE = re.compile(r"^\*\*Generated:\*\* .*$", re.MULTILINE)
 RELEASE_VERSION_PATTERN = re.compile(r"[0-9]{4}\.[0-9]{2}\.[0-9]{2}-[1-9][0-9]*")
 
@@ -160,8 +161,8 @@ def _canonical_entry(path: PurePosixPath, content: bytes) -> bytes:
             raise SemanticReleaseError(f"release entry is not valid YAML: {path}") from error
         return _canonical_json(_normalize_openapi(document))
 
-    if path.name == "CHANGELOG.md" and REPORT_SEPARATOR.encode() in content:
-        return (content.decode().split(REPORT_SEPARATOR, 1)[0].rstrip() + "\n").encode()
+    if path.name == "CHANGELOG.md" and UPSTREAM_REPORT_SEPARATOR.encode() in content:
+        return (content.decode().split(UPSTREAM_REPORT_SEPARATOR, 1)[0].rstrip() + "\n").encode()
 
     if path.name == "VALIDATION_REPORT.md":
         try:

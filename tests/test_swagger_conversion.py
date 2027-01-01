@@ -1,5 +1,7 @@
 """Check wire semantics on F5's Swagger shapes."""
 
+from jsonschema import Draft202012Validator
+
 from scripts.utils.swagger import convert_swagger
 
 
@@ -112,8 +114,6 @@ def test_reference_siblings_and_default_response_are_converted():
 
 
 def test_json_schema_bounds_and_binary_annotations():
-    from jsonschema import Draft202012Validator
-
     source = {
         "swagger": "2.0",
         "info": {"title": "Example", "version": "1"},

@@ -5,14 +5,14 @@ from __future__ import annotations
 import json
 import math
 from pathlib import PurePosixPath
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import yaml
 
-try:
-    from yaml import CSafeLoader as _SafeLoader
-except ImportError:
+if TYPE_CHECKING:
     from yaml import SafeLoader as _SafeLoader
+else:
+    _SafeLoader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
 
 class StrictDataError(ValueError):
@@ -20,7 +20,7 @@ class StrictDataError(ValueError):
 
 
 def _construct_unique_mapping(
-    loader: _SafeLoader,
+    loader: yaml.CSafeLoader | yaml.SafeLoader,
     node: yaml.nodes.MappingNode,
     deep: bool = False,
 ) -> dict[Any, Any]:

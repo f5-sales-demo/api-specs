@@ -113,6 +113,20 @@ def _account_operations(
     return domains
 
 
+def _spectral_findings_by_file(
+    violations: list[dict[str, Any]], paths: list[Path], staging_dir: Path
+) -> dict[str, list[dict[str, Any]]]:
+    """Bind each reported finding to a release member without staging paths."""
+    names = {path.resolve(): path.relative_to(staging_dir).as_posix() for path in paths}
+    by_file = defaultdict(list)
+    for finding in violations:
+        name = names.get(Path(finding["source"]).resolve())
+        if name is None:
+            raise ValueError("Spectral reported a finding outside the release inventory")
+        by_file[name].append({key: value for key, value in finding.items() if key != "source"})
+    return by_file
+
+
 def write_quality_report(staging_dir: Path, source_inventory: Path) -> None:
     """Gate the exact payload and record findings for each published document."""
     paths = sorted((staging_dir / "domains").iterdir())
@@ -139,13 +153,7 @@ def write_quality_report(staging_dir: Path, source_inventory: Path) -> None:
 
     spectral = SpectralAdapter(ruleset="spectral-pipeline.mjs")
     violations = spectral.run_files(paths)
-    names = {path.resolve(): path.relative_to(staging_dir).as_posix() for path in paths}
-    by_file = defaultdict(list)
-    for finding in violations:
-        name = names.get(Path(finding["source"]).resolve())
-        if name is None:
-            raise ValueError("Spectral reported a finding outside the release inventory")
-        by_file[name].append({key: value for key, value in finding.items() if key != "source"})
+    by_file = _spectral_findings_by_file(violations, paths, staging_dir)
 
     # The equivalent aggregate formats have identical prose and wire names.
     spell = collect_spell_findings(

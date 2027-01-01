@@ -130,8 +130,9 @@ class SpectralAdapter:
         violations = report.get("findings")
         if not isinstance(violations, list) or any(
             not isinstance(finding, dict)
-            or type(finding.get("severity")) is not int
-            or finding["severity"] not in range(4)
+            or not isinstance(severity := finding.get("severity"), int)
+            or isinstance(severity, bool)
+            or severity not in range(4)
             or not isinstance(finding.get("code"), str)
             or not isinstance(finding.get("source"), str)
             or not isinstance(finding.get("message"), str)

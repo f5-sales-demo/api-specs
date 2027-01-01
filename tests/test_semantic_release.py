@@ -39,7 +39,7 @@ def _receipt(version: str) -> dict:
 
 def _openapi(version: str, *, path: str = "/widgets") -> dict:
     return {
-        "openapi": "3.0.0",
+        "openapi": "3.2.1",
         "info": {"title": "Widgets", "version": version},
         "paths": {path: {"get": {"operationId": "listWidgets"}}},
         "components": {"schemas": {}},
@@ -648,7 +648,7 @@ def test_raw_change_publishes_and_byte_identical_retry_recovers():
 def test_snapshot_keeps_distinct_files_when_package_names_match():
     first = "domains/docs-cloud-f5-com.0000.public.ves.io.schema.widgets.ves-swagger.json"
     second = "domains/docs-cloud-f5-com.0001.public.ves.io.schema.widgets.ves-swagger.json"
-    document = b'{"openapi":"3.0.0","info":{"title":"Widgets","version":"1"},"paths":{}}'
+    document = b'{"openapi":"3.2.1","info":{"title":"Widgets","version":"1"},"paths":{}}'
     snapshot = _snapshot_from_entries(
         {first: document, second: document, "manifest.json": b'{"files":[]}'}
     )

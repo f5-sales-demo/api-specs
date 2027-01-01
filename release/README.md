@@ -1,42 +1,19 @@
-# Release Notes Template
+# Release artifacts
 
-This directory is used to build release packages.
+Run **Validate and Release** on GitHub with the default `preview` option to validate
+and build an OpenAPI 3.2.1 candidate. Clear `preview` on `main` to publish an immutable
+prerelease after the two candidate builds agree.
 
-## Contents
+The release ZIP contains these files.
 
-When a release is built, the following files will be included:
+- `domains/` holds the individual OpenAPI 3.2.1 specifications with their source filenames.
+- `openapi.json` and `openapi.yaml` provide equivalent aggregates.
+- `CHANGELOG.md` records reconciliation and upstream changes by file.
+- `VALIDATION_REPORT.md` records the offline validation summary.
+- `QUALITY_REPORT.json` records structural validation, Spectral and spelling findings,
+  operation counts, and the reviewed duplicate route selections.
+- `manifest.json` records source provenance and the SHA-256 of each packaged file.
 
-- `openapi.json` - Merged OpenAPI specification (JSON format)
-- `openapi.yaml` - Merged OpenAPI specification (YAML format)
-- `domains/` - Individual domain-specific spec files
-- `CHANGELOG.md` - List of modifications applied to specs
-- `VALIDATION_REPORT.md` - Summary of validation results
-- `manifest.json` - File manifest with metadata
-
-## Building a Release
-
-```bash
-# From project root
-make release
-
-# Or with specific version
-python -m scripts.release --version 1.0.0
-```
-
-## Release Strategy
-
-Each release contains:
-
-1. **Fixed specs** - Where discrepancies were found and corrected
-2. **Original specs** - Where no modifications were needed (pass-through)
-
-This ensures the release always contains a complete, valid set of OpenAPI specifications.
-
-## Validation
-
-All specs in a release have been:
-
-1. Validated against OpenAPI Spec Validator
-2. Tested with Schemathesis property-based testing
-3. Verified against the live F5 XC API
-4. Reconciled to match actual API behavior
+The prerelease also includes the exact `CHANGELOG.md` bytes and `upstream-index.zip`.
+The next run verifies all three assets before using that index as its comparison baseline.
+The checked-in `specs/` and `upstream/` directories retain the preceding stable snapshot.

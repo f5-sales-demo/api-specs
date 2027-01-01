@@ -85,6 +85,13 @@ class SpectralAdapter:
 
     def run_lint(self, spec_dir: Path) -> list[dict[str, Any]]:
         """Run Spectral lint on all JSON specs in a directory."""
+        files = [path for path in sorted(spec_dir.glob("*.json")) if not path.name.startswith(".")]
+        if not files:
+            raise SpectralOperationalError(f"No JSON spec files found in {spec_dir}")
+        return self.run_files(files)
+
+    def run_files(self, files: list[Path]) -> list[dict[str, Any]]:
+        """Run Spectral on the explicit release inventory."""
         node_bin = shutil.which("node")
         if node_bin is None:
             raise SpectralOperationalError("node binary not found")
@@ -95,12 +102,7 @@ class SpectralAdapter:
         if not self.ruleset.exists():
             raise SpectralOperationalError(f"ruleset file not found at {self.ruleset}")
 
-        spec_files = sorted(spec_dir.glob("*.json"))
-        spec_files = [f for f in spec_files if f.name.startswith(".") is False]
-        if len(spec_files) == 0:
-            raise SpectralOperationalError(f"No JSON spec files found in {spec_dir}")
-
-        file_args = [str(f) for f in spec_files]
+        file_args = [str(path) for path in files]
         cmd = [
             node_bin,
             str(self.runner_path),
@@ -109,7 +111,7 @@ class SpectralAdapter:
             *file_args,
         ]
 
-        console.print(f"[dim]Running Spectral on {len(spec_files)} specs...[/dim]")
+        console.print(f"[dim]Running Spectral on {len(files)} specs...[/dim]")
         result = subprocess.run(cmd, capture_output=True, text=True, check=False)  # noqa: S603
 
         if result.returncode != 0:
@@ -117,14 +119,27 @@ class SpectralAdapter:
                 f"Spectral runner exited with code {result.returncode}: {result.stderr.strip()}"
             )
 
-        if not result.stdout.strip():
-            return []
-
         try:
-            violations: list[dict[str, Any]] = json.loads(result.stdout)
-            return violations
-        except json.JSONDecodeError as e:
-            raise SpectralOperationalError(f"Failed to parse runner output as JSON: {e}") from e
+            report = json.loads(result.stdout)
+        except json.JSONDecodeError as error:
+            raise SpectralOperationalError("Missing or invalid Spectral findings output") from error
+        if not isinstance(report, dict) or report.get("files") != file_args:
+            raise SpectralOperationalError(
+                "Spectral findings output does not cover the exact inventory"
+            )
+        violations = report.get("findings")
+        if not isinstance(violations, list) or any(
+            not isinstance(finding, dict)
+            or type(finding.get("severity")) is not int
+            or finding["severity"] not in range(4)
+            or not isinstance(finding.get("code"), str)
+            or not isinstance(finding.get("source"), str)
+            or not isinstance(finding.get("message"), str)
+            or not isinstance(finding.get("path"), list)
+            for finding in violations
+        ):
+            raise SpectralOperationalError("Malformed Spectral findings output")
+        return violations
 
     def write_report(
         self,

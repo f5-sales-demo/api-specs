@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import subprocess
 import sys
 import tempfile
@@ -12,6 +11,7 @@ from typing import Any
 import yaml
 from rich.console import Console
 
+from scripts.utils.openapi_aggregate import load_openapi_document
 from scripts.utils.text_replacements import DEFAULT_SPELLING_TEXT_FIELDS
 
 console = Console()
@@ -85,86 +85,60 @@ def _load_false_positives() -> list[str]:
     return cfg.get("false_positives", [])
 
 
-def main() -> int:
-    """Extract text from specs and run codespell."""
-    console.print("[bold blue]Spell-checking spec text fields[/bold blue]")
+def collect_spell_findings(documents: dict[str, dict]) -> dict[str, dict[str, list[str]]]:
+    """Report prose and untracked wire names separately for each file."""
+    report: dict[str, dict[str, list[str]]] = {
+        name: {"prose": [], "wire_names": []} for name in documents
+    }
+    false_positives = _load_false_positives()
+    known = _load_known_property_corrections()
 
-    spec_files = sorted(SPEC_DIR.glob("*.json"))
-    if not spec_files:
+    with tempfile.TemporaryDirectory(prefix="xc-spelling-") as directory:
+        inputs = {}
+        for index, (name, document) in enumerate(documents.items()):
+            wire_names = _extract_property_names(document) - known
+            for field, values in (
+                ("prose", _extract_text(document)),
+                ("wire_names", sorted(wire_names)),
+            ):
+                path = Path(directory) / f"{index}-{field}.txt"
+                path.write_text("\n".join(values), encoding="utf-8")
+                inputs[str(path)] = (name, field)
+
+        command = ["codespell", *inputs]
+        if false_positives:
+            command.extend(["--ignore-words-list", ",".join(false_positives)])
+        result = subprocess.run(command, capture_output=True, text=True, check=False)  # noqa: S603
+        if result.returncode not in {0, 65} or (result.returncode == 65 and not result.stdout):
+            raise ValueError(
+                f"codespell failed with status {result.returncode}: {result.stderr.strip()}"
+            )
+        for line in result.stdout.splitlines():
+            source, separator, finding = line.partition(":")
+            if not separator or source not in inputs:
+                raise ValueError("Unexpected codespell findings output")
+            name, field = inputs[source]
+            report[name][field].append(finding.strip())
+    return report
+
+
+def main() -> int:
+    """Print spelling findings for the committed domain files."""
+    documents = {
+        path.name: load_openapi_document(path) for path in sorted(SPEC_DIR.glob("[!.]*.json"))
+    }
+    if not documents:
         console.print("[yellow]No spec files found in release/specs/[/yellow]")
         return 0
-
-    all_text: list[str] = []
-    all_property_names: set[str] = set()
-    for spec_file in spec_files:
-        with spec_file.open() as fh:
-            spec = json.load(fh)
-        all_text.extend(_extract_text(spec))
-        all_property_names.update(_extract_property_names(spec))
-
-    console.print(f"  Extracted {len(all_text)} text fields from {len(spec_files)} specs")
-    console.print(f"  Found {len(all_property_names)} unique property names")
-
-    false_positives = _load_false_positives()
-
-    with tempfile.NamedTemporaryFile(mode="w", suffix=".txt", delete=False) as tmp:
-        tmp.write("\n".join(all_text))
-        tmp_path = tmp.name
-
-    cmd = ["codespell", tmp_path]
-    if false_positives:
-        cmd.extend(["--ignore-words-list", ",".join(false_positives)])
-
-    result = subprocess.run(cmd, capture_output=True, text=True, check=False)  # noqa: S603
-
-    Path(tmp_path).unlink(missing_ok=True)
-
-    errors_found = False
-    if result.stdout.strip():
-        console.print(f"\n[red]Found spelling errors in text fields:[/red]\n{result.stdout}")
-        errors_found = True
-    else:
-        console.print("[green]No spelling errors in text fields.[/green]")
-
-    if _check_property_names(all_property_names, false_positives):
-        errors_found = True
-
-    return 1 if errors_found else 0
-
-
-def _check_property_names(property_names: set[str], false_positives: list[str]) -> bool:
-    """Check property names for spelling errors. Returns True if new errors found."""
-    known = _load_known_property_corrections()
-    with tempfile.NamedTemporaryFile(mode="w", suffix=".txt", delete=False) as tmp:
-        tmp.write("\n".join(property_names))
-        tmp_path = tmp.name
-
-    cmd = ["codespell", tmp_path]
-    if false_positives:
-        cmd.extend(["--ignore-words-list", ",".join(false_positives)])
-    result = subprocess.run(cmd, capture_output=True, text=True, check=False)  # noqa: S603
-    Path(tmp_path).unlink(missing_ok=True)
-
-    if not result.stdout.strip():
-        console.print("[green]No spelling errors in property names.[/green]")
-        return False
-
-    new_findings = []
-    for line in result.stdout.strip().split("\n"):
-        typo = line.split(":")[1].strip().split(" ")[0] if ":" in line else ""
-        if typo and typo not in known:
-            new_findings.append(line)
-
-    if new_findings:
-        console.print(
-            f"\n[red]Found {len(new_findings)} misspelled property names not yet tracked:[/red]"
-        )
-        for finding in new_findings:
-            console.print(f"  {finding}")
-        return True
-
-    console.print("[green]All misspelled property names are tracked.[/green]")
-    return False
+    report = collect_spell_findings(documents)
+    findings = 0
+    for name, categories in report.items():
+        for field, entries in categories.items():
+            for entry in entries:
+                console.print(f"{name} {field} {entry}", markup=False)
+            findings += len(entries)
+    console.print(f"Found {findings} spelling findings in {len(documents)} specs")
+    return int(findings > 0)
 
 
 if __name__ == "__main__":

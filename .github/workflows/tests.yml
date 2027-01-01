@@ -29,6 +29,7 @@ concurrency:
 env:
   PYTHON_VERSION: '3.14.7'
   UV_VERSION: '0.8.24'
+  NODE_VERSION: '26.15.1' # fleet-node-version
 
 jobs:
   pytest:
@@ -50,6 +51,17 @@ jobs:
           AGENT_TOOLSDIRECTORY: /runner-runtime/_tool
         with:
           python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Set up Node.js (for Spectral)
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          # Now that a lockfile exists, setup-node can key the npm cache off it.
+          cache: npm
+
+      - name: Install Spectral
+        run: |
+          npm ci --ignore-scripts
 
       - name: Set up uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2

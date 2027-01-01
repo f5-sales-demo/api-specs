@@ -305,7 +305,7 @@ class TestInjectOperationTags:
 class TestDeduplicateOperationIds:
     def test_appends_method_suffix_to_duplicates(self, config_with_metadata):
         spec = {
-            "openapi": "3.0.0",
+            "openapi": "3.2.1",
             "info": {"title": "Test", "version": "1.0.0"},
             "paths": {
                 "/api/resources": {
@@ -324,6 +324,7 @@ class TestDeduplicateOperationIds:
         assert get_id == "getResource_get"
         assert post_id == "getResource_post"
         assert del_id == "getResource_delete"
+        assert result["paths"]["/api/resources"]["get"]["x-f5-source-operation-id"] == "getResource"
 
     def test_same_method_duplicates_across_paths_get_index_suffix(self, config_with_metadata):
         spec = {

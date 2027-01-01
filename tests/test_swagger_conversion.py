@@ -50,7 +50,7 @@ def test_conversion_preserves_refs_security_parameters_and_media():
         "x-ves-proto-package": "package",
     }
     result = convert_swagger(source)
-    assert result["openapi"] == "3.0.0"
+    assert result["openapi"] == "3.2.1"
     assert result["servers"] == [{"url": "https://example.com/api"}]
     assert result["x-ves-proto-package"] == source["x-ves-proto-package"]
     path = result["paths"]["/{namespace}"]
@@ -101,7 +101,7 @@ def test_reference_siblings_and_default_response_are_converted():
     )
     schema = result["components"]["schemas"]["Message"]["properties"]["default"]
     assert schema == {
-        "allOf": [{"$ref": "#/components/schemas/Message"}],
+        "$ref": "#/components/schemas/Message",
         "description": "Example",
         "x-license": "sample",
     }
@@ -109,3 +109,38 @@ def test_reference_siblings_and_default_response_are_converted():
     assert response["content"]["application/json"]["schema"] == {
         "$ref": "#/components/schemas/Message"
     }
+
+
+def test_json_schema_bounds_and_binary_annotations():
+    from jsonschema import Draft202012Validator
+
+    source = {
+        "swagger": "2.0",
+        "info": {"title": "Example", "version": "1"},
+        "paths": {},
+        "definitions": {
+            "Payload": {
+                "type": "object",
+                "required": ["count", "data"],
+                "properties": {
+                    "count": {
+                        "type": "number",
+                        "minimum": 0,
+                        "exclusiveMinimum": True,
+                        "maximum": 10,
+                        "exclusiveMaximum": False,
+                    },
+                    "data": {"type": "string", "format": "byte"},
+                },
+            },
+        },
+    }
+    schema = convert_swagger(source)["components"]["schemas"]["Payload"]
+    assert schema["properties"] == {
+        "count": {"type": "number", "exclusiveMinimum": 0, "maximum": 10},
+        "data": {"type": "string", "contentEncoding": "base64"},
+    }
+    validator = Draft202012Validator(schema)
+    assert validator.is_valid({"count": 10, "data": "Zg=="})
+    assert not validator.is_valid({"count": 0, "data": "Zg=="})
+    assert not validator.is_valid({"count": 11, "data": "Zg=="})

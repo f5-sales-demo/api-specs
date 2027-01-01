@@ -2,10 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import corePkg from '@stoplight/spectral-core';
+import { oas3_2 } from '@stoplight/spectral-formats';
 import parsersPkg from '@stoplight/spectral-parsers';
 
 const { Spectral, Document } = corePkg;
-const { Json } = parsersPkg;
+const { Json, Yaml } = parsersPkg;
 
 async function main() {
   const args = process.argv.slice(2);
@@ -61,8 +62,12 @@ async function main() {
 
     const content = fs.readFileSync(resolvedFilePath, 'utf8');
     try {
-      const document = new Document(content, Json, file);
+      const parser = file.endsWith('.json') ? Json : Yaml;
+      const document = new Document(content, parser, file);
       const findings = await spectral.run(document);
+      if (document.data?.openapi === '3.2.1' && !document.formats?.has(oas3_2)) {
+        throw new Error('OpenAPI 3.2 document format was not detected');
+      }
       for (const finding of findings) {
         allFindings.push({
           code: finding.code,
@@ -79,7 +84,7 @@ async function main() {
     }
   }
 
-  console.log(JSON.stringify(allFindings, null, 2));
+  console.log(JSON.stringify({ files, findings: allFindings }, null, 2));
 }
 
 main().catch((err) => {

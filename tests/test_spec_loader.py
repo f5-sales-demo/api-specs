@@ -142,6 +142,7 @@ class TestSpecLoader:
     ) -> None:
         first = json.loads(json.dumps(sample_openapi_spec))
         second = json.loads(json.dumps(sample_openapi_spec))
+        first["openapi"] = second["openapi"] = "3.2.1"
         first["components"]["schemas"]["Shared"] = {"type": "string"}
         second["components"]["schemas"]["Shared"] = {"type": "integer"}
         first["paths"] = {"/first": {"get": {"responses": {"200": {"description": "ok"}}}}}

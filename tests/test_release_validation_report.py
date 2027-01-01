@@ -259,7 +259,7 @@ def test_release_builder_requires_explicit_version_and_complete_evidence(
     (specs / "widgets.json").write_text(
         json.dumps(
             {
-                "openapi": "3.0.0",
+                "openapi": "3.2.1",
                 "info": {"title": "Widgets", "version": "2026.08.02"},
                 "paths": {},
             }
@@ -310,7 +310,7 @@ def test_release_build_is_byte_identical_across_source_mtimes(
     widget.write_text(
         json.dumps(
             {
-                "openapi": "3.0.0",
+                "openapi": "3.2.1",
                 "info": {"title": "Widgets", "version": "2026.08.02"},
                 "paths": {"/widgets": {"get": {"operationId": "listWidgets"}}},
             },
@@ -465,7 +465,7 @@ def test_partial_zip_failure_leaves_no_candidate_or_temporary_archive(
     monkeypatch.setattr("scripts.release.get_git_sha", lambda: "a" * 40)
     specs = tmp_path / "specs"
     specs.mkdir()
-    (specs / "widgets.json").write_text(json.dumps({"openapi": "3.0.0", "info": {}, "paths": {}}))
+    (specs / "widgets.json").write_text(json.dumps({"openapi": "3.2.1", "info": {}, "paths": {}}))
     (specs / "CHANGELOG.md").write_text("# Changelog\n")
     reports = tmp_path / "reports"
     reports.mkdir()

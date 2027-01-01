@@ -13,6 +13,10 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash
+
 env:
   PYTHON_VERSION: '3.14.7'
   NODE_VERSION: '26.15.1' # fleet-node-version
@@ -25,17 +29,18 @@ concurrency:
 jobs:
   validate:
     name: Validate Specs
-    if: github.ref == 'refs/heads/main'
+    if: inputs.preview || github.ref == 'refs/heads/main'
     runs-on: managed-socketless
     permissions:
       contents: read # Checks out the exact source and reads immutable release metadata.
-      deployments: read # Reads the delivery record when verifying the legacy baseline.
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      build_timestamp: ${{ steps.version.outputs.build_timestamp }}
 
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0  # Tags and the prior published comparison index
           persist-credentials: false
 
       - name: Set up Python
@@ -55,19 +60,9 @@ jobs:
           cache: npm
 
       - name: Install Spectral
-        # From the lockfile, not an ad-hoc global install. A floating `npm install -g` made the
-        # Spectral gate's verdict depend on whatever npm resolved that morning, so an upstream
-        # rule change could turn the pipeline red with no commit behind it -- and it is what
-        # zizmor's adhoc-packages audit flags, which had the pre-commit hook failing on an
-        # untouched main.
-        #
-        # --ignore-scripts because Spectral needs no build step, and the tree pulls in
-        # @scarf/scarf, whose postinstall phones home. scripts/spectral_lint.py resolves the
-        # binary with shutil.which("spectral"), so node_modules/.bin must be on PATH.
         run: |
           npm ci --ignore-scripts
           npm audit --audit-level=high
-          echo "${GITHUB_WORKSPACE}/node_modules/.bin" >> "${GITHUB_PATH}"
 
       - name: Set up uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -99,17 +94,18 @@ jobs:
           echo "snapshot=$snapshot" >> "$GITHUB_OUTPUT"
 
       - name: Compare raw Swagger before conversion
+        id: version
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          base_tag=$(gh release view --json tagName --jq '.tagName')
-          uv run --frozen python -m scripts.upstream_history prepare \
-            --base-tag "$base_tag" --output "$RUNNER_TEMP/upstream-history" \
-            --previous-index "$RUNNER_TEMP/previous-upstream-index"
+          uv run --frozen python -m scripts.prerelease prepare \
+            --repository "$GITHUB_REPOSITORY" --output "$RUNNER_TEMP/upstream-history" \
+            --github-output "$GITHUB_OUTPUT"
+          uv run --frozen python -m scripts.release_quality --output reports/source_inventory.json
 
-      - name: Transform specs to compliant OAS3
+      - name: Transform Swagger to OpenAPI 3.2.1
         run: |
-          echo "Running OAS3 transform pipeline..."
+          echo "Running OpenAPI 3.2.1 transform pipeline..."
           runner-profile \
             --name transform \
             --output "$RUNNER_TEMP/workload-profile/transform.json" \
@@ -142,15 +138,6 @@ jobs:
               --reconciliation-report-out reports/reconciliation_report.json
           echo "Fix report saved to reports/reconciliation_report.json"
 
-      - name: Spectral quality gate
-        run: |
-          echo "Running Spectral quality gate on reconciled specs..."
-          runner-profile \
-            --name spectral-gate \
-            --output "$RUNNER_TEMP/workload-profile/spectral-gate.json" \
-            -- uv run --frozen python -m scripts.spectral_lint --mode gate
-          echo "Gate report saved to reports/spectral_gate_report.json"
-
       - name: Identifier example release gate
         run: |
           echo "Rejecting realistic UUID and private-address examples..."
@@ -159,13 +146,11 @@ jobs:
       - name: Prepare change history and check publishable content
         id: publication_content
         env:
-          GH_TOKEN: ${{ github.token }}
           SAVE_CACHE: ${{ !inputs.preview }}
         run: |
           uv run --frozen python -m scripts.upstream_history append \
-            --output "$RUNNER_TEMP/upstream-history" --repository "$GITHUB_REPOSITORY"
+            --output "$RUNNER_TEMP/upstream-history"
           cp specs/original/.spec_metadata.json release/specs/
-          cp release/specs/CHANGELOG.md "$RUNNER_TEMP/upstream-history/CHANGELOG.md"
           rm "$RUNNER_TEMP/upstream-history/upstream.md"
 
           gitleaks_dir=$(mktemp -d "$RUNNER_TEMP/gitleaks.XXXXXX")
@@ -194,13 +179,14 @@ jobs:
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: specs/original
-          # Time-limited cache only. The comparison index in Git is the durable history.
+          # Time-limited cache of verified upstream bodies.
           key: xc-upstream-snapshot-${{ steps.check_specs.outputs.snapshot }}
 
       - name: Upload upstream history
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: upstream-history
+          overwrite: true
           path: ${{ runner.temp }}/upstream-history/
           if-no-files-found: error
           retention-days: 7
@@ -208,7 +194,7 @@ jobs:
       - name: Verify validation workload profiles
         if: always()
         run: |
-          for profile in download transform spectral-discovery reconciliation spectral-gate; do
+          for profile in download transform spectral-discovery reconciliation; do
             test -f "$RUNNER_TEMP/workload-profile/${profile}.json"
           done
 
@@ -222,13 +208,11 @@ jobs:
           retention-days: 30
 
       - name: Upload validation reports
-        # Always: the Spectral gate above is the step most likely to fail, and
-        # its report is the only place the offending rule and file are
-        # recorded in full.
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: validation-reports
+          overwrite: true
           path: reports/
           retention-days: 30
 
@@ -236,105 +220,14 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: reconciled-specs
+          overwrite: true
           path: release/specs/
           include-hidden-files: true
           retention-days: 7
 
-      - name: Upload spec metadata
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: spec-metadata
-          path: specs/original/.spec_metadata.json
-          retention-days: 7
-          include-hidden-files: true
-
-  release-metadata:
-    name: Determine Release Metadata
-    needs: validate
-    runs-on: managed-socketless
-    permissions:
-      contents: read
-    outputs:
-      version: ${{ steps.version.outputs.version }}
-      build_timestamp: ${{ steps.version.outputs.build_timestamp }}
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        # The image cache at /opt/hostedtoolcache is read-only. ARC seeds this
-        # writable private cache for each ephemeral runner.
-        env:
-          AGENT_TOOLSDIRECTORY: /runner-runtime/_tool
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-
-      - name: Set up uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: ${{ env.UV_VERSION }}
-          enable-cache: true
-          cache-dependency-glob: uv.lock
-
-      - name: Sync locked environment
-        run: |
-          uv sync --frozen
-
-      - name: Download spec metadata
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: spec-metadata
-          path: specs/original/
-
-      - name: Determine version from metadata
-        id: version
-        run: |
-          IFS=$'\t' read -r SPEC_DATE BUILD_TIMESTAMP < <(python - <<'PY'
-          from datetime import UTC, datetime
-          import json
-          import re
-          from pathlib import Path
-
-          path = Path("specs/original/.spec_metadata.json")
-          document = json.loads(path.read_text())
-          spec_date = document.get("spec_date")
-          if not isinstance(spec_date, str) or re.fullmatch(r"[0-9]{4}\.[0-9]{2}\.[0-9]{2}", spec_date) is None:
-              raise ValueError("spec metadata requires YYYY.MM.DD spec_date")
-          spec_timestamp = document.get("spec_timestamp")
-          if not isinstance(spec_timestamp, str):
-              raise ValueError("spec metadata requires spec_timestamp")
-          try:
-              parsed_timestamp = datetime.fromisoformat(spec_timestamp.replace("Z", "+00:00"))
-          except ValueError as exc:
-              raise ValueError("spec metadata spec_timestamp must be ISO 8601") from exc
-          if parsed_timestamp.tzinfo is None or parsed_timestamp.utcoffset() is None:
-              raise ValueError("spec metadata spec_timestamp requires a UTC offset")
-          parsed_timestamp = parsed_timestamp.astimezone(UTC)
-          if parsed_timestamp.strftime("%Y.%m.%d") != spec_date:
-              raise ValueError("spec_date and spec_timestamp identify different dates")
-          print(f"{spec_date}\t{parsed_timestamp.isoformat()}")
-          PY
-          )
-
-          # Find next patch number for this spec date
-          PATCH=1
-          while git rev-parse "v${SPEC_DATE}-${PATCH}" >/dev/null 2>&1; do
-            PATCH=$((PATCH + 1))
-          done
-
-          VERSION="${SPEC_DATE}-${PATCH}"
-          echo "Version: ${VERSION}"
-          echo "version=${VERSION}" >> "${GITHUB_OUTPUT}"
-          echo "build_timestamp=${BUILD_TIMESTAMP}" >> "${GITHUB_OUTPUT}"
-
   build-release-candidate:
     name: Build Release Candidate (${{ matrix.candidate }})
-    needs: [validate, release-metadata]
+    needs: validate
     runs-on: managed-socketless
     permissions:
       contents: read
@@ -357,6 +250,18 @@ jobs:
           AGENT_TOOLSDIRECTORY: /runner-runtime/_tool
         with:
           python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Set up Node.js (for Spectral)
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          # Now that a lockfile exists, setup-node can key the npm cache off it.
+          cache: npm
+
+      - name: Install Spectral
+        run: |
+          npm ci --ignore-scripts
+          npm audit --audit-level=high
 
       - name: Set up uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -388,8 +293,8 @@ jobs:
 
       - name: Build release candidate
         env:
-          VERSION: ${{ needs.release-metadata.outputs.version }}
-          BUILD_TIMESTAMP: ${{ needs.release-metadata.outputs.build_timestamp }}
+          VERSION: ${{ needs.validate.outputs.version }}
+          BUILD_TIMESTAMP: ${{ needs.validate.outputs.build_timestamp }}
         run: |
           runner-profile \
             --name release-packaging \
@@ -397,7 +302,8 @@ jobs:
             -- uv run --isolated --frozen python -m scripts.release \
               --output-dir release/candidate \
               --version "${VERSION}" \
-              --build-timestamp "${BUILD_TIMESTAMP}"
+              --build-timestamp "${BUILD_TIMESTAMP}" \
+              --source-inventory reports/source_inventory.json
 
       - name: Upload release workload profile
         if: always()
@@ -412,38 +318,19 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-candidate-${{ matrix.candidate }}
-          path: release/candidate/api-specs-v${{ needs.release-metadata.outputs.version }}.zip
+          overwrite: true
+          path: release/candidate/api-specs-v${{ needs.validate.outputs.version }}.zip
           if-no-files-found: error
           retention-days: 7
 
-  check-release-needed:
-    name: Check if Release Needed
-    needs: [validate, release-metadata, build-release-candidate]
+  compare-candidates:
+    name: Compare Release Candidates
+    needs: [validate, build-release-candidate]
     runs-on: managed-socketless
-    # Reads the latest immutable release and downloads its exact asset for a
-    # semantic comparison. Publication remains in the separate release job.
-    permissions:
-      contents: read # Reads immutable release metadata and the exact published asset.
-      deployments: read # Reads durable downstream-delivery acknowledgements for recovery.
-    outputs:
-      should_publish: ${{ steps.check.outputs.should_publish }}
-      semantic_changed: ${{ steps.check.outputs.semantic_changed }}
-      provenance_changed: ${{ steps.check.outputs.provenance_changed }}
-      new_release_required: ${{ steps.check.outputs.new_release_required }}
-      resume_publication: ${{ steps.check.outputs.resume_publication }}
-      version: ${{ steps.check.outputs.release_version }}
-      release_asset: ${{ steps.check.outputs.release_asset }}
-      semantic_digest: ${{ steps.check.outputs.semantic_digest }}
-      release_reason: ${{ steps.check.outputs.release_reason }}
-      previous_provenance_timestamp: ${{ steps.check.outputs.previous_provenance_timestamp }}
-      current_provenance_timestamp: ${{ steps.check.outputs.current_provenance_timestamp }}
-      release_commit: ${{ steps.check.outputs.release_commit }}
-
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
           persist-credentials: false
 
       - name: Set up Python
@@ -480,7 +367,7 @@ jobs:
 
       - name: Compare independent release candidates
         env:
-          VERSION: ${{ needs.release-metadata.outputs.version }}
+          VERSION: ${{ needs.validate.outputs.version }}
         run: |
           sha256sum \
             "release/candidate-one/api-specs-v${VERSION}.zip" \
@@ -488,7 +375,6 @@ jobs:
           cmp \
             "release/candidate-one/api-specs-v${VERSION}.zip" \
             "release/candidate-two/api-specs-v${VERSION}.zip"
-          mv "release/candidate-one/api-specs-v${VERSION}.zip" release/
 
       - name: Download upstream history
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -496,58 +382,48 @@ jobs:
           name: upstream-history
           path: ${{ runner.temp }}/upstream-history/
 
-      - name: Compare semantic release
-        id: check
+      - name: Assemble exact publication assets
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          VERSION: ${{ needs.release-metadata.outputs.version }}
+          VERSION: ${{ needs.validate.outputs.version }}
         run: |
-          uv run --frozen python -m scripts.semantic_release compare \
-            --current-archive "release/api-specs-v${VERSION}.zip" \
-            --candidate-version "${VERSION}" \
-            --source-commit "${GITHUB_SHA}" \
-            --repository "${GITHUB_REPOSITORY}" \
-            --output reports/semantic-release-decision.json \
-            --github-output "${GITHUB_OUTPUT}" \
-            --upstream-summary "$RUNNER_TEMP/upstream-history/summary.json" \
-            --recovery-directory release
+          uv run --frozen python -m scripts.prerelease prepare-assets \
+            --tag "v${VERSION}" --commit "$GITHUB_SHA" \
+            --candidate release/candidate-one --index "$RUNNER_TEMP/upstream-history/upstream" \
+            --output release/prerelease
 
-      - name: Upload semantic release decision
+      - name: Upload verified prerelease candidate
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: semantic-release-decision
-          path: reports/semantic-release-decision.json
-          retention-days: 30
-
-      - name: Upload release candidate
-        if: steps.check.outputs.should_publish == 'true'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: release-candidate
-          path: release/${{ steps.check.outputs.release_asset }}
+          name: verified-prerelease
+          overwrite: true
+          path: release/prerelease/
           if-no-files-found: error
           retention-days: 7
 
+      - name: Summarize validation
+        env:
+          VERSION: ${{ needs.validate.outputs.version }}
+        run: |
+          {
+            echo "### OpenAPI 3.2.1 candidate v${VERSION}"
+            echo "Independent builds produced byte-identical ZIPs."
+            unzip -p "release/prerelease/api-specs-v${VERSION}.zip" QUALITY_REPORT.json |
+              jq -r '"\(.files | length - 2) domains, \(.files["openapi.json"].operations.published_operations) aggregate operations, \(.duplicate_routes | length) reviewed duplicate routes."'
+          } >> "$GITHUB_STEP_SUMMARY"
+
   release:
-    name: Create Release
-    needs: [check-release-needed, commit-release-specs]
-    if: >-
-      ${{ !cancelled() && !inputs.preview &&
-          needs.check-release-needed.outputs.should_publish == 'true' &&
-          (needs.commit-release-specs.result == 'success' ||
-           needs.check-release-needed.outputs.resume_publication == 'true') }}
+    name: Publish OpenAPI 3.2.1 Prerelease
+    needs: [validate, compare-candidates]
+    if: ${{ github.ref == 'refs/heads/main' && !inputs.preview }}
     runs-on: managed-socketless
     environment: repository-settings
     permissions:
-      contents: write # Creates the exact tag and immutable GitHub release asset.
-    outputs:
-      release_receipt: ${{ steps.verify_release.outputs.release_receipt }}
+      contents: write # Publishes the exact attested prerelease and its assets.
 
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
           persist-credentials: false
 
       - name: Set up Python
@@ -570,53 +446,11 @@ jobs:
         run: |
           uv sync --frozen
 
-      - name: Download release candidate
+      - name: Download verified prerelease candidate
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: release-candidate
-          path: release/
-
-      - name: Download semantic release decision
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: semantic-release-decision
-          path: reports/
-
-      - name: Download upstream history
-        if: needs.check-release-needed.outputs.new_release_required == 'true'
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: upstream-history
-          path: ${{ runner.temp }}/upstream-history/
-
-      - name: Generate release notes
-        if: needs.check-release-needed.outputs.new_release_required == 'true'
-        id: release_notes
-        env:
-          VERSION: ${{ needs.check-release-needed.outputs.version }}
-          REPORT_COMMIT: ${{ needs.commit-release-specs.outputs.report_commit }}
-          REPOSITORY: ${{ github.repository }}
-        run: |
-          uv run --frozen python -m scripts.semantic_release notes \
-            --decision reports/semantic-release-decision.json \
-            --version "${VERSION}" \
-            --upstream-summary "$RUNNER_TEMP/upstream-history/summary.json" \
-            --report-commit "$REPORT_COMMIT" \
-            --repository "${REPOSITORY}" \
-            --output release_notes.md
-
-      - name: Verify the merged upstream report against the ZIP
-        env:
-          VERSION: ${{ needs.check-release-needed.outputs.version }}
-          REPORT_COMMIT: ${{ needs.commit-release-specs.outputs.report_commit }}
-        run: |
-          git fetch origin main
-          if [ -z "$REPORT_COMMIT" ]; then
-            REPORT_COMMIT=$(git log -1 --diff-filter=A --format=%H FETCH_HEAD -- "release/history/v${VERSION}.md")
-          fi
-          git merge-base --is-ancestor "$REPORT_COMMIT" FETCH_HEAD
-          git show "$REPORT_COMMIT:release/history/v${VERSION}.md" > "$RUNNER_TEMP/merged-report.md"
-          unzip -p "release/api-specs-v${VERSION}.zip" CHANGELOG.md | cmp "$RUNNER_TEMP/merged-report.md" -
+          name: verified-prerelease
+          path: release/prerelease/
 
       - name: Require immutable releases setting
         env:
@@ -631,231 +465,23 @@ jobs:
             --jq '.enabled == true')
           test "$enabled" = true
 
-      - name: Create GitHub Release
-        if: needs.check-release-needed.outputs.new_release_required == 'true'
+      - name: Publish or reuse the immutable prerelease and verify all assets
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          VERSION: ${{ needs.check-release-needed.outputs.version }}
-          RELEASE_COMMIT: ${{ needs.check-release-needed.outputs.release_commit }}
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.validate.outputs.version }}
         run: |
-          gh release create \
-            "v${VERSION}" \
-            "release/api-specs-v${VERSION}.zip" \
-            --target "${RELEASE_COMMIT}" \
-            --latest \
-            --title "F5 XC API Specs v${VERSION}" \
-            --notes-file release_notes.md
-
-      - name: Verify immutable GitHub release
-        id: verify_release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          VERSION: ${{ needs.check-release-needed.outputs.version }}
-          RELEASE_COMMIT: ${{ needs.check-release-needed.outputs.release_commit }}
-        run: |
-          uv run --frozen python -m scripts.verify_release \
-            --repository "${GITHUB_REPOSITORY}" \
-            --tag "v${VERSION}" \
-            --expected-asset "api-specs-v${VERSION}.zip" \
-            --local-asset "release/api-specs-v${VERSION}.zip" \
-            --expected-commit "${RELEASE_COMMIT}" \
-            --receipt-output "$RUNNER_TEMP/api-specs-release-receipt.json" \
-            --install-dir "$RUNNER_TEMP/api-specs-install-uat"
-
-          attestation_verified=false
-          for attempt in 1 2 3 4 5 6; do
-            if gh release verify "v${VERSION}" --repo "${GITHUB_REPOSITORY}" >/dev/null && \
-              gh release verify-asset "v${VERSION}" \
-                "release/api-specs-v${VERSION}.zip" \
-                --repo "${GITHUB_REPOSITORY}" >/dev/null; then
-              attestation_verified=true
-              break
-            fi
-            if [ "$attempt" -lt 6 ]; then
-              sleep 5
-            fi
-          done
-          if [ "$attestation_verified" != true ]; then
-            echo "::error::GitHub release attestation did not verify"
-            exit 1
-          fi
-          receipt=$(jq -ce '.' "$RUNNER_TEMP/api-specs-release-receipt.json")
-          echo "release_receipt=$receipt" >> "$GITHUB_OUTPUT"
-
-      - name: Summary
-        env:
-          VERSION: ${{ needs.check-release-needed.outputs.version }}
-          SEMANTIC_DIGEST: ${{ needs.check-release-needed.outputs.semantic_digest }}
-          RELEASE_REASON: ${{ needs.check-release-needed.outputs.release_reason }}
-          PREVIOUS_PROVENANCE: ${{ needs.check-release-needed.outputs.previous_provenance_timestamp }}
-          CURRENT_PROVENANCE: ${{ needs.check-release-needed.outputs.current_provenance_timestamp }}
-          RESUMED: ${{ needs.check-release-needed.outputs.resume_publication }}
-        run: |
-          {
-            echo "### Release Verified 🎉"
-            echo ""
-            echo "**Version**: v${VERSION}"
-            echo "**Semantic Digest**: ${SEMANTIC_DIGEST}"
-            echo "**Release Reason**: ${RELEASE_REASON}"
-            echo "**Previous Upstream Provenance**: ${PREVIOUS_PROVENANCE}"
-            echo "**Current Upstream Provenance**: ${CURRENT_PROVENANCE}"
-            echo "**Recovered Publication**: ${RESUMED}"
-          } >> "${GITHUB_STEP_SUMMARY}"
-
-  notify-downstream:
-    name: Notify api-specs-enriched
-    needs: [check-release-needed, release]
-    # Fire only on a release that published and passed the immutable release
-    # verification. `release` is skipped
-    # whenever `check-release-needed` says there is nothing to publish, and it
-    # fails if `gh release create` fails; `== 'success'` is false in both
-    # cases, so a skipped or failed release never dispatches. This job is
-    # deliberately separate from `release` rather than a step inside it, so
-    # release publication and downstream delivery have separate permissions.
-    # Producer releases remain available for consumers to pull while delivery is paused.
-    if: needs.release.result == 'success' && vars.API_SPECS_ENRICHED_DISPATCH_PAUSED != 'true'
-    runs-on: managed-socketless
-    environment: api-specs-enriched-release-delivery
-    # The cross-repo dispatch authenticates with a PAT because a repository's
-    # own GITHUB_TOKEN cannot dispatch elsewhere. GITHUB_TOKEN writes only the
-    # exact-receipt deployment acknowledgement in this source repository.
-    permissions:
-      contents: read # Checks out the receipt validation and acknowledgement scripts.
-      deployments: write # Records the exact downstream-delivery receipt acknowledgement.
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        # The image cache at /opt/hostedtoolcache is read-only. ARC seeds this
-        # writable private cache for each ephemeral runner.
-        env:
-          AGENT_TOOLSDIRECTORY: /runner-runtime/_tool
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-
-      - name: Set up uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: ${{ env.UV_VERSION }}
-          enable-cache: true
-          cache-dependency-glob: uv.lock
-
-      - name: Sync locked environment
-        run: |
-          uv sync --frozen
-
-      - name: Dispatch upstream-specs-released to api-specs-enriched
-        env:
-          # POST /repos/{owner}/{repo}/dispatches needs Contents: write on the
-          # target and nothing else. REPO_SYNC_TOKEN is the fine-grained fleet
-          # PAT holding Contents R/W, Issues R/W, Pull Requests R/W and
-          # Metadata Read -- the narrowest secret this repository already
-          # carries that can do this. Deliberately NOT REPO_ADMIN_TOKEN, whose
-          # administration rights would turn a leak of this step into a
-          # repository takeover rather than a write. REPO_SETTINGS_TOKEN is not
-          # a candidate either: Administration R/W but Contents *Read* only, so
-          # it is broader in the wrong axis and insufficient in the right one.
-          GH_TOKEN: ${{ secrets.REPO_SYNC_TOKEN }}
-          VERSION: ${{ needs.check-release-needed.outputs.version }}
-          SOURCE_REPO: ${{ github.repository }}
-          RELEASE_RECEIPT: ${{ needs.release.outputs.release_receipt }}
-        run: |
-          # Plain `gh api` rather than a third-party action. A
-          # repository_dispatch is a single API call, so depending on an
-          # external action would hand a privileged token to code sitting
-          # behind a mutable tag -- and `zizmor.yaml` disables `unpinned-uses`,
-          # so nothing here would flag it. `gh` is preinstalled on
-          # GitHub-hosted runners, so this removes a dependency rather than
-          # trading one for another.
-          #
-          # Every value crosses into the shell through env: above and is
-          # referenced as a quoted variable; nothing is interpolated into this
-          # body.
-          jq -nce \
-            --arg source "$SOURCE_REPO" \
-            --argjson receipt "$RELEASE_RECEIPT" '
-              if ($receipt | keys | sort) !=
-                  (["asset_digest", "asset_name", "asset_size", "published_at", "tag_name", "version"] | sort)
-              then error("verified release receipt has an unexpected shape")
-              else {
-                event_type: "upstream-specs-released",
-                client_payload: {
-                  trigger_source: $source,
-                  release_receipt: $receipt
-                }
-              }
-              end
-            ' > "$RUNNER_TEMP/downstream-dispatch.json"
-          gh api --method POST "repos/f5-sales-demo/api-specs-enriched/dispatches" \
-            --input "$RUNNER_TEMP/downstream-dispatch.json"
-
-      - name: Record exact downstream delivery acknowledgement
-        env:
-          ACK_TOKEN: ${{ github.token }}
-          RELEASE_RECEIPT: ${{ needs.release.outputs.release_receipt }}
-          RELEASE_COMMIT: ${{ needs.check-release-needed.outputs.release_commit }}
-        run: |
-          uv run --frozen python -m scripts.dispatch_ack record \
-            --repository "${GITHUB_REPOSITORY}" \
-            --commit "${RELEASE_COMMIT}" \
-            --receipt-json "${RELEASE_RECEIPT}"
-
-      - name: Summary
-        env:
-          VERSION: ${{ needs.check-release-needed.outputs.version }}
-        run: |
-          echo "::notice::Dispatched 'upstream-specs-released' (v${VERSION}) to f5-sales-demo/api-specs-enriched"
-          {
-            echo "### Downstream Notified 📣"
-            echo ""
-            echo "**Event**: \`upstream-specs-released\`"
-            echo "**Target**: \`f5-sales-demo/api-specs-enriched\`"
-            echo "**Version**: v${VERSION}"
-          } >> "${GITHUB_STEP_SUMMARY}"
-
-  skip-release:
-    name: Skip Release (No Changes)
-    needs: [validate, check-release-needed]
-    if: needs.check-release-needed.outputs.should_publish == 'false'
-    runs-on: managed-socketless
-    # Writes only to the step summary.
-    permissions:
-      contents: read
-
-    steps:
-      - name: Summary
-        env:
-          SEMANTIC_DIGEST: ${{ needs.check-release-needed.outputs.semantic_digest }}
-        run: |
-          {
-            echo "### No Release Needed ⏭️"
-            echo ""
-            echo "No changes detected in upstream specs or generated output."
-            echo ""
-            echo "**Semantic Digest**: ${SEMANTIC_DIGEST}"
-          } >> "${GITHUB_STEP_SUMMARY}"
+          uv run --frozen python -m scripts.prerelease publish \
+            --repository "$GITHUB_REPOSITORY" --tag "v${VERSION}" \
+            --commit "$GITHUB_SHA" --assets release/prerelease | tee -a "$GITHUB_STEP_SUMMARY"
 
   failure-tracker:
     name: Producer Release Failure Tracker
     needs:
       - validate
-      - release-metadata
       - build-release-candidate
-      - check-release-needed
+      - compare-candidates
       - release
-      - notify-downstream
-      - skip-release
-      - commit-release-specs
-    # Runs on success too, so the tracker it opens is also the thing that
-    # closes it. Producer jobs skipped by their measured release decision are
-    # healthy; failed or cancelled producer jobs are not. Documentation is
-    # deliberately outside this producer/release tracker and has independent
-    # ownership.
+    # A successful publication run closes the same tracker used for failures.
     if: ${{ always() && github.ref == 'refs/heads/main' && !inputs.preview }}
     runs-on: managed-socketless
     # Opens, updates or closes the single pipeline-failure tracking issue.
@@ -871,13 +497,9 @@ jobs:
             ${{ contains(needs.*.result, 'failure') ||
                 contains(needs.*.result, 'cancelled') }}
           VALIDATE_RESULT: ${{ needs.validate.result }}
-          METADATA_RESULT: ${{ needs.release-metadata.result }}
           BUILD_RESULT: ${{ needs.build-release-candidate.result }}
-          CHECK_RESULT: ${{ needs.check-release-needed.result }}
+          CHECK_RESULT: ${{ needs.compare-candidates.result }}
           RELEASE_RESULT: ${{ needs.release.result }}
-          NOTIFY_RESULT: ${{ needs.notify-downstream.result }}
-          SKIP_RESULT: ${{ needs.skip-release.result }}
-          PUBLISH_SPECS_RESULT: ${{ needs.commit-release-specs.result }}
         with:
           script: |
             // One tracker, not one issue per run. The previous version opened
@@ -927,16 +549,11 @@ jobs:
               '| Job | Result |',
               '| --- | --- |',
               `| Validate | ${process.env.VALIDATE_RESULT} |`,
-              `| Release Metadata | ${process.env.METADATA_RESULT} |`,
               `| Independent Builds | ${process.env.BUILD_RESULT} |`,
-              `| Check Release | ${process.env.CHECK_RESULT} |`,
+              `| Compare Candidates | ${process.env.CHECK_RESULT} |`,
               `| Release | ${process.env.RELEASE_RESULT} |`,
-              `| Notify Downstream | ${process.env.NOTIFY_RESULT} |`,
-              `| Skip Release | ${process.env.SKIP_RESULT} |`,
-              `| Publish Regenerated Specs | ${process.env.PUBLISH_SPECS_RESULT} |`,
               '',
-              'The failing step names the cause in its own log; the full',
-              'Spectral gate report is in the `validation-reports` artifact.',
+              'The failing step records the release gate failure in its log.',
             ].join('\n');
 
             if (tracker) {
@@ -958,8 +575,7 @@ jobs:
                 marker,
                 '## Producer release pipeline is unhealthy',
                 '',
-                'Publication and delivery state are remeasured from immutable',
-                'release evidence and exact delivery acknowledgement. This issue collects each',
+                'The prerelease is verified by exact tag and attested assets. This issue collects each',
                 'further occurrence and closes itself when a run succeeds.',
                 '',
                 occurrence,
@@ -967,268 +583,3 @@ jobs:
               labels: ['automation', 'bug'],
             });
             core.notice(`Producer pipeline unhealthy; opened #${created.data.number}`);
-
-  update-docs:
-    name: Update Documentation
-    needs: [validate, release]
-    if: ${{ !cancelled() && !inputs.preview && needs.validate.result == 'success' &&
-      (needs.release.result == 'success' || needs.release.result == 'skipped') }}
-    runs-on: managed-socketless
-    environment: api-specs-publication
-    permissions:
-      contents: write # Pushes the generated documentation branch.
-      pull-requests: write # Opens and enables auto-merge for the generated documentation PR.
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          token: ${{ secrets.REPO_SYNC_TOKEN }}
-          persist-credentials: false
-
-      - name: Fail fast if the sync token is absent
-        env:
-          SYNC_TOKEN: ${{ secrets.REPO_SYNC_TOKEN }}
-        run: |
-          if [ -z "${SYNC_TOKEN}" ]; then
-            echo "::error::REPO_SYNC_TOKEN is not set. Refusing to fall back."
-            exit 1
-          fi
-
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        # The image cache at /opt/hostedtoolcache is read-only. ARC seeds this
-        # writable private cache for each ephemeral runner.
-        env:
-          AGENT_TOOLSDIRECTORY: /runner-runtime/_tool
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-
-      - name: Set up uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: ${{ env.UV_VERSION }}
-          enable-cache: true
-          cache-dependency-glob: uv.lock
-
-      - name: Sync locked environment
-        run: |
-          uv sync --frozen
-
-      - name: Download validation reports
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: validation-reports
-          path: reports/
-
-      - name: Generate documentation
-        run: |
-          uv run --frozen python scripts/generate_docs.py \
-            --reconciliation-report reports/reconciliation_report.json \
-            --output docs/en/01-validation-report.mdx
-
-      - name: Commit and PR if changed
-        env:
-          GH_TOKEN: ${{ secrets.REPO_SYNC_TOKEN }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          BRANCH="docs/update-validation-report"
-
-          # Setup secure, ephemeral git credentials helper
-          ASKPASS_PATH="${RUNNER_TEMP}/git-askpass-helper.sh"
-          echo '#!/bin/sh' > "${ASKPASS_PATH}"
-          # shellcheck disable=SC2016
-          echo 'echo "${GH_TOKEN}"' >> "${ASKPASS_PATH}"
-          chmod 700 "${ASKPASS_PATH}"
-          trap 'rm -f "${ASKPASS_PATH}"' EXIT
-          # Bind the lease to the observed branch head, including absence on first creation.
-          EXPECTED_HEAD=$(GIT_ASKPASS="${ASKPASS_PATH}" GIT_TERMINAL_PROMPT=0 git ls-remote --heads "https://github.com/${GITHUB_REPOSITORY}.git" "refs/heads/${BRANCH}" | cut -f1)
-          GIT_ASKPASS="${ASKPASS_PATH}" GIT_TERMINAL_PROMPT=0 git fetch "https://github.com/${GITHUB_REPOSITORY}.git" +refs/heads/main:refs/remotes/origin/main
-
-          # Keep the generated report while rebuilding the candidate on current main.
-          cp docs/en/01-validation-report.mdx "${RUNNER_TEMP}/validation-report.mdx"
-          git restore --source=HEAD --staged --worktree docs/
-          git checkout -B "${BRANCH}" origin/main
-          cp "${RUNNER_TEMP}/validation-report.mdx" docs/en/01-validation-report.mdx
-          git add docs/
-          if git diff --cached --quiet; then
-            echo "No docs changes"
-            exit 0
-          fi
-          git commit -m "docs: update validation report"
-
-          GIT_ASKPASS="${ASKPASS_PATH}" GIT_TERMINAL_PROMPT=0 git push --force-with-lease="refs/heads/${BRANCH}:${EXPECTED_HEAD}" "https://github.com/${GITHUB_REPOSITORY}.git" "${BRANCH}"
-
-          if [ -z "$(gh pr list --head "${BRANCH}" --state open --json number --jq '.[].number')" ]; then
-            gh pr create --title "docs: update validation report" \
-              --body "Auto-generated from validation pipeline run. Closes #723." \
-              --base main --head "${BRANCH}"
-          else
-            gh pr edit "${BRANCH}" \
-              --body "Auto-generated from validation pipeline run. Closes #723."
-          fi
-          gh pr merge --auto --squash "${BRANCH}"
-
-  commit-release-specs:
-    name: Publish Regenerated Specs
-    needs: [validate, check-release-needed]
-    if: ${{ !inputs.preview && needs.check-release-needed.outputs.new_release_required == 'true' }}
-    timeout-minutes: 55
-    outputs:
-      report_commit: ${{ steps.wait.outputs.report_commit }}
-    runs-on: managed-socketless
-    environment: api-specs-publication
-    permissions:
-      contents: write # Pushes the regenerated specification artifact branch.
-      pull-requests: write # Opens and enables auto-merge for the artifact publication PR.
-
-    # The other half of #681. A human PR carries its own regeneration (the drift gate in
-    # tests.yml enforces that), which covers corrections. It cannot cover the case where F5
-    # publishes a new drop: new, renumbered or deleted specs arrive with no PR behind them.
-    # This job absorbs those.
-
-    steps:
-      # REPO_SYNC_TOKEN, deliberately not REPO_ADMIN_TOKEN, for the reason already documented
-      # on the downstream-dispatch step above: it is the narrowest secret this repository
-      # carries that can push and open a PR, and admin rights would turn a leak of this step
-      # into a repository takeover. GITHUB_TOKEN is not a candidate either -- pushes made with
-      # it do not trigger pull_request workflows, so tests.yml would never run on the PR.
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          token: ${{ secrets.REPO_SYNC_TOKEN }}
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: Fail fast if the sync token is absent
-        env:
-          SYNC_TOKEN: ${{ secrets.REPO_SYNC_TOKEN }}
-        run: |
-          if [ -z "${SYNC_TOKEN}" ]; then
-            echo "::error::REPO_SYNC_TOKEN is not set. Refusing to fall back to a broader" \
-                 "token or to GITHUB_TOKEN, which would not trigger tests.yml on the PR."
-            exit 1
-          fi
-
-      # Recreate rather than overlay. Upstream filenames embed a sequence index that shifts
-      # when F5 adds or removes a domain, so specs the current run does not write would
-      # otherwise survive and be republished. The release job does the same, for the same
-      # reason.
-      - name: Reset the artifact directory
-        run: |
-          rm -rf release/specs
-          mkdir -p release/specs
-
-      - name: Download reconciled specs
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: reconciled-specs
-          path: release/specs/
-
-      - name: Download upstream history
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: upstream-history
-          path: ${{ runner.temp }}/upstream-history/
-
-      - name: Open a PR if the published specs changed
-        id: submit
-        env:
-          VERSION: ${{ needs.check-release-needed.outputs.version }}
-          RELEASE_COMMIT: ${{ needs.check-release-needed.outputs.release_commit }}
-          GH_TOKEN: ${{ secrets.REPO_SYNC_TOKEN }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          # One repairable candidate governed by #681, rather than abandoned daily PRs.
-          BRANCH="sync/regenerate-release-specs"
-
-          # Setup secure, ephemeral git credentials helper
-          ASKPASS_PATH="${RUNNER_TEMP}/git-askpass-helper.sh"
-          echo '#!/bin/sh' > "${ASKPASS_PATH}"
-          # shellcheck disable=SC2016
-          echo 'echo "${GH_TOKEN}"' >> "${ASKPASS_PATH}"
-          chmod 700 "${ASKPASS_PATH}"
-          GENERATED_SPECS=$(mktemp -d "${RUNNER_TEMP}/generated-specs.XXXXXX")
-          trap 'rm -f "${ASKPASS_PATH}"; rm -rf "${GENERATED_SPECS}"' EXIT
-          # Bind the lease to the observed branch head, including absence on first creation.
-          EXPECTED_HEAD=$(GIT_ASKPASS="${ASKPASS_PATH}" GIT_TERMINAL_PROMPT=0 git ls-remote --heads "https://github.com/${GITHUB_REPOSITORY}.git" "refs/heads/${BRANCH}" | cut -f1)
-          GIT_ASKPASS="${ASKPASS_PATH}" GIT_TERMINAL_PROMPT=0 git fetch "https://github.com/${GITHUB_REPOSITORY}.git" +refs/heads/main:refs/remotes/origin/main
-
-          # Keep the exact validated output while rebuilding from current main.
-          git diff --quiet "$RELEASE_COMMIT" origin/main -- \
-            scripts config pyproject.toml uv.lock package.json package-lock.json \
-            .github/workflows/validate-and-release.yml
-          cp -a release/specs/. "${GENERATED_SPECS}/"
-          git restore --source=HEAD --staged --worktree release/specs/
-          git clean -fd -- release/specs/
-          git checkout -B "${BRANCH}" origin/main
-          rm -rf release/specs release/upstream
-          cp -a "${GENERATED_SPECS}/." release/specs/
-          cp -a "$RUNNER_TEMP/upstream-history/upstream" release/upstream
-          report="release/history/v${VERSION}.md"
-          if [ -e "$report" ]; then
-            cmp "$report" release/specs/CHANGELOG.md
-          else
-            mkdir -p release/history
-            cp release/specs/CHANGELOG.md "$report"
-          fi
-          cmp "$report" "$RUNNER_TEMP/upstream-history/CHANGELOG.md"
-          git add -A release/specs release/upstream "$report"
-          if git diff --cached --quiet; then
-            echo "The prepared snapshot and report are already on main."
-            exit 0
-          fi
-          bash scripts/check-pii.sh --scope staged --mode enforce
-          git commit -m "chore: publish regenerated release/specs"
-
-          GIT_ASKPASS="${ASKPASS_PATH}" GIT_TERMINAL_PROMPT=0 git push --force-with-lease="refs/heads/${BRANCH}:${EXPECTED_HEAD}" "https://github.com/${GITHUB_REPOSITORY}.git" "${BRANCH}"
-
-          if [ -z "$(gh pr list --head "${BRANCH}" --state open --json number --jq '.[].number')" ]; then
-            gh pr create --title "chore: publish regenerated release/specs" \
-              --body "Auto-generated: the pipeline produced release/specs that differs from the committed artifact. Closes #681." \
-              --base main --head "${BRANCH}"
-          else
-            gh pr edit "${BRANCH}" \
-              --body "Auto-generated: the pipeline produced release/specs that differs from the committed artifact. Closes #681."
-          fi
-          candidate=$(git rev-parse HEAD)
-          number=$(gh pr view "${BRANCH}" --json number --jq '.number')
-          gh pr merge --auto --squash "${BRANCH}" --match-head-commit "$candidate"
-          echo "number=$number" >> "$GITHUB_OUTPUT"
-          echo "candidate=$candidate" >> "$GITHUB_OUTPUT"
-
-      - name: Wait for the verified generated-spec PR to merge
-        id: wait
-        env:
-          GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ needs.check-release-needed.outputs.version }}
-          NUMBER: ${{ steps.submit.outputs.number }}
-          CANDIDATE: ${{ steps.submit.outputs.candidate }}
-        run: |
-          if [ -n "$NUMBER" ]; then
-            for _ in $(seq 1 100); do
-              pr=$(gh pr view "$NUMBER" --json state,headRefOid)
-              test "$(jq -r .headRefOid <<< "$pr")" = "$CANDIDATE"
-              state=$(jq -r .state <<< "$pr")
-              if [ "$state" = MERGED ]; then
-                break
-              fi
-              test "$state" = OPEN
-              sleep 30
-            done
-            if [ "$state" != MERGED ]; then
-              echo "::error::Timed out waiting for generated-spec PR #$NUMBER"
-              exit 1
-            fi
-          fi
-          git fetch origin +refs/heads/main:refs/remotes/origin/main
-          report="release/history/v${VERSION}.md"
-          commit=$(git log -1 --diff-filter=A --format=%H origin/main -- "$report")
-          git show "$commit:$report" | cmp "$RUNNER_TEMP/upstream-history/CHANGELOG.md" -
-          git show "origin/main:release/upstream/snapshot.json" | \
-            cmp "$RUNNER_TEMP/upstream-history/upstream/snapshot.json" -
-          echo "report_commit=$commit" >> "$GITHUB_OUTPUT"

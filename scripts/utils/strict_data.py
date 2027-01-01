@@ -9,13 +9,18 @@ from typing import Any
 
 import yaml
 
+try:
+    from yaml import CSafeLoader as _SafeLoader
+except ImportError:
+    from yaml import SafeLoader as _SafeLoader
+
 
 class StrictDataError(ValueError):
     """Raised when input parsing would lose or reinterpret data."""
 
 
 def _construct_unique_mapping(
-    loader: yaml.SafeLoader,
+    loader: _SafeLoader,
     node: yaml.nodes.MappingNode,
     deep: bool = False,
 ) -> dict[Any, Any]:
@@ -74,7 +79,7 @@ def strict_json_loads(content: str | bytes, location: str) -> Any:
     return document
 
 
-class _StrictSafeLoader(yaml.SafeLoader):
+class _StrictSafeLoader(_SafeLoader):
     """Safe loader with an isolated duplicate-key constructor registry."""
 
 

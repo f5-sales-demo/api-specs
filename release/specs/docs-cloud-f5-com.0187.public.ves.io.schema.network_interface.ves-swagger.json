@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.network_interface",
     "description": "Network Interface object represents the configuration of a network device in a fleet of\nF5XC Customer Edge sites. The following properties can be configured in this object:\n\n   IP address allocation scheme of the network interface (dhcp or static). Virtual Network of this network interface, Whether to run a DHCP server on this interface\n\n      Subnet to use for allocation\n\n      Default gateway\n\n      DNS server\n\n Interfaces belonging to site local inside and site local outside networks have to be configured as part of\n bootstrap configuration. This configuration can be done in two ways:\n\n     during site registration and is bundled as part of certified hardware image.\n\n     configured locally on the CE via Sia application\n\n Interfaces corresponding to these local interfaces can be configured in the global configuration. Label\n assignments for the local interfaces can be done in the global network interface configuration. Also, DHCP\n can be still be configured on site local inside network interface configuration, so that dynamic address is\n obtained and used.\n\n When DHCP address assignment (server) is enabled in the Network interface, external clients can get their addresses\n assigned from the configured subnet. The local interface can also get a dynamic address from the same pool if DHCP\n client is enabled in the network interface. Gateway and DNS servers for such clients can be external addresses or\n addresses internally allocated from the same subnet or may be disabled.\n\n Note that DHCP client and server configuration are independent. A Network interface may have DHCP client configured\n and DHCP server disabled, if an external DHCP server is used.\n\n Currently, DHCP client should always be enabled, setting static address on a network interface is not supported.\n\n If this Network interface is for primary network device (site local), then it has to be configured only as\n DHCP assigned address. This interface will be used to reach volterra cloud for registration. Virtual network\n of this interface has to be site local network. If there are multiple interfaces and multiple virtual\n networks, then site local interface has to be in the outside network.\n\n If network has Network interface with DHCP address assignment configured, then default gateway and DNS server\n for this network will be taken from DHCP response. Having multiple interfaces in a network giving default route\n can cause bad routing decisions. In case of site local network, DNS and default gateway response from primary\n interface will be used.",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -118,6 +117,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-network_interface-api-create"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.network_interface.API.Create",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -140,11 +144,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-network_interface-api-create"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.network_interface.API.Create",
         "tags": ["config"]
       },
       "x-displayname": "Network Interface",
@@ -172,7 +171,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -182,7 +181,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -192,7 +191,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -202,7 +201,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -212,7 +211,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -222,7 +221,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -232,7 +231,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -242,7 +241,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -258,6 +257,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-network_interface-api-replace"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.network_interface.API.Replace",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -290,11 +294,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-network_interface-api-replace"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.network_interface.API.Replace",
         "tags": ["config"]
       },
       "x-displayname": "Network Interface",
@@ -322,7 +321,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -332,7 +331,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -342,7 +341,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -352,7 +351,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -362,7 +361,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -372,7 +371,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -382,7 +381,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -392,7 +391,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -408,6 +407,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-network_interface-api-list"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.network_interface.API.List",
         "parameters": [
           {
             "name": "namespace",
@@ -435,12 +439,13 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           },
           {
@@ -449,20 +454,16 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Status Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-network_interface-api-list"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.network_interface.API.List",
         "tags": ["config"]
       },
       "x-displayname": "Network Interface",
@@ -490,7 +491,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -500,7 +501,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -510,7 +511,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -520,7 +521,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -530,7 +531,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -540,7 +541,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -550,7 +551,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -560,7 +561,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -576,6 +577,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-network_interface-api-get"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.network_interface.API.Get",
         "parameters": [
           {
             "name": "namespace",
@@ -604,7 +610,6 @@
             "required": false,
             "x-displayname": "Broken Referred Objects",
             "schema": {
-              "type": "string",
               "enum": [
                 "GET_RSP_FORMAT_DEFAULT",
                 "GET_RSP_FORMAT_FOR_CREATE",
@@ -614,15 +619,11 @@
                 "GET_RSP_FORMAT_REFERRING_OBJECTS",
                 "GET_RSP_FORMAT_BROKEN_REFERENCES"
               ],
-              "default": "GET_RSP_FORMAT_DEFAULT"
+              "default": "GET_RSP_FORMAT_DEFAULT",
+              "type": "string"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-network_interface-api-get"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.network_interface.API.Get",
         "tags": ["config"]
       },
       "delete": {
@@ -643,7 +644,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -653,7 +654,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -663,7 +664,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -673,7 +674,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -683,7 +684,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -693,7 +694,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -703,7 +704,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -713,7 +714,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -729,6 +730,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-network_interface-api-delete"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.network_interface.API.Delete",
         "parameters": [
           {
             "name": "namespace",
@@ -761,11 +767,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-network_interface-api-delete"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.network_interface.API.Delete",
         "tags": ["config"]
       },
       "x-displayname": "Network Interface",
@@ -775,6 +776,7 @@
   },
   "x-displayname": "Network Interface",
   "x-ves-proto-package": "ves.io.schema.network_interface",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "ioschemaEmpty": {
@@ -836,10 +838,24 @@
         "x-ves-proto-message": "ves.io.schema.network_interface.CreateRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/network_interfaceCreateSpecType"
+            "description": " Specification of the desired behavior of the certified_hardware",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceCreateSpecType"
+              }
+            ]
           }
         }
       },
@@ -848,13 +864,34 @@
         "x-ves-proto-message": "ves.io.schema.network_interface.CreateResponse",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/network_interfaceGetSpecType"
+            "description": " Specification of the desired behavior of the certified_hardware",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceGetSpecType"
+              }
+            ]
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -867,19 +904,54 @@
         "x-ves-proto-message": "ves.io.schema.network_interface.CreateSpecType",
         "properties": {
           "dedicated_interface": {
-            "$ref": "#/components/schemas/network_interfaceDedicatedInterfaceType"
+            "description": "Exclusive with [dedicated_management_interface ethernet_interface layer2_interface tunnel_interface]\n Internal helps in conversion",
+            "title": "Bootstrap Local Interface",
+            "x-displayname": "Dedicated Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceDedicatedInterfaceType"
+              }
+            ]
           },
           "dedicated_management_interface": {
-            "$ref": "#/components/schemas/network_interfaceDedicatedManagementInterfaceType"
+            "description": "Exclusive with [dedicated_interface ethernet_interface layer2_interface tunnel_interface]\n Internal helps in conversion",
+            "title": "Dedicated Management Interface",
+            "x-displayname": "Dedicated Management Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceDedicatedManagementInterfaceType"
+              }
+            ]
           },
           "ethernet_interface": {
-            "$ref": "#/components/schemas/network_interfaceEthernetInterfaceType"
+            "description": "Exclusive with [dedicated_interface dedicated_management_interface layer2_interface tunnel_interface]\n Internal helps in conversion",
+            "title": "Ethernet Interface",
+            "x-displayname": "Ethernet Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceEthernetInterfaceType"
+              }
+            ]
           },
           "layer2_interface": {
-            "$ref": "#/components/schemas/network_interfaceLayer2InterfaceType"
+            "description": "Exclusive with [dedicated_interface dedicated_management_interface ethernet_interface tunnel_interface]\n Internal helps in conversion",
+            "title": "Layer2 interface",
+            "x-displayname": "Layer2 interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceLayer2InterfaceType"
+              }
+            ]
           },
           "tunnel_interface": {
-            "$ref": "#/components/schemas/network_interfaceTunnelInterfaceType"
+            "description": "Exclusive with [dedicated_interface dedicated_management_interface ethernet_interface layer2_interface]\n Internal helps in conversion",
+            "title": "Tunnel Interface Template",
+            "x-displayname": "Tunnel Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceTunnelInterfaceType"
+              }
+            ]
           }
         }
       },
@@ -903,7 +975,18 @@
             }
           },
           "pool_settings": {
-            "$ref": "#/components/schemas/network_interfaceDHCPPoolSettingType"
+            "description": " Controls how DHCPV6 pools are handled\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "DHCP Pool Settings",
+            "x-displayname": "DHCP Pool Settings",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceDHCPPoolSettingType"
+              }
+            ]
           },
           "pools": {
             "type": "array",
@@ -958,10 +1041,24 @@
         "x-ves-proto-message": "ves.io.schema.network_interface.DHCPIPV6StatefulServer",
         "properties": {
           "automatic_from_end": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [automatic_from_start interface_ip_map]\n Assign automatically from End of the first network in the list",
+            "title": "Automatic End",
+            "x-displayname": "Automatic End",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "automatic_from_start": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [automatic_from_end interface_ip_map]\n Assign automatically from start of the first network in the list",
+            "title": "Automatic Start",
+            "x-displayname": "Automatic Start",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "dhcp_networks": {
             "type": "array",
@@ -999,7 +1096,14 @@
             }
           },
           "interface_ip_map": {
-            "$ref": "#/components/schemas/network_interfaceDHCPInterfaceIPV6Type"
+            "description": "Exclusive with [automatic_from_end automatic_from_start]\n Configured address for every node",
+            "title": "Configured Address",
+            "x-displayname": "Configured",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceDHCPInterfaceIPV6Type"
+              }
+            ]
           }
         }
       },
@@ -1087,10 +1191,24 @@
             }
           },
           "first_address": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [dgw_address last_address]\n First usable address from the network prefix is chosen as default gateway",
+            "title": "First Address",
+            "x-displayname": "First Address of Network",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "last_address": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [dgw_address first_address]\n Last usable address from the network prefix is chosen as default gateway",
+            "title": "Last Address",
+            "x-displayname": "Last Address of Network",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "network_prefix": {
             "type": "string",
@@ -1103,7 +1221,18 @@
             }
           },
           "pool_settings": {
-            "$ref": "#/components/schemas/network_interfaceDHCPPoolSettingType"
+            "description": " Controls how DHCP pools are handled\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "DHCP Pool Settings",
+            "x-displayname": "DHCP Pool Settings",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceDHCPPoolSettingType"
+              }
+            ]
           },
           "pools": {
             "type": "array",
@@ -1120,7 +1249,14 @@
             }
           },
           "same_as_dgw": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [dns_address]\n DNS server address is same as default gateway address",
+            "title": "Default Gateway Address",
+            "x-displayname": "Default Gateway Address",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1170,10 +1306,24 @@
         "x-ves-proto-message": "ves.io.schema.network_interface.DHCPServerParametersType",
         "properties": {
           "automatic_from_end": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [automatic_from_start interface_ip_map]\n Assign automatically from end of the first network in the DHCP Network list",
+            "title": "Automatic End",
+            "x-displayname": "Automatic End",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "automatic_from_start": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [automatic_from_end interface_ip_map]\n Assign automatically from start of the first network in the DHCP Network list",
+            "title": "Automatic Start",
+            "x-displayname": "Automatic Start",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "dhcp_networks": {
             "type": "array",
@@ -1211,7 +1361,14 @@
             }
           },
           "interface_ip_map": {
-            "$ref": "#/components/schemas/network_interfaceDHCPInterfaceIPType"
+            "description": "Exclusive with [automatic_from_end automatic_from_start]\n Statically configure a IPv4 address for every node",
+            "title": "Static IPv4 Configuration",
+            "x-displayname": "Static IPv4 Configuration",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceDHCPInterfaceIPType"
+              }
+            ]
           }
         }
       },
@@ -1226,7 +1383,14 @@
         "x-ves-proto-message": "ves.io.schema.network_interface.DedicatedInterfaceType",
         "properties": {
           "cluster": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [node]\n Configuration will apply to given device on all nodes of the site.",
+            "title": "Cluster",
+            "x-displayname": "Cluster, All Node of the site",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "device": {
             "type": "string",
@@ -1244,13 +1408,34 @@
             }
           },
           "is_primary": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [not_primary]\n This interface is primary",
+            "title": "Interface is Primary",
+            "x-displayname": "Interface is Primary",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "monitor": {
-            "$ref": "#/components/schemas/network_interfaceLinkQualityMonitorConfig"
+            "description": "Exclusive with [monitor_disabled]\n Link Quality Monitoring parameters. Choosing the option will enable link quality monitoring.",
+            "title": "Monitoring enabled",
+            "x-displayname": "Enabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceLinkQualityMonitorConfig"
+              }
+            ]
           },
           "monitor_disabled": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [monitor]\n Link quality monitoring disabled on the interface.",
+            "title": "Monitoring disabled",
+            "x-displayname": "Disabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "mtu": {
             "type": "integer",
@@ -1276,7 +1461,14 @@
             }
           },
           "not_primary": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [is_primary]\n This interface is not primary",
+            "title": "Interface is Not Primary",
+            "x-displayname": "Interface is Not Primary",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "priority": {
             "type": "integer",
@@ -1301,7 +1493,14 @@
         "x-ves-proto-message": "ves.io.schema.network_interface.DedicatedManagementInterfaceType",
         "properties": {
           "cluster": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [node]\n Configuration will apply to given device on all nodes of the site.",
+            "title": "Cluster",
+            "x-displayname": "Cluster, All Node of the site",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "device": {
             "type": "string",
@@ -1387,7 +1586,14 @@
         "x-ves-proto-message": "ves.io.schema.network_interface.EthernetInterfaceType",
         "properties": {
           "cluster": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [node]\n Configuration will apply to given device on all nodes of the site.",
+            "title": "Node Independent",
+            "x-displayname": "Cluster, All Nodes of the Site",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "device": {
             "type": "string",
@@ -1405,22 +1611,64 @@
             }
           },
           "dhcp_client": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [dhcp_server static_ip]\n Interface gets it's IP address from external DHCP server",
+            "title": "DHCP Client",
+            "x-displayname": "DHCP Client",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "dhcp_server": {
-            "$ref": "#/components/schemas/network_interfaceDHCPServerParametersType"
+            "description": "Exclusive with [dhcp_client static_ip]\n DHCP Server is configured for this interface. IP for this Interface will be derived from the DHCP Server configuration.",
+            "title": "DHCP Server",
+            "x-displayname": "DHCP Server",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceDHCPServerParametersType"
+              }
+            ]
           },
           "ipv6_auto_config": {
-            "$ref": "#/components/schemas/network_interfaceIPV6AutoConfigType"
+            "description": "Exclusive with [no_ipv6_address static_ipv6_address]\n Configuration corresponding to IPV6 auto configuration",
+            "title": "IPV6 Auto configuration",
+            "x-displayname": "IPV6 AutoConfiguration",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceIPV6AutoConfigType"
+              }
+            ]
           },
           "is_primary": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [not_primary]\n This interface is primary",
+            "title": "Interface is Primary",
+            "x-displayname": "Interface is Primary",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "monitor": {
-            "$ref": "#/components/schemas/network_interfaceLinkQualityMonitorConfig"
+            "description": "Exclusive with [monitor_disabled]\n Link Quality Monitoring parameters. Choosing the option will enable link quality monitoring.",
+            "title": "Monitoring enabled",
+            "x-displayname": "Enabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceLinkQualityMonitorConfig"
+              }
+            ]
           },
           "monitor_disabled": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [monitor]\n Link quality monitoring disabled on the interface.",
+            "title": "Monitoring disabled",
+            "x-displayname": "Disabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "mtu": {
             "type": "integer",
@@ -1434,7 +1682,14 @@
             }
           },
           "no_ipv6_address": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ipv6_auto_config static_ipv6_address]\n Interface does not have an IPv6 Address.",
+            "title": "no_ipv6_address",
+            "x-displayname": "No IPv6 Address",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "node": {
             "type": "string",
@@ -1449,7 +1704,14 @@
             }
           },
           "not_primary": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [is_primary]\n This interface is not primary",
+            "title": "Interface is Not Primary",
+            "x-displayname": "Interface is Not Primary",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "priority": {
             "type": "integer",
@@ -1464,22 +1726,64 @@
             }
           },
           "site_local_inside_network": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [segment_network site_local_network storage_network]\n Interface belongs to site local network inside",
+            "title": "Site Local Network Inside",
+            "x-displayname": "Site Local Network Inside",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "site_local_network": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [segment_network site_local_inside_network storage_network]\n Interface belongs to site local network (outside)",
+            "title": "Site Local Network",
+            "x-displayname": "Site Local Network (Outside)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "static_ip": {
-            "$ref": "#/components/schemas/network_interfaceStaticIPParametersType"
+            "description": "Exclusive with [dhcp_client dhcp_server]\n Interface IP is configured statically",
+            "title": "Static IP",
+            "x-displayname": "Static IP",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceStaticIPParametersType"
+              }
+            ]
           },
           "static_ipv6_address": {
-            "$ref": "#/components/schemas/network_interfaceStaticIPParametersType"
+            "description": "Exclusive with [ipv6_auto_config no_ipv6_address]\n Interface IP is configured statically",
+            "title": "Static IP",
+            "x-displayname": "Static IP",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceStaticIPParametersType"
+              }
+            ]
           },
           "storage_network": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [segment_network site_local_inside_network site_local_network]\n Interface belongs to site local network inside",
+            "title": "Storage Network",
+            "x-displayname": "Storage Network",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "untagged": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [vlan_id]\n Configure a untagged ethernet interface",
+            "title": "Untagged",
+            "x-displayname": "Untagged",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "vlan_id": {
             "type": "integer",
@@ -1502,7 +1806,14 @@
         "x-ves-proto-message": "ves.io.schema.network_interface.GetResponse",
         "properties": {
           "create_form": {
-            "$ref": "#/components/schemas/network_interfaceCreateRequest"
+            "description": "Format used to create a new similar object",
+            "title": "create_form",
+            "x-displayname": "CreateRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceCreateRequest"
+              }
+            ]
           },
           "deleted_referred_objects": {
             "type": "array",
@@ -1523,7 +1834,14 @@
             "x-displayname": "Disabled Referred Objects"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "referring_objects": {
             "type": "array",
@@ -1535,10 +1853,24 @@
             "x-displayname": "Referring Objects"
           },
           "replace_form": {
-            "$ref": "#/components/schemas/network_interfaceReplaceRequest"
+            "description": "Format to replace changeable values in object",
+            "title": "replace_form",
+            "x-displayname": "ReplaceRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceReplaceRequest"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/network_interfaceGetSpecType"
+            "description": " Specification of the desired behavior of the certified_hardware",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceGetSpecType"
+              }
+            ]
           },
           "status": {
             "type": "array",
@@ -1550,7 +1882,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -1564,10 +1903,26 @@
         "x-ves-proto-message": "ves.io.schema.network_interface.GetSpecType",
         "properties": {
           "DHCP_server": {
-            "$ref": "#/components/schemas/network_interfaceNetworkInterfaceDHCPServer"
+            "description": " Behave as DHCP server for subnet configured in static addresses.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "x-displayname": "Enable DHCP Server",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceNetworkInterfaceDHCPServer"
+              }
+            ]
           },
           "DNS_server": {
-            "$ref": "#/components/schemas/network_interfaceNetworkInterfaceDNS"
+            "description": " Configures how DNS server is derived for the subnet in static addresses",
+            "x-displayname": "DNS Server",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceNetworkInterfaceDNS"
+              }
+            ]
           },
           "address_allocator": {
             "type": "array",
@@ -1582,13 +1937,33 @@
             }
           },
           "dedicated_interface": {
-            "$ref": "#/components/schemas/network_interfaceDedicatedInterfaceType"
+            "description": "Exclusive with [dedicated_management_interface ethernet_interface layer2_interface legacy_interface tunnel_interface]\n Internal helps in conversion",
+            "title": "Bootstrap Local Interface",
+            "x-displayname": "Dedicated Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceDedicatedInterfaceType"
+              }
+            ]
           },
           "dedicated_management_interface": {
-            "$ref": "#/components/schemas/network_interfaceDedicatedManagementInterfaceType"
+            "description": "Exclusive with [dedicated_interface ethernet_interface layer2_interface legacy_interface tunnel_interface]\n Internal helps in conversion",
+            "title": "Dedicated Management Interface",
+            "x-displayname": "Dedicated Management Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceDedicatedManagementInterfaceType"
+              }
+            ]
           },
           "default_gateway": {
-            "$ref": "#/components/schemas/network_interfaceNetworkInterfaceDFGW"
+            "description": " Configures how default gateway is derived for the subnet static addresses",
+            "x-displayname": "Default Gateway",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceNetworkInterfaceDFGW"
+              }
+            ]
           },
           "device_name": {
             "type": "string",
@@ -1601,10 +1976,27 @@
             }
           },
           "dhcp_address": {
-            "$ref": "#/components/schemas/network_interfaceNetworkInterfaceDHCP"
+            "description": " Enable DHCP based address assignment for this interface.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "x-displayname": "Enable DHCP Client",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceNetworkInterfaceDHCP"
+              }
+            ]
           },
           "ethernet_interface": {
-            "$ref": "#/components/schemas/network_interfaceEthernetInterfaceType"
+            "description": "Exclusive with [dedicated_interface dedicated_management_interface layer2_interface legacy_interface tunnel_interface]\n Internal helps in conversion",
+            "title": "Ethernet Interface",
+            "x-displayname": "Ethernet Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceEthernetInterfaceType"
+              }
+            ]
           },
           "interface_ip_map": {
             "type": "object",
@@ -1627,16 +2019,42 @@
             "x-displayname": "Primary Interface"
           },
           "layer2_interface": {
-            "$ref": "#/components/schemas/network_interfaceLayer2InterfaceType"
+            "description": "Exclusive with [dedicated_interface dedicated_management_interface ethernet_interface legacy_interface tunnel_interface]\n Internal helps in conversion",
+            "title": "Layer2 interface",
+            "x-displayname": "Layer2 interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceLayer2InterfaceType"
+              }
+            ]
           },
           "legacy_interface": {
-            "$ref": "#/components/schemas/network_interfaceLegacyInterfaceType"
+            "description": "Exclusive with [dedicated_interface dedicated_management_interface ethernet_interface layer2_interface tunnel_interface]\nOld method of interface configuration",
+            "title": "Legacy Interface",
+            "x-displayname": "Legacy Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceLegacyInterfaceType"
+              }
+            ]
           },
           "monitor": {
-            "$ref": "#/components/schemas/network_interfaceLinkQualityMonitorConfig"
+            "description": "Exclusive with [monitor_disabled]\n Link Quality Monitoring parameters. Choosing the option will enable link quality monitoring.",
+            "x-displayname": "Enabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceLinkQualityMonitorConfig"
+              }
+            ]
           },
           "monitor_disabled": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [monitor]\n Link quality monitoring disabled on the interface.",
+            "x-displayname": "Disabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "mtu": {
             "type": "integer",
@@ -1673,13 +2091,36 @@
             }
           },
           "tunnel": {
-            "$ref": "#/components/schemas/network_interfaceNetworkInterfaceTunnel"
+            "description": " When interface is created as TUNNEL type, then reference to tunnel is specified here",
+            "x-displayname": "Tunnel",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceNetworkInterfaceTunnel"
+              }
+            ]
           },
           "tunnel_interface": {
-            "$ref": "#/components/schemas/network_interfaceTunnelInterfaceType"
+            "description": "Exclusive with [dedicated_interface dedicated_management_interface ethernet_interface layer2_interface legacy_interface]\n Internal helps in conversion",
+            "title": "Tunnel Interface Template",
+            "x-displayname": "Tunnel Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceTunnelInterfaceType"
+              }
+            ]
           },
           "type": {
-            "$ref": "#/components/schemas/network_interfaceNetworkInterfaceType"
+            "description": " Specifies the type of interface (ethernet, vlan, lacp etc)\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "x-displayname": "Type",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceNetworkInterfaceType"
+              }
+            ]
           },
           "virtual_network": {
             "type": "array",
@@ -1705,7 +2146,14 @@
             }
           },
           "vlan_tagging": {
-            "$ref": "#/components/schemas/network_interfaceNetworkInterfaceVLANTagging"
+            "description": " Enable/Disable VLAN tagging on this interface.\n Must be enabled for VLAN interfaces\n\nExample: ` \"NETWORK_INTERFACE_VLAN_TAGGING_DISABLE\"`",
+            "x-displayname": "Enable VLAN Tagging",
+            "x-ves-example": "NETWORK_INTERFACE_VLAN_TAGGING_DISABLE",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceNetworkInterfaceVLANTagging"
+              }
+            ]
           }
         }
       },
@@ -1717,7 +2165,14 @@
         "x-ves-proto-message": "ves.io.schema.network_interface.IPV6AutoConfigRouterType",
         "properties": {
           "dns_config": {
-            "$ref": "#/components/schemas/network_interfaceIPV6DnsConfig"
+            "description": " Dns information that needs to added in the RouterAdvetisement",
+            "title": "Dns Information",
+            "x-displayname": "DNS Information",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceIPV6DnsConfig"
+              }
+            ]
           },
           "network_prefix": {
             "type": "string",
@@ -1731,7 +2186,14 @@
             }
           },
           "stateful": {
-            "$ref": "#/components/schemas/network_interfaceDHCPIPV6StatefulServer"
+            "description": "Exclusive with [network_prefix]\n Use stateful dhcp server which provides the IPV6 address to clients\n works along with Router Advertisement' Managed flag",
+            "title": "Stateful DHCP IPV6 server",
+            "x-displayname": "StateFul DHCPIPV6 server",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceDHCPIPV6StatefulServer"
+              }
+            ]
           }
         }
       },
@@ -1743,10 +2205,24 @@
         "x-ves-proto-message": "ves.io.schema.network_interface.IPV6AutoConfigType",
         "properties": {
           "host": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [router]\n System behaves like auto config host and receives the auto configuration parameters from other\n auto configuration routers. This is similar to a DHCP Client.",
+            "title": "host",
+            "x-displayname": "Auto Config Host",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "router": {
-            "$ref": "#/components/schemas/network_interfaceIPV6AutoConfigRouterType"
+            "description": "Exclusive with [host]\n System behaves like auto config Router and provides auto config parameters. This is similar to a DHCP Server.",
+            "title": "router",
+            "x-displayname": "Auto Config Router",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceIPV6AutoConfigRouterType"
+              }
+            ]
           }
         }
       },
@@ -1758,10 +2234,24 @@
         "x-ves-proto-message": "ves.io.schema.network_interface.IPV6DnsConfig",
         "properties": {
           "configured_list": {
-            "$ref": "#/components/schemas/network_interfaceIPV6DnsList"
+            "description": "Exclusive with [local_dns]\n Configured address outside network range - external dns server",
+            "title": "Configured Address List",
+            "x-displayname": "Configured Address List",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceIPV6DnsList"
+              }
+            ]
           },
           "local_dns": {
-            "$ref": "#/components/schemas/network_interfaceIPV6LocalDnsAddress"
+            "description": "Exclusive with [configured_list]\n Choose the address from the network prefix range as dns server",
+            "title": "Local Dns Address",
+            "x-displayname": "Local DNS Address",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceIPV6LocalDnsAddress"
+              }
+            ]
           }
         }
       },
@@ -1811,10 +2301,24 @@
             }
           },
           "first_address": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [configured_address last_address]\n First usable address from the network prefix is chosen as dns server",
+            "title": "First Address",
+            "x-displayname": "First Address of Network",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "last_address": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [configured_address first_address]\n Last usable address from the network prefix is chosen as dns server",
+            "title": "Last Address",
+            "x-displayname": "Last Address of Network",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1827,13 +2331,34 @@
         "x-ves-proto-message": "ves.io.schema.network_interface.Layer2InterfaceType",
         "properties": {
           "l2sriov_interface": {
-            "$ref": "#/components/schemas/network_interfaceLayer2SriovInterfaceType"
+            "description": "Exclusive with [l2vlan_interface l2vlan_slo_interface]\n Layer2 SR-IOV interface",
+            "title": "SR-IOV interface",
+            "x-displayname": "SR-IOV interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceLayer2SriovInterfaceType"
+              }
+            ]
           },
           "l2vlan_interface": {
-            "$ref": "#/components/schemas/network_interfaceLayer2VlanInterfaceType"
+            "description": "Exclusive with [l2sriov_interface l2vlan_slo_interface]\n Layer2 interface of type VLAN",
+            "title": "VLAN Interface",
+            "x-displayname": "VLAN Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceLayer2VlanInterfaceType"
+              }
+            ]
           },
           "l2vlan_slo_interface": {
-            "$ref": "#/components/schemas/network_interfaceLayer2SloVlanInterfaceType"
+            "description": "Exclusive with [l2sriov_interface l2vlan_interface]\n VLAN on site local outside interface",
+            "title": "SLO VLAN interface",
+            "x-displayname": "VLAN on Site Local Outside Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceLayer2SloVlanInterfaceType"
+              }
+            ]
           }
         }
       },
@@ -1884,7 +2409,14 @@
             }
           },
           "untagged": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [vlan_id]\n Configure a untagged interface",
+            "title": "Untagged",
+            "x-displayname": "Untagged",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "vlan_id": {
             "type": "integer",
@@ -1947,10 +2479,28 @@
         "x-ves-proto-message": "ves.io.schema.network_interface.LegacyInterfaceType",
         "properties": {
           "DHCP_server": {
-            "$ref": "#/components/schemas/network_interfaceNetworkInterfaceDHCPServer"
+            "description": " Behave as DHCP server for subnet configured in static addresses.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "DHCP Server",
+            "x-displayname": "Enable DHCP Server",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceNetworkInterfaceDHCPServer"
+              }
+            ]
           },
           "DNS_server": {
-            "$ref": "#/components/schemas/network_interfaceNetworkInterfaceDNS"
+            "description": " Configures how DNS server is derived for the subnet in static addresses",
+            "title": "DNS Server",
+            "x-displayname": "DNS Server",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceNetworkInterfaceDNS"
+              }
+            ]
           },
           "address_allocator": {
             "type": "array",
@@ -1966,7 +2516,14 @@
             }
           },
           "default_gateway": {
-            "$ref": "#/components/schemas/network_interfaceNetworkInterfaceDFGW"
+            "description": " Configures how default gateway is derived for the subnet static addresses",
+            "title": "Default Gateway",
+            "x-displayname": "Default Gateway",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceNetworkInterfaceDFGW"
+              }
+            ]
           },
           "device_name": {
             "type": "string",
@@ -1980,13 +2537,38 @@
             }
           },
           "dhcp_address": {
-            "$ref": "#/components/schemas/network_interfaceNetworkInterfaceDHCP"
+            "description": " Enable DHCP based address assignment for this interface.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "DHCP Client",
+            "x-displayname": "Enable DHCP Client",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceNetworkInterfaceDHCP"
+              }
+            ]
           },
           "monitor": {
-            "$ref": "#/components/schemas/network_interfaceLinkQualityMonitorConfig"
+            "description": "Exclusive with [monitor_disabled]\n Link Quality Monitoring parameters. Choosing the option will enable link quality monitoring.",
+            "title": "Monitoring enabled",
+            "x-displayname": "Enabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceLinkQualityMonitorConfig"
+              }
+            ]
           },
           "monitor_disabled": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [monitor]\n Link quality monitoring disabled on the interface.",
+            "title": "Monitoring disabled",
+            "x-displayname": "Disabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "mtu": {
             "type": "integer",
@@ -2021,10 +2603,29 @@
             "x-displayname": "Static IP"
           },
           "tunnel": {
-            "$ref": "#/components/schemas/network_interfaceNetworkInterfaceTunnel"
+            "description": " When interface is created as TUNNEL type, then reference to tunnel is specified here",
+            "title": "Tunnel",
+            "x-displayname": "Tunnel",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceNetworkInterfaceTunnel"
+              }
+            ]
           },
           "type": {
-            "$ref": "#/components/schemas/network_interfaceNetworkInterfaceType"
+            "description": " Specifies the type of interface (ethernet, vlan, lacp etc)\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.enum.in: [0,1,3]\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Interface Type",
+            "x-displayname": "Type",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.enum.in": "[0,1,3]",
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceNetworkInterfaceType"
+              }
+            ]
           },
           "virtual_network": {
             "type": "array",
@@ -2052,7 +2653,15 @@
             }
           },
           "vlan_tagging": {
-            "$ref": "#/components/schemas/network_interfaceNetworkInterfaceVLANTagging"
+            "description": " Enable/Disable VLAN tagging on this interface.\n Must be enabled for VLAN interfaces\n\nExample: ` \"NETWORK_INTERFACE_VLAN_TAGGING_DISABLE\"`",
+            "title": "Vlan Tagging",
+            "x-displayname": "Enable VLAN Tagging",
+            "x-ves-example": "NETWORK_INTERFACE_VLAN_TAGGING_DISABLE",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceNetworkInterfaceVLANTagging"
+              }
+            ]
           }
         }
       },
@@ -2116,7 +2725,14 @@
             "x-displayname": "Disabled"
           },
           "get_spec": {
-            "$ref": "#/components/schemas/network_interfaceGetSpecType"
+            "description": " If ListRequest has any specified report_fields, it will appear in object",
+            "title": "get_spec",
+            "x-displayname": "Get Specification",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceGetSpecType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -2125,7 +2741,14 @@
             "x-displayname": "Labels"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " If list request has report_fields set then metadata will\n contain all the metadata associated with the object.",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "name": {
             "type": "string",
@@ -2142,7 +2765,14 @@
             "x-ves-example": "ns1"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "status_set": {
             "type": "array",
@@ -2154,7 +2784,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " If list request has report_fields set then system_metadata will\n contain all the system generated details of this object.",
+            "title": "system_metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -2180,10 +2817,28 @@
         "x-ves-proto-message": "ves.io.schema.network_interface.NetworkInterfaceDFGW",
         "properties": {
           "default_gateway_address": {
-            "$ref": "#/components/schemas/schemaIpv4AddressType"
+            "description": " Address of default gateway when mode is \"use-configured\"",
+            "title": "Default Gateway",
+            "x-displayname": "Default Gateway",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaIpv4AddressType"
+              }
+            ]
           },
           "default_gateway_mode": {
-            "$ref": "#/components/schemas/network_interfaceNetworkInterfaceGatewayMode"
+            "description": " Mode of obtaining default gateway\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Default Gateway Mode",
+            "x-displayname": "Default Gateway Mode",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceNetworkInterfaceGatewayMode"
+              }
+            ]
           }
         }
       },
@@ -2217,7 +2872,18 @@
         "x-ves-proto-message": "ves.io.schema.network_interface.NetworkInterfaceDNS",
         "properties": {
           "dns_mode": {
-            "$ref": "#/components/schemas/network_interfaceNetworkInterfaceDNSMode"
+            "description": " Mode of obtaining DNS server\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "DNS Server Mode",
+            "x-displayname": "DNS Server Mode",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceNetworkInterfaceDNSMode"
+              }
+            ]
           },
           "dns_server": {
             "type": "array",
@@ -2264,7 +2930,14 @@
         "x-ves-proto-message": "ves.io.schema.network_interface.NetworkInterfaceStatus",
         "properties": {
           "up_down": {
-            "$ref": "#/components/schemas/network_interfaceNetworkInterfaceUpDown"
+            "description": " Current state of the interface",
+            "title": "Interface State",
+            "x-displayname": "Interface State",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceNetworkInterfaceUpDown"
+              }
+            ]
           }
         }
       },
@@ -2336,10 +3009,24 @@
         "x-ves-proto-message": "ves.io.schema.network_interface.ReplaceRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/network_interfaceReplaceSpecType"
+            "description": " Specification of the desired behavior of the certified_hardware",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceReplaceSpecType"
+              }
+            ]
           }
         }
       },
@@ -2356,22 +3043,64 @@
         "x-ves-proto-message": "ves.io.schema.network_interface.ReplaceSpecType",
         "properties": {
           "dedicated_interface": {
-            "$ref": "#/components/schemas/network_interfaceDedicatedInterfaceType"
+            "description": "Exclusive with [dedicated_management_interface ethernet_interface layer2_interface legacy_interface tunnel_interface]\n Internal helps in conversion",
+            "title": "Bootstrap Local Interface",
+            "x-displayname": "Dedicated Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceDedicatedInterfaceType"
+              }
+            ]
           },
           "dedicated_management_interface": {
-            "$ref": "#/components/schemas/network_interfaceDedicatedManagementInterfaceType"
+            "description": "Exclusive with [dedicated_interface ethernet_interface layer2_interface legacy_interface tunnel_interface]\n Internal helps in conversion",
+            "title": "Dedicated Management Interface",
+            "x-displayname": "Dedicated Management Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceDedicatedManagementInterfaceType"
+              }
+            ]
           },
           "ethernet_interface": {
-            "$ref": "#/components/schemas/network_interfaceEthernetInterfaceType"
+            "description": "Exclusive with [dedicated_interface dedicated_management_interface layer2_interface legacy_interface tunnel_interface]\n Internal helps in conversion",
+            "title": "Ethernet Interface",
+            "x-displayname": "Ethernet Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceEthernetInterfaceType"
+              }
+            ]
           },
           "layer2_interface": {
-            "$ref": "#/components/schemas/network_interfaceLayer2InterfaceType"
+            "description": "Exclusive with [dedicated_interface dedicated_management_interface ethernet_interface legacy_interface tunnel_interface]\n Internal helps in conversion",
+            "title": "Layer2 interface",
+            "x-displayname": "Layer2 interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceLayer2InterfaceType"
+              }
+            ]
           },
           "legacy_interface": {
-            "$ref": "#/components/schemas/network_interfaceLegacyInterfaceType"
+            "description": "Exclusive with [dedicated_interface dedicated_management_interface ethernet_interface layer2_interface tunnel_interface]\nOld method of interface configuration",
+            "title": "Legacy Interface",
+            "x-displayname": "Legacy Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceLegacyInterfaceType"
+              }
+            ]
           },
           "tunnel_interface": {
-            "$ref": "#/components/schemas/network_interfaceTunnelInterfaceType"
+            "description": "Exclusive with [dedicated_interface dedicated_management_interface ethernet_interface layer2_interface legacy_interface]\n Internal helps in conversion",
+            "title": "Tunnel Interface Template",
+            "x-displayname": "Tunnel Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceTunnelInterfaceType"
+              }
+            ]
           }
         }
       },
@@ -2384,10 +3113,24 @@
         "x-ves-proto-message": "ves.io.schema.network_interface.StaticIPParametersType",
         "properties": {
           "cluster_static_ip": {
-            "$ref": "#/components/schemas/network_interfaceStaticIpParametersClusterType"
+            "description": "Exclusive with [node_static_ip]\n Static IP configuration for a specific node",
+            "title": "Node Specific",
+            "x-displayname": "Cluster, All Nodes of the Site",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceStaticIpParametersClusterType"
+              }
+            ]
           },
           "node_static_ip": {
-            "$ref": "#/components/schemas/network_interfaceStaticIpParametersNodeType"
+            "description": "Exclusive with [cluster_static_ip]\n Static IP configuration for the Node",
+            "title": "Node",
+            "x-displayname": "Specific Node",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceStaticIpParametersNodeType"
+              }
+            ]
           }
         }
       },
@@ -2460,7 +3203,14 @@
             "x-displayname": "Conditions"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaStatusMetaType"
+            "description": " Standard status's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusMetaType"
+              }
+            ]
           },
           "object_refs": {
             "type": "array",
@@ -2472,7 +3222,14 @@
             "x-displayname": "Config Object"
           },
           "status": {
-            "$ref": "#/components/schemas/network_interfaceNetworkInterfaceStatus"
+            "description": " Current status of the network interface",
+            "title": "status",
+            "x-displayname": "Status",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceNetworkInterfaceStatus"
+              }
+            ]
           }
         }
       },
@@ -2521,16 +3278,52 @@
             }
           },
           "site_local_inside_network": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [site_local_network]\n Interface belongs to site local network inside",
+            "title": "Site Local Network Inside",
+            "x-displayname": "Site Local Network Inside",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "site_local_network": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [site_local_inside_network]\n Interface belongs to site local network (outside)",
+            "title": "Site Local Network",
+            "x-displayname": "Site Local Network (Outside)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "static_ip": {
-            "$ref": "#/components/schemas/network_interfaceStaticIPParametersType"
+            "description": " Interface IP is configured statically\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Static IP",
+            "x-displayname": "Static IP",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_interfaceStaticIPParametersType"
+              }
+            ]
           },
           "tunnel": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": " Tunnel Configuration for this Interface\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Tunnel",
+            "x-displayname": "Tunnel",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           }
         }
       },
@@ -2652,10 +3445,24 @@
         "x-ves-proto-message": "ves.io.schema.ErrorType",
         "properties": {
           "code": {
-            "$ref": "#/components/schemas/schemaErrorCode"
+            "description": " A simple general code by category",
+            "title": "code",
+            "x-displayname": "Code",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaErrorCode"
+              }
+            ]
           },
           "error_obj": {
-            "$ref": "#/components/schemas/protobufAny"
+            "description": " A structured error object for machine parsing",
+            "title": "error_obj",
+            "x-displayname": "Error Object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protobufAny"
+              }
+            ]
           },
           "message": {
             "type": "string",
@@ -2698,7 +3505,14 @@
             "x-displayname": "Pending"
           },
           "result": {
-            "$ref": "#/components/schemas/schemaStatusType"
+            "description": " If result is set with the Failure field, the object will be persisted to storage and then deleted,\n ensuring that other clients can observe the deletion.",
+            "title": "result",
+            "x-displayname": "Result",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusType"
+              }
+            ]
           }
         }
       },
@@ -2985,7 +3799,14 @@
             "x-ves-example": "ver-instance-1"
           },
           "publish": {
-            "$ref": "#/components/schemas/schemaStatusPublishType"
+            "description": " Decides wether this status object will be propagated to user.",
+            "title": "publish",
+            "x-displayname": "Publish",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusPublishType"
+              }
+            ]
           },
           "status_id": {
             "type": "string",
@@ -3100,7 +3921,14 @@
             "x-ves-example": "value"
           },
           "initializers": {
-            "$ref": "#/components/schemas/schemaInitializersType"
+            "description": " An initializer is a controller which enforces some system invariant at object creation time.\n This field is a list of initializers that have not yet acted on this object. If nil or empty,\n this object has been completely initialized. Otherwise, the object is considered uninitialized\n and is hidden (in list/watch and get calls) from clients that haven't explicitly asked to\n observe uninitialized objects.\n\n When an object is created, the system will populate this list with the current set of initializers.\n Only privileged users may set or modify this list. Once it is empty, it may not be modified further\n by any user.",
+            "title": "initializers",
+            "x-displayname": "Initializers",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaInitializersType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -3125,7 +3953,14 @@
             "x-ves-example": "0"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",

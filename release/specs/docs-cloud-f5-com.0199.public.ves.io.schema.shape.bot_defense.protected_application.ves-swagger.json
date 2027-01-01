@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.shape.bot_defense.protected_application",
     "description": "Configures application protected by Bot Defense",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -150,7 +149,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -160,7 +159,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -170,7 +169,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -180,7 +179,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -190,7 +189,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -200,7 +199,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -210,7 +209,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -220,7 +219,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -268,7 +267,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -278,7 +277,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -288,7 +287,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -298,7 +297,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -308,7 +307,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -318,7 +317,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -328,7 +327,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -338,7 +337,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -354,6 +353,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-bot_defense-protected_application-api-create"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.shape.bot_defense.protected_application.API.Create",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -376,11 +380,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-bot_defense-protected_application-api-create"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.shape.bot_defense.protected_application.API.Create",
         "tags": ["shape"]
       },
       "x-displayname": "Protected Application",
@@ -408,7 +407,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -418,7 +417,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -428,7 +427,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -438,7 +437,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -448,7 +447,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -458,7 +457,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -468,7 +467,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -478,7 +477,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -494,6 +493,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-bot_defense-protected_application-api-replace"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.shape.bot_defense.protected_application.API.Replace",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -526,11 +530,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-bot_defense-protected_application-api-replace"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.shape.bot_defense.protected_application.API.Replace",
         "tags": ["shape"]
       },
       "x-displayname": "Protected Application",
@@ -558,7 +557,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -568,7 +567,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -578,7 +577,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -588,7 +587,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -598,7 +597,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -608,7 +607,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -618,7 +617,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -628,7 +627,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -644,6 +643,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-bot_defense-protected_application-api-list"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.shape.bot_defense.protected_application.API.List",
         "parameters": [
           {
             "name": "namespace",
@@ -671,12 +675,13 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           },
           {
@@ -685,20 +690,16 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Status Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-bot_defense-protected_application-api-list"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.shape.bot_defense.protected_application.API.List",
         "tags": ["shape"]
       },
       "x-displayname": "Protected Application",
@@ -726,7 +727,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -736,7 +737,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -746,7 +747,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -756,7 +757,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -766,7 +767,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -776,7 +777,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -786,7 +787,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -796,7 +797,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -812,6 +813,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-bot_defense-protected_application-api-get"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.shape.bot_defense.protected_application.API.Get",
         "parameters": [
           {
             "name": "namespace",
@@ -840,7 +846,6 @@
             "required": false,
             "x-displayname": "Broken Referred Objects",
             "schema": {
-              "type": "string",
               "enum": [
                 "GET_RSP_FORMAT_DEFAULT",
                 "GET_RSP_FORMAT_FOR_CREATE",
@@ -850,15 +855,11 @@
                 "GET_RSP_FORMAT_REFERRING_OBJECTS",
                 "GET_RSP_FORMAT_BROKEN_REFERENCES"
               ],
-              "default": "GET_RSP_FORMAT_DEFAULT"
+              "default": "GET_RSP_FORMAT_DEFAULT",
+              "type": "string"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-bot_defense-protected_application-api-get"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.shape.bot_defense.protected_application.API.Get",
         "tags": ["shape"]
       },
       "delete": {
@@ -879,7 +880,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -889,7 +890,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -899,7 +900,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -909,7 +910,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -919,7 +920,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -929,7 +930,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -939,7 +940,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -949,7 +950,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -965,6 +966,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-bot_defense-protected_application-api-delete"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.shape.bot_defense.protected_application.API.Delete",
         "parameters": [
           {
             "name": "namespace",
@@ -997,11 +1003,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-bot_defense-protected_application-api-delete"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.shape.bot_defense.protected_application.API.Delete",
         "tags": ["shape"]
       },
       "x-displayname": "Protected Application",
@@ -1029,7 +1030,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1039,7 +1040,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1049,7 +1050,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1059,7 +1060,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1069,7 +1070,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1079,7 +1080,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1089,7 +1090,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1099,7 +1100,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1115,6 +1116,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-bot_defense-protected_application-customapi-connectorconfig"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.shape.bot_defense.protected_application.CustomAPI.ConnectorConfig",
         "parameters": [
           {
             "name": "namespace",
@@ -1137,11 +1143,6 @@
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-bot_defense-protected_application-customapi-connectorconfig"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.shape.bot_defense.protected_application.CustomAPI.ConnectorConfig",
         "tags": ["shape"]
       },
       "x-displayname": "Protected Application",
@@ -1169,7 +1170,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1179,7 +1180,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1189,7 +1190,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1199,7 +1200,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1209,7 +1210,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1219,7 +1220,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1229,7 +1230,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1239,7 +1240,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1255,6 +1256,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-bot_defense-protected_application-customapi-templateconnector"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.shape.bot_defense.protected_application.CustomAPI.TemplateConnector",
         "parameters": [
           {
             "name": "namespace",
@@ -1277,11 +1283,6 @@
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-bot_defense-protected_application-customapi-templateconnector"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.shape.bot_defense.protected_application.CustomAPI.TemplateConnector",
         "tags": ["shape"]
       },
       "x-displayname": "Protected Application",
@@ -1291,6 +1292,7 @@
   },
   "x-displayname": "Protected Application",
   "x-ves-proto-package": "ves.io.schema.shape.bot_defense.protected_application",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "bot_defenseprotected_applicationCreateSpecType": {
@@ -1302,28 +1304,82 @@
         "x-ves-proto-message": "ves.io.schema.shape.bot_defense.protected_application.CreateSpecType",
         "properties": {
           "adobe_commerce_connector": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [big_ip_iapp cloudflare cloudfront custom_connector f5_big_ip salesforce_commerce_connector]\n Get credentials needed to configure on Adobe(Magento) Commerce.",
+            "x-displayname": "Adobe Commerce",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "big_ip_iapp": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [adobe_commerce_connector cloudflare cloudfront custom_connector f5_big_ip salesforce_commerce_connector]\n iApp templates simplify the integration and configuration process.",
+            "x-displayname": "F5 BIG-IP iApp (BIG-IP v14.0 - v16.x)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "cloudflare": {
-            "$ref": "#/components/schemas/cloudflareCloudflareType"
+            "description": "Exclusive with [adobe_commerce_connector big_ip_iapp cloudfront custom_connector f5_big_ip salesforce_commerce_connector]\n Configure Cloudflare connector properties",
+            "x-displayname": "Cloudflare",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/cloudflareCloudflareType"
+              }
+            ]
           },
           "cloudfront": {
-            "$ref": "#/components/schemas/cloudfrontCloudfrontType"
+            "description": "Exclusive with [adobe_commerce_connector big_ip_iapp cloudflare custom_connector f5_big_ip salesforce_commerce_connector]\n Configure Amazon CloudFront connector properties",
+            "x-displayname": "Amazon CloudFront",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/cloudfrontCloudfrontType"
+              }
+            ]
           },
           "custom_connector": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [adobe_commerce_connector big_ip_iapp cloudflare cloudfront f5_big_ip salesforce_commerce_connector]\n Get credentials needed to configure on other connectors.",
+            "x-displayname": "Custom",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "f5_big_ip": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [adobe_commerce_connector big_ip_iapp cloudflare cloudfront custom_connector salesforce_commerce_connector]\n Get credentials needed to configure on BIG-IP.",
+            "x-displayname": "F5 BIG-IP (v17.0 or greater)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "region": {
-            "$ref": "#/components/schemas/protected_applicationBotDefenseRegion"
+            "description": " Select the region where the application\u2019s origin server resides.\n\nExample: ` \"US\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.enum.defined_only: true\n  ves.io.schema.rules.message.required: true\n",
+            "x-displayname": "Application Region",
+            "x-ves-example": "US",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.enum.defined_only": "true",
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationBotDefenseRegion"
+              }
+            ]
           },
           "salesforce_commerce_connector": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [adobe_commerce_connector big_ip_iapp cloudflare cloudfront custom_connector f5_big_ip]\n Get credentials needed to configure on  Salesforce Commerce.",
+            "x-displayname": "Salesforce Commerce",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1336,7 +1392,13 @@
         "x-ves-proto-message": "ves.io.schema.shape.bot_defense.protected_application.GetSpecType",
         "properties": {
           "adobe_commerce_connector": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [big_ip_iapp cloudflare cloudfront custom_connector f5_big_ip not_applicable_connector salesforce_commerce_connector xc_mesh]\n Get credentials needed to configure on Adobe(Magento) Commerce.",
+            "x-displayname": "Adobe Commerce",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "app_id": {
             "type": "string",
@@ -1344,25 +1406,73 @@
             "x-displayname": "Application ID"
           },
           "big_ip_iapp": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [adobe_commerce_connector cloudflare cloudfront custom_connector f5_big_ip not_applicable_connector salesforce_commerce_connector xc_mesh]\n iApp templates simplify the integration and configuration process.",
+            "x-displayname": "F5 BIG-IP iApp (BIG-IP v14.0 - v16.x)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "cloudflare": {
-            "$ref": "#/components/schemas/cloudflareCloudflareType"
+            "description": "Exclusive with [adobe_commerce_connector big_ip_iapp cloudfront custom_connector f5_big_ip not_applicable_connector salesforce_commerce_connector xc_mesh]\n Configure Cloudflare connector properties",
+            "x-displayname": "Cloudflare",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/cloudflareCloudflareType"
+              }
+            ]
           },
           "cloudfront": {
-            "$ref": "#/components/schemas/cloudfrontCloudfrontType"
+            "description": "Exclusive with [adobe_commerce_connector big_ip_iapp cloudflare custom_connector f5_big_ip not_applicable_connector salesforce_commerce_connector xc_mesh]\n Configure Amazon CloudFront connector properties",
+            "x-displayname": "Amazon CloudFront",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/cloudfrontCloudfrontType"
+              }
+            ]
           },
           "custom_connector": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [adobe_commerce_connector big_ip_iapp cloudflare cloudfront f5_big_ip not_applicable_connector salesforce_commerce_connector xc_mesh]\n Get credentials needed to configure on other connectors.",
+            "x-displayname": "Custom",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "f5_big_ip": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [adobe_commerce_connector big_ip_iapp cloudflare cloudfront custom_connector not_applicable_connector salesforce_commerce_connector xc_mesh]\n Get credentials needed to configure on BIG-IP.",
+            "x-displayname": "F5 BIG-IP (v17.0 or greater)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "not_applicable_connector": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [adobe_commerce_connector big_ip_iapp cloudflare cloudfront custom_connector f5_big_ip salesforce_commerce_connector xc_mesh]\n Connector type is not applicable",
+            "x-displayname": "N/A",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "region": {
-            "$ref": "#/components/schemas/protected_applicationBotDefenseRegion"
+            "description": " Select the region where the application\u2019s origin server resides.\n\nExample: ` \"US\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.enum.defined_only: true\n  ves.io.schema.rules.message.required: true\n",
+            "x-displayname": "Application Region",
+            "x-ves-example": "US",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.enum.defined_only": "true",
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationBotDefenseRegion"
+              }
+            ]
           },
           "reload_header_name": {
             "type": "string",
@@ -1370,7 +1480,13 @@
             "x-displayname": "Reload Header Name"
           },
           "salesforce_commerce_connector": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [adobe_commerce_connector big_ip_iapp cloudflare cloudfront custom_connector f5_big_ip not_applicable_connector xc_mesh]\n Get credentials needed to configure on  Salesforce Commerce.",
+            "x-displayname": "Salesforce Commerce",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "status": {
             "type": "string",
@@ -1378,7 +1494,13 @@
             "x-displayname": "Status"
           },
           "xc_mesh": {
-            "$ref": "#/components/schemas/protected_applicationXCMeshConnector"
+            "description": "Exclusive with [adobe_commerce_connector big_ip_iapp cloudflare cloudfront custom_connector f5_big_ip not_applicable_connector salesforce_commerce_connector]\n HTTP Load Balancer connector properties",
+            "x-displayname": "HTTP Load Balancer",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationXCMeshConnector"
+              }
+            ]
           }
         }
       },
@@ -1391,31 +1513,85 @@
         "x-ves-proto-message": "ves.io.schema.shape.bot_defense.protected_application.ReplaceSpecType",
         "properties": {
           "adobe_commerce_connector": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [big_ip_iapp cloudflare cloudfront custom_connector f5_big_ip not_applicable_connector salesforce_commerce_connector xc_mesh]\n Get credentials needed to configure on Adobe(Magento) Commerce.",
+            "x-displayname": "Adobe Commerce",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "big_ip_iapp": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [adobe_commerce_connector cloudflare cloudfront custom_connector f5_big_ip not_applicable_connector salesforce_commerce_connector xc_mesh]\n iApp templates simplify the integration and configuration process.",
+            "x-displayname": "F5 BIG-IP iApp (BIG-IP v14.0 - v16.x)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "cloudflare": {
-            "$ref": "#/components/schemas/cloudflareCloudflareType"
+            "description": "Exclusive with [adobe_commerce_connector big_ip_iapp cloudfront custom_connector f5_big_ip not_applicable_connector salesforce_commerce_connector xc_mesh]\n Configure Cloudflare connector properties",
+            "x-displayname": "Cloudflare",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/cloudflareCloudflareType"
+              }
+            ]
           },
           "cloudfront": {
-            "$ref": "#/components/schemas/cloudfrontCloudfrontType"
+            "description": "Exclusive with [adobe_commerce_connector big_ip_iapp cloudflare custom_connector f5_big_ip not_applicable_connector salesforce_commerce_connector xc_mesh]\n Configure Amazon CloudFront connector properties",
+            "x-displayname": "Amazon CloudFront",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/cloudfrontCloudfrontType"
+              }
+            ]
           },
           "custom_connector": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [adobe_commerce_connector big_ip_iapp cloudflare cloudfront f5_big_ip not_applicable_connector salesforce_commerce_connector xc_mesh]\n Get credentials needed to configure on other connectors.",
+            "x-displayname": "Custom",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "f5_big_ip": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [adobe_commerce_connector big_ip_iapp cloudflare cloudfront custom_connector not_applicable_connector salesforce_commerce_connector xc_mesh]\n Get credentials needed to configure on BIG-IP.",
+            "x-displayname": "F5 BIG-IP (v17.0 or greater)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "not_applicable_connector": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [adobe_commerce_connector big_ip_iapp cloudflare cloudfront custom_connector f5_big_ip salesforce_commerce_connector xc_mesh]\n Connector type is not applicable",
+            "x-displayname": "N/A",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "salesforce_commerce_connector": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [adobe_commerce_connector big_ip_iapp cloudflare cloudfront custom_connector f5_big_ip not_applicable_connector xc_mesh]\n Get credentials needed to configure on  Salesforce Commerce.",
+            "x-displayname": "Salesforce Commerce",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "xc_mesh": {
-            "$ref": "#/components/schemas/protected_applicationXCMeshConnector"
+            "description": "Exclusive with [adobe_commerce_connector big_ip_iapp cloudflare cloudfront custom_connector f5_big_ip not_applicable_connector salesforce_commerce_connector]\n HTTP Load Balancer connector properties",
+            "x-displayname": "HTTP Load Balancer",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationXCMeshConnector"
+              }
+            ]
           }
         }
       },
@@ -1442,22 +1618,64 @@
             }
           },
           "disable_js_insert": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [js_insertion_rules manual_js_insert]\n No web endpoints or to insert JavaScript manually",
+            "title": "disable_js_insert",
+            "x-displayname": "Disable JavaScript Insertion",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "disable_mobile_sdk": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [mobile_sdk_config]\n",
+            "title": "Disable Mobile SDK",
+            "x-displayname": "Disable Mobile SDK",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "js_insertion_rules": {
-            "$ref": "#/components/schemas/protected_applicationcloudflareJavaScriptInsertType"
+            "description": "Exclusive with [disable_js_insert manual_js_insert]\n Specify pages to include or exclude JavaScript",
+            "title": "Specify JavaScript Insertion Rules",
+            "x-displayname": "Specify JavaScript Insertion Rules",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudflareJavaScriptInsertType"
+              }
+            ]
           },
           "loglevel": {
-            "$ref": "#/components/schemas/protected_applicationcloudflareLogLevel"
+            "description": " Select the level of logging desired. Levels are cumulative\n (e.g. Debug includes Error, Warning, and Informational)",
+            "title": "loglevel",
+            "x-displayname": "Log Level",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudflareLogLevel"
+              }
+            ]
           },
           "manual_js_insert": {
-            "$ref": "#/components/schemas/protected_applicationcloudflareJavaScriptInsertManualType"
+            "description": "Exclusive with [disable_js_insert js_insertion_rules]\n Insert JavaScript manually",
+            "title": "manual_js_insert",
+            "x-displayname": "Insert JavaScript Manually",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudflareJavaScriptInsertManualType"
+              }
+            ]
           },
           "mobile_sdk_config": {
-            "$ref": "#/components/schemas/protected_applicationcloudflareMobileSDKConfigType"
+            "description": "Exclusive with [disable_mobile_sdk]\n",
+            "title": "Mobile SDK configuration",
+            "x-displayname": "Enable Mobile SDK",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudflareMobileSDKConfigType"
+              }
+            ]
           },
           "protected_endpoints": {
             "type": "array",
@@ -1548,10 +1766,24 @@
         "x-ves-proto-message": "ves.io.schema.shape.bot_defense.protected_application.cloudfront.CloudfrontType",
         "properties": {
           "aws_configuration_id_selector": {
-            "$ref": "#/components/schemas/cloudfrontDistributionIDList"
+            "description": "Exclusive with [aws_configuration_tag_selector disable_aws_configuration]\n Associate your AWS CloudFront distribution(s) with protected endpoint(s) by specifing IDs",
+            "title": "aws_configuration",
+            "x-displayname": "Select AWS CloudFront Distribution by ID",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/cloudfrontDistributionIDList"
+              }
+            ]
           },
           "aws_configuration_tag_selector": {
-            "$ref": "#/components/schemas/cloudfrontDistributionTagList"
+            "description": "Exclusive with [aws_configuration_id_selector disable_aws_configuration]\n Associate your AWS CloudFront distribution(s) with protected endpoint(s) by using tag selector",
+            "title": "aws_configuration",
+            "x-displayname": "Select AWS CloudFront Distribution by tag matching",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/cloudfrontDistributionTagList"
+              }
+            ]
           },
           "continue_mitigation_action_hdr": {
             "type": "string",
@@ -1578,25 +1810,74 @@
             }
           },
           "disable_aws_configuration": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [aws_configuration_id_selector aws_configuration_tag_selector]\n Check this box if you would prefer to manage distribution manaully",
+            "title": "Disable AWS Configuration",
+            "x-displayname": "Apply Distribution Configuration Manually",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "disable_js_insert": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [js_insertion_rules manual_js_insert]\n No web endpoints",
+            "title": "disable_js_insert",
+            "x-displayname": "Disable JavaScript Insertion",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "disable_mobile_sdk": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [mobile_sdk_config]\n",
+            "title": "Disable Mobile SDK",
+            "x-displayname": "Disable Mobile SDK",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "js_insertion_rules": {
-            "$ref": "#/components/schemas/protected_applicationcloudfrontJavaScriptInsertType"
+            "description": "Exclusive with [disable_js_insert manual_js_insert]\n Specify pages to include or exclude JavaScript",
+            "title": "Specify JavaScript Insertion Rules",
+            "x-displayname": "Specify JavaScript Insertion Rules",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudfrontJavaScriptInsertType"
+              }
+            ]
           },
           "loglevel": {
-            "$ref": "#/components/schemas/protected_applicationcloudfrontLogLevel"
+            "description": " Select the level of logging desired. Levels are cumulative\n (e.g. Debug includes Error, Warning, and Informational)",
+            "title": "loglevel",
+            "x-displayname": "Log Level",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudfrontLogLevel"
+              }
+            ]
           },
           "manual_js_insert": {
-            "$ref": "#/components/schemas/protected_applicationcloudfrontJavaScriptInsertManualType"
+            "description": "Exclusive with [disable_js_insert js_insertion_rules]\n Insert JavaScript manually",
+            "title": "manual_js_insert",
+            "x-displayname": "Insert JavaScript Manually",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudfrontJavaScriptInsertManualType"
+              }
+            ]
           },
           "mobile_sdk_config": {
-            "$ref": "#/components/schemas/protected_applicationcloudfrontMobileSDKConfigType"
+            "description": "Exclusive with [disable_mobile_sdk]\n",
+            "title": "Mobile SDK configuration",
+            "x-displayname": "Enable Mobile SDK",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudfrontMobileSDKConfigType"
+              }
+            ]
           },
           "protected_endpoints": {
             "type": "array",
@@ -1881,10 +2162,24 @@
         "x-ves-proto-message": "ves.io.schema.shape.bot_defense.protected_application.CreateRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/bot_defenseprotected_applicationCreateSpecType"
+            "description": " Specification of the desired behavior of the protected_application",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/bot_defenseprotected_applicationCreateSpecType"
+              }
+            ]
           }
         }
       },
@@ -1893,13 +2188,34 @@
         "x-ves-proto-message": "ves.io.schema.shape.bot_defense.protected_application.CreateResponse",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/bot_defenseprotected_applicationGetSpecType"
+            "description": " Specification of the desired behavior of the protected_application",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/bot_defenseprotected_applicationGetSpecType"
+              }
+            ]
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -1940,7 +2256,14 @@
         "x-ves-proto-message": "ves.io.schema.shape.bot_defense.protected_application.GetResponse",
         "properties": {
           "create_form": {
-            "$ref": "#/components/schemas/protected_applicationCreateRequest"
+            "description": "Format used to create a new similar object",
+            "title": "create_form",
+            "x-displayname": "CreateRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationCreateRequest"
+              }
+            ]
           },
           "deleted_referred_objects": {
             "type": "array",
@@ -1961,7 +2284,14 @@
             "x-displayname": "Disabled Referred Objects"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "referring_objects": {
             "type": "array",
@@ -1973,10 +2303,24 @@
             "x-displayname": "Referring Objects"
           },
           "replace_form": {
-            "$ref": "#/components/schemas/protected_applicationReplaceRequest"
+            "description": "Format to replace changeable values in object",
+            "title": "replace_form",
+            "x-displayname": "ReplaceRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationReplaceRequest"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/bot_defenseprotected_applicationGetSpecType"
+            "description": " Specification of the desired behavior of the protected_application",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/bot_defenseprotected_applicationGetSpecType"
+              }
+            ]
           },
           "status": {
             "type": "array",
@@ -1988,7 +2332,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -2045,7 +2396,14 @@
             "x-displayname": "Disabled"
           },
           "get_spec": {
-            "$ref": "#/components/schemas/bot_defenseprotected_applicationGetSpecType"
+            "description": " If ListRequest has any specified report_fields, it will appear in object",
+            "title": "get_spec",
+            "x-displayname": "Get Specification",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/bot_defenseprotected_applicationGetSpecType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -2054,7 +2412,14 @@
             "x-displayname": "Labels"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " If list request has report_fields set then metadata will\n contain all the metadata associated with the object.",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "name": {
             "type": "string",
@@ -2071,7 +2436,14 @@
             "x-ves-example": "ns1"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "status_set": {
             "type": "array",
@@ -2083,7 +2455,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " If list request has report_fields set then system_metadata will\n contain all the system generated details of this object.",
+            "title": "system_metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -2109,13 +2488,34 @@
         "x-ves-proto-message": "ves.io.schema.shape.bot_defense.protected_application.Region",
         "properties": {
           "mobile_endpoint": {
-            "$ref": "#/components/schemas/protected_applicationApiEndpoint"
+            "description": " Mobile API Hostname for a region",
+            "title": "Mobile Endpoint",
+            "x-displayname": "Mobile API Hostname",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationApiEndpoint"
+              }
+            ]
           },
           "region": {
-            "$ref": "#/components/schemas/protected_applicationBotDefenseRegion"
+            "description": " Region for protected application",
+            "title": "Region",
+            "x-displayname": "Region",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationBotDefenseRegion"
+              }
+            ]
           },
           "web_endpoint": {
-            "$ref": "#/components/schemas/protected_applicationApiEndpoint"
+            "description": " Web API Hostname for a region",
+            "title": "Web Endpoint",
+            "x-displayname": "Web API Hostname",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationApiEndpoint"
+              }
+            ]
           }
         }
       },
@@ -2145,10 +2545,24 @@
         "x-ves-proto-message": "ves.io.schema.shape.bot_defense.protected_application.ReplaceRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/bot_defenseprotected_applicationReplaceSpecType"
+            "description": " Specification of the desired behavior of the protected_application",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/bot_defenseprotected_applicationReplaceSpecType"
+              }
+            ]
           }
         }
       },
@@ -2173,7 +2587,14 @@
             "x-displayname": "Conditions"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaStatusMetaType"
+            "description": " Standard status's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusMetaType"
+              }
+            ]
           },
           "object_refs": {
             "type": "array",
@@ -2215,7 +2636,14 @@
         "x-ves-proto-message": "ves.io.schema.shape.bot_defense.protected_application.XCMeshConnector",
         "properties": {
           "http_load_balancer": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": " Reference to HTTP Load Balancer configuration object",
+            "title": "ref",
+            "x-displayname": "HTTP Load Balancer",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           }
         }
       },
@@ -2249,7 +2677,20 @@
             }
           },
           "status": {
-            "$ref": "#/components/schemas/schemaHttpStatusCode"
+            "description": " HTTP Status code to respond with\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.enum.defined_only: true\n  ves.io.schema.rules.enum.not_in: [302,303,307]\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Status",
+            "x-displayname": "Status",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.enum.defined_only": "true",
+              "ves.io.schema.rules.enum.not_in": "[302,303,307]",
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaHttpStatusCode"
+              }
+            ]
           }
         }
       },
@@ -2283,7 +2724,20 @@
             }
           },
           "status": {
-            "$ref": "#/components/schemas/schemaHttpStatusCode"
+            "description": " HTTP Status code to respond with\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.enum.defined_only: true\n  ves.io.schema.rules.enum.not_in: [302,303,307]\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Status",
+            "x-displayname": "Status",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.enum.defined_only": "true",
+              "ves.io.schema.rules.enum.not_in": "[302,303,307]",
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaHttpStatusCode"
+              }
+            ]
           }
         }
       },
@@ -2297,7 +2751,14 @@
         "x-ves-proto-message": "ves.io.schema.shape.bot_defense.protected_application.cloudflare.ClientBypassRule",
         "properties": {
           "http_header": {
-            "$ref": "#/components/schemas/protected_applicationcloudflareHttpHeaderMatcherList"
+            "description": "Exclusive with [ip_prefix]\n Request header name and value pairs",
+            "title": "HTTP Header",
+            "x-displayname": "HTTP Headers",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudflareHttpHeaderMatcherList"
+              }
+            ]
           },
           "ip_prefix": {
             "type": "string",
@@ -2310,7 +2771,18 @@
             }
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaMessageMetaType"
+            "description": " Common attributes for the rule including name and description.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaMessageMetaType"
+              }
+            ]
           }
         }
       },
@@ -2323,10 +2795,24 @@
         "x-ves-proto-message": "ves.io.schema.shape.bot_defense.protected_application.cloudflare.ContinueMitigationChoiceType",
         "properties": {
           "add_header": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [no_header]\n Add a header containing automation information",
+            "title": "add_header",
+            "x-displayname": "Add Header",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_header": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [add_header]\n Do not add a header containing automation information",
+            "title": "no_header",
+            "x-displayname": "No Header",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -2413,16 +2899,52 @@
         "x-ves-proto-message": "ves.io.schema.shape.bot_defense.protected_application.cloudflare.JavaScriptExclusionRule",
         "properties": {
           "any_domain": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [domain]\n Any Domain.",
+            "title": "Any domain",
+            "x-displayname": "Any Domain",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "domain": {
-            "$ref": "#/components/schemas/schemaDomainType"
+            "description": "Exclusive with [any_domain]\n Domain matcher.",
+            "title": "Domain",
+            "x-displayname": "Domain",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaDomainType"
+              }
+            ]
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaMessageMetaType"
+            "description": " Common attributes for the rule including name and description.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaMessageMetaType"
+              }
+            ]
           },
           "path": {
-            "$ref": "#/components/schemas/ioschemaPathMatcherType"
+            "description": " URI path matcher.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Path",
+            "x-displayname": "Path",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaPathMatcherType"
+              }
+            ]
           }
         }
       },
@@ -2467,7 +2989,14 @@
             }
           },
           "javascript_location": {
-            "$ref": "#/components/schemas/protected_applicationcloudflareJavaScriptLocation"
+            "description": " Defines where to insert Bot Defense JavaScript in HTML page.",
+            "title": "javascript_location",
+            "x-displayname": "JavaScript Location",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudflareJavaScriptLocation"
+              }
+            ]
           },
           "js_download_path": {
             "type": "string",
@@ -2509,10 +3038,24 @@
         "x-ves-proto-message": "ves.io.schema.shape.bot_defense.protected_application.cloudflare.JavaScriptInsertionRule",
         "properties": {
           "any_domain": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [domain]\n Any Domain.",
+            "title": "Any domain",
+            "x-displayname": "Any Domain",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "domain": {
-            "$ref": "#/components/schemas/schemaDomainType"
+            "description": "Exclusive with [any_domain]\n Domain matcher.",
+            "title": "Domain",
+            "x-displayname": "Domain",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaDomainType"
+              }
+            ]
           },
           "exact_path": {
             "type": "string",
@@ -2541,7 +3084,18 @@
             }
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaMessageMetaType"
+            "description": " Common attributes for the rule including name and description.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaMessageMetaType"
+              }
+            ]
           },
           "prefix": {
             "type": "string",
@@ -2584,10 +3138,24 @@
         "x-ves-proto-message": "ves.io.schema.shape.bot_defense.protected_application.cloudflare.MobileClientType",
         "properties": {
           "block": {
-            "$ref": "#/components/schemas/protected_applicationcloudflareBlockMobileMitigationChoiceType"
+            "description": "Exclusive with [continue]\n Respond with a custom block message",
+            "title": "Block",
+            "x-displayname": "Block",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudflareBlockMobileMitigationChoiceType"
+              }
+            ]
           },
           "continue": {
-            "$ref": "#/components/schemas/protected_applicationcloudflareContinueMitigationChoiceType"
+            "description": "Exclusive with [block]\n\n Request is flagged and forwarded to the origin",
+            "title": "Continue",
+            "x-displayname": "Continue",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudflareContinueMitigationChoiceType"
+              }
+            ]
           }
         }
       },
@@ -2599,7 +3167,14 @@
         "x-ves-proto-message": "ves.io.schema.shape.bot_defense.protected_application.cloudflare.MobileSDKConfigType",
         "properties": {
           "mobile_identifier": {
-            "$ref": "#/components/schemas/protected_applicationcloudflareMobileTrafficIdentifierType"
+            "description": " Provide Header(s) name-value pair to distinguish native mobile app endpoints from web endpoints.\n To be used if web and native mobile app endpoints share same FQDN and URL path.",
+            "title": "Mobile Traffic Identifier Type",
+            "x-displayname": "Mobile Request Identifier",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudflareMobileTrafficIdentifierType"
+              }
+            ]
           }
         }
       },
@@ -2636,10 +3211,24 @@
         "x-ves-proto-message": "ves.io.schema.shape.bot_defense.protected_application.cloudflare.ProtectedEndpointType",
         "properties": {
           "any_domain": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [domain]\n Any Domain",
+            "title": "Any domain",
+            "x-displayname": "Any Domain",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "domain": {
-            "$ref": "#/components/schemas/schemaDomainType"
+            "description": "Exclusive with [any_domain]\n Select Domain matcher",
+            "title": "Domain",
+            "x-displayname": "Domain",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaDomainType"
+              }
+            ]
           },
           "http_methods": {
             "type": "array",
@@ -2662,13 +3251,43 @@
             }
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaMessageMetaType"
+            "description": " Add the name and description for the protected endpoint.\n Name and description are for administrative convenience and do no impact the way the endpoint works\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaMessageMetaType"
+              }
+            ]
           },
           "mobile_client": {
-            "$ref": "#/components/schemas/protected_applicationcloudflareMobileClientType"
+            "description": "Exclusive with [web_client web_mobile_client]\n Mobile traffic channel.",
+            "title": "Mobile Client",
+            "x-displayname": "Mobile Client",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudflareMobileClientType"
+              }
+            ]
           },
           "path": {
-            "$ref": "#/components/schemas/cloudflarePathType"
+            "description": " x-example: \"/id/*\"\n x-example: \"*login\"\n Accepts wildcards * to match multiple characters or ? to match a single character\n\nExample: ` \"/id/1\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Path",
+            "x-displayname": "Path",
+            "x-ves-example": "/id/1",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/cloudflarePathType"
+              }
+            ]
           },
           "query": {
             "type": "string",
@@ -2683,10 +3302,24 @@
             }
           },
           "web_client": {
-            "$ref": "#/components/schemas/protected_applicationcloudflareWebClientType"
+            "description": "Exclusive with [mobile_client web_mobile_client]\n Web traffic",
+            "title": "Web Client",
+            "x-displayname": "Web Client",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudflareWebClientType"
+              }
+            ]
           },
           "web_mobile_client": {
-            "$ref": "#/components/schemas/protected_applicationcloudflareWebMobileClientType"
+            "description": "Exclusive with [mobile_client web_client]\n Web and mobile traffic channel.",
+            "title": "WebMobileTrafficChannel",
+            "x-displayname": "Web And Mobile Client",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudflareWebMobileClientType"
+              }
+            ]
           }
         }
       },
@@ -2712,7 +3345,20 @@
             }
           },
           "status": {
-            "$ref": "#/components/schemas/schemaHttpStatusCode"
+            "description": " HTTP Status code to respond with\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.enum.defined_only: true\n  ves.io.schema.rules.enum.in: [302,303,307]\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Status",
+            "x-displayname": "Status",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.enum.defined_only": "true",
+              "ves.io.schema.rules.enum.in": "[302,303,307]",
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaHttpStatusCode"
+              }
+            ]
           }
         }
       },
@@ -2725,13 +3371,34 @@
         "x-ves-proto-message": "ves.io.schema.shape.bot_defense.protected_application.cloudflare.WebClientType",
         "properties": {
           "block": {
-            "$ref": "#/components/schemas/protected_applicationcloudflareBlockMitigationChoiceType"
+            "description": "Exclusive with [continue redirect]\n Respond with a custom block message",
+            "title": "Block",
+            "x-displayname": "Block",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudflareBlockMitigationChoiceType"
+              }
+            ]
           },
           "continue": {
-            "$ref": "#/components/schemas/protected_applicationcloudflareContinueMitigationChoiceType"
+            "description": "Exclusive with [block redirect]\n\n Request is flagged and forwarded to the origin",
+            "title": "Continue",
+            "x-displayname": "Continue",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudflareContinueMitigationChoiceType"
+              }
+            ]
           },
           "redirect": {
-            "$ref": "#/components/schemas/protected_applicationcloudflareRedirectMitigationChoiceType"
+            "description": "Exclusive with [block continue]\n Respond with a redirect",
+            "title": "Redirect",
+            "x-displayname": "Redirect",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudflareRedirectMitigationChoiceType"
+              }
+            ]
           }
         }
       },
@@ -2745,19 +3412,54 @@
         "x-ves-proto-message": "ves.io.schema.shape.bot_defense.protected_application.cloudflare.WebMobileClientType",
         "properties": {
           "block_mobile": {
-            "$ref": "#/components/schemas/protected_applicationcloudflareBlockMobileMitigationChoiceType"
+            "description": "Exclusive with [continue_mobile]\n Respond with a custom block message",
+            "title": "Block",
+            "x-displayname": "Block",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudflareBlockMobileMitigationChoiceType"
+              }
+            ]
           },
           "block_web": {
-            "$ref": "#/components/schemas/protected_applicationcloudflareBlockMitigationChoiceType"
+            "description": "Exclusive with [continue_web redirect_web]\n Respond with a custom block message",
+            "title": "Block",
+            "x-displayname": "Block",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudflareBlockMitigationChoiceType"
+              }
+            ]
           },
           "continue_mobile": {
-            "$ref": "#/components/schemas/protected_applicationcloudflareContinueMitigationChoiceType"
+            "description": "Exclusive with [block_mobile]\n\n Request is flagged and forwarded to the origin",
+            "title": "Continue",
+            "x-displayname": "Continue",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudflareContinueMitigationChoiceType"
+              }
+            ]
           },
           "continue_web": {
-            "$ref": "#/components/schemas/protected_applicationcloudflareContinueMitigationChoiceType"
+            "description": "Exclusive with [block_web redirect_web]\n\n Request is flagged and forwarded to the origin",
+            "title": "Continue",
+            "x-displayname": "Continue",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudflareContinueMitigationChoiceType"
+              }
+            ]
           },
           "redirect_web": {
-            "$ref": "#/components/schemas/protected_applicationcloudflareRedirectMitigationChoiceType"
+            "description": "Exclusive with [block_web continue_web]\n Respond with a redirect",
+            "title": "Redirect",
+            "x-displayname": "Redirect",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudflareRedirectMitigationChoiceType"
+              }
+            ]
           }
         }
       },
@@ -2791,7 +3493,20 @@
             }
           },
           "status": {
-            "$ref": "#/components/schemas/schemaHttpStatusCode"
+            "description": " HTTP Status code to respond with\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.enum.defined_only: true\n  ves.io.schema.rules.enum.not_in: [302,303,307]\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Status",
+            "x-displayname": "Status",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.enum.defined_only": "true",
+              "ves.io.schema.rules.enum.not_in": "[302,303,307]",
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaHttpStatusCode"
+              }
+            ]
           }
         }
       },
@@ -2825,7 +3540,20 @@
             }
           },
           "status": {
-            "$ref": "#/components/schemas/schemaHttpStatusCode"
+            "description": " HTTP Status code to respond with\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.enum.defined_only: true\n  ves.io.schema.rules.enum.not_in: [302,303,307]\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Status",
+            "x-displayname": "Status",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.enum.defined_only": "true",
+              "ves.io.schema.rules.enum.not_in": "[302,303,307]",
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaHttpStatusCode"
+              }
+            ]
           }
         }
       },
@@ -2839,7 +3567,14 @@
         "x-ves-proto-message": "ves.io.schema.shape.bot_defense.protected_application.cloudfront.ClientBypassRule",
         "properties": {
           "http_header": {
-            "$ref": "#/components/schemas/protected_applicationcloudfrontHttpHeaderMatcherList"
+            "description": "Exclusive with [ip_prefix]\n Request header name and value pairs",
+            "title": "HTTP Header",
+            "x-displayname": "HTTP Headers",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudfrontHttpHeaderMatcherList"
+              }
+            ]
           },
           "ip_prefix": {
             "type": "string",
@@ -2852,7 +3587,18 @@
             }
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaMessageMetaType"
+            "description": " Common attributes for the rule including name and description.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaMessageMetaType"
+              }
+            ]
           }
         }
       },
@@ -2865,10 +3611,24 @@
         "x-ves-proto-message": "ves.io.schema.shape.bot_defense.protected_application.cloudfront.ContinueMitigationChoiceType",
         "properties": {
           "add_header": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [no_header]\n Add a header containing automation information",
+            "title": "add_header",
+            "x-displayname": "Add Header",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_header": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [add_header]\n Do not add a header containing automation information",
+            "title": "no_header",
+            "x-displayname": "No Header",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -2955,16 +3715,52 @@
         "x-ves-proto-message": "ves.io.schema.shape.bot_defense.protected_application.cloudfront.JavaScriptExclusionRule",
         "properties": {
           "any_domain": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [domain]\n Any Domain.",
+            "title": "Any domain",
+            "x-displayname": "Any Domain",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "domain": {
-            "$ref": "#/components/schemas/schemaDomainType"
+            "description": "Exclusive with [any_domain]\n Domain matcher.",
+            "title": "Domain",
+            "x-displayname": "Domain",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaDomainType"
+              }
+            ]
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaMessageMetaType"
+            "description": " Common attributes for the rule including name and description.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaMessageMetaType"
+              }
+            ]
           },
           "path": {
-            "$ref": "#/components/schemas/ioschemaPathMatcherType"
+            "description": " URI path matcher.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Path",
+            "x-displayname": "Path",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaPathMatcherType"
+              }
+            ]
           }
         }
       },
@@ -2976,7 +3772,18 @@
         "x-ves-proto-message": "ves.io.schema.shape.bot_defense.protected_application.cloudfront.JavaScriptInsertManualType",
         "properties": {
           "javascript_mode": {
-            "$ref": "#/components/schemas/protected_applicationcloudfrontJavaScriptMode"
+            "description": " Determine the mode in which the JavaScript is loaded into the entry page.\n The JavaScript is\u00a0split into 2 chunks.\n The larger chunk can be loaded asynchronously or synchronously. It can also be cacheable or non-cacheable on the browser.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "javascript_mode",
+            "x-displayname": "Web Client JavaScript Mode",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudfrontJavaScriptMode"
+              }
+            ]
           },
           "js_download_path": {
             "type": "string",
@@ -3012,10 +3819,32 @@
             }
           },
           "javascript_location": {
-            "$ref": "#/components/schemas/protected_applicationcloudfrontJavaScriptLocation"
+            "description": " Defines where to insert Bot Defense JavaScript in HTML page.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "javascript_location",
+            "x-displayname": "JavaScript Location",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudfrontJavaScriptLocation"
+              }
+            ]
           },
           "javascript_mode": {
-            "$ref": "#/components/schemas/protected_applicationcloudfrontJavaScriptMode"
+            "description": " Determine the mode in which the JavaScript is loaded into the entry page.\n The JavaScript is\u00a0split into 2 chunks.\n The larger chunk can be loaded asynchronously or synchronously. It can also be cacheable or non-cacheable on the browser.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "javascript_mode",
+            "x-displayname": "Web Client JavaScript Mode",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudfrontJavaScriptMode"
+              }
+            ]
           },
           "js_download_path": {
             "type": "string",
@@ -3057,10 +3886,24 @@
         "x-ves-proto-message": "ves.io.schema.shape.bot_defense.protected_application.cloudfront.JavaScriptInsertionRule",
         "properties": {
           "any_domain": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [domain]\n Any Domain.",
+            "title": "Any domain",
+            "x-displayname": "Any Domain",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "domain": {
-            "$ref": "#/components/schemas/schemaDomainType"
+            "description": "Exclusive with [any_domain]\n Domain matcher.",
+            "title": "Domain",
+            "x-displayname": "Domain",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaDomainType"
+              }
+            ]
           },
           "exact_path": {
             "type": "string",
@@ -3089,7 +3932,18 @@
             }
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaMessageMetaType"
+            "description": " Common attributes for the rule including name and description.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaMessageMetaType"
+              }
+            ]
           },
           "prefix": {
             "type": "string",
@@ -3141,10 +3995,24 @@
         "x-ves-proto-message": "ves.io.schema.shape.bot_defense.protected_application.cloudfront.MobileClientType",
         "properties": {
           "block": {
-            "$ref": "#/components/schemas/protected_applicationcloudfrontBlockMobileMitigationChoiceType"
+            "description": "Exclusive with [continue]\n Respond with a custom block message",
+            "title": "Block",
+            "x-displayname": "Block",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudfrontBlockMobileMitigationChoiceType"
+              }
+            ]
           },
           "continue": {
-            "$ref": "#/components/schemas/protected_applicationcloudfrontContinueMitigationChoiceType"
+            "description": "Exclusive with [block]\n\n Request is flagged and forwarded to the origin",
+            "title": "Continue",
+            "x-displayname": "Continue",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudfrontContinueMitigationChoiceType"
+              }
+            ]
           }
         }
       },
@@ -3156,7 +4024,14 @@
         "x-ves-proto-message": "ves.io.schema.shape.bot_defense.protected_application.cloudfront.MobileSDKConfigType",
         "properties": {
           "mobile_identifier": {
-            "$ref": "#/components/schemas/protected_applicationcloudfrontMobileTrafficIdentifierType"
+            "description": " Provide Header(s) name-value pair to distinguish native mobile app endpoints from web endpoints.\n To be used if web and native mobile app endpoints share same FQDN and URL path.",
+            "title": "Mobile Traffic Identifier Type",
+            "x-displayname": "Mobile Request Identifier",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudfrontMobileTrafficIdentifierType"
+              }
+            ]
           }
         }
       },
@@ -3194,13 +4069,34 @@
         "x-ves-proto-message": "ves.io.schema.shape.bot_defense.protected_application.cloudfront.ProtectedEndpointType",
         "properties": {
           "any_domain": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [domain]\n Any Domain",
+            "title": "Any domain",
+            "x-displayname": "Any Domain",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "domain": {
-            "$ref": "#/components/schemas/schemaDomainType"
+            "description": "Exclusive with [any_domain]\n Select Domain matcher",
+            "title": "Domain",
+            "x-displayname": "Domain",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaDomainType"
+              }
+            ]
           },
           "flow_label": {
-            "$ref": "#/components/schemas/schemaBotDefenseFlowLabelCategoriesChoiceType"
+            "description": "Exclusive with [undefined_flow_label]\n",
+            "title": "flow_label",
+            "x-displayname": "Specify endpoint label category",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaBotDefenseFlowLabelCategoriesChoiceType"
+              }
+            ]
           },
           "http_methods": {
             "type": "array",
@@ -3223,10 +4119,28 @@
             }
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaMessageMetaType"
+            "description": " Add the name and description for the protected endpoint.\n Name and description are for administrative convenience and do no impact the way the endpoint works\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaMessageMetaType"
+              }
+            ]
           },
           "mobile_client": {
-            "$ref": "#/components/schemas/protected_applicationcloudfrontMobileClientType"
+            "description": "Exclusive with [web_client web_mobile_client]\n Mobile traffic channel.",
+            "title": "Mobile Client",
+            "x-displayname": "Mobile Client",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudfrontMobileClientType"
+              }
+            ]
           },
           "path": {
             "type": "string",
@@ -3257,13 +4171,34 @@
             }
           },
           "undefined_flow_label": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [flow_label]\n",
+            "title": "undefined",
+            "x-displayname": "Undefined",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "web_client": {
-            "$ref": "#/components/schemas/protected_applicationcloudfrontWebClientType"
+            "description": "Exclusive with [mobile_client web_mobile_client]\n Web traffic",
+            "title": "Web Client",
+            "x-displayname": "Web Client",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudfrontWebClientType"
+              }
+            ]
           },
           "web_mobile_client": {
-            "$ref": "#/components/schemas/protected_applicationcloudfrontWebMobileClientType"
+            "description": "Exclusive with [mobile_client web_client]\n Web and mobile traffic channel.",
+            "title": "WebMobileTrafficChannel",
+            "x-displayname": "Web And Mobile Client",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudfrontWebMobileClientType"
+              }
+            ]
           }
         }
       },
@@ -3289,7 +4224,20 @@
             }
           },
           "status": {
-            "$ref": "#/components/schemas/schemaHttpStatusCode"
+            "description": " HTTP Status code to respond with\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.enum.defined_only: true\n  ves.io.schema.rules.enum.in: [302,303,307]\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Status",
+            "x-displayname": "Status",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.enum.defined_only": "true",
+              "ves.io.schema.rules.enum.in": "[302,303,307]",
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaHttpStatusCode"
+              }
+            ]
           }
         }
       },
@@ -3302,13 +4250,34 @@
         "x-ves-proto-message": "ves.io.schema.shape.bot_defense.protected_application.cloudfront.WebClientType",
         "properties": {
           "block": {
-            "$ref": "#/components/schemas/protected_applicationcloudfrontBlockMitigationChoiceType"
+            "description": "Exclusive with [continue redirect]\n Respond with a custom block message",
+            "title": "Block",
+            "x-displayname": "Block",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudfrontBlockMitigationChoiceType"
+              }
+            ]
           },
           "continue": {
-            "$ref": "#/components/schemas/protected_applicationcloudfrontContinueMitigationChoiceType"
+            "description": "Exclusive with [block redirect]\n\n Request is flagged and forwarded to the origin",
+            "title": "Continue",
+            "x-displayname": "Continue",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudfrontContinueMitigationChoiceType"
+              }
+            ]
           },
           "redirect": {
-            "$ref": "#/components/schemas/protected_applicationcloudfrontRedirectMitigationChoiceType"
+            "description": "Exclusive with [block continue]\n Respond with a redirect",
+            "title": "Redirect",
+            "x-displayname": "Redirect",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudfrontRedirectMitigationChoiceType"
+              }
+            ]
           }
         }
       },
@@ -3322,19 +4291,54 @@
         "x-ves-proto-message": "ves.io.schema.shape.bot_defense.protected_application.cloudfront.WebMobileClientType",
         "properties": {
           "block_mobile": {
-            "$ref": "#/components/schemas/protected_applicationcloudfrontBlockMobileMitigationChoiceType"
+            "description": "Exclusive with [continue_mobile]\n Respond with a custom block message",
+            "title": "Block",
+            "x-displayname": "Block",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudfrontBlockMobileMitigationChoiceType"
+              }
+            ]
           },
           "block_web": {
-            "$ref": "#/components/schemas/protected_applicationcloudfrontBlockMitigationChoiceType"
+            "description": "Exclusive with [continue_web redirect_web]\n Respond with a custom block message",
+            "title": "Block",
+            "x-displayname": "Block",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudfrontBlockMitigationChoiceType"
+              }
+            ]
           },
           "continue_mobile": {
-            "$ref": "#/components/schemas/protected_applicationcloudfrontContinueMitigationChoiceType"
+            "description": "Exclusive with [block_mobile]\n\n Request is flagged and forwarded to the origin",
+            "title": "Continue",
+            "x-displayname": "Continue",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudfrontContinueMitigationChoiceType"
+              }
+            ]
           },
           "continue_web": {
-            "$ref": "#/components/schemas/protected_applicationcloudfrontContinueMitigationChoiceType"
+            "description": "Exclusive with [block_web redirect_web]\n\n Request is flagged and forwarded to the origin",
+            "title": "Continue",
+            "x-displayname": "Continue",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudfrontContinueMitigationChoiceType"
+              }
+            ]
           },
           "redirect_web": {
-            "$ref": "#/components/schemas/protected_applicationcloudfrontRedirectMitigationChoiceType"
+            "description": "Exclusive with [block_web continue_web]\n Respond with a redirect",
+            "title": "Redirect",
+            "x-displayname": "Redirect",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protected_applicationcloudfrontRedirectMitigationChoiceType"
+              }
+            ]
           }
         }
       },
@@ -3383,10 +4387,24 @@
         "x-ves-proto-message": "ves.io.schema.BotDefenseFlowLabelAccountManagementChoiceType",
         "properties": {
           "create": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [password_reset]\n",
+            "title": "Create",
+            "x-displayname": "Account Creation",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "password_reset": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [create]\n",
+            "title": "Password Reset",
+            "x-displayname": "Password Reset",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -3399,19 +4417,54 @@
         "x-ves-proto-message": "ves.io.schema.BotDefenseFlowLabelAuthenticationChoiceType",
         "properties": {
           "login": {
-            "$ref": "#/components/schemas/schemaBotDefenseTransactionResult"
+            "description": "Exclusive with [login_mfa login_partner logout token_refresh]\n",
+            "title": "Login",
+            "x-displayname": "Login",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaBotDefenseTransactionResult"
+              }
+            ]
           },
           "login_mfa": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [login login_partner logout token_refresh]\n",
+            "title": "LoginMFA",
+            "x-displayname": "Login MFA",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "login_partner": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [login login_mfa logout token_refresh]\n",
+            "title": "login_partner",
+            "x-displayname": "Login for a Channel Partner",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "logout": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [login login_mfa login_partner token_refresh]\n",
+            "title": "logout",
+            "x-displayname": "Logout",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "token_refresh": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [login login_mfa login_partner logout]\n",
+            "title": "token_refresh",
+            "x-displayname": "Token Refresh",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -3424,25 +4477,74 @@
         "x-ves-proto-message": "ves.io.schema.BotDefenseFlowLabelCategoriesChoiceType",
         "properties": {
           "account_management": {
-            "$ref": "#/components/schemas/schemaBotDefenseFlowLabelAccountManagementChoiceType"
+            "description": "Exclusive with [authentication financial_services flight profile_management search shopping_gift_cards]\n",
+            "title": "Account Management",
+            "x-displayname": "Account Management",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaBotDefenseFlowLabelAccountManagementChoiceType"
+              }
+            ]
           },
           "authentication": {
-            "$ref": "#/components/schemas/schemaBotDefenseFlowLabelAuthenticationChoiceType"
+            "description": "Exclusive with [account_management financial_services flight profile_management search shopping_gift_cards]\n",
+            "title": "Authentication",
+            "x-displayname": "Authentication",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaBotDefenseFlowLabelAuthenticationChoiceType"
+              }
+            ]
           },
           "financial_services": {
-            "$ref": "#/components/schemas/schemaBotDefenseFlowLabelFinancialServicesChoiceType"
+            "description": "Exclusive with [account_management authentication flight profile_management search shopping_gift_cards]\n",
+            "title": "Financial Services",
+            "x-displayname": "Financial Services",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaBotDefenseFlowLabelFinancialServicesChoiceType"
+              }
+            ]
           },
           "flight": {
-            "$ref": "#/components/schemas/schemaBotDefenseFlowLabelFlightChoiceType"
+            "description": "Exclusive with [account_management authentication financial_services profile_management search shopping_gift_cards]\n",
+            "title": "Flight",
+            "x-displayname": "Flight",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaBotDefenseFlowLabelFlightChoiceType"
+              }
+            ]
           },
           "profile_management": {
-            "$ref": "#/components/schemas/schemaBotDefenseFlowLabelProfileManagementChoiceType"
+            "description": "Exclusive with [account_management authentication financial_services flight search shopping_gift_cards]\n",
+            "title": "Profile Management",
+            "x-displayname": "Profile Management",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaBotDefenseFlowLabelProfileManagementChoiceType"
+              }
+            ]
           },
           "search": {
-            "$ref": "#/components/schemas/schemaBotDefenseFlowLabelSearchChoiceType"
+            "description": "Exclusive with [account_management authentication financial_services flight profile_management shopping_gift_cards]\n",
+            "title": "Search",
+            "x-displayname": "Search",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaBotDefenseFlowLabelSearchChoiceType"
+              }
+            ]
           },
           "shopping_gift_cards": {
-            "$ref": "#/components/schemas/schemaBotDefenseFlowLabelShoppingGiftCardsChoiceType"
+            "description": "Exclusive with [account_management authentication financial_services flight profile_management search]\n",
+            "title": "Shopping",
+            "x-displayname": "Shopping & Gift Cards",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaBotDefenseFlowLabelShoppingGiftCardsChoiceType"
+              }
+            ]
           }
         }
       },
@@ -3455,10 +4557,24 @@
         "x-ves-proto-message": "ves.io.schema.BotDefenseFlowLabelFinancialServicesChoiceType",
         "properties": {
           "apply": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [money_transfer]\n",
+            "title": "apply",
+            "x-displayname": "Apply for a Financial Service Account (e.g., credit card, banking, retirement account)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "money_transfer": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [apply]\n",
+            "title": "money_transfer",
+            "x-displayname": "Money Transfer",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -3471,7 +4587,14 @@
         "x-ves-proto-message": "ves.io.schema.BotDefenseFlowLabelFlightChoiceType",
         "properties": {
           "checkin": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with []\n",
+            "title": "flight_search",
+            "x-displayname": "Check into Flight",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -3484,13 +4607,34 @@
         "x-ves-proto-message": "ves.io.schema.BotDefenseFlowLabelProfileManagementChoiceType",
         "properties": {
           "create": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [update view]\n",
+            "title": "Create",
+            "x-displayname": "Profile Creation",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "update": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [create view]\n",
+            "title": "update",
+            "x-displayname": "Profile Update",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "view": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [create update]\n",
+            "title": "view",
+            "x-displayname": "Profile View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -3503,16 +4647,44 @@
         "x-ves-proto-message": "ves.io.schema.BotDefenseFlowLabelSearchChoiceType",
         "properties": {
           "flight_search": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [product_search reservation_search room_search]\n",
+            "title": "flight_search",
+            "x-displayname": "Flight Search",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "product_search": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [flight_search reservation_search room_search]\n",
+            "title": "product_search",
+            "x-displayname": "Product Search",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "reservation_search": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [flight_search product_search room_search]\n",
+            "title": "reservation_search",
+            "x-displayname": "Reservation Search (e.g., sporting events, concerts)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "room_search": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [flight_search product_search reservation_search]\n",
+            "title": "room_search",
+            "x-displayname": "Room Search",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -3525,40 +4697,124 @@
         "x-ves-proto-message": "ves.io.schema.BotDefenseFlowLabelShoppingGiftCardsChoiceType",
         "properties": {
           "gift_card_make_purchase_with_gift_card": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [gift_card_validation shop_add_to_cart shop_checkout shop_choose_seat shop_enter_drawing_submission shop_make_payment shop_order shop_price_inquiry shop_promo_code_validation shop_purchase_gift_card shop_update_quantity]\n",
+            "title": "Purchase with Gift Card",
+            "x-displayname": "Purchase with Gift Card",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "gift_card_validation": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [gift_card_make_purchase_with_gift_card shop_add_to_cart shop_checkout shop_choose_seat shop_enter_drawing_submission shop_make_payment shop_order shop_price_inquiry shop_promo_code_validation shop_purchase_gift_card shop_update_quantity]\n",
+            "title": "Gift Card Validation",
+            "x-displayname": "Gift Card Validation",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "shop_add_to_cart": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [gift_card_make_purchase_with_gift_card gift_card_validation shop_checkout shop_choose_seat shop_enter_drawing_submission shop_make_payment shop_order shop_price_inquiry shop_promo_code_validation shop_purchase_gift_card shop_update_quantity]\n",
+            "title": "add_to_cart",
+            "x-displayname": "Add to Cart",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "shop_checkout": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [gift_card_make_purchase_with_gift_card gift_card_validation shop_add_to_cart shop_choose_seat shop_enter_drawing_submission shop_make_payment shop_order shop_price_inquiry shop_promo_code_validation shop_purchase_gift_card shop_update_quantity]\n",
+            "title": "checkout",
+            "x-displayname": "Checkout",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "shop_choose_seat": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [gift_card_make_purchase_with_gift_card gift_card_validation shop_add_to_cart shop_checkout shop_enter_drawing_submission shop_make_payment shop_order shop_price_inquiry shop_promo_code_validation shop_purchase_gift_card shop_update_quantity]\n",
+            "title": "Select Seat(s)",
+            "x-displayname": "Select Seat(s)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "shop_enter_drawing_submission": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [gift_card_make_purchase_with_gift_card gift_card_validation shop_add_to_cart shop_checkout shop_choose_seat shop_make_payment shop_order shop_price_inquiry shop_promo_code_validation shop_purchase_gift_card shop_update_quantity]\n",
+            "title": "Enter Drawing Submission",
+            "x-displayname": "Enter Drawing Submission",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "shop_make_payment": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [gift_card_make_purchase_with_gift_card gift_card_validation shop_add_to_cart shop_checkout shop_choose_seat shop_enter_drawing_submission shop_order shop_price_inquiry shop_promo_code_validation shop_purchase_gift_card shop_update_quantity]\n",
+            "title": "make_payment",
+            "x-displayname": "Payment / Billing",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "shop_order": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [gift_card_make_purchase_with_gift_card gift_card_validation shop_add_to_cart shop_checkout shop_choose_seat shop_enter_drawing_submission shop_make_payment shop_price_inquiry shop_promo_code_validation shop_purchase_gift_card shop_update_quantity]\n",
+            "title": "order",
+            "x-displayname": "Order Submit",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "shop_price_inquiry": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [gift_card_make_purchase_with_gift_card gift_card_validation shop_add_to_cart shop_checkout shop_choose_seat shop_enter_drawing_submission shop_make_payment shop_order shop_promo_code_validation shop_purchase_gift_card shop_update_quantity]\n",
+            "title": "price_inquiry",
+            "x-displayname": "Price Inquiry",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "shop_promo_code_validation": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [gift_card_make_purchase_with_gift_card gift_card_validation shop_add_to_cart shop_checkout shop_choose_seat shop_enter_drawing_submission shop_make_payment shop_order shop_price_inquiry shop_purchase_gift_card shop_update_quantity]\n",
+            "title": "promo_code_validation",
+            "x-displayname": "Promo Code Validation",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "shop_purchase_gift_card": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [gift_card_make_purchase_with_gift_card gift_card_validation shop_add_to_cart shop_checkout shop_choose_seat shop_enter_drawing_submission shop_make_payment shop_order shop_price_inquiry shop_promo_code_validation shop_update_quantity]\n",
+            "title": "shop_purchase_gift_card",
+            "x-displayname": "Purchase a Gift Card",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "shop_update_quantity": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [gift_card_make_purchase_with_gift_card gift_card_validation shop_add_to_cart shop_checkout shop_choose_seat shop_enter_drawing_submission shop_make_payment shop_order shop_price_inquiry shop_promo_code_validation shop_purchase_gift_card]\n",
+            "title": "Update Quantity",
+            "x-displayname": "Update Quantity",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -3571,10 +4827,24 @@
         "x-ves-proto-message": "ves.io.schema.BotDefenseTransactionResult",
         "properties": {
           "disable_transaction_result": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [transaction_result]\n Disable collection of transaction result.",
+            "title": "Disable",
+            "x-displayname": "Disable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "transaction_result": {
-            "$ref": "#/components/schemas/schemaBotDefenseTransactionResultType"
+            "description": "Exclusive with [disable_transaction_result]\n Collect transaction result.",
+            "title": "Transaction result",
+            "x-displayname": "Transaction result",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaBotDefenseTransactionResultType"
+              }
+            ]
           }
         }
       },
@@ -3617,7 +4887,19 @@
             }
           },
           "status": {
-            "$ref": "#/components/schemas/schemaHttpStatusCode"
+            "description": " HTTP Status code\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.enum.defined_only: true\n  ves.io.schema.rules.message.required: true\n",
+            "title": "HTTP Status code for response",
+            "x-displayname": "HTTP Status code",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.enum.defined_only": "true",
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaHttpStatusCode"
+              }
+            ]
           }
         }
       },
@@ -3810,10 +5092,24 @@
         "x-ves-proto-message": "ves.io.schema.ErrorType",
         "properties": {
           "code": {
-            "$ref": "#/components/schemas/schemaErrorCode"
+            "description": " A simple general code by category",
+            "title": "code",
+            "x-displayname": "Code",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaErrorCode"
+              }
+            ]
           },
           "error_obj": {
-            "$ref": "#/components/schemas/protobufAny"
+            "description": " A structured error object for machine parsing",
+            "title": "error_obj",
+            "x-displayname": "Error Object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protobufAny"
+              }
+            ]
           },
           "message": {
             "type": "string",
@@ -3923,7 +5219,14 @@
             "x-displayname": "Pending"
           },
           "result": {
-            "$ref": "#/components/schemas/schemaStatusType"
+            "description": " If result is set with the Failure field, the object will be persisted to storage and then deleted,\n ensuring that other clients can observe the deletion.",
+            "title": "result",
+            "x-displayname": "Result",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusType"
+              }
+            ]
           }
         }
       },
@@ -4195,7 +5498,14 @@
             "x-ves-example": "ver-instance-1"
           },
           "publish": {
-            "$ref": "#/components/schemas/schemaStatusPublishType"
+            "description": " Decides wether this status object will be propagated to user.",
+            "title": "publish",
+            "x-displayname": "Publish",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusPublishType"
+              }
+            ]
           },
           "status_id": {
             "type": "string",
@@ -4310,7 +5620,14 @@
             "x-ves-example": "value"
           },
           "initializers": {
-            "$ref": "#/components/schemas/schemaInitializersType"
+            "description": " An initializer is a controller which enforces some system invariant at object creation time.\n This field is a list of initializers that have not yet acted on this object. If nil or empty,\n this object has been completely initialized. Otherwise, the object is considered uninitialized\n and is hidden (in list/watch and get calls) from clients that haven't explicitly asked to\n observe uninitialized objects.\n\n When an object is created, the system will populate this list with the current set of initializers.\n Only privileged users may set or modify this list. Once it is empty, it may not be modified further\n by any user.",
+            "title": "initializers",
+            "x-displayname": "Initializers",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaInitializersType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -4335,7 +5652,14 @@
             "x-ves-example": "0"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",

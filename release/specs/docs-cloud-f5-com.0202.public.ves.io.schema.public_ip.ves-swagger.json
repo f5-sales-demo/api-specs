@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.public_ip",
     "description": "public_ip object represents a public IP address that is available on a set of virtual sites",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -118,6 +117,7 @@
             }
           }
         },
+        "x-ves-proto-rpc": "ves.io.schema.public_ip.API.Replace",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -150,7 +150,6 @@
           },
           "required": true
         },
-        "x-ves-proto-rpc": "ves.io.schema.public_ip.API.Replace",
         "tags": ["config"]
       },
       "x-displayname": "Public IP",
@@ -178,7 +177,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -188,7 +187,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -198,7 +197,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -208,7 +207,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -218,7 +217,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -228,7 +227,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -238,7 +237,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -248,7 +247,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -264,6 +263,7 @@
             }
           }
         },
+        "x-ves-proto-rpc": "ves.io.schema.public_ip.API.List",
         "parameters": [
           {
             "name": "namespace",
@@ -291,12 +291,13 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           },
           {
@@ -305,16 +306,16 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Status Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           }
         ],
-        "x-ves-proto-rpc": "ves.io.schema.public_ip.API.List",
         "tags": ["config"]
       },
       "x-displayname": "Public IP",
@@ -342,7 +343,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -352,7 +353,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -362,7 +363,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -372,7 +373,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -382,7 +383,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -392,7 +393,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -402,7 +403,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -412,7 +413,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -428,6 +429,7 @@
             }
           }
         },
+        "x-ves-proto-rpc": "ves.io.schema.public_ip.API.Get",
         "parameters": [
           {
             "name": "namespace",
@@ -456,7 +458,6 @@
             "required": false,
             "x-displayname": "Broken Referred Objects",
             "schema": {
-              "type": "string",
               "enum": [
                 "GET_RSP_FORMAT_DEFAULT",
                 "GET_RSP_FORMAT_FOR_REPLACE",
@@ -465,11 +466,11 @@
                 "GET_RSP_FORMAT_REFERRING_OBJECTS",
                 "GET_RSP_FORMAT_BROKEN_REFERENCES"
               ],
-              "default": "GET_RSP_FORMAT_DEFAULT"
+              "default": "GET_RSP_FORMAT_DEFAULT",
+              "type": "string"
             }
           }
         ],
-        "x-ves-proto-rpc": "ves.io.schema.public_ip.API.Get",
         "tags": ["config"]
       },
       "x-displayname": "Public IP",
@@ -479,6 +480,7 @@
   },
   "x-displayname": "Public IP",
   "x-ves-proto-package": "ves.io.schema.public_ip",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "protobufAny": {
@@ -522,7 +524,14 @@
             "x-displayname": "Disabled Referred Objects"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "referring_objects": {
             "type": "array",
@@ -534,10 +543,24 @@
             "x-displayname": "Referring Objects"
           },
           "replace_form": {
-            "$ref": "#/components/schemas/public_ipReplaceRequest"
+            "description": "Format to replace changeable values in object",
+            "title": "replace_form",
+            "x-displayname": "ReplaceRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/public_ipReplaceRequest"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/public_ipGetSpecType"
+            "description": " Specification of the desired behavior of the public_ip",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/public_ipGetSpecType"
+              }
+            ]
           },
           "status": {
             "type": "array",
@@ -549,7 +572,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -646,7 +676,14 @@
             "x-displayname": "Disabled"
           },
           "get_spec": {
-            "$ref": "#/components/schemas/public_ipGetSpecType"
+            "description": " If ListRequest has any specified report_fields, it will appear in object",
+            "title": "get_spec",
+            "x-displayname": "Get Specification",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/public_ipGetSpecType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -655,7 +692,14 @@
             "x-displayname": "Labels"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " If list request has report_fields set then metadata will\n contain all the metadata associated with the object.",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "name": {
             "type": "string",
@@ -672,7 +716,14 @@
             "x-ves-example": "ns1"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "status_set": {
             "type": "array",
@@ -684,7 +735,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " If list request has report_fields set then system_metadata will\n contain all the system generated details of this object.",
+            "title": "system_metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -710,10 +768,24 @@
         "x-ves-proto-message": "ves.io.schema.public_ip.ReplaceRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/public_ipReplaceSpecType"
+            "description": " Specification of the desired behavior of the public_ip",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/public_ipReplaceSpecType"
+              }
+            ]
           }
         }
       },
@@ -759,7 +831,14 @@
             "x-displayname": "Conditions"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaStatusMetaType"
+            "description": " Standard status's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusMetaType"
+              }
+            ]
           },
           "object_refs": {
             "type": "array",
@@ -875,10 +954,24 @@
         "x-ves-proto-message": "ves.io.schema.ErrorType",
         "properties": {
           "code": {
-            "$ref": "#/components/schemas/schemaErrorCode"
+            "description": " A simple general code by category",
+            "title": "code",
+            "x-displayname": "Code",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaErrorCode"
+              }
+            ]
           },
           "error_obj": {
-            "$ref": "#/components/schemas/protobufAny"
+            "description": " A structured error object for machine parsing",
+            "title": "error_obj",
+            "x-displayname": "Error Object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protobufAny"
+              }
+            ]
           },
           "message": {
             "type": "string",
@@ -921,7 +1014,14 @@
             "x-displayname": "Pending"
           },
           "result": {
-            "$ref": "#/components/schemas/schemaStatusType"
+            "description": " If result is set with the Failure field, the object will be persisted to storage and then deleted,\n ensuring that other clients can observe the deletion.",
+            "title": "result",
+            "x-displayname": "Result",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusType"
+              }
+            ]
           }
         }
       },
@@ -1136,7 +1236,14 @@
             "x-ves-example": "ver-instance-1"
           },
           "publish": {
-            "$ref": "#/components/schemas/schemaStatusPublishType"
+            "description": " Decides wether this status object will be propagated to user.",
+            "title": "publish",
+            "x-displayname": "Publish",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusPublishType"
+              }
+            ]
           },
           "status_id": {
             "type": "string",
@@ -1251,7 +1358,14 @@
             "x-ves-example": "value"
           },
           "initializers": {
-            "$ref": "#/components/schemas/schemaInitializersType"
+            "description": " An initializer is a controller which enforces some system invariant at object creation time.\n This field is a list of initializers that have not yet acted on this object. If nil or empty,\n this object has been completely initialized. Otherwise, the object is considered uninitialized\n and is hidden (in list/watch and get calls) from clients that haven't explicitly asked to\n observe uninitialized objects.\n\n When an object is created, the system will populate this list with the current set of initializers.\n Only privileged users may set or modify this list. Once it is empty, it may not be modified further\n by any user.",
+            "title": "initializers",
+            "x-displayname": "Initializers",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaInitializersType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -1276,7 +1390,14 @@
             "x-ves-example": "0"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",

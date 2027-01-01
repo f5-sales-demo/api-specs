@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.fleet",
     "description": "\nFleet is used to configure infrastructure components (like nodes) in one or\nmore F5XC customer edge sites homogeneously. Fleet configuration has\nfollowing information,\n  * Software image release to be deployed on the fleet\n  * List of devices to be configured on every node\n  * Connections between the virtual networks in the site\n  * Security policies applied in the site\n\nFleet object must be created in the \"system\" namespace for the tenant\n\nAssociating Fleet with Site\n\nFleet has a field called \"fleet_label\". When a fleet object is created, system automatically creates a known_label\n\"ves.io/fleet=<fleet_label>\". The known_label is created in the \"shared\" namespace for the tenant.\nA site is made \"member of fleet\" when this known_label is added to the site. A site can have at most one known_label\nof type \"ves.io/fleet\" and hence belongs to exactly one fleet at any given time.\n\nWhen a site becomes member of fleet, all nodes in site also become \"member of fleet\". The fleet configuration\nis applied on all nodes that are member of the fleet.\n\nFleet and Virtual Site\n\nBoth Fleet and Virtual Sites select a list of sites based on the labels. But, there is a major difference between\nvirtual_site and Fleet. Virtual_sites are intersecting sub sets of available sites. Fleet is non intersecting subset\nof available sites compared to other Fleets. As a result, at most one Fleet configuration if applied on a Site.\n\nHowever to enable other features like monitoring, deploying application or jobs on sites represented by fleet,\nsystem will automatically create a virtual_site in shared namespace representing all sites in a fleet.",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -118,6 +117,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-fleet-api-create"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.fleet.API.Create",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -140,11 +144,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-fleet-api-create"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.fleet.API.Create",
         "tags": ["config"]
       },
       "x-displayname": "Fleet",
@@ -172,7 +171,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -182,7 +181,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -192,7 +191,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -202,7 +201,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -212,7 +211,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -222,7 +221,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -232,7 +231,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -242,7 +241,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -258,6 +257,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-fleet-api-replace"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.fleet.API.Replace",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -290,11 +294,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-fleet-api-replace"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.fleet.API.Replace",
         "tags": ["config"]
       },
       "x-displayname": "Fleet",
@@ -322,7 +321,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -332,7 +331,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -342,7 +341,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -352,7 +351,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -362,7 +361,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -372,7 +371,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -382,7 +381,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -392,7 +391,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -408,6 +407,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-fleet-api-list"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.fleet.API.List",
         "parameters": [
           {
             "name": "namespace",
@@ -435,12 +439,13 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           },
           {
@@ -449,20 +454,16 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Status Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-fleet-api-list"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.fleet.API.List",
         "tags": ["config"]
       },
       "x-displayname": "Fleet",
@@ -490,7 +491,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -500,7 +501,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -510,7 +511,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -520,7 +521,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -530,7 +531,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -540,7 +541,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -550,7 +551,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -560,7 +561,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -576,6 +577,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-fleet-api-get"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.fleet.API.Get",
         "parameters": [
           {
             "name": "namespace",
@@ -604,7 +610,6 @@
             "required": false,
             "x-displayname": "Broken Referred Objects",
             "schema": {
-              "type": "string",
               "enum": [
                 "GET_RSP_FORMAT_DEFAULT",
                 "GET_RSP_FORMAT_FOR_CREATE",
@@ -614,15 +619,11 @@
                 "GET_RSP_FORMAT_REFERRING_OBJECTS",
                 "GET_RSP_FORMAT_BROKEN_REFERENCES"
               ],
-              "default": "GET_RSP_FORMAT_DEFAULT"
+              "default": "GET_RSP_FORMAT_DEFAULT",
+              "type": "string"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-fleet-api-get"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.fleet.API.Get",
         "tags": ["config"]
       },
       "delete": {
@@ -643,7 +644,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -653,7 +654,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -663,7 +664,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -673,7 +674,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -683,7 +684,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -693,7 +694,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -703,7 +704,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -713,7 +714,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -729,6 +730,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-fleet-api-delete"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.fleet.API.Delete",
         "parameters": [
           {
             "name": "namespace",
@@ -761,11 +767,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-fleet-api-delete"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.fleet.API.Delete",
         "tags": ["config"]
       },
       "x-displayname": "Fleet",
@@ -793,7 +794,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -803,7 +804,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -813,7 +814,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -823,7 +824,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -833,7 +834,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -843,7 +844,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -853,7 +854,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -863,7 +864,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -879,6 +880,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-fleet-customapi-setloganonymization"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.fleet.CustomAPI.SetLogAnonymization",
         "parameters": [
           {
             "name": "namespace",
@@ -911,11 +917,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-fleet-customapi-setloganonymization"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.fleet.CustomAPI.SetLogAnonymization",
         "tags": ["config"]
       },
       "x-displayname": "Fleet",
@@ -925,6 +926,7 @@
   },
   "x-displayname": "Fleet",
   "x-ves-proto-package": "ves.io.schema.fleet",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "fleetBlockedServices": {
@@ -936,16 +938,47 @@
         "x-ves-proto-message": "ves.io.schema.fleet.BlockedServices",
         "properties": {
           "dns": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ssh web_user_interface]\n Matches DNS port 53",
+            "title": "DNS",
+            "x-displayname": "DNS",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "network_type": {
-            "$ref": "#/components/schemas/schemaVirtualNetworkType"
+            "description": " Site Local VRF on which this service will be disabled\n\nValidation Rules:\n  ves.io.schema.rules.enum.in: [0,1,12,13]\n",
+            "title": "network_type",
+            "x-displayname": "Site Local VRF",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.enum.in": "[0,1,12,13]"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaVirtualNetworkType"
+              }
+            ]
           },
           "ssh": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [dns web_user_interface]\n",
+            "title": "SSH",
+            "x-displayname": "SSH",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "web_user_interface": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [dns ssh]\n",
+            "title": "Web UI",
+            "x-displayname": "Web UI",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -978,10 +1011,24 @@
         "x-ves-proto-message": "ves.io.schema.fleet.CreateRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/schemafleetCreateSpecType"
+            "description": " Specification of the desired behavior of the fleet",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemafleetCreateSpecType"
+              }
+            ]
           }
         }
       },
@@ -990,13 +1037,34 @@
         "x-ves-proto-message": "ves.io.schema.fleet.CreateResponse",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/schemafleetGetSpecType"
+            "description": " Specification of the desired behavior of the fleet",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemafleetGetSpecType"
+              }
+            ]
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -1045,10 +1113,29 @@
             "x-ves-example": "eth0"
           },
           "network_device": {
-            "$ref": "#/components/schemas/fleetNetworkingDeviceInstanceType"
+            "description": "Exclusive with []\n Device instance is a networking device like ethernet",
+            "title": "Networking Device",
+            "x-displayname": "Networking Device",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetNetworkingDeviceInstanceType"
+              }
+            ]
           },
           "owner": {
-            "$ref": "#/components/schemas/fleetDeviceOwnerType"
+            "description": " Defines ownership of the device. A device can be owned by,\n   * VER : Devices like ethernet are owned by VER\n   * VK8S Workload : The devices is available for VK8S workload use.\n                     This option is not yet supported\n   * HOST : Device is owned by host-os. The devices can be exposed via some other services like TPM.\n            This option is not yet supported\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.enum.in: [1]\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Owner",
+            "x-displayname": "Device Owner",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.enum.in": "[1]",
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetDeviceOwnerType"
+              }
+            ]
           }
         }
       },
@@ -1060,10 +1147,24 @@
         "x-ves-proto-message": "ves.io.schema.fleet.DeviceNetappBackendOntapSanChapType",
         "properties": {
           "chap_initiator_secret": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " CHAP initiator secret. Required if useCHAP=true",
+            "title": "CHAP Intiator Secret",
+            "x-displayname": "CHAP Intiator Secret",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "chap_target_initiator_secret": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " CHAP target initiator secret. Required if useCHAP=true",
+            "title": "CHAP Target Initiator Secret",
+            "x-displayname": "CHAP Target Initiator Secret",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "chap_target_username": {
             "type": "string",
@@ -1111,7 +1212,14 @@
         "x-ves-proto-message": "ves.io.schema.fleet.FlashArrayEndpoint",
         "properties": {
           "api_token": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " Please Enter API TOken. Token to connect to management interface",
+            "title": "API Token",
+            "x-displayname": "API Token",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -1266,7 +1374,14 @@
         "x-ves-proto-message": "ves.io.schema.fleet.FlashBladeEndpoint",
         "properties": {
           "api_token": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " Please Enter API TOken. Token to connect to management interface",
+            "title": "API Token",
+            "x-displayname": "API Token",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -1389,7 +1504,14 @@
         "x-ves-proto-message": "ves.io.schema.fleet.FleetBondDeviceType",
         "properties": {
           "active_backup": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [lacp]\n Configure active/backup based bond device",
+            "title": "Active/Backup",
+            "x-displayname": "Active/Backup",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "devices": {
             "type": "array",
@@ -1413,7 +1535,14 @@
             }
           },
           "lacp": {
-            "$ref": "#/components/schemas/fleetBondLacpType"
+            "description": "Exclusive with [active_backup]\n Configure LACP (802.3ad) based bond device",
+            "title": "LACP (802.3ad)",
+            "x-displayname": "LACP (802.3ad)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetBondLacpType"
+              }
+            ]
           },
           "link_polling_interval": {
             "type": "integer",
@@ -1608,7 +1737,14 @@
             "x-displayname": "Allow Volume Expansion"
           },
           "custom_storage": {
-            "$ref": "#/components/schemas/fleetStorageClassCustomType"
+            "description": "Exclusive with [hpe_storage netapp_trident pure_service_orchestrator]\n Storage configuration for Custom Storage",
+            "title": "Custom Storage",
+            "x-displayname": "Custom Storage",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetStorageClassCustomType"
+              }
+            ]
           },
           "default_storage_class": {
             "type": "boolean",
@@ -1628,13 +1764,34 @@
             }
           },
           "hpe_storage": {
-            "$ref": "#/components/schemas/fleetStorageClassHpeStorageType"
+            "description": "Exclusive with [custom_storage netapp_trident pure_service_orchestrator]\n Storage configuration for HPE Storage",
+            "title": "HPE Storage",
+            "x-displayname": "HPE Storage",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetStorageClassHpeStorageType"
+              }
+            ]
           },
           "netapp_trident": {
-            "$ref": "#/components/schemas/fleetStorageClassNetappTridentType"
+            "description": "Exclusive with [custom_storage hpe_storage pure_service_orchestrator]\n Storage class Device configuration for NetApp Trident",
+            "title": "NetApp Trident",
+            "x-displayname": "NetApp Trident",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetStorageClassNetappTridentType"
+              }
+            ]
           },
           "pure_service_orchestrator": {
-            "$ref": "#/components/schemas/fleetStorageClassPureServiceOrchestratorType"
+            "description": "Exclusive with [custom_storage hpe_storage netapp_trident]\n Storage class Device configuration for Pure Service Orchestrator",
+            "title": "Pure Storage Service Orchestrator",
+            "x-displayname": "Pure Storage Service Orchestrator",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetStorageClassPureServiceOrchestratorType"
+              }
+            ]
           },
           "reclaim_policy": {
             "type": "string",
@@ -1728,16 +1885,44 @@
             }
           },
           "custom_storage": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [hpe_storage netapp_trident pure_service_orchestrator]\n Device configuration for Custom Storage",
+            "title": "Custom Storage",
+            "x-displayname": "Custom Storage",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "hpe_storage": {
-            "$ref": "#/components/schemas/fleetStorageDeviceHpeStorageType"
+            "description": "Exclusive with [custom_storage netapp_trident pure_service_orchestrator]\n Device configuration for HPE Storage",
+            "title": "HPE Storage",
+            "x-displayname": "HPE Storage",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetStorageDeviceHpeStorageType"
+              }
+            ]
           },
           "netapp_trident": {
-            "$ref": "#/components/schemas/fleetStorageDeviceNetappTridentType"
+            "description": "Exclusive with [custom_storage hpe_storage pure_service_orchestrator]\n Device configuration for NetApp Trident",
+            "title": "NetApp Trident",
+            "x-displayname": "NetApp Trident",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetStorageDeviceNetappTridentType"
+              }
+            ]
           },
           "pure_service_orchestrator": {
-            "$ref": "#/components/schemas/fleetStorageDevicePureStorageServiceOrchestratorType"
+            "description": "Exclusive with [custom_storage hpe_storage netapp_trident]\n Device configuration for Pure Storage Service Orchestrator",
+            "title": "Pure Storage Service Orchestrator",
+            "x-displayname": "Pure Storage Service Orchestrator",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetStorageDevicePureStorageServiceOrchestratorType"
+              }
+            ]
           },
           "storage_device": {
             "type": "string",
@@ -1789,7 +1974,14 @@
         "x-ves-proto-message": "ves.io.schema.fleet.GetResponse",
         "properties": {
           "create_form": {
-            "$ref": "#/components/schemas/fleetCreateRequest"
+            "description": "Format used to create a new similar object",
+            "title": "create_form",
+            "x-displayname": "CreateRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetCreateRequest"
+              }
+            ]
           },
           "deleted_referred_objects": {
             "type": "array",
@@ -1810,7 +2002,14 @@
             "x-displayname": "Disabled Referred Objects"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "referring_objects": {
             "type": "array",
@@ -1822,10 +2021,24 @@
             "x-displayname": "Referring Objects"
           },
           "replace_form": {
-            "$ref": "#/components/schemas/fleetReplaceRequest"
+            "description": "Format to replace changeable values in object",
+            "title": "replace_form",
+            "x-displayname": "ReplaceRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetReplaceRequest"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/schemafleetGetSpecType"
+            "description": " Specification of the desired behavior of the fleet",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemafleetGetSpecType"
+              }
+            ]
           },
           "status": {
             "type": "array",
@@ -1837,7 +2050,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -1894,7 +2114,14 @@
             "x-displayname": "Disabled"
           },
           "get_spec": {
-            "$ref": "#/components/schemas/schemafleetGetSpecType"
+            "description": " If ListRequest has any specified report_fields, it will appear in object",
+            "title": "get_spec",
+            "x-displayname": "Get Specification",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemafleetGetSpecType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -1903,7 +2130,14 @@
             "x-displayname": "Labels"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " If list request has report_fields set then metadata will\n contain all the metadata associated with the object.",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "name": {
             "type": "string",
@@ -1920,7 +2154,14 @@
             "x-ves-example": "ns1"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "status_set": {
             "type": "array",
@@ -1932,7 +2173,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " If list request has report_fields set then system_metadata will\n contain all the system generated details of this object.",
+            "title": "system_metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -1973,7 +2221,18 @@
             }
           },
           "use": {
-            "$ref": "#/components/schemas/fleetNetworkingDeviceInstanceUseType"
+            "description": " Defines how the device is used.\n 'use' specifies how the device is used in node\n Specifies if the network interface is connected to inside network or outside network.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Use",
+            "x-displayname": "Use",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetNetworkingDeviceInstanceUseType"
+              }
+            ]
           }
         }
       },
@@ -2014,7 +2273,14 @@
             }
           },
           "volume_defaults": {
-            "$ref": "#/components/schemas/fleetOntapVolumeDefaults"
+            "description": " List of QoS volume default types",
+            "title": "Backend Volume Defaults",
+            "x-displayname": "Backend Volume Defaults",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetOntapVolumeDefaults"
+              }
+            ]
           },
           "zone": {
             "type": "string",
@@ -2060,7 +2326,14 @@
             "x-ves-example": "default"
           },
           "no_qos": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [adaptive_qos_policy qos_policy]\n No QoS configured",
+            "title": "No QoS",
+            "x-displayname": "No QoS",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "qos_policy": {
             "type": "string",
@@ -2143,10 +2416,24 @@
         "x-ves-proto-message": "ves.io.schema.fleet.PsoArrayConfiguration",
         "properties": {
           "flash_array": {
-            "$ref": "#/components/schemas/fleetFlashArrayType"
+            "description": " Specify what storage flash arrays should be managed the plugin\n For FlashArrays you must set the \"mgmt_endpoint\" and \"api_token\"",
+            "title": "Flash Arrays",
+            "x-displayname": "Flash Arrays",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetFlashArrayType"
+              }
+            ]
           },
           "flash_blade": {
-            "$ref": "#/components/schemas/fleetFlashBladeType"
+            "description": " Specify what storage flash blades should be managed the plugin",
+            "title": "Flash Blade",
+            "x-displayname": "Flash Blade",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetFlashBladeType"
+              }
+            ]
           }
         }
       },
@@ -2158,10 +2445,24 @@
         "x-ves-proto-message": "ves.io.schema.fleet.ReplaceRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/schemafleetReplaceSpecType"
+            "description": " Specification of the desired behavior of the fleet",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemafleetReplaceSpecType"
+              }
+            ]
           }
         }
       },
@@ -2281,7 +2582,14 @@
             "x-displayname": "Conditions"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaStatusMetaType"
+            "description": " Standard status's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusMetaType"
+              }
+            ]
           },
           "object_refs": {
             "type": "array",
@@ -2293,7 +2601,14 @@
             "x-displayname": "Config Object"
           },
           "status": {
-            "$ref": "#/components/schemas/fleetFleetStatus"
+            "description": " Current status of the fleet object",
+            "title": "status",
+            "x-displayname": "Status",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetFleetStatus"
+              }
+            ]
           }
         }
       },
@@ -2565,7 +2880,14 @@
             }
           },
           "iscsi_chap_password": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " chap Password to connect to the HPE storage",
+            "title": "iscsi chapPassword",
+            "x-displayname": "iscsi chapPassword",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "iscsi_chap_user": {
             "type": "string",
@@ -2579,7 +2901,14 @@
             }
           },
           "password": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " Please Enter you password.",
+            "title": "Password",
+            "x-displayname": "Password",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "storage_server_ip_address": {
             "type": "string",
@@ -2628,7 +2957,15 @@
         "x-ves-proto-message": "ves.io.schema.fleet.StorageDeviceNetappBackendOntapNasType",
         "properties": {
           "auto_export_cidrs": {
-            "$ref": "#/components/schemas/viewsPrefixStringListType"
+            "description": " List of CIDRs to filter Kubernetes\u2019 node IPs against when autoExportPolicy is enabled\n\nExample: ` \"192.0.2.0/24\"`",
+            "title": "Auto Export CIDRs",
+            "x-displayname": "Auto Export CIDRs",
+            "x-ves-example": "192.0.2.0/24",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsPrefixStringListType"
+              }
+            ]
           },
           "auto_export_policy": {
             "type": "boolean",
@@ -2661,7 +2998,14 @@
             }
           },
           "client_private_key": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " Please Enter value of client private key. Used for certificate-based auth.",
+            "title": "Client Private Key",
+            "x-displayname": "Client Private Key",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "data_lif_dns_name": {
             "type": "string",
@@ -2749,7 +3093,14 @@
             "x-ves-example": "nfsvers=4"
           },
           "password": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " Please Enter you password. Password to connect to the cluster/SVM",
+            "title": "Password",
+            "x-displayname": "Password",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "region": {
             "type": "string",
@@ -2831,7 +3182,14 @@
             }
           },
           "volume_defaults": {
-            "$ref": "#/components/schemas/fleetOntapVolumeDefaults"
+            "description": " List of QoS volume defaults types",
+            "title": "Backend Volume Defaults",
+            "x-displayname": "Backend Volume Defaults",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetOntapVolumeDefaults"
+              }
+            ]
           }
         }
       },
@@ -2857,7 +3215,14 @@
             }
           },
           "client_private_key": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " Please Enter value of client private key. Used for certificate-based auth.",
+            "title": "Client Private Key",
+            "x-displayname": "Client Private Key",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "data_lif_dns_name": {
             "type": "string",
@@ -2957,10 +3322,24 @@
             }
           },
           "no_chap": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [use_chap]\n CHAP disabled",
+            "title": "CHAP Disabled",
+            "x-displayname": "CHAP Disabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "password": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " Please Enter you password. Password to connect to the cluster/SVM",
+            "title": "Password",
+            "x-displayname": "Password",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "region": {
             "type": "string",
@@ -3033,7 +3412,14 @@
             }
           },
           "use_chap": {
-            "$ref": "#/components/schemas/fleetDeviceNetappBackendOntapSanChapType"
+            "description": "Exclusive with [no_chap]\n Device NetApp Backend ONTAP SAN CHAP configuration options for enabled CHAP",
+            "title": "Use Device NetApp Backend ONTAP SAN CHAP configuration",
+            "x-displayname": "Use Device NetApp Backend ONTAP SAN CHAP",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetDeviceNetappBackendOntapSanChapType"
+              }
+            ]
           },
           "username": {
             "type": "string",
@@ -3051,7 +3437,14 @@
             }
           },
           "volume_defaults": {
-            "$ref": "#/components/schemas/fleetOntapVolumeDefaults"
+            "description": " List of QoS volume defaults types",
+            "title": "Backend Volume Defaults",
+            "x-displayname": "Backend Volume Defaults",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetOntapVolumeDefaults"
+              }
+            ]
           }
         }
       },
@@ -3064,10 +3457,24 @@
         "x-ves-proto-message": "ves.io.schema.fleet.StorageDeviceNetappTridentType",
         "properties": {
           "netapp_backend_ontap_nas": {
-            "$ref": "#/components/schemas/fleetStorageDeviceNetappBackendOntapNasType"
+            "description": "Exclusive with [netapp_backend_ontap_san]\n Backend configuration for ONTAP NAS",
+            "title": "ONTAP NAS",
+            "x-displayname": "ONTAP NAS",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetStorageDeviceNetappBackendOntapNasType"
+              }
+            ]
           },
           "netapp_backend_ontap_san": {
-            "$ref": "#/components/schemas/fleetStorageDeviceNetappBackendOntapSanType"
+            "description": "Exclusive with [netapp_backend_ontap_nas]\n Backend configuration for ONTAP SAN",
+            "title": "ONTAP SAN",
+            "x-displayname": "ONTAP SAN",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetStorageDeviceNetappBackendOntapSanType"
+              }
+            ]
           }
         }
       },
@@ -3079,7 +3486,18 @@
         "x-ves-proto-message": "ves.io.schema.fleet.StorageDevicePureStorageServiceOrchestratorType",
         "properties": {
           "arrays": {
-            "$ref": "#/components/schemas/fleetPsoArrayConfiguration"
+            "description": " This section configure PSO storage arrays\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Arrays Configuration",
+            "x-displayname": "Arrays Configuration",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetPsoArrayConfiguration"
+              }
+            ]
           },
           "cluster_id": {
             "type": "string",
@@ -3119,7 +3537,18 @@
         "x-ves-proto-message": "ves.io.schema.fleet.VGPUConfiguration",
         "properties": {
           "feature_type": {
-            "$ref": "#/components/schemas/fleetVGPUFeatureType"
+            "description": " Set Feature to be enabled\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Feature Type",
+            "x-displayname": "Feature Type",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetVGPUFeatureType"
+              }
+            ]
           },
           "server_address": {
             "type": "string",
@@ -3378,10 +3807,24 @@
         "x-ves-proto-message": "ves.io.schema.DualStackAddressType",
         "properties": {
           "ipv4": {
-            "$ref": "#/components/schemas/schemaIpv4AddressType"
+            "description": " IPv4 Address",
+            "title": "IPv4 Address",
+            "x-displayname": "IPv4 Address",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaIpv4AddressType"
+              }
+            ]
           },
           "ipv6": {
-            "$ref": "#/components/schemas/schemaIpv6AddressType"
+            "description": " IPv6 Address",
+            "title": "IPv6 Address",
+            "x-displayname": "IPv6 Address",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaIpv6AddressType"
+              }
+            ]
           }
         }
       },
@@ -3412,10 +3855,24 @@
         "x-ves-proto-message": "ves.io.schema.ErrorType",
         "properties": {
           "code": {
-            "$ref": "#/components/schemas/schemaErrorCode"
+            "description": " A simple general code by category",
+            "title": "code",
+            "x-displayname": "Code",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaErrorCode"
+              }
+            ]
           },
           "error_obj": {
-            "$ref": "#/components/schemas/protobufAny"
+            "description": " A structured error object for machine parsing",
+            "title": "error_obj",
+            "x-displayname": "Error Object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protobufAny"
+              }
+            ]
           },
           "message": {
             "type": "string",
@@ -3458,7 +3915,14 @@
             "x-displayname": "Pending"
           },
           "result": {
-            "$ref": "#/components/schemas/schemaStatusType"
+            "description": " If result is set with the Failure field, the object will be persisted to storage and then deleted,\n ensuring that other clients can observe the deletion.",
+            "title": "result",
+            "x-displayname": "Result",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusType"
+              }
+            ]
           }
         }
       },
@@ -3472,13 +3936,34 @@
         "x-ves-proto-message": "ves.io.schema.IpAddressType",
         "properties": {
           "dual_stack": {
-            "$ref": "#/components/schemas/schemaDualStackAddressType"
+            "description": "Exclusive with [ipv4 ipv6]\n Both IPv4 and IPv6 addresses are specified together",
+            "title": "Dual-stack Address (IPv4 + IPv6)",
+            "x-displayname": "Dual-stack Address",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaDualStackAddressType"
+              }
+            ]
           },
           "ipv4": {
-            "$ref": "#/components/schemas/schemaIpv4AddressType"
+            "description": "Exclusive with [dual_stack ipv6]\n IPv4 Address",
+            "title": "IPv4 Address",
+            "x-displayname": "IPv4 Address",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaIpv4AddressType"
+              }
+            ]
           },
           "ipv6": {
-            "$ref": "#/components/schemas/schemaIpv6AddressType"
+            "description": "Exclusive with [dual_stack ipv4]\n IPv6 Address",
+            "title": "IPv6 ADDRESS",
+            "x-displayname": "IPv6 Address",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaIpv6AddressType"
+              }
+            ]
           }
         }
       },
@@ -3492,10 +3977,24 @@
         "x-ves-proto-message": "ves.io.schema.IpSubnetType",
         "properties": {
           "ipv4": {
-            "$ref": "#/components/schemas/schemaIpv4SubnetType"
+            "description": "Exclusive with [ipv6]\n IPv4 Subnet Address",
+            "title": "IPv4 Subnet",
+            "x-displayname": "IPv4 Subnet",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaIpv4SubnetType"
+              }
+            ]
           },
           "ipv6": {
-            "$ref": "#/components/schemas/schemaIpv6SubnetType"
+            "description": "Exclusive with [ipv4]\n IPv6 Subnet Address",
+            "title": "IPv6 Subnet",
+            "x-displayname": "IPv6 Subnet",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaIpv6SubnetType"
+              }
+            ]
           }
         }
       },
@@ -3618,10 +4117,24 @@
             }
           },
           "nexthop_address": {
-            "$ref": "#/components/schemas/schemaIpAddressType"
+            "description": " Nexthop address when type is \"Use-Configured\"",
+            "title": "Nexthop Address",
+            "x-displayname": "Address",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaIpAddressType"
+              }
+            ]
           },
           "type": {
-            "$ref": "#/components/schemas/schemaNextHopTypes"
+            "description": " Identifies the type of next-hop",
+            "title": "Type",
+            "x-displayname": "Type",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaNextHopTypes"
+              }
+            ]
           }
         }
       },
@@ -3863,13 +4376,34 @@
         "x-ves-proto-message": "ves.io.schema.SecretType",
         "properties": {
           "blindfold_secret_info": {
-            "$ref": "#/components/schemas/schemaBlindfoldSecretInfoType"
+            "description": "Exclusive with [clear_secret_info none]\n Blindfold Secret is used for the secrets managed by F5XC Secret Management Service",
+            "title": "Blindfold Secret",
+            "x-displayname": "Blindfold Secret",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaBlindfoldSecretInfoType"
+              }
+            ]
           },
           "clear_secret_info": {
-            "$ref": "#/components/schemas/schemaClearSecretInfoType"
+            "description": "Exclusive with [blindfold_secret_info none]\n Clear Secret is used for the secrets that are not encrypted",
+            "title": "Clear Secret",
+            "x-displayname": "Clear Secret",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaClearSecretInfoType"
+              }
+            ]
           },
           "none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [blindfold_secret_info clear_secret_info]\n No private key will be stored or used. Choose this only when you need a public certificate for verification (e.g., validating SAML/JWT signatures). Not suitable for TLS or any use case that requires presenting a certificate, those will fail without a private key.",
+            "title": "None",
+            "x-displayname": "None",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -3902,7 +4436,14 @@
             "x-ves-example": "value"
           },
           "nexthop": {
-            "$ref": "#/components/schemas/schemaNextHopType"
+            "description": " Nexthop for the route",
+            "title": "Nexthop",
+            "x-displayname": "Nexthop",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaNextHopType"
+              }
+            ]
           },
           "subnets": {
             "type": "array",
@@ -3950,7 +4491,14 @@
             "x-ves-example": "ver-instance-1"
           },
           "publish": {
-            "$ref": "#/components/schemas/schemaStatusPublishType"
+            "description": " Decides wether this status object will be propagated to user.",
+            "title": "publish",
+            "x-displayname": "Publish",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusPublishType"
+              }
+            ]
           },
           "status_id": {
             "type": "string",
@@ -4065,7 +4613,14 @@
             "x-ves-example": "value"
           },
           "initializers": {
-            "$ref": "#/components/schemas/schemaInitializersType"
+            "description": " An initializer is a controller which enforces some system invariant at object creation time.\n This field is a list of initializers that have not yet acted on this object. If nil or empty,\n this object has been completely initialized. Otherwise, the object is considered uninitialized\n and is hidden (in list/watch and get calls) from clients that haven't explicitly asked to\n observe uninitialized objects.\n\n When an object is created, the system will populate this list with the current set of initializers.\n Only privileged users may set or modify this list. Once it is empty, it may not be modified further\n by any user.",
+            "title": "initializers",
+            "x-displayname": "Initializers",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaInitializersType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -4090,7 +4645,14 @@
             "x-ves-example": "0"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -4190,7 +4752,13 @@
         "x-ves-proto-message": "ves.io.schema.fleet.CreateSpecType",
         "properties": {
           "allow_all_usb": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [deny_all_usb usb_policy]\n All USB devices are allowed",
+            "x-displayname": "Allow All USB Devices",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "blocked_services": {
             "type": "array",
@@ -4205,37 +4773,105 @@
             }
           },
           "bond_device_list": {
-            "$ref": "#/components/schemas/fleetFleetBondDevicesListType"
+            "description": "Exclusive with [no_bond_devices]\n Configure Bond Devices for this fleet",
+            "x-displayname": "Configure Bond Interfaces",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetFleetBondDevicesListType"
+              }
+            ]
           },
           "dc_cluster_group": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": "Exclusive with [dc_cluster_group_inside no_dc_cluster_group]\n This fleet is member of dc cluster group via site local network",
+            "x-displayname": "Member of DC cluster Group, Site Local",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "dc_cluster_group_inside": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": "Exclusive with [dc_cluster_group no_dc_cluster_group]\n This fleet is member of dc cluster group via site local inside network",
+            "x-displayname": "Member of DC cluster Group, Inside Network",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "default_config": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [device_list interface_list]\nUse default configuration for interfaces belonging to this fleet",
+            "title": "No Interfaces",
+            "x-displayname": "Default Interface Config",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "default_sriov_interface": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [sriov_interfaces]\n Disable Single Root I/O Virtualization interfaces",
+            "x-displayname": "Disable SR-IOV interfaces",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "default_storage_class": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [storage_class_list]\n Use only default storage class in kubernetes",
+            "x-displayname": "Default Storage Class",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "deny_all_usb": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [allow_all_usb usb_policy]\n All USB devices are denied",
+            "x-displayname": "Deny All USB Devices",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "device_list": {
-            "$ref": "#/components/schemas/fleetFleetDeviceListType"
+            "description": "Exclusive with [default_config interface_list]\nAdd device for all interfaces belonging to this fleet",
+            "title": "Legacy Device Config",
+            "x-displayname": "Legacy Device List",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetFleetDeviceListType"
+              }
+            ]
           },
           "disable_gpu": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_gpu enable_vgpu]\n GPU is not enabled for this fleet",
+            "x-displayname": "GPU Disabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "disable_log_anonymization": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_log_anonymization]\n Disable Log Anonymization for this site.",
+            "x-displayname": "Disable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "disable_vm": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_vm]\n VMs support is not enabled for this fleet",
+            "x-displayname": "VMs support Disabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "enable_default_fleet_config_download": {
             "type": "boolean",
@@ -4243,16 +4879,40 @@
             "x-displayname": "Enable Default Fleet Config Download"
           },
           "enable_gpu": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [disable_gpu enable_vgpu]\n GPU is enabled for this fleet",
+            "x-displayname": "GPU Enabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "enable_log_anonymization": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [disable_log_anonymization]\n Enable Log Anonymization for this site. Traffic will be processed in the order that Log Anonymize.",
+            "x-displayname": "Enable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "enable_vgpu": {
-            "$ref": "#/components/schemas/fleetVGPUConfiguration"
+            "description": "Exclusive with [disable_gpu enable_gpu]\n Enable NVIDIA vGPU hosted on VMware",
+            "x-displayname": "vGPU Enabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetVGPUConfiguration"
+              }
+            ]
           },
           "enable_vm": {
-            "$ref": "#/components/schemas/fleetVMConfiguration"
+            "description": "Exclusive with [disable_vm]\n VMs support is enabled for this fleet",
+            "x-displayname": "VMs support Enabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetVMConfiguration"
+              }
+            ]
           },
           "fleet_label": {
             "type": "string",
@@ -4278,16 +4938,41 @@
             }
           },
           "interface_list": {
-            "$ref": "#/components/schemas/fleetFleetInterfaceListType"
+            "description": "Exclusive with [default_config device_list]\n Add all interfaces belonging to this fleet",
+            "title": "List of Interfaces",
+            "x-displayname": "List of Interfaces",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetFleetInterfaceListType"
+              }
+            ]
           },
           "kubernetes_upgrade_drain": {
-            "$ref": "#/components/schemas/viewsKubernetesUpgradeDrain"
+            "description": " Enable Kubernetes Drain during OS or SW upgrade",
+            "x-displayname": "Kubernetes Upgrade Drain",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsKubernetesUpgradeDrain"
+              }
+            ]
           },
           "log_receiver": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": "Exclusive with [logs_streaming_disabled]\n Select log receiver for logs streaming",
+            "x-displayname": "Enable Logs Streaming",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "logs_streaming_disabled": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [log_receiver]\n Logs Streaming is disabled",
+            "x-displayname": "Disable Logs Streaming",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "network_connectors": {
             "type": "array",
@@ -4314,19 +4999,49 @@
             }
           },
           "no_bond_devices": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [bond_device_list]\n No Bond Devices configured for this Fleet",
+            "x-displayname": "No Bond Devices",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_dc_cluster_group": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [dc_cluster_group dc_cluster_group_inside]\n This fleet is not a member of a DC cluster group",
+            "x-displayname": "Not a Member",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_storage_device": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [storage_device_list]\n This fleet does not have any storage devices",
+            "x-displayname": "No Storage Devices",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_storage_interfaces": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [storage_interface_list]\n This fleet does not have any storage interfaces",
+            "x-displayname": "No Storage Interfaces",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_storage_static_routes": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [storage_static_routes]\n This fleet does not have any storage static routes",
+            "x-displayname": "No Storage Static Routes",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "operating_system_version": {
             "type": "string",
@@ -4351,25 +5066,67 @@
             }
           },
           "performance_enhancement_mode": {
-            "$ref": "#/components/schemas/viewsPerformanceEnhancementModeType"
+            "description": " Performance Enhancement Mode to optimize for L3 or L7 networking",
+            "x-displayname": "Performance Enhancement Mode",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsPerformanceEnhancementModeType"
+              }
+            ]
           },
           "sriov_interfaces": {
-            "$ref": "#/components/schemas/fleetSriovInterfacesListType"
+            "description": "Exclusive with [default_sriov_interface]\n Use custom Single Root I/O Virtualization interfaces",
+            "x-displayname": "Custom SR-IOV interfaces Configuration",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetSriovInterfacesListType"
+              }
+            ]
           },
           "storage_class_list": {
-            "$ref": "#/components/schemas/fleetFleetStorageClassListType"
+            "description": "Exclusive with [default_storage_class]\n Add additional custom storage classes in kubernetes for this fleet",
+            "x-displayname": "Add Custom Storage Class",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetFleetStorageClassListType"
+              }
+            ]
           },
           "storage_device_list": {
-            "$ref": "#/components/schemas/fleetFleetStorageDeviceListType"
+            "description": "Exclusive with [no_storage_device]\n Add all storage devices belonging to this fleet",
+            "x-displayname": "List of Storage Devices",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetFleetStorageDeviceListType"
+              }
+            ]
           },
           "storage_interface_list": {
-            "$ref": "#/components/schemas/fleetFleetInterfaceListType"
+            "description": "Exclusive with [no_storage_interfaces]\n Add all storage interfaces belonging to this fleet",
+            "x-displayname": "List of Storage Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetFleetInterfaceListType"
+              }
+            ]
           },
           "storage_static_routes": {
-            "$ref": "#/components/schemas/fleetFleetStorageStaticRoutesListType"
+            "description": "Exclusive with [no_storage_static_routes]\n Add all storage storage static routes",
+            "x-displayname": "List of Storage Static Routes",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetFleetStorageStaticRoutesListType"
+              }
+            ]
           },
           "usb_policy": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": "Exclusive with [allow_all_usb deny_all_usb]\n Allow only specific USB devices",
+            "x-displayname": "USB Device Policy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "volterra_software_version": {
             "type": "string",
@@ -4404,7 +5161,13 @@
         "x-ves-proto-message": "ves.io.schema.fleet.GetSpecType",
         "properties": {
           "allow_all_usb": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [deny_all_usb usb_policy]\n All USB devices are allowed",
+            "x-displayname": "Allow All USB Devices",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "blocked_services": {
             "type": "array",
@@ -4419,37 +5182,105 @@
             }
           },
           "bond_device_list": {
-            "$ref": "#/components/schemas/fleetFleetBondDevicesListType"
+            "description": "Exclusive with [no_bond_devices]\n Configure Bond Devices for this fleet",
+            "x-displayname": "Configure Bond Interfaces",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetFleetBondDevicesListType"
+              }
+            ]
           },
           "dc_cluster_group": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": "Exclusive with [dc_cluster_group_inside no_dc_cluster_group]\n This fleet is member of dc cluster group via site local network",
+            "x-displayname": "Member of DC cluster Group, Site Local",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "dc_cluster_group_inside": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": "Exclusive with [dc_cluster_group no_dc_cluster_group]\n This fleet is member of dc cluster group via site local inside network",
+            "x-displayname": "Member of DC cluster Group, Inside Network",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "default_config": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [device_list interface_list]\nUse default configuration for interfaces belonging to this fleet",
+            "title": "No Interfaces",
+            "x-displayname": "Default Interface Config",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "default_sriov_interface": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [sriov_interfaces]\n Disable Single Root I/O Virtualization interfaces",
+            "x-displayname": "Disable SR-IOV interfaces",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "default_storage_class": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [storage_class_list]\n Use only default storage class in kubernetes",
+            "x-displayname": "Default Storage Class",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "deny_all_usb": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [allow_all_usb usb_policy]\n All USB devices are denied",
+            "x-displayname": "Deny All USB Devices",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "device_list": {
-            "$ref": "#/components/schemas/fleetFleetDeviceListType"
+            "description": "Exclusive with [default_config interface_list]\nAdd device for all interfaces belonging to this fleet",
+            "title": "Legacy Device Config",
+            "x-displayname": "Legacy Device List",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetFleetDeviceListType"
+              }
+            ]
           },
           "disable_gpu": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_gpu enable_vgpu]\n GPU is not enabled for this fleet",
+            "x-displayname": "GPU Disabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "disable_log_anonymization": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_log_anonymization]\n Disable Log Anonymization for this site.",
+            "x-displayname": "Disable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "disable_vm": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_vm]\n VMs support is not enabled for this fleet",
+            "x-displayname": "VMs support Disabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "enable_default_fleet_config_download": {
             "type": "boolean",
@@ -4457,16 +5288,40 @@
             "x-displayname": "Enable Default Fleet Config Download"
           },
           "enable_gpu": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [disable_gpu enable_vgpu]\n GPU is enabled for this fleet",
+            "x-displayname": "GPU Enabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "enable_log_anonymization": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [disable_log_anonymization]\n Enable Log Anonymization for this site. Traffic will be processed in the order that Log Anonymize.",
+            "x-displayname": "Enable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "enable_vgpu": {
-            "$ref": "#/components/schemas/fleetVGPUConfiguration"
+            "description": "Exclusive with [disable_gpu enable_gpu]\n Enable NVIDIA vGPU hosted on VMware",
+            "x-displayname": "vGPU Enabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetVGPUConfiguration"
+              }
+            ]
           },
           "enable_vm": {
-            "$ref": "#/components/schemas/fleetVMConfiguration"
+            "description": "Exclusive with [disable_vm]\n VMs support is enabled for this fleet",
+            "x-displayname": "VMs support Enabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetVMConfiguration"
+              }
+            ]
           },
           "fleet_label": {
             "type": "string",
@@ -4492,16 +5347,41 @@
             }
           },
           "interface_list": {
-            "$ref": "#/components/schemas/fleetFleetInterfaceListType"
+            "description": "Exclusive with [default_config device_list]\n Add all interfaces belonging to this fleet",
+            "title": "List of Interfaces",
+            "x-displayname": "List of Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetFleetInterfaceListType"
+              }
+            ]
           },
           "kubernetes_upgrade_drain": {
-            "$ref": "#/components/schemas/viewsKubernetesUpgradeDrain"
+            "description": " Enable Kubernetes Drain during OS or SW upgrade",
+            "x-displayname": "Kubernetes Upgrade Drain",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsKubernetesUpgradeDrain"
+              }
+            ]
           },
           "log_receiver": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": "Exclusive with [logs_streaming_disabled]\n Select log receiver for logs streaming",
+            "x-displayname": "Enable Logs Streaming",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "logs_streaming_disabled": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [log_receiver]\n Logs Streaming is disabled",
+            "x-displayname": "Disable Logs Streaming",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "network_connectors": {
             "type": "array",
@@ -4528,19 +5408,49 @@
             }
           },
           "no_bond_devices": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [bond_device_list]\n No Bond Devices configured for this Fleet",
+            "x-displayname": "No Bond Devices",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_dc_cluster_group": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [dc_cluster_group dc_cluster_group_inside]\n This fleet is not a member of a DC cluster group",
+            "x-displayname": "Not a Member",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_storage_device": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [storage_device_list]\n This fleet does not have any storage devices",
+            "x-displayname": "No Storage Devices",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_storage_interfaces": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [storage_interface_list]\n This fleet does not have any storage interfaces",
+            "x-displayname": "No Storage Interfaces",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_storage_static_routes": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [storage_static_routes]\n This fleet does not have any storage static routes",
+            "x-displayname": "No Storage Static Routes",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "operating_system_version": {
             "type": "string",
@@ -4565,25 +5475,67 @@
             }
           },
           "performance_enhancement_mode": {
-            "$ref": "#/components/schemas/viewsPerformanceEnhancementModeType"
+            "description": " Performance Enhancement Mode to optimize for L3 or L7 networking",
+            "x-displayname": "Performance Enhancement Mode",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsPerformanceEnhancementModeType"
+              }
+            ]
           },
           "sriov_interfaces": {
-            "$ref": "#/components/schemas/fleetSriovInterfacesListType"
+            "description": "Exclusive with [default_sriov_interface]\n Use custom Single Root I/O Virtualization interfaces",
+            "x-displayname": "Custom SR-IOV interfaces Configuration",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetSriovInterfacesListType"
+              }
+            ]
           },
           "storage_class_list": {
-            "$ref": "#/components/schemas/fleetFleetStorageClassListType"
+            "description": "Exclusive with [default_storage_class]\n Add additional custom storage classes in kubernetes for this fleet",
+            "x-displayname": "Add Custom Storage Class",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetFleetStorageClassListType"
+              }
+            ]
           },
           "storage_device_list": {
-            "$ref": "#/components/schemas/fleetFleetStorageDeviceListType"
+            "description": "Exclusive with [no_storage_device]\n Add all storage devices belonging to this fleet",
+            "x-displayname": "List of Storage Devices",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetFleetStorageDeviceListType"
+              }
+            ]
           },
           "storage_interface_list": {
-            "$ref": "#/components/schemas/fleetFleetInterfaceListType"
+            "description": "Exclusive with [no_storage_interfaces]\n Add all storage interfaces belonging to this fleet",
+            "x-displayname": "List of Storage Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetFleetInterfaceListType"
+              }
+            ]
           },
           "storage_static_routes": {
-            "$ref": "#/components/schemas/fleetFleetStorageStaticRoutesListType"
+            "description": "Exclusive with [no_storage_static_routes]\n Add all storage storage static routes",
+            "x-displayname": "List of Storage Static Routes",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetFleetStorageStaticRoutesListType"
+              }
+            ]
           },
           "usb_policy": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": "Exclusive with [allow_all_usb deny_all_usb]\n Allow only specific USB devices",
+            "x-displayname": "USB Device Policy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "volterra_software_version": {
             "type": "string",
@@ -4618,7 +5570,13 @@
         "x-ves-proto-message": "ves.io.schema.fleet.ReplaceSpecType",
         "properties": {
           "allow_all_usb": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [deny_all_usb usb_policy]\n All USB devices are allowed",
+            "x-displayname": "Allow All USB Devices",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "blocked_services": {
             "type": "array",
@@ -4633,37 +5591,105 @@
             }
           },
           "bond_device_list": {
-            "$ref": "#/components/schemas/fleetFleetBondDevicesListType"
+            "description": "Exclusive with [no_bond_devices]\n Configure Bond Devices for this fleet",
+            "x-displayname": "Configure Bond Interfaces",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetFleetBondDevicesListType"
+              }
+            ]
           },
           "dc_cluster_group": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": "Exclusive with [dc_cluster_group_inside no_dc_cluster_group]\n This fleet is member of dc cluster group via site local network",
+            "x-displayname": "Member of DC cluster Group, Site Local",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "dc_cluster_group_inside": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": "Exclusive with [dc_cluster_group no_dc_cluster_group]\n This fleet is member of dc cluster group via site local inside network",
+            "x-displayname": "Member of DC cluster Group, Inside Network",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "default_config": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [device_list interface_list]\nUse default configuration for interfaces belonging to this fleet",
+            "title": "No Interfaces",
+            "x-displayname": "Default Interface Config",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "default_sriov_interface": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [sriov_interfaces]\n Disable Single Root I/O Virtualization interfaces",
+            "x-displayname": "Disable SR-IOV interfaces",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "default_storage_class": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [storage_class_list]\n Use only default storage class in kubernetes",
+            "x-displayname": "Default Storage Class",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "deny_all_usb": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [allow_all_usb usb_policy]\n All USB devices are denied",
+            "x-displayname": "Deny All USB Devices",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "device_list": {
-            "$ref": "#/components/schemas/fleetFleetDeviceListType"
+            "description": "Exclusive with [default_config interface_list]\nAdd device for all interfaces belonging to this fleet",
+            "title": "Legacy Device Config",
+            "x-displayname": "Legacy Device List",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetFleetDeviceListType"
+              }
+            ]
           },
           "disable_gpu": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_gpu enable_vgpu]\n GPU is not enabled for this fleet",
+            "x-displayname": "GPU Disabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "disable_log_anonymization": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_log_anonymization]\n Disable Log Anonymization for this site.",
+            "x-displayname": "Disable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "disable_vm": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_vm]\n VMs support is not enabled for this fleet",
+            "x-displayname": "VMs support Disabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "enable_default_fleet_config_download": {
             "type": "boolean",
@@ -4671,16 +5697,40 @@
             "x-displayname": "Enable Default Fleet Config Download"
           },
           "enable_gpu": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [disable_gpu enable_vgpu]\n GPU is enabled for this fleet",
+            "x-displayname": "GPU Enabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "enable_log_anonymization": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [disable_log_anonymization]\n Enable Log Anonymization for this site. Traffic will be processed in the order that Log Anonymize.",
+            "x-displayname": "Enable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "enable_vgpu": {
-            "$ref": "#/components/schemas/fleetVGPUConfiguration"
+            "description": "Exclusive with [disable_gpu enable_gpu]\n Enable NVIDIA vGPU hosted on VMware",
+            "x-displayname": "vGPU Enabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetVGPUConfiguration"
+              }
+            ]
           },
           "enable_vm": {
-            "$ref": "#/components/schemas/fleetVMConfiguration"
+            "description": "Exclusive with [disable_vm]\n VMs support is enabled for this fleet",
+            "x-displayname": "VMs support Enabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetVMConfiguration"
+              }
+            ]
           },
           "inside_virtual_network": {
             "type": "array",
@@ -4695,16 +5745,41 @@
             }
           },
           "interface_list": {
-            "$ref": "#/components/schemas/fleetFleetInterfaceListType"
+            "description": "Exclusive with [default_config device_list]\n Add all interfaces belonging to this fleet",
+            "title": "List of Interfaces",
+            "x-displayname": "List of Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetFleetInterfaceListType"
+              }
+            ]
           },
           "kubernetes_upgrade_drain": {
-            "$ref": "#/components/schemas/viewsKubernetesUpgradeDrain"
+            "description": " Enable Kubernetes Drain during OS or SW upgrade",
+            "x-displayname": "Kubernetes Upgrade Drain",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsKubernetesUpgradeDrain"
+              }
+            ]
           },
           "log_receiver": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": "Exclusive with [logs_streaming_disabled]\n Select log receiver for logs streaming",
+            "x-displayname": "Enable Logs Streaming",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "logs_streaming_disabled": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [log_receiver]\n Logs Streaming is disabled",
+            "x-displayname": "Disable Logs Streaming",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "network_connectors": {
             "type": "array",
@@ -4731,19 +5806,49 @@
             }
           },
           "no_bond_devices": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [bond_device_list]\n No Bond Devices configured for this Fleet",
+            "x-displayname": "No Bond Devices",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_dc_cluster_group": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [dc_cluster_group dc_cluster_group_inside]\n This fleet is not a member of a DC cluster group",
+            "x-displayname": "Not a Member",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_storage_device": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [storage_device_list]\n This fleet does not have any storage devices",
+            "x-displayname": "No Storage Devices",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_storage_interfaces": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [storage_interface_list]\n This fleet does not have any storage interfaces",
+            "x-displayname": "No Storage Interfaces",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_storage_static_routes": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [storage_static_routes]\n This fleet does not have any storage static routes",
+            "x-displayname": "No Storage Static Routes",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "operating_system_version": {
             "type": "string",
@@ -4768,25 +5873,67 @@
             }
           },
           "performance_enhancement_mode": {
-            "$ref": "#/components/schemas/viewsPerformanceEnhancementModeType"
+            "description": " Performance Enhancement Mode to optimize for L3 or L7 networking",
+            "x-displayname": "Performance Enhancement Mode",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsPerformanceEnhancementModeType"
+              }
+            ]
           },
           "sriov_interfaces": {
-            "$ref": "#/components/schemas/fleetSriovInterfacesListType"
+            "description": "Exclusive with [default_sriov_interface]\n Use custom Single Root I/O Virtualization interfaces",
+            "x-displayname": "Custom SR-IOV interfaces Configuration",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetSriovInterfacesListType"
+              }
+            ]
           },
           "storage_class_list": {
-            "$ref": "#/components/schemas/fleetFleetStorageClassListType"
+            "description": "Exclusive with [default_storage_class]\n Add additional custom storage classes in kubernetes for this fleet",
+            "x-displayname": "Add Custom Storage Class",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetFleetStorageClassListType"
+              }
+            ]
           },
           "storage_device_list": {
-            "$ref": "#/components/schemas/fleetFleetStorageDeviceListType"
+            "description": "Exclusive with [no_storage_device]\n Add all storage devices belonging to this fleet",
+            "x-displayname": "List of Storage Devices",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetFleetStorageDeviceListType"
+              }
+            ]
           },
           "storage_interface_list": {
-            "$ref": "#/components/schemas/fleetFleetInterfaceListType"
+            "description": "Exclusive with [no_storage_interfaces]\n Add all storage interfaces belonging to this fleet",
+            "x-displayname": "List of Storage Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetFleetInterfaceListType"
+              }
+            ]
           },
           "storage_static_routes": {
-            "$ref": "#/components/schemas/fleetFleetStorageStaticRoutesListType"
+            "description": "Exclusive with [no_storage_static_routes]\n Add all storage storage static routes",
+            "x-displayname": "List of Storage Static Routes",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetFleetStorageStaticRoutesListType"
+              }
+            ]
           },
           "usb_policy": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": "Exclusive with [allow_all_usb deny_all_usb]\n Allow only specific USB devices",
+            "x-displayname": "USB Device Policy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "volterra_software_version": {
             "type": "string",
@@ -4856,10 +6003,24 @@
         "x-ves-proto-message": "ves.io.schema.views.KubernetesUpgradeDrain",
         "properties": {
           "disable_upgrade_drain": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_upgrade_drain]\n",
+            "title": "Disable upgrade drain",
+            "x-displayname": "Disable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "enable_upgrade_drain": {
-            "$ref": "#/components/schemas/viewsKubernetesUpgradeDrainConfig"
+            "description": "Exclusive with [disable_upgrade_drain]\n",
+            "title": "Enable Node by Node Upgrade",
+            "x-displayname": "Enable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsKubernetesUpgradeDrainConfig"
+              }
+            ]
           }
         }
       },
@@ -4873,7 +6034,14 @@
         "x-ves-proto-message": "ves.io.schema.views.KubernetesUpgradeDrainConfig",
         "properties": {
           "disable_vega_upgrade_mode": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_vega_upgrade_mode]\n Disable Vega Upgrade Mode",
+            "title": "Disable Vega Upgrade Mode",
+            "x-displayname": "Disable Vega Upgrade Mode",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "drain_max_unavailable_node_count": {
             "type": "integer",
@@ -4901,7 +6069,14 @@
             }
           },
           "enable_vega_upgrade_mode": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [disable_vega_upgrade_mode]\n Enable Vega Upgrade Mode\n When enabled, vega will inform RE to stop traffic to the specific node.",
+            "title": "Enable Vega Upgrade Mode",
+            "x-displayname": "Enable Vega Upgrade Mode",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -4915,10 +6090,24 @@
         "x-ves-proto-message": "ves.io.schema.views.L3PerformanceEnhancementType",
         "properties": {
           "jumbo": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [no_jumbo]\n",
+            "title": "L3 Mode Enhanced Performance with jumbo frame support(9000)",
+            "x-displayname": "Enabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_jumbo": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [jumbo]\n",
+            "title": "L3 Mode Enhanced Performance with no jumbo frame support",
+            "x-displayname": "Disabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -4931,10 +6120,24 @@
         "x-ves-proto-message": "ves.io.schema.views.L7PerformanceEnhancementType",
         "properties": {
           "jumbo_disabled": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [jumbo_enabled]\n",
+            "title": "L7 Mode Enhanced Performance with no jumbo frame support",
+            "x-displayname": "Disabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "jumbo_enabled": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [jumbo_disabled]\n",
+            "title": "L7 Mode Enhanced Performance with jumbo frame support(9000)",
+            "x-displayname": "Enabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -4948,10 +6151,24 @@
         "x-ves-proto-message": "ves.io.schema.views.PerformanceEnhancementModeType",
         "properties": {
           "perf_mode_l3_enhanced": {
-            "$ref": "#/components/schemas/viewsL3PerformanceEnhancementType"
+            "description": "Exclusive with [perf_mode_l7_enhanced]\n Site optimized for L3 traffic processing",
+            "title": "L3 Mode Enhanced Performance",
+            "x-displayname": "L3 Enhanced",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsL3PerformanceEnhancementType"
+              }
+            ]
           },
           "perf_mode_l7_enhanced": {
-            "$ref": "#/components/schemas/viewsL7PerformanceEnhancementType"
+            "description": "Exclusive with [perf_mode_l3_enhanced]\n Site optimized for L7 traffic processing",
+            "title": "Default Performance Mode",
+            "x-displayname": "L7 Enhanced",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsL7PerformanceEnhancementType"
+              }
+            ]
           }
         }
       },

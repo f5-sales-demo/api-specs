@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.infraprotect_information",
     "description": "Infraprotect information about the current organisation",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -118,6 +117,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-infraprotect_information-api-get"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.infraprotect_information.API.Get",
         "parameters": [
           {
             "name": "namespace",
@@ -146,7 +150,6 @@
             "required": false,
             "x-displayname": "Broken Referred Objects",
             "schema": {
-              "type": "string",
               "enum": [
                 "GET_RSP_FORMAT_DEFAULT",
                 "GET_RSP_FORMAT_STATUS",
@@ -154,15 +157,11 @@
                 "GET_RSP_FORMAT_REFERRING_OBJECTS",
                 "GET_RSP_FORMAT_BROKEN_REFERENCES"
               ],
-              "default": "GET_RSP_FORMAT_DEFAULT"
+              "default": "GET_RSP_FORMAT_DEFAULT",
+              "type": "string"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-infraprotect_information-api-get"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.infraprotect_information.API.Get",
         "tags": ["infraprotect"]
       },
       "x-displayname": "Infraprotect Information",
@@ -172,6 +171,7 @@
   },
   "x-displayname": "Infraprotect Information",
   "x-ves-proto-package": "ves.io.schema.infraprotect_information",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "infraprotect_informationGetResponse": {
@@ -200,7 +200,14 @@
             "x-displayname": "Disabled Referred Objects"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": "Common attributes of the object like name, labels etc.",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "referring_objects": {
             "type": "array",
@@ -212,7 +219,14 @@
             "x-displayname": "Referring Objects"
           },
           "spec": {
-            "$ref": "#/components/schemas/infraprotect_informationGetSpecType"
+            "description": "A specification of the configuration object read",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/infraprotect_informationGetSpecType"
+              }
+            ]
           },
           "status": {
             "type": "array",
@@ -224,7 +238,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": "System generated attributes of this object.",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -248,13 +269,31 @@
             "x-ves-example": "value"
           },
           "as_path_choice_full": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [as_path_choice_none as_path_choice_origin]\n Use Matching Clean VRF's path's AS Path",
+            "x-displayname": "Full AS Path",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "as_path_choice_none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [as_path_choice_full as_path_choice_origin]\n No AS Path Used",
+            "x-displayname": "None",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "as_path_choice_origin": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [as_path_choice_full as_path_choice_none]\n Use Right-Most ASN of Clean VRF's Matching Path's AS Path",
+            "x-displayname": "Origin AS Only",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "asn": {
             "type": "integer",
@@ -264,13 +303,31 @@
             "x-ves-example": "0"
           },
           "default_tunnel_bgp_secret": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": "Exclusive with [default_tunnel_bgp_secret_none]\n Default tunnel BGP Secret",
+            "x-displayname": "Default tunnel BGP Secret",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "default_tunnel_bgp_secret_none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [default_tunnel_bgp_secret]\n No default tunnel BGP secret",
+            "x-displayname": "No default tunnel BGP secret",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "policer": {
-            "$ref": "#/components/schemas/infraprotect_informationPolicer"
+            "description": " Policer config for bandwidth restrictions",
+            "x-displayname": "Policer Config",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/infraprotect_informationPolicer"
+              }
+            ]
           },
           "prefixes": {
             "type": "array",
@@ -288,31 +345,85 @@
             "x-ves-example": "defensenet_local"
           },
           "proxy_network_export_disabled": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [proxy_network_export_enabled]\n",
+            "x-displayname": "Proxy network export disabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "proxy_network_export_enabled": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [proxy_network_export_disabled]\n",
+            "x-displayname": "Proxy network export enabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "reuse_ips": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [use_dedicated_ips]\n Reuse IP addresses",
+            "x-displayname": "Reuse IP addresses",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "route_advertisement_mgmt_not_specified": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [route_advertisement_mgmt_not_using_f5xc route_advertisement_mgmt_using_f5xc]\n (management choice) not specified",
+            "x-displayname": "Not specified",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "route_advertisement_mgmt_not_using_f5xc": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [route_advertisement_mgmt_not_specified route_advertisement_mgmt_using_f5xc]\n Tenant manages using F5XC Routed DDoS Always On",
+            "x-displayname": "Tenant manages not using F5XC",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "route_advertisement_mgmt_using_f5xc": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [route_advertisement_mgmt_not_specified route_advertisement_mgmt_not_using_f5xc]\n Tenant manages using F5XC Routed DDoS Always Available",
+            "x-displayname": "Tenant manages using F5XC",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "routed_network_export_disabled": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [routed_network_export_enabled]\n",
+            "x-displayname": "Routed network export disabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "routed_network_export_enabled": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [routed_network_export_disabled]\n",
+            "x-displayname": "Routed network export enabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "use_dedicated_ips": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [reuse_ips]\n Use dedicated IP addresses",
+            "x-displayname": "Use dedicated IP addresses",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "uuid": {
             "type": "string",
@@ -357,7 +468,14 @@
             "x-displayname": "Conditions"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaStatusMetaType"
+            "description": " Standard status's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusMetaType"
+              }
+            ]
           },
           "object_refs": {
             "type": "array",
@@ -567,7 +685,14 @@
             "x-displayname": "Pending"
           },
           "result": {
-            "$ref": "#/components/schemas/schemaStatusType"
+            "description": " If result is set with the Failure field, the object will be persisted to storage and then deleted,\n ensuring that other clients can observe the deletion.",
+            "title": "result",
+            "x-displayname": "Result",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusType"
+              }
+            ]
           }
         }
       },
@@ -694,13 +819,34 @@
         "x-ves-proto-message": "ves.io.schema.SecretType",
         "properties": {
           "blindfold_secret_info": {
-            "$ref": "#/components/schemas/schemaBlindfoldSecretInfoType"
+            "description": "Exclusive with [clear_secret_info none]\n Blindfold Secret is used for the secrets managed by F5XC Secret Management Service",
+            "title": "Blindfold Secret",
+            "x-displayname": "Blindfold Secret",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaBlindfoldSecretInfoType"
+              }
+            ]
           },
           "clear_secret_info": {
-            "$ref": "#/components/schemas/schemaClearSecretInfoType"
+            "description": "Exclusive with [blindfold_secret_info none]\n Clear Secret is used for the secrets that are not encrypted",
+            "title": "Clear Secret",
+            "x-displayname": "Clear Secret",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaClearSecretInfoType"
+              }
+            ]
           },
           "none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [blindfold_secret_info clear_secret_info]\n No private key will be stored or used. Choose this only when you need a public certificate for verification (e.g., validating SAML/JWT signatures). Not suitable for TLS or any use case that requires presenting a certificate, those will fail without a private key.",
+            "title": "None",
+            "x-displayname": "None",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -733,7 +879,14 @@
             "x-ves-example": "ver-instance-1"
           },
           "publish": {
-            "$ref": "#/components/schemas/schemaStatusPublishType"
+            "description": " Decides wether this status object will be propagated to user.",
+            "title": "publish",
+            "x-displayname": "Publish",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusPublishType"
+              }
+            ]
           },
           "status_id": {
             "type": "string",
@@ -848,7 +1001,14 @@
             "x-ves-example": "value"
           },
           "initializers": {
-            "$ref": "#/components/schemas/schemaInitializersType"
+            "description": " An initializer is a controller which enforces some system invariant at object creation time.\n This field is a list of initializers that have not yet acted on this object. If nil or empty,\n this object has been completely initialized. Otherwise, the object is considered uninitialized\n and is hidden (in list/watch and get calls) from clients that haven't explicitly asked to\n observe uninitialized objects.\n\n When an object is created, the system will populate this list with the current set of initializers.\n Only privileged users may set or modify this list. Once it is empty, it may not be modified further\n by any user.",
+            "title": "initializers",
+            "x-displayname": "Initializers",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaInitializersType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -873,7 +1033,14 @@
             "x-ves-example": "0"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",

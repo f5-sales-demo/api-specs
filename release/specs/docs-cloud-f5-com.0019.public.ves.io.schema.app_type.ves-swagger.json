@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.app_type",
     "description": "App Type object defines a application profile type from an advanced monitoring/security point of view.\nAn App type is a set of (micro) services that interact with one another and function as an application.\nServices can be made members of a particular AppType set by adding label ves.io/app_type=app_type.metadata.name to services.\nApp type object is the profile for one such application label. One can define various advanced security features that can\nbe enabled for a given application in this object. All services in a given namespace that are labeled with\nsame ves.io/app_type label are assumed to be a single application. In a different namespace as two different\ninstances of same application.\napp_type object is recommended per tenant and present only in shared namespace.\nThis way advanced security modeled developed for a given application can be shared across namespaces or deployments.\napp_setting object can be used to enable a app_type monitoring profile in a given namespace.",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -118,6 +117,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-app_type-api-create"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.app_type.API.Create",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -140,11 +144,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-app_type-api-create"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.app_type.API.Create",
         "tags": ["config"]
       },
       "x-displayname": "App Type",
@@ -172,7 +171,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -182,7 +181,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -192,7 +191,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -202,7 +201,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -212,7 +211,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -222,7 +221,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -232,7 +231,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -242,7 +241,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -258,6 +257,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-app_type-api-replace"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.app_type.API.Replace",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -290,11 +294,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-app_type-api-replace"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.app_type.API.Replace",
         "tags": ["config"]
       },
       "x-displayname": "App Type",
@@ -322,7 +321,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -332,7 +331,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -342,7 +341,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -352,7 +351,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -362,7 +361,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -372,7 +371,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -382,7 +381,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -392,7 +391,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -408,6 +407,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-app_type-api-list"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.app_type.API.List",
         "parameters": [
           {
             "name": "namespace",
@@ -435,12 +439,13 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           },
           {
@@ -449,20 +454,16 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Status Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-app_type-api-list"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.app_type.API.List",
         "tags": ["config"]
       },
       "x-displayname": "App Type",
@@ -490,7 +491,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -500,7 +501,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -510,7 +511,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -520,7 +521,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -530,7 +531,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -540,7 +541,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -550,7 +551,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -560,7 +561,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -576,6 +577,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-app_type-customapi-getapiendpointlearntschema"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.app_type.CustomAPI.GetAPIEndpointLearntSchema",
         "parameters": [
           {
             "name": "namespace",
@@ -608,11 +614,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-app_type-customapi-getapiendpointlearntschema"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.app_type.CustomAPI.GetAPIEndpointLearntSchema",
         "tags": ["ml"]
       },
       "x-displayname": "App Type",
@@ -640,7 +641,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -650,7 +651,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -660,7 +661,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -670,7 +671,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -680,7 +681,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -690,7 +691,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -700,7 +701,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -710,7 +711,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -726,6 +727,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-app_type-customapi-apiendpointpdf"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.app_type.CustomAPI.APIEndpointPDF",
         "parameters": [
           {
             "name": "namespace",
@@ -768,11 +774,6 @@
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-app_type-customapi-apiendpointpdf"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.app_type.CustomAPI.APIEndpointPDF",
         "tags": ["ml"]
       },
       "x-displayname": "App Type",
@@ -800,7 +801,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -810,7 +811,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -820,7 +821,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -830,7 +831,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -840,7 +841,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -850,7 +851,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -860,7 +861,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -870,7 +871,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -886,6 +887,7 @@
             }
           }
         },
+        "x-ves-proto-rpc": "ves.io.schema.app_type.CustomAPI.APIEndpoints",
         "parameters": [
           {
             "name": "namespace",
@@ -913,17 +915,17 @@
             "in": "query",
             "required": false,
             "x-displayname": "API Endpoint Info PDF Sparklines",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string",
                 "enum": ["API_ENDPOINT_INFO_NONE", "API_ENDPOINT_INFO_PDF_SPARKLINES"]
-              }
+              },
+              "type": "array"
             }
           }
         ],
-        "x-ves-proto-rpc": "ves.io.schema.app_type.CustomAPI.APIEndpoints",
         "tags": ["ml"]
       },
       "x-displayname": "App Type",
@@ -951,7 +953,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -961,7 +963,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -971,7 +973,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -981,7 +983,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -991,7 +993,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1001,7 +1003,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1011,7 +1013,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1021,7 +1023,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1037,6 +1039,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-app_type-customapi-getswaggerspec"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.app_type.CustomAPI.GetSwaggerSpec",
         "parameters": [
           {
             "name": "namespace",
@@ -1059,11 +1066,6 @@
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-app_type-customapi-getswaggerspec"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.app_type.CustomAPI.GetSwaggerSpec",
         "tags": ["ml"]
       },
       "x-displayname": "App Type",
@@ -1091,7 +1093,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1101,7 +1103,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1111,7 +1113,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1121,7 +1123,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1131,7 +1133,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1141,7 +1143,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1151,7 +1153,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1161,7 +1163,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1177,6 +1179,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-app_type-customapi-overridepop"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.app_type.CustomAPI.OverridePop",
         "parameters": [
           {
             "name": "namespace",
@@ -1209,11 +1216,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-app_type-customapi-overridepop"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.app_type.CustomAPI.OverridePop",
         "tags": ["ml"]
       },
       "x-displayname": "App Type",
@@ -1241,7 +1243,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1251,7 +1253,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1261,7 +1263,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1271,7 +1273,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1281,7 +1283,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1291,7 +1293,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1301,7 +1303,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1311,7 +1313,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1327,6 +1329,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-app_type-customapi-overridepush"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.app_type.CustomAPI.OverridePush",
         "parameters": [
           {
             "name": "namespace",
@@ -1359,11 +1366,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-app_type-customapi-overridepush"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.app_type.CustomAPI.OverridePush",
         "tags": ["ml"]
       },
       "x-displayname": "App Type",
@@ -1391,7 +1393,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1401,7 +1403,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1411,7 +1413,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1421,7 +1423,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1431,7 +1433,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1441,7 +1443,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1451,7 +1453,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1461,7 +1463,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1477,6 +1479,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-app_type-customapi-overrides"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.app_type.CustomAPI.Overrides",
         "parameters": [
           {
             "name": "namespace",
@@ -1499,11 +1506,6 @@
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-app_type-customapi-overrides"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.app_type.CustomAPI.Overrides",
         "tags": ["ml"]
       },
       "x-displayname": "App Type",
@@ -1531,7 +1533,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1541,7 +1543,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1551,7 +1553,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1561,7 +1563,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1571,7 +1573,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1581,7 +1583,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1591,7 +1593,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1601,7 +1603,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1617,6 +1619,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-app_type-customapi-getserviceapiendpointpdf"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.app_type.CustomAPI.GetServiceAPIEndpointPDF",
         "parameters": [
           {
             "name": "namespace",
@@ -1659,11 +1666,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-app_type-customapi-getserviceapiendpointpdf"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.app_type.CustomAPI.GetServiceAPIEndpointPDF",
         "tags": ["ml"]
       },
       "x-displayname": "App Type",
@@ -1691,7 +1693,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1701,7 +1703,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1711,7 +1713,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1721,7 +1723,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1731,7 +1733,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1741,7 +1743,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1751,7 +1753,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1761,7 +1763,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1777,6 +1779,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-app_type-customapi-getserviceapiendpoints"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.app_type.CustomAPI.GetServiceAPIEndpoints",
         "parameters": [
           {
             "name": "namespace",
@@ -1819,11 +1826,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-app_type-customapi-getserviceapiendpoints"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.app_type.CustomAPI.GetServiceAPIEndpoints",
         "tags": ["ml"]
       },
       "x-displayname": "App Type",
@@ -1851,7 +1853,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1861,7 +1863,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1871,7 +1873,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1881,7 +1883,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1891,7 +1893,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1901,7 +1903,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1911,7 +1913,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1921,7 +1923,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1937,6 +1939,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-app_type-api-get"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.app_type.API.Get",
         "parameters": [
           {
             "name": "namespace",
@@ -1965,7 +1972,6 @@
             "required": false,
             "x-displayname": "Broken Referred Objects",
             "schema": {
-              "type": "string",
               "enum": [
                 "GET_RSP_FORMAT_DEFAULT",
                 "GET_RSP_FORMAT_FOR_CREATE",
@@ -1975,15 +1981,11 @@
                 "GET_RSP_FORMAT_REFERRING_OBJECTS",
                 "GET_RSP_FORMAT_BROKEN_REFERENCES"
               ],
-              "default": "GET_RSP_FORMAT_DEFAULT"
+              "default": "GET_RSP_FORMAT_DEFAULT",
+              "type": "string"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-app_type-api-get"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.app_type.API.Get",
         "tags": ["config"]
       },
       "delete": {
@@ -2004,7 +2006,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -2014,7 +2016,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -2024,7 +2026,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -2034,7 +2036,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -2044,7 +2046,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -2054,7 +2056,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -2064,7 +2066,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -2074,7 +2076,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -2090,6 +2092,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-app_type-api-delete"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.app_type.API.Delete",
         "parameters": [
           {
             "name": "namespace",
@@ -2122,11 +2129,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-app_type-api-delete"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.app_type.API.Delete",
         "tags": ["config"]
       },
       "x-displayname": "App Type",
@@ -2136,6 +2138,7 @@
   },
   "x-displayname": "App Type",
   "x-ves-proto-package": "ves.io.schema.app_type",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "apiHttpBody": {
@@ -2227,7 +2230,14 @@
             "x-displayname": "API Groups membership"
           },
           "api_type": {
-            "$ref": "#/components/schemas/app_typeAPIType"
+            "description": " Signifies api endpoint type.\n\nExample: ` API_TYPE_GRAPHQL, API_TYPE_REST, API_TYPE_GRPC`",
+            "title": "api_type",
+            "x-displayname": "API Type",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeAPIType"
+              }
+            ]
           },
           "attributes": {
             "type": "array",
@@ -2239,7 +2249,14 @@
             "x-displayname": "Attributes"
           },
           "authentication_state": {
-            "$ref": "#/components/schemas/app_typeAuthenticationState"
+            "description": " The authentication state of the endpoint.\n\nExample: ` AUTH_STATE_AUTHENTICATED, AUTH_STATE_UNAUTHENTICATED, AUTH_STATE_UNKNOWN`",
+            "title": "authentication_state",
+            "x-displayname": "Authentication State",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeAuthenticationState"
+              }
+            ]
           },
           "authentication_types": {
             "type": "array",
@@ -2362,10 +2379,24 @@
             "x-displayname": "OWASP Categories"
           },
           "pdf_info": {
-            "$ref": "#/components/schemas/app_typeAPIEPPDFInfo"
+            "description": " Metrics supported currently are request_size response_size latency_with_data, latency_no_data, request_rate, error_rate, response_throughput.\n PDF is calculated for each combination of (Tenant, App type, API endpoint).\n API endpoint is determined from automatically identified API (collapsed_url) and method.",
+            "title": "Probability Density Function",
+            "x-displayname": "PDF(Value)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeAPIEPPDFInfo"
+              }
+            ]
           },
           "pii_level": {
-            "$ref": "#/components/schemas/app_typeAPIEPPIILevel"
+            "description": " Signifies if the pii data is detected.\n\nExample: ` APIEP_PII_NOT_DETECTED, APIEP_PII_DETECTED`",
+            "title": "pii_level",
+            "x-displayname": "PII Level",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeAPIEPPIILevel"
+              }
+            ]
           },
           "req_rate": {
             "type": "number",
@@ -2391,7 +2422,14 @@
             "x-ves-example": "1234"
           },
           "risk_score": {
-            "$ref": "#/components/schemas/app_typeRiskScore"
+            "description": " Risk score for this API Endpoint.",
+            "title": "risk_score",
+            "x-displayname": "Risk score",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeRiskScore"
+              }
+            ]
           },
           "schema_status": {
             "type": "string",
@@ -2409,7 +2447,14 @@
             "x-ves-example": "1234"
           },
           "security_risk": {
-            "$ref": "#/components/schemas/app_typeAPIEPSecurityRisk"
+            "description": " Signifies api endpoint security risk level.\n\nExample: ` APIEP_SEC_RISK_LOW, APIEP_SEC_RISK_MED, APIEP_SEC_RISK_HIGH`",
+            "title": "security_risk",
+            "x-displayname": "Security Risk Level",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeAPIEPSecurityRisk"
+              }
+            ]
           },
           "sensitive_data": {
             "type": "array",
@@ -2467,7 +2512,14 @@
             "x-displayname": "PDF(Error Rate)"
           },
           "error_rate_stat": {
-            "$ref": "#/components/schemas/app_typePDFStat"
+            "description": " Mean and 95th percentile for PDF for error rate",
+            "title": "PDFStat(error rate)",
+            "x-displayname": "PDFStat(Error Rate)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typePDFStat"
+              }
+            ]
           },
           "latency_no_data": {
             "type": "array",
@@ -2479,7 +2531,14 @@
             "x-displayname": "PDF(Latency Begin)"
           },
           "latency_no_data_stat": {
-            "$ref": "#/components/schemas/app_typePDFStat"
+            "description": " Mean and 95th percentile for PDF for latency of response begin",
+            "title": "PDFStat(response latency to first byte)",
+            "x-displayname": "PDFStat(Latency Begin)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typePDFStat"
+              }
+            ]
           },
           "latency_with_data": {
             "type": "array",
@@ -2491,7 +2550,14 @@
             "x-displayname": "PDF(Latency End)"
           },
           "latency_with_data_stat": {
-            "$ref": "#/components/schemas/app_typePDFStat"
+            "description": " Mean and 95th percentile for PDF for latency of response end",
+            "title": "PDFStat(response latency)",
+            "x-displayname": "PDFStat(Latency End)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typePDFStat"
+              }
+            ]
           },
           "request_rate": {
             "type": "array",
@@ -2503,7 +2569,14 @@
             "x-displayname": "PDF(Request Rate)"
           },
           "request_rate_stat": {
-            "$ref": "#/components/schemas/app_typePDFStat"
+            "description": " Mean and 95th percentile for PDF for request rate",
+            "title": "PDFStat(request rate)",
+            "x-displayname": "PDFStat(Request Rate)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typePDFStat"
+              }
+            ]
           },
           "request_size": {
             "type": "array",
@@ -2515,7 +2588,14 @@
             "x-displayname": "PDF(Request)"
           },
           "request_size_stat": {
-            "$ref": "#/components/schemas/app_typePDFStat"
+            "description": " Mean and 95th percentile for PDF for request size",
+            "title": "PDFStat(request_size)",
+            "x-displayname": "PDFStat(Request)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typePDFStat"
+              }
+            ]
           },
           "response_size": {
             "type": "array",
@@ -2527,7 +2607,14 @@
             "x-displayname": "PDF(Response)"
           },
           "response_size_stat": {
-            "$ref": "#/components/schemas/app_typePDFStat"
+            "description": " Mean and 95th percentile for PDF for response size",
+            "title": "PDFStat(response_size)",
+            "x-displayname": "PDFStat(Response)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typePDFStat"
+              }
+            ]
           },
           "response_throughput": {
             "type": "array",
@@ -2539,7 +2626,14 @@
             "x-displayname": "PDF(Response Throughput)"
           },
           "response_throughput_stat": {
-            "$ref": "#/components/schemas/app_typePDFStat"
+            "description": " Mean and 95th percentile for PDF for response throughput",
+            "title": "PDFStat(response throughput)",
+            "x-displayname": "PDF(Response Throughput)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typePDFStat"
+              }
+            ]
           }
         }
       },
@@ -2630,7 +2724,14 @@
             "x-displayname": "API Specifications"
           },
           "discovered_schema": {
-            "$ref": "#/components/schemas/app_typeDiscoveredSchema"
+            "description": " Discovered Schema for request API endpoint.",
+            "title": "Discovered Schema",
+            "x-displayname": "Discovered Schema",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeDiscoveredSchema"
+              }
+            ]
           },
           "inventory_openapi_spec": {
             "type": "string",
@@ -2640,7 +2741,14 @@
             "x-ves-example": "{\\\"info\\\":{\\\"description\\\":\\\"\\\",\\\"title\\\":\\\"\\\",\\\"version\\\":\\\"\\\"},\\\"paths\\\":{\\\"\\/api\\/Addresss\\\":{\\\"get\\\":{\\\"consumes\\\":[\\\"application\\/json\\\"],\\\"description\\\":\\\"Swagger auto-generated from learnt schema\\\",\\\"parameters\\\":[{\\\"description\\\":\\\"\\\",\\\"in\\\":\\\"query\\\",\\\"name\\\":\\\"test\\\",\\\"type\\\":\\\"string\\\"},{\\\"description\\\":\\\"\\\",\\\"in\\\":\\\"query\\\",\\\"name\\\":\\\"test1\\\",\\\"type\\\":\\\"string\\\"}],\\\"responses\\\":{\\\"200\\\":{\\\"description\\\":\\\"\\\"}}}}},\\\"schemes\\\":[\\\"https\\\",\\\"http\\\"],\\\"swagger\\\":\\\"2.0\\\"}"
           },
           "pdf_info": {
-            "$ref": "#/components/schemas/app_typeAPIEPPDFInfo"
+            "description": " Metrics supported currently are request_size response_size latency_with_data, latency_no_data, request_rate, error_rate, response_throughput.\n PDF is calculated for each combination of (Tenant, App type, API endpoint).\n API endpoint is determined from automatically identified API (collapsed_url) and method.",
+            "title": "Probability Density Function",
+            "x-displayname": "PDF(Value)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeAPIEPPDFInfo"
+              }
+            ]
           },
           "sensitive_data": {
             "type": "array",
@@ -2661,7 +2769,14 @@
         "x-ves-proto-message": "ves.io.schema.app_type.APIEndpointPDFRsp",
         "properties": {
           "pdf_info": {
-            "$ref": "#/components/schemas/app_typeAPIEPPDFInfo"
+            "description": "PDF data for request API endpoint.",
+            "title": "PDF data",
+            "x-displayname": "PDF Data",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeAPIEPPDFInfo"
+              }
+            ]
           }
         }
       },
@@ -2754,10 +2869,24 @@
             "x-ves-example": "Basic"
           },
           "location": {
-            "$ref": "#/components/schemas/app_typeAuthenticationLocation"
+            "description": " The detected authentication location",
+            "title": "location",
+            "x-displayname": "Authentication Location",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeAuthenticationLocation"
+              }
+            ]
           },
           "type": {
-            "$ref": "#/components/schemas/app_typeAuthenticationType"
+            "description": " The detected authentication type",
+            "title": "type",
+            "x-displayname": "Authentication Type",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeAuthenticationType"
+              }
+            ]
           }
         }
       },
@@ -2771,13 +2900,33 @@
         "x-ves-proto-message": "ves.io.schema.app_type.BusinessLogicMarkupSetting",
         "properties": {
           "disable": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable]\n Disable learning API patterns from traffic with redirect response codes 3xx",
+            "title": "Disable learning from redirected request traffic",
+            "x-displayname": "Disable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "discovered_api_settings": {
-            "$ref": "#/components/schemas/app_typeDiscoveredAPISettings"
+            "title": "Discovered API Settings",
+            "x-displayname": "Discovered API Settings",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeDiscoveredAPISettings"
+              }
+            ]
           },
           "enable": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [disable]\n Enable learning API patterns from traffic with redirect response codes 3xx",
+            "title": "Enable learning from redirected request traffic",
+            "x-displayname": "Enable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -2789,10 +2938,24 @@
         "x-ves-proto-message": "ves.io.schema.app_type.CreateRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/app_typeCreateSpecType"
+            "description": " Specification of the desired behavior of the app_type",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeCreateSpecType"
+              }
+            ]
           }
         }
       },
@@ -2801,13 +2964,34 @@
         "x-ves-proto-message": "ves.io.schema.app_type.CreateResponse",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/app_typeGetSpecType"
+            "description": " Specification of the desired behavior of the app_type",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeGetSpecType"
+              }
+            ]
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -2819,7 +3003,13 @@
         "x-ves-proto-message": "ves.io.schema.app_type.CreateSpecType",
         "properties": {
           "business_logic_markup_setting": {
-            "$ref": "#/components/schemas/app_typeBusinessLogicMarkupSetting"
+            "description": " Setting specifying how API Discovery will be performed",
+            "x-displayname": "API Discovery Settings",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeBusinessLogicMarkupSetting"
+              }
+            ]
           },
           "features": {
             "type": "array",
@@ -2900,7 +3090,14 @@
             "x-ves-example": "2021-01-22 15:46:23.767649"
           },
           "request_schema": {
-            "$ref": "#/components/schemas/app_typeRequestSchema"
+            "description": " Request Schema for request API endpoint.",
+            "title": "Request Schema",
+            "x-displayname": "Request Schema",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeRequestSchema"
+              }
+            ]
           },
           "response_schema_per_rsp_code": {
             "type": "object",
@@ -2918,7 +3115,18 @@
         "x-ves-proto-message": "ves.io.schema.app_type.Feature",
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/app_typeFeatureType"
+            "description": " Feature type to be enabled\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Enable type of Feature",
+            "x-displayname": "Advanced Security Feature Type",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeFeatureType"
+              }
+            ]
           }
         }
       },
@@ -2944,7 +3152,14 @@
         "x-ves-proto-message": "ves.io.schema.app_type.GetResponse",
         "properties": {
           "create_form": {
-            "$ref": "#/components/schemas/app_typeCreateRequest"
+            "description": "Format used to create a new similar object",
+            "title": "create_form",
+            "x-displayname": "CreateRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeCreateRequest"
+              }
+            ]
           },
           "deleted_referred_objects": {
             "type": "array",
@@ -2965,7 +3180,14 @@
             "x-displayname": "Disabled Referred Objects"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "referring_objects": {
             "type": "array",
@@ -2977,10 +3199,24 @@
             "x-displayname": "Referring Objects"
           },
           "replace_form": {
-            "$ref": "#/components/schemas/app_typeReplaceRequest"
+            "description": "Format to replace changeable values in object",
+            "title": "replace_form",
+            "x-displayname": "ReplaceRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeReplaceRequest"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/app_typeGetSpecType"
+            "description": " Specification of the desired behavior of the app_type",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeGetSpecType"
+              }
+            ]
           },
           "status": {
             "type": "array",
@@ -2992,7 +3228,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -3004,7 +3247,13 @@
         "x-ves-proto-message": "ves.io.schema.app_type.GetSpecType",
         "properties": {
           "business_logic_markup_setting": {
-            "$ref": "#/components/schemas/app_typeBusinessLogicMarkupSetting"
+            "description": " Setting specifying how API Discovery will be performed",
+            "x-displayname": "API Discovery Settings",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeBusinessLogicMarkupSetting"
+              }
+            ]
           },
           "features": {
             "type": "array",
@@ -3072,7 +3321,14 @@
             "x-displayname": "Disabled"
           },
           "get_spec": {
-            "$ref": "#/components/schemas/app_typeGetSpecType"
+            "description": " If ListRequest has any specified report_fields, it will appear in object",
+            "title": "get_spec",
+            "x-displayname": "Get Specification",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeGetSpecType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -3081,7 +3337,14 @@
             "x-displayname": "Labels"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " If list request has report_fields set then metadata will\n contain all the metadata associated with the object.",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "name": {
             "type": "string",
@@ -3098,7 +3361,14 @@
             "x-ves-example": "ns1"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "status_set": {
             "type": "array",
@@ -3110,7 +3380,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " If list request has report_fields set then system_metadata will\n contain all the system generated details of this object.",
+            "title": "system_metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -3219,7 +3496,14 @@
             "x-ves-example": "shared"
           },
           "override_info": {
-            "$ref": "#/components/schemas/app_typeOverrideInfo"
+            "description": " Override data to be added",
+            "title": "Override Data",
+            "x-displayname": "Override Data",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeOverrideInfo"
+              }
+            ]
           }
         }
       },
@@ -3321,10 +3605,24 @@
         "x-ves-proto-message": "ves.io.schema.app_type.ReplaceRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/app_typeReplaceSpecType"
+            "description": " Specification of the desired behavior of the app_type",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeReplaceSpecType"
+              }
+            ]
           }
         }
       },
@@ -3340,7 +3638,13 @@
         "x-ves-proto-message": "ves.io.schema.app_type.ReplaceSpecType",
         "properties": {
           "business_logic_markup_setting": {
-            "$ref": "#/components/schemas/app_typeBusinessLogicMarkupSetting"
+            "description": " Setting specifying how API Discovery will be performed",
+            "x-displayname": "API Discovery Settings",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeBusinessLogicMarkupSetting"
+              }
+            ]
           },
           "features": {
             "type": "array",
@@ -3369,13 +3673,34 @@
             "x-displayname": "Body Schema Per Content Type"
           },
           "cookies": {
-            "$ref": "#/components/schemas/app_typeSchemaStruct"
+            "description": " Cookies schema for request API endpoint.",
+            "title": "Cookies schema",
+            "x-displayname": "Cookies Schema",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeSchemaStruct"
+              }
+            ]
           },
           "headers": {
-            "$ref": "#/components/schemas/app_typeSchemaStruct"
+            "description": " Request headers schema for request API endpoint.",
+            "title": "Headers schema",
+            "x-displayname": "Headers Schema",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeSchemaStruct"
+              }
+            ]
           },
           "query_params": {
-            "$ref": "#/components/schemas/app_typeSchemaStruct"
+            "description": " Query params schema for request API endpoint.",
+            "title": "Query params schema",
+            "x-displayname": "Query Params Schema",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeSchemaStruct"
+              }
+            ]
           }
         }
       },
@@ -3394,7 +3719,14 @@
             "x-displayname": "Score"
           },
           "severity": {
-            "$ref": "#/components/schemas/app_typeAPIEPSecurityRisk"
+            "description": " Severity of the vulnerabilities found for this API Endpoint.",
+            "title": "severity",
+            "x-displayname": "Severity",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeAPIEPSecurityRisk"
+              }
+            ]
           }
         }
       },
@@ -3454,7 +3786,14 @@
             "x-displayname": "Field"
           },
           "rule_type": {
-            "$ref": "#/components/schemas/app_typeSensitiveDataDetectionRuleType"
+            "description": " Type of sensitive data detection rule. Could be built-in or custom.",
+            "title": "Rule Type",
+            "x-displayname": "Rule Type",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeSensitiveDataDetectionRuleType"
+              }
+            ]
           },
           "section": {
             "type": "string",
@@ -3469,7 +3808,14 @@
             "x-displayname": "Type"
           },
           "type": {
-            "$ref": "#/components/schemas/app_typeSensitiveDataType"
+            "description": " Type of sensitive data.\n\nExample: ` SENSITIVE_DATA_TYPE_EMAIL`",
+            "title": "Type",
+            "x-displayname": "Type",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeSensitiveDataType"
+              }
+            ]
           }
         }
       },
@@ -3604,7 +3950,14 @@
             "x-displayname": "Conditions"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaStatusMetaType"
+            "description": " Standard status's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusMetaType"
+              }
+            ]
           },
           "object_refs": {
             "type": "array",
@@ -3742,10 +4095,24 @@
         "x-ves-proto-message": "ves.io.schema.ErrorType",
         "properties": {
           "code": {
-            "$ref": "#/components/schemas/schemaErrorCode"
+            "description": " A simple general code by category",
+            "title": "code",
+            "x-displayname": "Code",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaErrorCode"
+              }
+            ]
           },
           "error_obj": {
-            "$ref": "#/components/schemas/protobufAny"
+            "description": " A structured error object for machine parsing",
+            "title": "error_obj",
+            "x-displayname": "Error Object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protobufAny"
+              }
+            ]
           },
           "message": {
             "type": "string",
@@ -3788,7 +4155,14 @@
             "x-displayname": "Pending"
           },
           "result": {
-            "$ref": "#/components/schemas/schemaStatusType"
+            "description": " If result is set with the Failure field, the object will be persisted to storage and then deleted,\n ensuring that other clients can observe the deletion.",
+            "title": "result",
+            "x-displayname": "Result",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusType"
+              }
+            ]
           }
         }
       },
@@ -4093,7 +4467,14 @@
             "x-ves-example": "ver-instance-1"
           },
           "publish": {
-            "$ref": "#/components/schemas/schemaStatusPublishType"
+            "description": " Decides wether this status object will be propagated to user.",
+            "title": "publish",
+            "x-displayname": "Publish",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusPublishType"
+              }
+            ]
           },
           "status_id": {
             "type": "string",
@@ -4208,7 +4589,14 @@
             "x-ves-example": "value"
           },
           "initializers": {
-            "$ref": "#/components/schemas/schemaInitializersType"
+            "description": " An initializer is a controller which enforces some system invariant at object creation time.\n This field is a list of initializers that have not yet acted on this object. If nil or empty,\n this object has been completely initialized. Otherwise, the object is considered uninitialized\n and is hidden (in list/watch and get calls) from clients that haven't explicitly asked to\n observe uninitialized objects.\n\n When an object is created, the system will populate this list with the current set of initializers.\n Only privileged users may set or modify this list. Once it is empty, it may not be modified further\n by any user.",
+            "title": "initializers",
+            "x-displayname": "Initializers",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaInitializersType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -4233,7 +4621,14 @@
             "x-ves-example": "0"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",

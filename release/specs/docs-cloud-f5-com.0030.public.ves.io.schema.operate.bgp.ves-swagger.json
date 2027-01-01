@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.operate.bgp",
     "description": "Proto definitions for BGP peer information. Peer status and routes exchanged with\npeer will be displayed.",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -118,6 +117,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-operate-bgp-custompublicapi-showbgppeers"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.operate.bgp.CustomPublicAPI.ShowBGPPeers",
         "parameters": [
           {
             "name": "namespace",
@@ -140,11 +144,6 @@
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-operate-bgp-custompublicapi-showbgppeers"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.operate.bgp.CustomPublicAPI.ShowBGPPeers",
         "tags": ["operate"]
       },
       "x-displayname": "BGP Peers",
@@ -172,7 +171,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -182,7 +181,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -192,7 +191,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -202,7 +201,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -212,7 +211,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -222,7 +221,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -232,7 +231,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -242,7 +241,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -258,6 +257,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-operate-bgp-custompublicapi-showbgproutes"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.operate.bgp.CustomPublicAPI.ShowBGPRoutes",
         "parameters": [
           {
             "name": "namespace",
@@ -280,11 +284,6 @@
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-operate-bgp-custompublicapi-showbgproutes"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.operate.bgp.CustomPublicAPI.ShowBGPRoutes",
         "tags": ["operate"]
       },
       "x-displayname": "BGP Peers",
@@ -294,6 +293,7 @@
   },
   "x-displayname": "BGP Peers",
   "x-ves-proto-package": "ves.io.schema.operate.bgp",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "bgpBGPPath": {
@@ -474,7 +474,14 @@
         "x-ves-proto-message": "ves.io.schema.bgp.BfdPeerStatusType",
         "properties": {
           "state": {
-            "$ref": "#/components/schemas/bgpBfdPeerState"
+            "description": " Current state of the BFD session",
+            "title": "State",
+            "x-displayname": "State",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/bgpBfdPeerState"
+              }
+            ]
           },
           "state_change_timestamp": {
             "type": "string",
@@ -519,7 +526,14 @@
             "x-displayname": "Advertised Prefix Count"
           },
           "bfd_status": {
-            "$ref": "#/components/schemas/bgpBfdPeerStatusType"
+            "description": " Status of BFD session for this peer. Only present when BFD is enabled for the peer.",
+            "title": "BFD Status",
+            "x-displayname": "BFD Status",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/bgpBfdPeerStatusType"
+              }
+            ]
           },
           "connection_flap_count": {
             "type": "integer",
@@ -541,7 +555,14 @@
             "x-displayname": "Local Address"
           },
           "peer_address": {
-            "$ref": "#/components/schemas/schemaIpAddressType"
+            "description": " Address of the Peer",
+            "title": "Peer Address",
+            "x-displayname": "Peer Address",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaIpAddressType"
+              }
+            ]
           },
           "peer_asn": {
             "type": "integer",
@@ -564,7 +585,14 @@
             "x-displayname": "Peer Router ID"
           },
           "protocol_status": {
-            "$ref": "#/components/schemas/bgpBgpPeerProtocolState"
+            "description": " Status of BGP connection to this Peer",
+            "title": "Protocol Status",
+            "x-displayname": "Protocol Status",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/bgpBgpPeerProtocolState"
+              }
+            ]
           },
           "received_prefix_count": {
             "type": "integer",
@@ -574,7 +602,14 @@
             "x-displayname": "Received Prefix Count"
           },
           "up_down": {
-            "$ref": "#/components/schemas/bgpBgpPeerUpDownType"
+            "description": " Current state of the BGP Peering session",
+            "title": "State",
+            "x-displayname": "State",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/bgpBgpPeerUpDownType"
+              }
+            ]
           },
           "up_down_timestamp": {
             "type": "string",
@@ -688,10 +723,24 @@
         "x-ves-proto-message": "ves.io.schema.DualStackAddressType",
         "properties": {
           "ipv4": {
-            "$ref": "#/components/schemas/schemaIpv4AddressType"
+            "description": " IPv4 Address",
+            "title": "IPv4 Address",
+            "x-displayname": "IPv4 Address",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaIpv4AddressType"
+              }
+            ]
           },
           "ipv6": {
-            "$ref": "#/components/schemas/schemaIpv6AddressType"
+            "description": " IPv6 Address",
+            "title": "IPv6 Address",
+            "x-displayname": "IPv6 Address",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaIpv6AddressType"
+              }
+            ]
           }
         }
       },
@@ -705,13 +754,34 @@
         "x-ves-proto-message": "ves.io.schema.IpAddressType",
         "properties": {
           "dual_stack": {
-            "$ref": "#/components/schemas/schemaDualStackAddressType"
+            "description": "Exclusive with [ipv4 ipv6]\n Both IPv4 and IPv6 addresses are specified together",
+            "title": "Dual-stack Address (IPv4 + IPv6)",
+            "x-displayname": "Dual-stack Address",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaDualStackAddressType"
+              }
+            ]
           },
           "ipv4": {
-            "$ref": "#/components/schemas/schemaIpv4AddressType"
+            "description": "Exclusive with [dual_stack ipv6]\n IPv4 Address",
+            "title": "IPv4 Address",
+            "x-displayname": "IPv4 Address",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaIpv4AddressType"
+              }
+            ]
           },
           "ipv6": {
-            "$ref": "#/components/schemas/schemaIpv6AddressType"
+            "description": "Exclusive with [dual_stack ipv4]\n IPv6 Address",
+            "title": "IPv6 ADDRESS",
+            "x-displayname": "IPv6 Address",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaIpv6AddressType"
+              }
+            ]
           }
         }
       },

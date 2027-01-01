@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.network_connector",
     "description": "Network Connector is used to create connection between two virtual networks on a given site.\n\n   Outside Network is the unsecured network\n\n   Inside Network is secured network\n\nInside network can have connectivity to outside network in the following ways\n\n    Snat: There are 2 Snat modes\n\n         Default Gateway Snat:\n          A default route is added in inside network with CE as gateway. As outside network does not have any visibility\n          of inside network, packets are SNATed to outside virtual network IP address moving from inside to outside. SNAT IP can be either\n          interface IP of out side virtual network interface Snat pool\n\n         Dynamic Gateway Snat:\n          Non default routes from out side network are pushed to inside network with CE as gateway. As outside network\n          does not have any visibility of inside network, packets are SNATed to outside virtual network IP address moving from inside to outside.\n          SNAT IP can be either interface IP of out side virtual network interface Snat pool\n          This mode is currently not supported\n\n    Dynamic Gateway:\n\n       Using a dynamic routing protocol, routes from outside and inside are exchanged for connectivity. As outside network also has\n       reachability information of inside network, no SNAT is required\n       This mode is currently not supported\n\n Proxy Configuration:\n     In addition to Snat configuration there can be L7 proxy configuration that influences the network connectivity.\n     There are 2 proxy modes. These proxy modes are for TCP traffic. For non-tcp traffic, above described SNAT behavior would\n     take effect\n\n         Dynamic Reverse Proxy:\n          There would by one or more Virtual hosts configured in the inside network. Traffic from inside network devices is\n          attracted to Node IP(s). When the traffic is destined to Node IP(s), dynamic resolution is done in the outside network\n          to select the destination. This dynamic resolution is done using a pre defined field in the received packet.\n          This pre defined field depends on proxy type configured in Virtual Host. If the proxy in Virtual host is Http or Https,\n          DNS resolution will be done on the HOST http header from the packet. If the proxy in Virtual host is TcpWithSNI, DNS\n          resolution would be on the SNI of packet. This DNS resolved IP would be used as destination to forward the packet in the\n          outside network\n\n         Forward Proxy:\n          Devices in the inside network resolve DNS to actual IPs. All sessions are terminated by Node and new sessions are initiated\n          to actual IPs towards outside network\n\nConstraint: There are no overlapping ip(s) between outside and inside network.",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -118,6 +117,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-network_connector-api-create"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.network_connector.API.Create",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -140,11 +144,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-network_connector-api-create"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.network_connector.API.Create",
         "tags": ["config"]
       },
       "x-displayname": "Network Connector",
@@ -172,7 +171,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -182,7 +181,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -192,7 +191,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -202,7 +201,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -212,7 +211,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -222,7 +221,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -232,7 +231,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -242,7 +241,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -258,6 +257,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-network_connector-api-replace"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.network_connector.API.Replace",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -290,11 +294,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-network_connector-api-replace"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.network_connector.API.Replace",
         "tags": ["config"]
       },
       "x-displayname": "Network Connector",
@@ -322,7 +321,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -332,7 +331,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -342,7 +341,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -352,7 +351,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -362,7 +361,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -372,7 +371,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -382,7 +381,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -392,7 +391,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -408,6 +407,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-network_connector-api-list"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.network_connector.API.List",
         "parameters": [
           {
             "name": "namespace",
@@ -435,12 +439,13 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           },
           {
@@ -449,20 +454,16 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Status Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-network_connector-api-list"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.network_connector.API.List",
         "tags": ["config"]
       },
       "x-displayname": "Network Connector",
@@ -490,7 +491,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -500,7 +501,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -510,7 +511,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -520,7 +521,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -530,7 +531,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -540,7 +541,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -550,7 +551,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -560,7 +561,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -576,6 +577,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-network_connector-api-get"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.network_connector.API.Get",
         "parameters": [
           {
             "name": "namespace",
@@ -604,7 +610,6 @@
             "required": false,
             "x-displayname": "Broken Referred Objects",
             "schema": {
-              "type": "string",
               "enum": [
                 "GET_RSP_FORMAT_DEFAULT",
                 "GET_RSP_FORMAT_FOR_CREATE",
@@ -614,15 +619,11 @@
                 "GET_RSP_FORMAT_REFERRING_OBJECTS",
                 "GET_RSP_FORMAT_BROKEN_REFERENCES"
               ],
-              "default": "GET_RSP_FORMAT_DEFAULT"
+              "default": "GET_RSP_FORMAT_DEFAULT",
+              "type": "string"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-network_connector-api-get"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.network_connector.API.Get",
         "tags": ["config"]
       },
       "delete": {
@@ -643,7 +644,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -653,7 +654,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -663,7 +664,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -673,7 +674,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -683,7 +684,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -693,7 +694,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -703,7 +704,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -713,7 +714,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -729,6 +730,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-network_connector-api-delete"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.network_connector.API.Delete",
         "parameters": [
           {
             "name": "namespace",
@@ -761,11 +767,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-network_connector-api-delete"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.network_connector.API.Delete",
         "tags": ["config"]
       },
       "x-displayname": "Network Connector",
@@ -775,6 +776,7 @@
   },
   "x-displayname": "Network Connector",
   "x-ves-proto-package": "ves.io.schema.network_connector",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "ioschemaEmpty": {
@@ -836,10 +838,24 @@
         "x-ves-proto-message": "ves.io.schema.network_connector.CreateRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/network_connectorCreateSpecType"
+            "description": " Specification of the desired behavior of the certified_hardware",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_connectorCreateSpecType"
+              }
+            ]
           }
         }
       },
@@ -848,13 +864,34 @@
         "x-ves-proto-message": "ves.io.schema.network_connector.CreateResponse",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/network_connectorGetSpecType"
+            "description": " Specification of the desired behavior of the certified_hardware",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_connectorGetSpecType"
+              }
+            ]
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -868,19 +905,54 @@
         "x-ves-proto-message": "ves.io.schema.network_connector.CreateSpecType",
         "properties": {
           "disable_forward_proxy": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_forward_proxy]\nForward Proxy is disabled for this connector",
+            "title": "Disable Forward Proxy",
+            "x-displayname": "Disable Forward Proxy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "enable_forward_proxy": {
-            "$ref": "#/components/schemas/schemaForwardProxyConfigType"
+            "description": "Exclusive with [disable_forward_proxy]\nForward Proxy is enabled for this connector",
+            "title": "Enable Forward Proxy",
+            "x-displayname": "Enable Forward Proxy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaForwardProxyConfigType"
+              }
+            ]
           },
           "sli_to_global_dr": {
-            "$ref": "#/components/schemas/viewsGlobalConnectorType"
+            "description": "Exclusive with [sli_to_slo_snat slo_to_global_dr]\nSite local inside is connected directly to a given global network",
+            "title": "Site Local Inside to a Global Network\"",
+            "x-displayname": "Direct, Site Local Inside to a Global Network",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGlobalConnectorType"
+              }
+            ]
           },
           "sli_to_slo_snat": {
-            "$ref": "#/components/schemas/network_connectorSnatConnectorType"
+            "description": "Exclusive with [sli_to_global_dr slo_to_global_dr]\nSite local inside is connected to site local outside, using SNAT",
+            "title": "Site Local Inside to Site Local Outside SNAT\"",
+            "x-displayname": "SNAT, Site Local Inside to Site Local Outside",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_connectorSnatConnectorType"
+              }
+            ]
           },
           "slo_to_global_dr": {
-            "$ref": "#/components/schemas/viewsGlobalConnectorType"
+            "description": "Exclusive with [sli_to_global_dr sli_to_slo_snat]\nSite local outside is connected directly to a given global network",
+            "title": "Site Local Outside to a Global Network\"",
+            "x-displayname": "Direct, Site Local Outside to a Global Network",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGlobalConnectorType"
+              }
+            ]
           }
         }
       },
@@ -921,7 +993,14 @@
         "x-ves-proto-message": "ves.io.schema.network_connector.GetResponse",
         "properties": {
           "create_form": {
-            "$ref": "#/components/schemas/network_connectorCreateRequest"
+            "description": "Format used to create a new similar object",
+            "title": "create_form",
+            "x-displayname": "CreateRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_connectorCreateRequest"
+              }
+            ]
           },
           "deleted_referred_objects": {
             "type": "array",
@@ -942,7 +1021,14 @@
             "x-displayname": "Disabled Referred Objects"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "referring_objects": {
             "type": "array",
@@ -954,10 +1040,24 @@
             "x-displayname": "Referring Objects"
           },
           "replace_form": {
-            "$ref": "#/components/schemas/network_connectorReplaceRequest"
+            "description": "Format to replace changeable values in object",
+            "title": "replace_form",
+            "x-displayname": "ReplaceRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_connectorReplaceRequest"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/network_connectorGetSpecType"
+            "description": " Specification of the desired behavior of the certified_hardware",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_connectorGetSpecType"
+              }
+            ]
           },
           "status": {
             "type": "array",
@@ -969,7 +1069,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -983,19 +1090,54 @@
         "x-ves-proto-message": "ves.io.schema.network_connector.GetSpecType",
         "properties": {
           "disable_forward_proxy": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_forward_proxy]\nForward Proxy is disabled for this connector",
+            "title": "Disable Forward Proxy",
+            "x-displayname": "Disable Forward Proxy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "enable_forward_proxy": {
-            "$ref": "#/components/schemas/schemaForwardProxyConfigType"
+            "description": "Exclusive with [disable_forward_proxy]\nForward Proxy is enabled for this connector",
+            "title": "Enable Forward Proxy",
+            "x-displayname": "Enable Forward Proxy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaForwardProxyConfigType"
+              }
+            ]
           },
           "sli_to_global_dr": {
-            "$ref": "#/components/schemas/viewsGlobalConnectorType"
+            "description": "Exclusive with [sli_to_slo_snat slo_to_global_dr]\nSite local inside is connected directly to a given global network",
+            "title": "Site Local Inside to a Global Network\"",
+            "x-displayname": "Direct, Site Local Inside to a Global Network",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGlobalConnectorType"
+              }
+            ]
           },
           "sli_to_slo_snat": {
-            "$ref": "#/components/schemas/network_connectorSnatConnectorType"
+            "description": "Exclusive with [sli_to_global_dr slo_to_global_dr]\nSite local inside is connected to site local outside, using SNAT",
+            "title": "Site Local Inside to Site Local Outside SNAT\"",
+            "x-displayname": "SNAT, Site Local Inside to Site Local Outside",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_connectorSnatConnectorType"
+              }
+            ]
           },
           "slo_to_global_dr": {
-            "$ref": "#/components/schemas/viewsGlobalConnectorType"
+            "description": "Exclusive with [sli_to_global_dr sli_to_slo_snat]\nSite local outside is connected directly to a given global network",
+            "title": "Site Local Outside to a Global Network\"",
+            "x-displayname": "Direct, Site Local Outside to a Global Network",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGlobalConnectorType"
+              }
+            ]
           }
         }
       },
@@ -1052,7 +1194,14 @@
             "x-displayname": "Disabled"
           },
           "get_spec": {
-            "$ref": "#/components/schemas/network_connectorGetSpecType"
+            "description": " If ListRequest has any specified report_fields, it will appear in object",
+            "title": "get_spec",
+            "x-displayname": "Get Specification",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_connectorGetSpecType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -1061,7 +1210,14 @@
             "x-displayname": "Labels"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " If list request has report_fields set then metadata will\n contain all the metadata associated with the object.",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "name": {
             "type": "string",
@@ -1078,7 +1234,14 @@
             "x-ves-example": "ns1"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "status_set": {
             "type": "array",
@@ -1090,7 +1253,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " If list request has report_fields set then system_metadata will\n contain all the system generated details of this object.",
+            "title": "system_metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -1131,10 +1301,24 @@
         "x-ves-proto-message": "ves.io.schema.network_connector.ReplaceRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/network_connectorReplaceSpecType"
+            "description": " Specification of the desired behavior of the certified_hardware",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_connectorReplaceSpecType"
+              }
+            ]
           }
         }
       },
@@ -1152,19 +1336,54 @@
         "x-ves-proto-message": "ves.io.schema.network_connector.ReplaceSpecType",
         "properties": {
           "disable_forward_proxy": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_forward_proxy]\nForward Proxy is disabled for this connector",
+            "title": "Disable Forward Proxy",
+            "x-displayname": "Disable Forward Proxy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "enable_forward_proxy": {
-            "$ref": "#/components/schemas/schemaForwardProxyConfigType"
+            "description": "Exclusive with [disable_forward_proxy]\nForward Proxy is enabled for this connector",
+            "title": "Enable Forward Proxy",
+            "x-displayname": "Enable Forward Proxy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaForwardProxyConfigType"
+              }
+            ]
           },
           "sli_to_global_dr": {
-            "$ref": "#/components/schemas/viewsGlobalConnectorType"
+            "description": "Exclusive with [sli_to_slo_snat slo_to_global_dr]\nSite local inside is connected directly to a given global network",
+            "title": "Site Local Inside to a Global Network\"",
+            "x-displayname": "Direct, Site Local Inside to a Global Network",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGlobalConnectorType"
+              }
+            ]
           },
           "sli_to_slo_snat": {
-            "$ref": "#/components/schemas/network_connectorSnatConnectorType"
+            "description": "Exclusive with [sli_to_global_dr slo_to_global_dr]\nSite local inside is connected to site local outside, using SNAT",
+            "title": "Site Local Inside to Site Local Outside SNAT\"",
+            "x-displayname": "SNAT, Site Local Inside to Site Local Outside",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_connectorSnatConnectorType"
+              }
+            ]
           },
           "slo_to_global_dr": {
-            "$ref": "#/components/schemas/viewsGlobalConnectorType"
+            "description": "Exclusive with [sli_to_global_dr sli_to_slo_snat]\nSite local outside is connected directly to a given global network",
+            "title": "Site Local Outside to a Global Network\"",
+            "x-displayname": "Direct, Site Local Outside to a Global Network",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGlobalConnectorType"
+              }
+            ]
           }
         }
       },
@@ -1178,10 +1397,24 @@
         "x-ves-proto-message": "ves.io.schema.network_connector.SnatConnectorType",
         "properties": {
           "default_gw_snat": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with []\n Default route in inside network to SNATed network",
+            "title": "Default Gateway",
+            "x-displayname": "Default Gateway",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "interface_ip": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with []\n Interface IP of the outgoing interface will be used for SNAT",
+            "title": "Interface IP",
+            "x-displayname": "Interface IP",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1202,7 +1435,14 @@
             "x-displayname": "Conditions"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaStatusMetaType"
+            "description": " Standard status's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusMetaType"
+              }
+            ]
           },
           "object_refs": {
             "type": "array",
@@ -1214,7 +1454,14 @@
             "x-displayname": "Config Object"
           },
           "status": {
-            "$ref": "#/components/schemas/network_connectorNetworkConnectorStatus"
+            "description": " Status of Network connector",
+            "title": "Status",
+            "x-displayname": "Status",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_connectorNetworkConnectorStatus"
+              }
+            ]
           }
         }
       },
@@ -1455,10 +1702,24 @@
         "x-ves-proto-message": "ves.io.schema.ErrorType",
         "properties": {
           "code": {
-            "$ref": "#/components/schemas/schemaErrorCode"
+            "description": " A simple general code by category",
+            "title": "code",
+            "x-displayname": "Code",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaErrorCode"
+              }
+            ]
           },
           "error_obj": {
-            "$ref": "#/components/schemas/protobufAny"
+            "description": " A structured error object for machine parsing",
+            "title": "error_obj",
+            "x-displayname": "Error Object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protobufAny"
+              }
+            ]
           },
           "message": {
             "type": "string",
@@ -1500,10 +1761,24 @@
             }
           },
           "no_interception": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [tls_intercept]\n No TLS interception is enabled for this network connector",
+            "title": "No TLS interception",
+            "x-displayname": "No TLS Interception",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "tls_intercept": {
-            "$ref": "#/components/schemas/schemaTlsInterceptionType"
+            "description": "Exclusive with [no_interception]\n Specify TLS interception configuration for the network connector",
+            "title": "TLS Interception",
+            "x-displayname": "TLS Interception",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaTlsInterceptionType"
+              }
+            ]
           },
           "white_listed_ports": {
             "type": "array",
@@ -1607,7 +1882,14 @@
             "x-displayname": "Pending"
           },
           "result": {
-            "$ref": "#/components/schemas/schemaStatusType"
+            "description": " If result is set with the Failure field, the object will be persisted to storage and then deleted,\n ensuring that other clients can observe the deletion.",
+            "title": "result",
+            "x-displayname": "Result",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusType"
+              }
+            ]
           }
         }
       },
@@ -1825,13 +2107,34 @@
         "x-ves-proto-message": "ves.io.schema.SecretType",
         "properties": {
           "blindfold_secret_info": {
-            "$ref": "#/components/schemas/schemaBlindfoldSecretInfoType"
+            "description": "Exclusive with [clear_secret_info none]\n Blindfold Secret is used for the secrets managed by F5XC Secret Management Service",
+            "title": "Blindfold Secret",
+            "x-displayname": "Blindfold Secret",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaBlindfoldSecretInfoType"
+              }
+            ]
           },
           "clear_secret_info": {
-            "$ref": "#/components/schemas/schemaClearSecretInfoType"
+            "description": "Exclusive with [blindfold_secret_info none]\n Clear Secret is used for the secrets that are not encrypted",
+            "title": "Clear Secret",
+            "x-displayname": "Clear Secret",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaClearSecretInfoType"
+              }
+            ]
           },
           "none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [blindfold_secret_info clear_secret_info]\n No private key will be stored or used. Choose this only when you need a public certificate for verification (e.g., validating SAML/JWT signatures). Not suitable for TLS or any use case that requires presenting a certificate, those will fail without a private key.",
+            "title": "None",
+            "x-displayname": "None",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1864,7 +2167,14 @@
             "x-ves-example": "ver-instance-1"
           },
           "publish": {
-            "$ref": "#/components/schemas/schemaStatusPublishType"
+            "description": " Decides wether this status object will be propagated to user.",
+            "title": "publish",
+            "x-displayname": "Publish",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusPublishType"
+              }
+            ]
           },
           "status_id": {
             "type": "string",
@@ -1979,7 +2289,14 @@
             "x-ves-example": "value"
           },
           "initializers": {
-            "$ref": "#/components/schemas/schemaInitializersType"
+            "description": " An initializer is a controller which enforces some system invariant at object creation time.\n This field is a list of initializers that have not yet acted on this object. If nil or empty,\n this object has been completely initialized. Otherwise, the object is considered uninitialized\n and is hidden (in list/watch and get calls) from clients that haven't explicitly asked to\n observe uninitialized objects.\n\n When an object is created, the system will populate this list with the current set of initializers.\n Only privileged users may set or modify this list. Once it is empty, it may not be modified further\n by any user.",
+            "title": "initializers",
+            "x-displayname": "Initializers",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaInitializersType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -2004,7 +2321,14 @@
             "x-ves-example": "0"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -2047,7 +2371,14 @@
             }
           },
           "custom_hash_algorithms": {
-            "$ref": "#/components/schemas/schemaHashAlgorithms"
+            "description": "Exclusive with [disable_ocsp_stapling use_system_defaults]\n Use hash algorithms in the custom order. F5XC will try to fetch ocsp response from the CA in the given order. Additionally, LoadBalancer will not become active until ocspResponse cannot be fetched if the certificate has MustStaple extension set.",
+            "title": "Use Custom Order for Hash Algorithms",
+            "x-displayname": "Use hash algorithms in custom order",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaHashAlgorithms"
+              }
+            ]
           },
           "description": {
             "type": "string",
@@ -2057,13 +2388,38 @@
             "x-ves-example": "Certificate used in production environment"
           },
           "disable_ocsp_stapling": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [custom_hash_algorithms use_system_defaults]\n Disable OCSP Stapling. F5XC will not fetch and staple OCSP Response for this certificate.\n This is the default behavior if no choice is selected.",
+            "title": "Disable OCSP Stapling",
+            "x-displayname": "Disable OCSP Stapling",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "private_key": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " TLS Private Key data in unencrypted PEM format including the PEM headers. The data may be optionally secured using BlindFold. TLS key has to match the accompanying certificate.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "private_key",
+            "x-displayname": "Private Key",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "use_system_defaults": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [custom_hash_algorithms disable_ocsp_stapling]\n Use F5XC Default Settings to fetch and staple OCSP Response.\n OCSP Response will be stapled if it can be fetched. Additionally, LoadBalancer will not become active until ocspResponse cannot be fetched if the certificate has MustStaple extension set.\n F5XC will try to fetch OCSPResponse with sha256 and sha1 as HashAlgorithm, in that order.",
+            "title": "Fetch with F5XC default settings",
+            "x-displayname": "Fetch with F5XC default settings",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -2103,13 +2459,38 @@
         "x-ves-proto-message": "ves.io.schema.TlsInterceptionRule",
         "properties": {
           "disable_interception": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_interception]\n Disable Interception",
+            "title": "Disable Interception",
+            "x-displayname": "Disable Interception",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "domain_match": {
-            "$ref": "#/components/schemas/schemaDomainType"
+            "description": " Domain value or regular expression to match\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Domain Match",
+            "x-displayname": "Match Domain",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaDomainType"
+              }
+            ]
           },
           "enable_interception": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [disable_interception]\n Enable Interception",
+            "title": "Enable Interception",
+            "x-displayname": "Enable Interception",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -2124,13 +2505,34 @@
         "x-ves-proto-message": "ves.io.schema.TlsInterceptionType",
         "properties": {
           "custom_certificate": {
-            "$ref": "#/components/schemas/schemaTlsCertificateType"
+            "description": "Exclusive with [volterra_certificate]\n Certificates for generating intermediate certificate for TLS interception.",
+            "title": "Custom Signing Certificate",
+            "x-displayname": "Custom Signing Certificate",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaTlsCertificateType"
+              }
+            ]
           },
           "enable_for_all_domains": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [policy]\n Enable interception for all domains",
+            "title": "Enable For All Domains",
+            "x-displayname": "Enable For All Domains",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "policy": {
-            "$ref": "#/components/schemas/schemaTlsInterceptionPolicy"
+            "description": "Exclusive with [enable_for_all_domains]\n Policy to enable/disable specific domains, with implicit enable all domains",
+            "title": "Policy for specific domains",
+            "x-displayname": "Enable/Disable for Specific Domains",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaTlsInterceptionPolicy"
+              }
+            ]
           },
           "trusted_ca_url": {
             "type": "string",
@@ -2144,10 +2546,24 @@
             }
           },
           "volterra_certificate": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [custom_certificate]\n F5XC certificates for generating intermediate certificate for TLS interception.",
+            "title": "F5XC Signing Certificate",
+            "x-displayname": "F5XC Signing Certificate",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "volterra_trusted_ca": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [trusted_ca_url]\n F5XC Root CA Certificate for validating upstream server certificate",
+            "title": "F5XC List",
+            "x-displayname": "F5XC Default Root CA Certificate",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -2242,7 +2658,18 @@
         "x-ves-proto-message": "ves.io.schema.views.GlobalConnectorType",
         "properties": {
           "global_vn": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": " Select Virtual Network of Global Type\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Virtual Network",
+            "x-displayname": "Global Virtual Network",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           }
         }
       }

@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.advertise_policy",
     "description": "advertise_policy object controls how and where a service represented by a given virtual_host object is advertised to consumers.\nBasic concept is a service is made available to consumers in a given virtual_network/site/region(RE).\n\nA Service is available to consumers in a given network if there is VIP allocated in the given network and some host is listening on given service port.\nSo the problem of configuring VIP and Service port is made possible by advertise policy.\nThere three things to be decided\n\n* Network\n* VIP\n* Protocol and Port\n\nNetwork is decided by a concrete network reference\nNetwork can be inferred automatically based on site and network type\nNetwork can be inferred automatically based on all site selected by virtual site and network type\n\nVIP can be automatically allocated by the system  or configured.\nMost of the time VIP is the interface IP of the Application gateway in the given network.\n\nEach advertise policy may have its own VIP, TLS parameters, and (Protocol, port) configured or assigned by system.\nA Advertise Policy can be shared by many Virtual Hosts. A Virtual Host can refer to many Advertise policies.",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -118,6 +117,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-advertise_policy-api-create"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.advertise_policy.API.Create",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -140,11 +144,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-advertise_policy-api-create"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.advertise_policy.API.Create",
         "tags": ["config"]
       },
       "x-displayname": "Advertise Policy",
@@ -172,7 +171,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -182,7 +181,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -192,7 +191,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -202,7 +201,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -212,7 +211,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -222,7 +221,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -232,7 +231,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -242,7 +241,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -258,6 +257,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-advertise_policy-api-replace"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.advertise_policy.API.Replace",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -290,11 +294,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-advertise_policy-api-replace"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.advertise_policy.API.Replace",
         "tags": ["config"]
       },
       "x-displayname": "Advertise Policy",
@@ -322,7 +321,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -332,7 +331,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -342,7 +341,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -352,7 +351,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -362,7 +361,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -372,7 +371,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -382,7 +381,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -392,7 +391,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -408,6 +407,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-advertise_policy-api-list"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.advertise_policy.API.List",
         "parameters": [
           {
             "name": "namespace",
@@ -435,12 +439,13 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           },
           {
@@ -449,20 +454,16 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Status Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-advertise_policy-api-list"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.advertise_policy.API.List",
         "tags": ["config"]
       },
       "x-displayname": "Advertise Policy",
@@ -490,7 +491,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -500,7 +501,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -510,7 +511,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -520,7 +521,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -530,7 +531,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -540,7 +541,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -550,7 +551,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -560,7 +561,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -576,6 +577,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-advertise_policy-api-get"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.advertise_policy.API.Get",
         "parameters": [
           {
             "name": "namespace",
@@ -604,7 +610,6 @@
             "required": false,
             "x-displayname": "Broken Referred Objects",
             "schema": {
-              "type": "string",
               "enum": [
                 "GET_RSP_FORMAT_DEFAULT",
                 "GET_RSP_FORMAT_FOR_CREATE",
@@ -614,15 +619,11 @@
                 "GET_RSP_FORMAT_REFERRING_OBJECTS",
                 "GET_RSP_FORMAT_BROKEN_REFERENCES"
               ],
-              "default": "GET_RSP_FORMAT_DEFAULT"
+              "default": "GET_RSP_FORMAT_DEFAULT",
+              "type": "string"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-advertise_policy-api-get"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.advertise_policy.API.Get",
         "tags": ["config"]
       },
       "delete": {
@@ -643,7 +644,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -653,7 +654,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -663,7 +664,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -673,7 +674,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -683,7 +684,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -693,7 +694,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -703,7 +704,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -713,7 +714,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -729,6 +730,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-advertise_policy-api-delete"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.advertise_policy.API.Delete",
         "parameters": [
           {
             "name": "namespace",
@@ -761,11 +767,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-advertise_policy-api-delete"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.advertise_policy.API.Delete",
         "tags": ["config"]
       },
       "x-displayname": "Advertise Policy",
@@ -775,6 +776,7 @@
   },
   "x-displayname": "Advertise Policy",
   "x-ves-proto-package": "ves.io.schema.advertise_policy",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "advertise_policyCreateRequest": {
@@ -785,10 +787,24 @@
         "x-ves-proto-message": "ves.io.schema.advertise_policy.CreateRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/advertise_policyCreateSpecType"
+            "description": " Specification of the desired behavior of the advertise_policy",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/advertise_policyCreateSpecType"
+              }
+            ]
           }
         }
       },
@@ -797,13 +813,34 @@
         "x-ves-proto-message": "ves.io.schema.advertise_policy.CreateResponse",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/advertise_policyGetSpecType"
+            "description": " Specification of the desired behavior of the advertise_policy",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/advertise_policyGetSpecType"
+              }
+            ]
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -826,13 +863,31 @@
             }
           },
           "dualstack": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ipv4 ipv6]\n Advertise on both IPv4 and IPv6 simultaneously.",
+            "x-displayname": "Dual Stack",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ipv4": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [dualstack ipv6]\n Advertise on IPv4 only.",
+            "x-displayname": "IPv4",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ipv6": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [dualstack ipv4]\n Advertise on IPv6 only.",
+            "x-displayname": "IPv6",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "port": {
             "type": "integer",
@@ -882,10 +937,22 @@
             "x-ves-example": "true"
           },
           "tls_parameters": {
-            "$ref": "#/components/schemas/schemaDownstreamTlsParamsType"
+            "description": " Optional. TLS parameters to use. If not specified, will take from Virtual Host configuration.",
+            "x-displayname": "TLS Parameters",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaDownstreamTlsParamsType"
+              }
+            ]
           },
           "where": {
-            "$ref": "#/components/schemas/schemaNetworkSiteRefSelector"
+            "description": " virtual_site, site or virtual_network where this VIP will be advertised\n   * virtual_site Advertised on all sites that are selected by virtual_site.labelSelector\n   * site Advertised on site local network in case of customer sites and Public network in case of regional sites",
+            "x-displayname": "Where",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaNetworkSiteRefSelector"
+              }
+            ]
           }
         }
       },
@@ -926,7 +993,14 @@
         "x-ves-proto-message": "ves.io.schema.advertise_policy.GetResponse",
         "properties": {
           "create_form": {
-            "$ref": "#/components/schemas/advertise_policyCreateRequest"
+            "description": "Format used to create a new similar object",
+            "title": "create_form",
+            "x-displayname": "CreateRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/advertise_policyCreateRequest"
+              }
+            ]
           },
           "deleted_referred_objects": {
             "type": "array",
@@ -947,7 +1021,14 @@
             "x-displayname": "Disabled Referred Objects"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "referring_objects": {
             "type": "array",
@@ -959,10 +1040,24 @@
             "x-displayname": "Referring Objects"
           },
           "replace_form": {
-            "$ref": "#/components/schemas/advertise_policyReplaceRequest"
+            "description": "Format to replace changeable values in object",
+            "title": "replace_form",
+            "x-displayname": "ReplaceRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/advertise_policyReplaceRequest"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/advertise_policyGetSpecType"
+            "description": " Specification of the desired behavior of the advertise_policy",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/advertise_policyGetSpecType"
+              }
+            ]
           },
           "status": {
             "type": "array",
@@ -974,7 +1069,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -997,13 +1099,31 @@
             }
           },
           "dualstack": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ipv4 ipv6]\n Advertise on both IPv4 and IPv6 simultaneously.",
+            "x-displayname": "Dual Stack",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ipv4": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [dualstack ipv6]\n Advertise on IPv4 only.",
+            "x-displayname": "IPv4",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ipv6": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [dualstack ipv4]\n Advertise on IPv6 only.",
+            "x-displayname": "IPv6",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "port": {
             "type": "integer",
@@ -1053,10 +1173,22 @@
             "x-ves-example": "true"
           },
           "tls_parameters": {
-            "$ref": "#/components/schemas/schemaDownstreamTlsParamsType"
+            "description": " Optional. TLS parameters to use. If not specified, will take from Virtual Host configuration.",
+            "x-displayname": "TLS Parameters",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaDownstreamTlsParamsType"
+              }
+            ]
           },
           "where": {
-            "$ref": "#/components/schemas/schemaNetworkSiteRefSelector"
+            "description": " virtual_site, site or virtual_network where this VIP will be advertised\n   * virtual_site Advertised on all sites that are selected by virtual_site.labelSelector\n   * site Advertised on site local network in case of customer sites and Public network in case of regional sites",
+            "x-displayname": "Where",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaNetworkSiteRefSelector"
+              }
+            ]
           }
         }
       },
@@ -1113,7 +1245,14 @@
             "x-displayname": "Disabled"
           },
           "get_spec": {
-            "$ref": "#/components/schemas/advertise_policyGetSpecType"
+            "description": " If ListRequest has any specified report_fields, it will appear in object",
+            "title": "get_spec",
+            "x-displayname": "Get Specification",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/advertise_policyGetSpecType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -1122,7 +1261,14 @@
             "x-displayname": "Labels"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " If list request has report_fields set then metadata will\n contain all the metadata associated with the object.",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "name": {
             "type": "string",
@@ -1139,7 +1285,14 @@
             "x-ves-example": "ns1"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "status_set": {
             "type": "array",
@@ -1151,7 +1304,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " If list request has report_fields set then system_metadata will\n contain all the system generated details of this object.",
+            "title": "system_metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -1202,10 +1362,24 @@
         "x-ves-proto-message": "ves.io.schema.advertise_policy.ReplaceRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/advertise_policyReplaceSpecType"
+            "description": " Specification of the desired behavior of the advertise_policy",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/advertise_policyReplaceSpecType"
+              }
+            ]
           }
         }
       },
@@ -1232,13 +1406,31 @@
             }
           },
           "dualstack": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ipv4 ipv6]\n Advertise on both IPv4 and IPv6 simultaneously.",
+            "x-displayname": "Dual Stack",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ipv4": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [dualstack ipv6]\n Advertise on IPv4 only.",
+            "x-displayname": "IPv4",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ipv6": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [dualstack ipv4]\n Advertise on IPv6 only.",
+            "x-displayname": "IPv6",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "port": {
             "type": "integer",
@@ -1288,10 +1480,22 @@
             "x-ves-example": "true"
           },
           "tls_parameters": {
-            "$ref": "#/components/schemas/schemaDownstreamTlsParamsType"
+            "description": " Optional. TLS parameters to use. If not specified, will take from Virtual Host configuration.",
+            "x-displayname": "TLS Parameters",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaDownstreamTlsParamsType"
+              }
+            ]
           },
           "where": {
-            "$ref": "#/components/schemas/schemaNetworkSiteRefSelector"
+            "description": " virtual_site, site or virtual_network where this VIP will be advertised\n   * virtual_site Advertised on all sites that are selected by virtual_site.labelSelector\n   * site Advertised on site local network in case of customer sites and Public network in case of regional sites",
+            "x-displayname": "Where",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaNetworkSiteRefSelector"
+              }
+            ]
           }
         }
       },
@@ -1322,7 +1526,14 @@
             "x-displayname": "Listeners"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaStatusMetaType"
+            "description": " Standard status's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusMetaType"
+              }
+            ]
           },
           "object_refs": {
             "type": "array",
@@ -1509,16 +1720,44 @@
         "x-ves-proto-message": "ves.io.schema.DownstreamTlsParamsType",
         "properties": {
           "client_certificate_optional": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [client_certificate_required no_client_certificate]\n Client certificate is optional. If the client has provided a certificate,\n the load balancer will verify it. If certification verification fails,\n the connection will be terminated. If the client does not provide a certificate,\n the connection will be accepted.",
+            "title": "client_certificate_optional",
+            "x-displayname": "Client Certificate Optional",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "client_certificate_required": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [client_certificate_optional no_client_certificate]\n Client certificate is mandatory. F5XC will reject connections without a valid client\n certificate.",
+            "title": "client_certificate_required",
+            "x-displayname": "Require Client Certificate",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "common_params": {
-            "$ref": "#/components/schemas/schemaTlsParamsType"
+            "description": " Common TLS parameters used in both upstream and downstream connections",
+            "title": "common_params",
+            "x-displayname": "Common Parameters",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaTlsParamsType"
+              }
+            ]
           },
           "no_client_certificate": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [client_certificate_optional client_certificate_required]\n Client certificate is not required. If the client has provided a certificate,\n it will be ignored (not used for verification)",
+            "title": "no_client_certificate",
+            "x-displayname": "Client Certificate not required",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "xfcc_header_elements": {
             "type": "array",
@@ -1563,10 +1802,24 @@
         "x-ves-proto-message": "ves.io.schema.ErrorType",
         "properties": {
           "code": {
-            "$ref": "#/components/schemas/schemaErrorCode"
+            "description": " A simple general code by category",
+            "title": "code",
+            "x-displayname": "Code",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaErrorCode"
+              }
+            ]
           },
           "error_obj": {
-            "$ref": "#/components/schemas/protobufAny"
+            "description": " A structured error object for machine parsing",
+            "title": "error_obj",
+            "x-displayname": "Error Object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protobufAny"
+              }
+            ]
           },
           "message": {
             "type": "string",
@@ -1645,7 +1898,14 @@
             "x-displayname": "Pending"
           },
           "result": {
-            "$ref": "#/components/schemas/schemaStatusType"
+            "description": " If result is set with the Failure field, the object will be persisted to storage and then deleted,\n ensuring that other clients can observe the deletion.",
+            "title": "result",
+            "x-displayname": "Result",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusType"
+              }
+            ]
           }
         }
       },
@@ -1682,13 +1942,34 @@
         "x-ves-proto-message": "ves.io.schema.NetworkSiteRefSelector",
         "properties": {
           "site": {
-            "$ref": "#/components/schemas/schemaSiteRefType"
+            "description": "Exclusive with [virtual_network virtual_site]\n Direct reference to site object",
+            "title": "site",
+            "x-displayname": "Site",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSiteRefType"
+              }
+            ]
           },
           "virtual_network": {
-            "$ref": "#/components/schemas/schemaNetworkRefType"
+            "description": "Exclusive with [site virtual_site]\n Direct reference to virtual network object",
+            "title": "virtual_network",
+            "x-displayname": "Virtual Network",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaNetworkRefType"
+              }
+            ]
           },
           "virtual_site": {
-            "$ref": "#/components/schemas/schemaVSiteRefType"
+            "description": "Exclusive with [site virtual_network]\n Direct reference to virtual site object",
+            "title": "virtual_site",
+            "x-displayname": "Virtual Site",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaVSiteRefType"
+              }
+            ]
           }
         }
       },
@@ -1950,13 +2231,34 @@
         "x-ves-proto-message": "ves.io.schema.SecretType",
         "properties": {
           "blindfold_secret_info": {
-            "$ref": "#/components/schemas/schemaBlindfoldSecretInfoType"
+            "description": "Exclusive with [clear_secret_info none]\n Blindfold Secret is used for the secrets managed by F5XC Secret Management Service",
+            "title": "Blindfold Secret",
+            "x-displayname": "Blindfold Secret",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaBlindfoldSecretInfoType"
+              }
+            ]
           },
           "clear_secret_info": {
-            "$ref": "#/components/schemas/schemaClearSecretInfoType"
+            "description": "Exclusive with [blindfold_secret_info none]\n Clear Secret is used for the secrets that are not encrypted",
+            "title": "Clear Secret",
+            "x-displayname": "Clear Secret",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaClearSecretInfoType"
+              }
+            ]
           },
           "none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [blindfold_secret_info clear_secret_info]\n No private key will be stored or used. Choose this only when you need a public certificate for verification (e.g., validating SAML/JWT signatures). Not suitable for TLS or any use case that requires presenting a certificate, those will fail without a private key.",
+            "title": "None",
+            "x-displayname": "None",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1969,13 +2271,34 @@
         "x-ves-proto-message": "ves.io.schema.SiteRefType",
         "properties": {
           "disable_internet_vip": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_internet_vip]\n Do not enable advertise on external internet vip.",
+            "title": "Disable advertise on internet vip",
+            "x-displayname": "Disable advertise on internet vip",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "enable_internet_vip": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [disable_internet_vip]\n Enable advertise on internet vip. Only supported for AWS TGW Site or AWS VPC Site.",
+            "title": "Enable advertise on internet vip",
+            "x-displayname": "Enable advertise on internet vip",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "network_type": {
-            "$ref": "#/components/schemas/schemaVirtualNetworkType"
+            "description": " The type of network on the referred site",
+            "title": "network_type",
+            "x-displayname": "Network Type",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaVirtualNetworkType"
+              }
+            ]
           },
           "ref": {
             "type": "array",
@@ -2023,7 +2346,14 @@
             "x-ves-example": "ver-instance-1"
           },
           "publish": {
-            "$ref": "#/components/schemas/schemaStatusPublishType"
+            "description": " Decides wether this status object will be propagated to user.",
+            "title": "publish",
+            "x-displayname": "Publish",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusPublishType"
+              }
+            ]
           },
           "status_id": {
             "type": "string",
@@ -2138,7 +2468,14 @@
             "x-ves-example": "value"
           },
           "initializers": {
-            "$ref": "#/components/schemas/schemaInitializersType"
+            "description": " An initializer is a controller which enforces some system invariant at object creation time.\n This field is a list of initializers that have not yet acted on this object. If nil or empty,\n this object has been completely initialized. Otherwise, the object is considered uninitialized\n and is hidden (in list/watch and get calls) from clients that haven't explicitly asked to\n observe uninitialized objects.\n\n When an object is created, the system will populate this list with the current set of initializers.\n Only privileged users may set or modify this list. Once it is empty, it may not be modified further\n by any user.",
+            "title": "initializers",
+            "x-displayname": "Initializers",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaInitializersType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -2163,7 +2500,14 @@
             "x-ves-example": "0"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -2206,7 +2550,14 @@
             }
           },
           "custom_hash_algorithms": {
-            "$ref": "#/components/schemas/schemaHashAlgorithms"
+            "description": "Exclusive with [disable_ocsp_stapling use_system_defaults]\n Use hash algorithms in the custom order. F5XC will try to fetch ocsp response from the CA in the given order. Additionally, LoadBalancer will not become active until ocspResponse cannot be fetched if the certificate has MustStaple extension set.",
+            "title": "Use Custom Order for Hash Algorithms",
+            "x-displayname": "Use hash algorithms in custom order",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaHashAlgorithms"
+              }
+            ]
           },
           "description": {
             "type": "string",
@@ -2216,13 +2567,38 @@
             "x-ves-example": "Certificate used in production environment"
           },
           "disable_ocsp_stapling": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [custom_hash_algorithms use_system_defaults]\n Disable OCSP Stapling. F5XC will not fetch and staple OCSP Response for this certificate.\n This is the default behavior if no choice is selected.",
+            "title": "Disable OCSP Stapling",
+            "x-displayname": "Disable OCSP Stapling",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "private_key": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " TLS Private Key data in unencrypted PEM format including the PEM headers. The data may be optionally secured using BlindFold. TLS key has to match the accompanying certificate.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "private_key",
+            "x-displayname": "Private Key",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "use_system_defaults": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [custom_hash_algorithms disable_ocsp_stapling]\n Use F5XC Default Settings to fetch and staple OCSP Response.\n OCSP Response will be stapled if it can be fetched. Additionally, LoadBalancer will not become active until ocspResponse cannot be fetched if the certificate has MustStaple extension set.\n F5XC will try to fetch OCSPResponse with sha256 and sha1 as HashAlgorithm, in that order.",
+            "title": "Fetch with F5XC default settings",
+            "x-displayname": "Fetch with F5XC default settings",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -2249,10 +2625,24 @@
             }
           },
           "maximum_protocol_version": {
-            "$ref": "#/components/schemas/schemaTlsProtocol"
+            "description": " Maximum TLS protocol version.",
+            "title": "maximum_protocol_version",
+            "x-displayname": "Maximum TLS Version",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaTlsProtocol"
+              }
+            ]
           },
           "minimum_protocol_version": {
-            "$ref": "#/components/schemas/schemaTlsProtocol"
+            "description": " Minimum TLS protocol version.",
+            "title": "minimum_protocol_version",
+            "x-displayname": "Minimum TLS Version",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaTlsProtocol"
+              }
+            ]
           },
           "tls_certificates": {
             "type": "array",
@@ -2264,7 +2654,14 @@
             "x-displayname": "TLS Certificates"
           },
           "validation_params": {
-            "$ref": "#/components/schemas/schemaTlsValidationParamsType"
+            "description": " This includes URL for a trust store, whether SAN verification is required\n and list of Subject Alt Names for verification",
+            "title": "validation_params",
+            "x-displayname": "Root CA Validation parameters",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaTlsValidationParamsType"
+              }
+            ]
           }
         }
       },
@@ -2292,7 +2689,14 @@
             "x-displayname": "Skip verification of hostname"
           },
           "trusted_ca": {
-            "$ref": "#/components/schemas/schemaTrustedCAList"
+            "description": "Exclusive with [trusted_ca_url]\n Root CA Certificate",
+            "title": "trusted_ca",
+            "x-displayname": "Root CA Certificate",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaTrustedCAList"
+              }
+            ]
           },
           "trusted_ca_url": {
             "type": "string",
@@ -2348,13 +2752,34 @@
         "x-ves-proto-message": "ves.io.schema.VSiteRefType",
         "properties": {
           "disable_internet_vip": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_internet_vip]\n Do not enable advertise on external internet vip.",
+            "title": "Disable advertise on internet vip",
+            "x-displayname": "Disable advertise on internet vip",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "enable_internet_vip": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [disable_internet_vip]\n Enable advertise on internet vip. Only supported for AWS TGW Site or AWS VPC Site.",
+            "title": "Enable advertise on internet vip",
+            "x-displayname": "Enable advertise on internet vip",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "network_type": {
-            "$ref": "#/components/schemas/schemaVirtualNetworkType"
+            "description": " The type of network on the referred virtual_site",
+            "title": "network_type",
+            "x-displayname": "Network Type",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaVirtualNetworkType"
+              }
+            ]
           },
           "ref": {
             "type": "array",

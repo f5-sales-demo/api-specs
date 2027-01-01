@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.signup",
     "description": "Use this API to signup for F5XC service.\none can signup to use volterra service as an individual/free account or\nas a team account more suited for enterprise customers.\nfor more details on what each type of account features, visit - https://console.ves.volterra.io/signup/usage_plan\nsince signup flow includes more complex selections and passing in secure payment processing,\nwe recommend using web UI for this process https://console.ves.volterra.io/signup/start",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -118,6 +117,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-signup-customapi-liststates"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.signup.CustomAPI.ListStates",
         "parameters": [
           {
             "name": "country_code",
@@ -140,11 +144,6 @@
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-signup-customapi-liststates"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.signup.CustomAPI.ListStates",
         "tags": ["countries"]
       },
       "x-displayname": "Signup",
@@ -172,7 +171,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -182,7 +181,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -192,7 +191,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -202,7 +201,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -212,7 +211,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -222,7 +221,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -232,7 +231,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -242,7 +241,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -258,6 +257,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-signup-customapi-listcities"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.signup.CustomAPI.ListCities",
         "parameters": [
           {
             "name": "country_code",
@@ -290,11 +294,6 @@
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-signup-customapi-listcities"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.signup.CustomAPI.ListCities",
         "tags": ["countries"]
       },
       "x-displayname": "Signup",
@@ -322,7 +321,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -332,7 +331,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -342,7 +341,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -352,7 +351,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -362,7 +361,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -372,7 +371,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -382,7 +381,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -392,7 +391,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -408,6 +407,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-signup-customapi-listcountries"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.signup.CustomAPI.ListCountries",
         "parameters": [
           {
             "name": "prefix",
@@ -420,11 +424,6 @@
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-signup-customapi-listcountries"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.signup.CustomAPI.ListCountries",
         "tags": ["countries"]
       },
       "x-displayname": "Signup",
@@ -452,7 +451,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -462,7 +461,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -472,7 +471,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -482,7 +481,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -492,7 +491,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -502,7 +501,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -512,7 +511,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -522,7 +521,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -538,6 +537,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-signup-customapi-validateregistration"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.signup.CustomAPI.ValidateRegistration",
         "requestBody": {
           "content": {
             "application/json": {
@@ -548,11 +552,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-signup-customapi-validateregistration"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.signup.CustomAPI.ValidateRegistration",
         "tags": ["login"]
       },
       "x-displayname": "Signup",
@@ -580,7 +579,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -590,7 +589,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -600,7 +599,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -610,7 +609,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -620,7 +619,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -630,7 +629,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -640,7 +639,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -650,7 +649,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -666,6 +665,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-signup-customapi-sendpasswordemail"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.signup.CustomAPI.SendPasswordEmail",
         "requestBody": {
           "content": {
             "application/json": {
@@ -676,11 +680,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-signup-customapi-sendpasswordemail"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.signup.CustomAPI.SendPasswordEmail",
         "tags": ["send_password_email"]
       },
       "x-displayname": "Signup",
@@ -708,7 +707,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -718,7 +717,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -728,7 +727,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -738,7 +737,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -748,7 +747,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -758,7 +757,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -768,7 +767,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -778,7 +777,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -794,6 +793,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-signup-customapi-get"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.signup.CustomAPI.Get",
         "parameters": [
           {
             "name": "name",
@@ -806,11 +810,6 @@
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-signup-customapi-get"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.signup.CustomAPI.Get",
         "tags": ["signup"]
       },
       "x-displayname": "Signup",
@@ -838,7 +837,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -848,7 +847,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -858,7 +857,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -868,7 +867,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -878,7 +877,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -888,7 +887,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -898,7 +897,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -908,7 +907,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -924,6 +923,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-signup-customapi-validatecontact"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.signup.CustomAPI.ValidateContact",
         "requestBody": {
           "content": {
             "application/json": {
@@ -934,11 +938,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-signup-customapi-validatecontact"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.signup.CustomAPI.ValidateContact",
         "tags": ["validate_contact"]
       },
       "x-displayname": "Signup",
@@ -966,7 +965,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -976,7 +975,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -986,7 +985,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -996,7 +995,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1006,7 +1005,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1016,7 +1015,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1026,7 +1025,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1036,7 +1035,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1052,6 +1051,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-signup-customapi-liststates"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.signup.CustomAPI.ListStates",
         "parameters": [
           {
             "name": "country_code",
@@ -1074,11 +1078,6 @@
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-signup-customapi-liststates"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.signup.CustomAPI.ListStates",
         "tags": ["web"]
       },
       "x-displayname": "Signup",
@@ -1106,7 +1105,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1116,7 +1115,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1126,7 +1125,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1136,7 +1135,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1146,7 +1145,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1156,7 +1155,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1166,7 +1165,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1176,7 +1175,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1192,6 +1191,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-signup-customapi-listcities"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.signup.CustomAPI.ListCities",
         "parameters": [
           {
             "name": "country_code",
@@ -1224,11 +1228,6 @@
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-signup-customapi-listcities"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.signup.CustomAPI.ListCities",
         "tags": ["web"]
       },
       "x-displayname": "Signup",
@@ -1256,7 +1255,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1266,7 +1265,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1276,7 +1275,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1286,7 +1285,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1296,7 +1295,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1306,7 +1305,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1316,7 +1315,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1326,7 +1325,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1342,6 +1341,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-signup-customapi-listcountries"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.signup.CustomAPI.ListCountries",
         "parameters": [
           {
             "name": "prefix",
@@ -1354,11 +1358,6 @@
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-signup-customapi-listcountries"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.signup.CustomAPI.ListCountries",
         "tags": ["web"]
       },
       "x-displayname": "Signup",
@@ -1368,6 +1367,7 @@
   },
   "x-displayname": "Signup",
   "x-ves-proto-package": "ves.io.schema.signup",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "contactContactType": {
@@ -1602,7 +1602,14 @@
             "x-displayname": "Pending"
           },
           "result": {
-            "$ref": "#/components/schemas/schemaStatusType"
+            "description": " If result is set with the Failure field, the object will be persisted to storage and then deleted,\n ensuring that other clients can observe the deletion.",
+            "title": "result",
+            "x-displayname": "Result",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusType"
+              }
+            ]
           }
         }
       },
@@ -1736,13 +1743,34 @@
         "x-ves-proto-message": "ves.io.schema.SecretType",
         "properties": {
           "blindfold_secret_info": {
-            "$ref": "#/components/schemas/schemaBlindfoldSecretInfoType"
+            "description": "Exclusive with [clear_secret_info none]\n Blindfold Secret is used for the secrets managed by F5XC Secret Management Service",
+            "title": "Blindfold Secret",
+            "x-displayname": "Blindfold Secret",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaBlindfoldSecretInfoType"
+              }
+            ]
           },
           "clear_secret_info": {
-            "$ref": "#/components/schemas/schemaClearSecretInfoType"
+            "description": "Exclusive with [blindfold_secret_info none]\n Clear Secret is used for the secrets that are not encrypted",
+            "title": "Clear Secret",
+            "x-displayname": "Clear Secret",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaClearSecretInfoType"
+              }
+            ]
           },
           "none": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [blindfold_secret_info clear_secret_info]\n No private key will be stored or used. Choose this only when you need a public certificate for verification (e.g., validating SAML/JWT signatures). Not suitable for TLS or any use case that requires presenting a certificate, those will fail without a private key.",
+            "title": "None",
+            "x-displayname": "None",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1775,7 +1803,14 @@
             "x-ves-example": "ver-instance-1"
           },
           "publish": {
-            "$ref": "#/components/schemas/schemaStatusPublishType"
+            "description": " Decides wether this status object will be propagated to user.",
+            "title": "publish",
+            "x-displayname": "Publish",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusPublishType"
+              }
+            ]
           },
           "status_id": {
             "type": "string",
@@ -1912,7 +1947,14 @@
             "x-ves-example": "value"
           },
           "initializers": {
-            "$ref": "#/components/schemas/schemaInitializersType"
+            "description": " An initializer is a controller which enforces some system invariant at object creation time.\n This field is a list of initializers that have not yet acted on this object. If nil or empty,\n this object has been completely initialized. Otherwise, the object is considered uninitialized\n and is hidden (in list/watch and get calls) from clients that haven't explicitly asked to\n observe uninitialized objects.\n\n When an object is created, the system will populate this list with the current set of initializers.\n Only privileged users may set or modify this list. Once it is empty, it may not be modified further\n by any user.",
+            "title": "initializers",
+            "x-displayname": "Initializers",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaInitializersType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -1950,7 +1992,14 @@
             "x-ves-example": "0"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "revision": {
             "type": "string",
@@ -2092,7 +2141,14 @@
             "x-ves-example": "Sunnyvale"
           },
           "contact_type": {
-            "$ref": "#/components/schemas/contactContactType"
+            "description": " type of the contact (snail mail, billing)",
+            "title": "contact_type",
+            "x-displayname": "Contact Type",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/contactContactType"
+              }
+            ]
           },
           "country": {
             "type": "string",
@@ -2159,13 +2215,34 @@
             "x-ves-example": "value"
           },
           "as_path_choice_full": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [as_path_choice_none as_path_choice_origin]\n Use Matching Clean VRF's path's AS Path",
+            "title": "Full AS Path",
+            "x-displayname": "Full AS Path",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "as_path_choice_none": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [as_path_choice_full as_path_choice_origin]\n No AS Path Used",
+            "title": "No AS Path",
+            "x-displayname": "None",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "as_path_choice_origin": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [as_path_choice_full as_path_choice_none]\n Use Right-Most ASN of Clean VRF's Matching Path's AS Path",
+            "title": "Origin AS Only",
+            "x-displayname": "Origin AS Only",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "asn": {
             "type": "integer",
@@ -2176,13 +2253,34 @@
             "x-ves-example": "0"
           },
           "default_tunnel_bgp_secret": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": "Exclusive with [default_tunnel_bgp_secret_none]\n Default tunnel BGP Secret",
+            "title": "Default tunnel BGP Secret",
+            "x-displayname": "Default tunnel BGP Secret",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "default_tunnel_bgp_secret_none": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [default_tunnel_bgp_secret]\n No default tunnel BGP secret",
+            "title": "No default tunnel BGP secret",
+            "x-displayname": "No default tunnel BGP secret",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "policer": {
-            "$ref": "#/components/schemas/infraprotect_informationPolicer"
+            "description": " Policer config for bandwidth restrictions",
+            "title": "Policer Config",
+            "x-displayname": "Policer Config",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/infraprotect_informationPolicer"
+              }
+            ]
           },
           "prefixes": {
             "type": "array",
@@ -2202,31 +2300,94 @@
             "x-ves-example": "defensenet_local"
           },
           "proxy_network_export_disabled": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [proxy_network_export_enabled]\n",
+            "title": "Proxy network export disabled",
+            "x-displayname": "Proxy network export disabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "proxy_network_export_enabled": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [proxy_network_export_disabled]\n",
+            "title": "Proxy network export enabled",
+            "x-displayname": "Proxy network export enabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "reuse_ips": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [use_dedicated_ips]\n Reuse IP addresses",
+            "title": "Reuse IP addresses",
+            "x-displayname": "Reuse IP addresses",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "route_advertisement_mgmt_not_specified": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [route_advertisement_mgmt_not_using_f5xc route_advertisement_mgmt_using_f5xc]\n (management choice) not specified",
+            "title": "(management choice) not specified",
+            "x-displayname": "Not specified",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "route_advertisement_mgmt_not_using_f5xc": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [route_advertisement_mgmt_not_specified route_advertisement_mgmt_using_f5xc]\n Tenant manages using F5XC Routed DDoS Always On",
+            "title": "Tenant manages outside F5XC",
+            "x-displayname": "Tenant manages not using F5XC",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "route_advertisement_mgmt_using_f5xc": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [route_advertisement_mgmt_not_specified route_advertisement_mgmt_not_using_f5xc]\n Tenant manages using F5XC Routed DDoS Always Available",
+            "title": "Tenant manages using F5XC",
+            "x-displayname": "Tenant manages using F5XC",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "routed_network_export_disabled": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [routed_network_export_enabled]\n",
+            "title": "Routed network export disabled",
+            "x-displayname": "Routed network export disabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "routed_network_export_enabled": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [routed_network_export_disabled]\n",
+            "title": "Routed network export enabled",
+            "x-displayname": "Routed network export enabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "use_dedicated_ips": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [reuse_ips]\n Use dedicated IP addresses",
+            "title": "Use dedicated IP addresses",
+            "x-displayname": "Use dedicated IP addresses",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "uuid": {
             "type": "string",
@@ -2272,7 +2433,14 @@
         "x-ves-proto-message": "ves.io.schema.signup.GlobalSpecType",
         "properties": {
           "billing_address": {
-            "$ref": "#/components/schemas/schemacontactGlobalSpecType"
+            "description": " address associated with the credit card details provided using the payment_provider_token\n if no billing address is provided then any address tokenized with payment_provider_token will be used - including an empty address.",
+            "title": "billing_address",
+            "x-displayname": "Billing Address",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemacontactGlobalSpecType"
+              }
+            ]
           },
           "billing_provider_account_id": {
             "type": "string",
@@ -2281,10 +2449,24 @@
             "x-displayname": "Billing provider account id"
           },
           "company": {
-            "$ref": "#/components/schemas/schemauserGlobalSpecType"
+            "description": " company details (enterprise only), name, email",
+            "title": "company",
+            "x-displayname": "Company",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemauserGlobalSpecType"
+              }
+            ]
           },
           "company_contact": {
-            "$ref": "#/components/schemas/schemacontactGlobalSpecType"
+            "description": " contact details of the enterprise customer",
+            "title": "company contact",
+            "x-displayname": "Company Contact",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemacontactGlobalSpecType"
+              }
+            ]
           },
           "company_name": {
             "type": "string",
@@ -2301,7 +2483,14 @@
             "x-ves-example": "+11234567890"
           },
           "crm_details": {
-            "$ref": "#/components/schemas/schemaCRMInfo"
+            "description": " CrmDetails message to include crm info in source pipeline.",
+            "title": "crm_details",
+            "x-displayname": "CrmDetails",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaCRMInfo"
+              }
+            ]
           },
           "currency": {
             "type": "string",
@@ -2311,10 +2500,24 @@
             "x-ves-example": "USD"
           },
           "customer": {
-            "$ref": "#/components/schemas/schemauserGlobalSpecType"
+            "description": " customer details (personal/enterprise)",
+            "title": "customer",
+            "x-displayname": "Customer",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemauserGlobalSpecType"
+              }
+            ]
           },
           "customer_contact": {
-            "$ref": "#/components/schemas/schemacontactGlobalSpecType"
+            "description": " contact details of the customer",
+            "title": "customer contact",
+            "x-displayname": "Customer Contact",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemacontactGlobalSpecType"
+              }
+            ]
           },
           "domain": {
             "type": "string",
@@ -2338,7 +2541,14 @@
             "x-ves-example": "John"
           },
           "infraprotect_info": {
-            "$ref": "#/components/schemas/schemainfraprotect_informationGlobalSpecType"
+            "description": " Optional information that allows link any existing Infraprotect customer to Voltconsole",
+            "title": "infra protect info",
+            "x-displayname": "Infraprotect information",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemainfraprotect_informationGlobalSpecType"
+              }
+            ]
           },
           "last_name": {
             "type": "string",
@@ -2373,7 +2583,15 @@
             "x-ves-example": "xxxx-yyyy-zzzz-1111"
           },
           "tax_exempt": {
-            "$ref": "#/components/schemas/schemaTaxExemptionType"
+            "description": " indicates the customer is tax exempt. once confirmed with the finance team the customer will not be charged taxes.\n\nExample: ` \"TAX_EXEMPT\"`",
+            "title": "tax exempt flag",
+            "x-displayname": "Tax exemption",
+            "x-ves-example": "TAX_EXEMPT",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaTaxExemptionType"
+              }
+            ]
           },
           "token": {
             "type": "string",
@@ -2410,7 +2628,18 @@
             "x-ves-example": "v1.2"
           },
           "type": {
-            "$ref": "#/components/schemas/schemaTenantType"
+            "description": " what tenant type we're processing (FREEMIUM, ENTERPRISE ...)\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "type",
+            "x-displayname": "Tenant Type",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaTenantType"
+              }
+            ]
           },
           "usage_plan_name": {
             "type": "string",
@@ -2467,7 +2696,14 @@
             "x-displayname": "Groups"
           },
           "idm_type": {
-            "$ref": "#/components/schemas/userIdmType"
+            "description": " Type of the identity management who is managing this user.",
+            "title": "IDM Type",
+            "x-displayname": "Identity Management Type",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/userIdmType"
+              }
+            ]
           },
           "last_login_timestamp": {
             "type": "string",
@@ -2491,10 +2727,25 @@
             "x-ves-example": "value"
           },
           "state": {
-            "$ref": "#/components/schemas/userFSMState"
+            "description": " State of the user.",
+            "title": "State",
+            "x-displayname": "State",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/userFSMState"
+              }
+            ]
           },
           "sync_mode": {
-            "$ref": "#/components/schemas/schemaSyncMode"
+            "description": " Denotes if this is an externally managed entity imported into UAM by SCIM protocol, or self managed.\n\nExample: ` \"self\"`",
+            "title": "Sync Mode",
+            "x-displayname": "Sync Mode",
+            "x-ves-example": "self",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSyncMode"
+              }
+            ]
           },
           "tos_accepted": {
             "type": "string",
@@ -2519,7 +2770,14 @@
             "x-ves-example": "v1.0"
           },
           "type": {
-            "$ref": "#/components/schemas/userUserType"
+            "description": " type of the user",
+            "title": "type",
+            "x-displayname": "Type",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/userUserType"
+              }
+            ]
           }
         }
       },
@@ -2583,7 +2841,14 @@
         "x-ves-proto-message": "ves.io.schema.signup.GetResponse",
         "properties": {
           "object": {
-            "$ref": "#/components/schemas/signupObject"
+            "description": " Signup object.",
+            "title": "Signup object",
+            "x-displayname": "Signup Object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/signupObject"
+              }
+            ]
           },
           "status": {
             "type": "array",
@@ -2613,7 +2878,14 @@
             "x-displayname": "Cities"
           },
           "error_code": {
-            "$ref": "#/components/schemas/schemasignupErrorCode"
+            "description": " Error flag - EOK, ENO_CITIES can be returned",
+            "title": "error code",
+            "x-displayname": "Error Code",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemasignupErrorCode"
+              }
+            ]
           }
         }
       },
@@ -2643,7 +2915,14 @@
         "x-ves-proto-message": "ves.io.schema.signup.ListStatesResponse",
         "properties": {
           "error_code": {
-            "$ref": "#/components/schemas/schemasignupErrorCode"
+            "description": " Error flag - EOK, ENO_STATES can be returned",
+            "title": "error code",
+            "x-displayname": "Error Code",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemasignupErrorCode"
+              }
+            ]
           },
           "states": {
             "type": "array",
@@ -2664,13 +2943,34 @@
         "x-ves-proto-message": "ves.io.schema.signup.Object",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/signupSpecType"
+            "description": " Specification of Object",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/signupSpecType"
+              }
+            ]
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectMetaType"
+            "description": " System generated object's metadata",
+            "title": "system_metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectMetaType"
+              }
+            ]
           }
         }
       },
@@ -2716,7 +3016,13 @@
         "x-ves-proto-message": "ves.io.schema.signup.SpecType",
         "properties": {
           "gc_spec": {
-            "$ref": "#/components/schemas/schemasignupGlobalSpecType"
+            "title": "gc_spec",
+            "x-displayname": "GC Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemasignupGlobalSpecType"
+              }
+            ]
           }
         }
       },
@@ -2774,7 +3080,14 @@
             "x-displayname": "Conditions"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaStatusMetaType"
+            "description": " Standard status's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusMetaType"
+              }
+            ]
           },
           "object_refs": {
             "type": "array",
@@ -2823,7 +3136,14 @@
             "x-ves-example": "value"
           },
           "spec": {
-            "$ref": "#/components/schemas/schemacontactGlobalSpecType"
+            "description": " Contact data to be validated.",
+            "title": "Contact specification",
+            "x-displayname": "Contact Specification",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemacontactGlobalSpecType"
+              }
+            ]
           }
         }
       },
@@ -2835,7 +3155,13 @@
         "x-ves-proto-message": "ves.io.schema.signup.ValidateContactResponse",
         "properties": {
           "err": {
-            "$ref": "#/components/schemas/schemasignupErrorCode"
+            "description": " x-displayName : \"Error\"\n err gives specific reason why a given contact is invalid.",
+            "title": "error code",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemasignupErrorCode"
+              }
+            ]
           },
           "is_valid": {
             "type": "boolean",
@@ -2873,7 +3199,18 @@
             }
           },
           "tenant_type": {
-            "$ref": "#/components/schemas/schemaTenantType"
+            "description": " tenant type of the user (FREEMIUM, ENTERPRISE, ...)\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Tenant type",
+            "x-displayname": "Tenant Type",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaTenantType"
+              }
+            ]
           },
           "token": {
             "type": "string",
@@ -2896,7 +3233,13 @@
         "x-ves-proto-message": "ves.io.schema.signup.ValidateRegistrationResponse",
         "properties": {
           "err": {
-            "$ref": "#/components/schemas/schemasignupErrorCode"
+            "description": " x-displayName : \"Error\"\n err gives specific reason for an invalid registration",
+            "title": "error code",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemasignupErrorCode"
+              }
+            ]
           },
           "valid_registration": {
             "type": "boolean",

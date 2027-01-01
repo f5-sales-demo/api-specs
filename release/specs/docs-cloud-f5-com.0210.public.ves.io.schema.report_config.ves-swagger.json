@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.report_config",
     "description": "Report configuration contains the information like\n\n    List of namespaces for which the report should be generated.\n    Frequency of report generation.\n    Time at which the report should be generated",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -118,6 +117,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-report_config-api-create"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.report_config.API.Create",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -140,11 +144,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-report_config-api-create"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.report_config.API.Create",
         "tags": ["report"]
       },
       "x-displayname": "Report Configuration",
@@ -172,7 +171,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -182,7 +181,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -192,7 +191,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -202,7 +201,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -212,7 +211,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -222,7 +221,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -232,7 +231,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -242,7 +241,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -258,6 +257,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-report_config-api-replace"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.report_config.API.Replace",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -290,11 +294,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-report_config-api-replace"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.report_config.API.Replace",
         "tags": ["report"]
       },
       "x-displayname": "Report Configuration",
@@ -322,7 +321,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -332,7 +331,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -342,7 +341,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -352,7 +351,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -362,7 +361,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -372,7 +371,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -382,7 +381,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -392,7 +391,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -408,6 +407,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-report_config-api-list"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.report_config.API.List",
         "parameters": [
           {
             "name": "namespace",
@@ -435,12 +439,13 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           },
           {
@@ -449,20 +454,16 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Status Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-report_config-api-list"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.report_config.API.List",
         "tags": ["report"]
       },
       "x-displayname": "Report Configuration",
@@ -490,7 +491,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -500,7 +501,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -510,7 +511,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -520,7 +521,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -530,7 +531,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -540,7 +541,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -550,7 +551,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -560,7 +561,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -576,6 +577,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-report_config-customapi-listreportshistory"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.report_config.CustomAPI.ListReportsHistory",
         "parameters": [
           {
             "name": "namespace",
@@ -598,11 +604,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-report_config-customapi-listreportshistory"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.report_config.CustomAPI.ListReportsHistory",
         "tags": ["report"]
       },
       "x-displayname": "Report Configuration",
@@ -630,7 +631,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -640,7 +641,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -650,7 +651,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -660,7 +661,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -670,7 +671,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -680,7 +681,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -690,7 +691,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -700,7 +701,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -716,6 +717,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-report_config-customapi-listreportshistorybotdefence"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.report_config.CustomAPI.ListReportsHistoryBotDefence",
         "parameters": [
           {
             "name": "namespace",
@@ -738,11 +744,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-report_config-customapi-listreportshistorybotdefence"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.report_config.CustomAPI.ListReportsHistoryBotDefence",
         "tags": ["report"]
       },
       "x-displayname": "Report Configuration",
@@ -770,7 +771,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -780,7 +781,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -790,7 +791,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -800,7 +801,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -810,7 +811,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -820,7 +821,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -830,7 +831,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -840,7 +841,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -856,6 +857,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-report_config-customapi-listreportshistorywaap"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.report_config.CustomAPI.ListReportsHistoryWaap",
         "parameters": [
           {
             "name": "namespace",
@@ -878,11 +884,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-report_config-customapi-listreportshistorywaap"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.report_config.CustomAPI.ListReportsHistoryWaap",
         "tags": ["report"]
       },
       "x-displayname": "Report Configuration",
@@ -910,7 +911,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -920,7 +921,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -930,7 +931,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -940,7 +941,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -950,7 +951,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -960,7 +961,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -970,7 +971,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -980,7 +981,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -996,6 +997,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-report_config-api-get"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.report_config.API.Get",
         "parameters": [
           {
             "name": "namespace",
@@ -1024,7 +1030,6 @@
             "required": false,
             "x-displayname": "Broken Referred Objects",
             "schema": {
-              "type": "string",
               "enum": [
                 "GET_RSP_FORMAT_DEFAULT",
                 "GET_RSP_FORMAT_FOR_CREATE",
@@ -1034,15 +1039,11 @@
                 "GET_RSP_FORMAT_REFERRING_OBJECTS",
                 "GET_RSP_FORMAT_BROKEN_REFERENCES"
               ],
-              "default": "GET_RSP_FORMAT_DEFAULT"
+              "default": "GET_RSP_FORMAT_DEFAULT",
+              "type": "string"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-report_config-api-get"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.report_config.API.Get",
         "tags": ["report"]
       },
       "delete": {
@@ -1063,7 +1064,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1073,7 +1074,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1083,7 +1084,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1093,7 +1094,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1103,7 +1104,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1113,7 +1114,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1123,7 +1124,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1133,7 +1134,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1149,6 +1150,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-report_config-api-delete"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.report_config.API.Delete",
         "parameters": [
           {
             "name": "namespace",
@@ -1181,11 +1187,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-report_config-api-delete"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.report_config.API.Delete",
         "tags": ["report"]
       },
       "x-displayname": "Report Configuration",
@@ -1213,7 +1214,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1223,7 +1224,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1233,7 +1234,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1243,7 +1244,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1253,7 +1254,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1263,7 +1264,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1273,7 +1274,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1283,7 +1284,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1299,6 +1300,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-report_config-customapi-generatereport"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.report_config.CustomAPI.GenerateReport",
         "parameters": [
           {
             "name": "namespace",
@@ -1331,11 +1337,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-report_config-customapi-generatereport"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.report_config.CustomAPI.GenerateReport",
         "tags": ["report"]
       },
       "x-displayname": "Report Configuration",
@@ -1345,6 +1346,7 @@
   },
   "x-displayname": "Report Configuration",
   "x-ves-proto-package": "ves.io.schema.report_config",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "ioschemaEmpty": {
@@ -1455,10 +1457,34 @@
         "x-ves-proto-message": "ves.io.schema.report.AttackImpactData",
         "properties": {
           "key": {
-            "$ref": "#/components/schemas/reportAttackImpactKey"
+            "description": " Attack Impact key\n\nExample: ` \"WIDGET4_FIELD_TOP_3_ATTACKED_PATHS\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Attack Impact Data key",
+            "x-displayname": "Attack Impact Key",
+            "x-ves-example": "WIDGET4_FIELD_TOP_3_ATTACKED_PATHS",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/reportAttackImpactKey"
+              }
+            ]
           },
           "value": {
-            "$ref": "#/components/schemas/reportWaapReportFieldDataList"
+            "description": " Attack Impact Data Value\n\nExample: ` \"Top 3 attacked paths\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Attack Impact Data Value",
+            "x-displayname": "Attack Impact Data Value",
+            "x-ves-example": "Top 3 attacked paths",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/reportWaapReportFieldDataList"
+              }
+            ]
           }
         }
       },
@@ -1517,10 +1543,34 @@
         "x-ves-proto-message": "ves.io.schema.report.AttackSourcesData",
         "properties": {
           "key": {
-            "$ref": "#/components/schemas/reportAttackSourcesKey"
+            "description": " Attack Sources key\n\nExample: ` \"WIDGET3_FIELD_TOP_3_ASNS\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Attack Sources Key",
+            "x-displayname": "Attack Sources Key",
+            "x-ves-example": "WIDGET3_FIELD_TOP_3_ASNS",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/reportAttackSourcesKey"
+              }
+            ]
           },
           "value": {
-            "$ref": "#/components/schemas/reportWaapReportFieldDataList"
+            "description": " Attack Sources Data Value\n\nExample: ` \"Top 3 ASNs\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "attack sources data value",
+            "x-displayname": "Attack Sources Data Value",
+            "x-ves-example": "Top 3 ASNs",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/reportWaapReportFieldDataList"
+              }
+            ]
           }
         }
       },
@@ -1612,25 +1662,102 @@
         "x-ves-proto-message": "ves.io.schema.report.ReportDataWAAP",
         "properties": {
           "attack_impact": {
-            "$ref": "#/components/schemas/reportAttackImpact"
+            "description": " attack impact\n\nExample: ` \"\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Attack Impact",
+            "x-displayname": "Attack Impact",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/reportAttackImpact"
+              }
+            ]
           },
           "attack_sources": {
-            "$ref": "#/components/schemas/reportAttackSources"
+            "description": " attack sources\n\nExample: ` \"\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Attack Sources",
+            "x-displayname": "Attack Sources",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/reportAttackSources"
+              }
+            ]
           },
           "lb_count": {
-            "$ref": "#/components/schemas/reportProtectedLBCount"
+            "description": " waap protected LB count\n\nExample: ` \"\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Protected LB Count",
+            "x-displayname": "Protected LB Count",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/reportProtectedLBCount"
+              }
+            ]
           },
           "report_footer": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": " waap report footer.\n\nExample: ` \"\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "waap report footer",
+            "x-displayname": "WAAP Report Footer",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "report_header": {
-            "$ref": "#/components/schemas/reportReportHeader"
+            "description": " waap report header.\n\nExample: ` \"\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "waap report header",
+            "x-displayname": "WAAP Report Header",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/reportReportHeader"
+              }
+            ]
           },
           "security_events": {
-            "$ref": "#/components/schemas/reportSecurityEvents"
+            "description": " security events\n\nExample: ` \"\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Security events",
+            "x-displayname": "Security Events",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/reportSecurityEvents"
+              }
+            ]
           },
           "threat_details": {
-            "$ref": "#/components/schemas/reportThreatDetails"
+            "description": " threat details\n\nExample: ` \"\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Threat Details",
+            "x-displayname": "Threat Details",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/reportThreatDetails"
+              }
+            ]
           }
         }
       },
@@ -1674,7 +1801,18 @@
             "x-ves-example": "June 3 11PM 2022"
           },
           "report_delivery_state": {
-            "$ref": "#/components/schemas/reportReportDeliveryState"
+            "description": " report delivery state\n\nExample: ` \"Pending\"`\n\nValidation Rules:\n  ves.io.schema.rules.enum.not_in: 0\n",
+            "title": "report delivery status",
+            "x-displayname": "Report Delivery State",
+            "x-ves-example": "Pending",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.enum.not_in": "0"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/reportReportDeliveryState"
+              }
+            ]
           }
         }
       },
@@ -1716,7 +1854,18 @@
             "x-ves-example": "June 3 11PM 2022"
           },
           "report_status": {
-            "$ref": "#/components/schemas/reportReportStatus"
+            "description": " report status\n\nExample: ` \"Pending\"`\n\nValidation Rules:\n  ves.io.schema.rules.enum.not_in: 0\n",
+            "title": "report delivery status",
+            "x-displayname": "Report Status",
+            "x-ves-example": "Pending",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.enum.not_in": "0"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/reportReportStatus"
+              }
+            ]
           },
           "scheduled_time": {
             "type": "string",
@@ -1769,7 +1918,20 @@
             }
           },
           "report_frequency": {
-            "$ref": "#/components/schemas/reportReportFrequency"
+            "description": " report frequency\n\nExample: ` \"Monthly\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.enum.not_in: 0\n  ves.io.schema.rules.message.required: true\n",
+            "title": "report frequency",
+            "x-displayname": "Report Frequency",
+            "x-ves-example": "Monthly",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.enum.not_in": "0",
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/reportReportFrequency"
+              }
+            ]
           },
           "report_sub_title": {
             "type": "string",
@@ -1867,10 +2029,34 @@
         "x-ves-proto-message": "ves.io.schema.report.SecurityEventsData",
         "properties": {
           "key": {
-            "$ref": "#/components/schemas/reportSecurityEventsKey"
+            "description": " Security Events key\n\nExample: ` \"WIDGET1_FIELD_TOTAL_SECURITY_EVENTS\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Security events Key",
+            "x-displayname": "Security Events Key",
+            "x-ves-example": "WIDGET1_FIELD_TOTAL_SECURITY_EVENTS",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/reportSecurityEventsKey"
+              }
+            ]
           },
           "value": {
-            "$ref": "#/components/schemas/reportWaapReportFieldData"
+            "description": " Security events data value\n\nExample: ` \"128K Total Security Events 148K Previous Month\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Security events data value",
+            "x-displayname": "Security events data value",
+            "x-ves-example": "128K Total Security Events 148K Previous Month",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/reportWaapReportFieldData"
+              }
+            ]
           }
         }
       },
@@ -1940,10 +2126,34 @@
         "x-ves-proto-message": "ves.io.schema.report.ThreatDetailsData",
         "properties": {
           "key": {
-            "$ref": "#/components/schemas/reportThreatDetailsKey"
+            "description": " threat details key\n\nExample: ` \"WIDGET2_FIELD_THREAT_CAMPAIGNS\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Threat Details key",
+            "x-displayname": "Threat details Key",
+            "x-ves-example": "WIDGET2_FIELD_THREAT_CAMPAIGNS",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/reportThreatDetailsKey"
+              }
+            ]
           },
           "value": {
-            "$ref": "#/components/schemas/reportWaapReportFieldData"
+            "description": " Threat details data value\n\nExample: ` \"65K Threat Campaigns 23K Previous Month\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Threat details data value",
+            "x-displayname": "Threat details data Value",
+            "x-ves-example": "65K Threat Campaigns 23K Previous Month",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/reportWaapReportFieldData"
+              }
+            ]
           }
         }
       },
@@ -2005,7 +2215,20 @@
             "x-ves-example": "128000 value will be sub-divided further like WAF: 6100, Bot defense:1500"
           },
           "current_value_type": {
-            "$ref": "#/components/schemas/reportFieldValueType"
+            "description": " field value type\n\nExample: ` \"percent\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.enum.not_in: 0\n  ves.io.schema.rules.message.required: true\n",
+            "title": "field value type",
+            "x-displayname": "Field Value Type",
+            "x-ves-example": "percent",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.enum.not_in": "0",
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/reportFieldValueType"
+              }
+            ]
           },
           "prev_value": {
             "type": "number",
@@ -2023,7 +2246,15 @@
             "x-ves-example": "ULAYER ASN"
           },
           "trend_value": {
-            "$ref": "#/components/schemas/schemaTrendValue"
+            "description": " trend value for waap data\n\nExample: ` \"100.000000\"`",
+            "title": "Trend value",
+            "x-displayname": "Trend Value",
+            "x-ves-example": "100.000000",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaTrendValue"
+              }
+            ]
           }
         }
       },
@@ -2057,10 +2288,24 @@
         "x-ves-proto-message": "ves.io.schema.report_config.CreateRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/report_configCreateSpecType"
+            "description": " Specification of the report config object.",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/report_configCreateSpecType"
+              }
+            ]
           }
         }
       },
@@ -2069,13 +2314,34 @@
         "x-ves-proto-message": "ves.io.schema.report_config.CreateResponse",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/schemareport_configGetSpecType"
+            "description": " Specification of the report config object.",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemareport_configGetSpecType"
+              }
+            ]
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -2088,10 +2354,22 @@
         "x-ves-proto-message": "ves.io.schema.report_config.CreateSpecType",
         "properties": {
           "report_recipients": {
-            "$ref": "#/components/schemas/report_configReportRecipients"
+            "description": " list of recipients to send the report",
+            "x-displayname": "Report recipients",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/report_configReportRecipients"
+              }
+            ]
           },
           "waap": {
-            "$ref": "#/components/schemas/report_configReportTypeWaap"
+            "description": "Exclusive with [bot_defense]\n",
+            "x-displayname": "Web App & API Protection",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/report_configReportTypeWaap"
+              }
+            ]
           }
         }
       },
@@ -2121,7 +2399,14 @@
             "x-displayname": "Disabled"
           },
           "get_spec": {
-            "$ref": "#/components/schemas/schemareportGetSpecType"
+            "description": " If ListRequest has any specified report_fields, it will appear in object",
+            "title": "get_spec",
+            "x-displayname": "Get Specification",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemareportGetSpecType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -2130,7 +2415,14 @@
             "x-displayname": "Labels"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " If list request has report_fields set then metadata will\n contain all the metadata associated with the object.",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "name": {
             "type": "string",
@@ -2147,13 +2439,34 @@
             "x-ves-example": "ns1"
           },
           "object": {
-            "$ref": "#/components/schemas/schemareportObject"
+            "description": " If ListRequest has any specified report_fields, it will appear in object\n DEPRECATED by get_spec, metadata and system_metadata",
+            "title": "object",
+            "x-displayname": "Object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemareportObject"
+              }
+            ]
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " If list request has report_fields set then system_metadata will\n contain all the system generated details of this object.",
+            "title": "system_metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -2246,7 +2559,14 @@
         "x-ves-proto-message": "ves.io.schema.report_config.GetResponse",
         "properties": {
           "create_form": {
-            "$ref": "#/components/schemas/report_configCreateRequest"
+            "description": "Format used to create a new similar object",
+            "title": "create_form",
+            "x-displayname": "CreateRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/report_configCreateRequest"
+              }
+            ]
           },
           "deleted_referred_objects": {
             "type": "array",
@@ -2267,7 +2587,14 @@
             "x-displayname": "Disabled Referred Objects"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "referring_objects": {
             "type": "array",
@@ -2279,10 +2606,24 @@
             "x-displayname": "Referring Objects"
           },
           "replace_form": {
-            "$ref": "#/components/schemas/report_configReplaceRequest"
+            "description": "Format to replace changeable values in object",
+            "title": "replace_form",
+            "x-displayname": "ReplaceRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/report_configReplaceRequest"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/schemareport_configGetSpecType"
+            "description": " Specification of the report config object.",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemareport_configGetSpecType"
+              }
+            ]
           },
           "status": {
             "type": "array",
@@ -2294,7 +2635,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -2325,7 +2673,14 @@
             }
           },
           "report_config_names": {
-            "$ref": "#/components/schemas/report_configReportConfigurationNamesList"
+            "description": "Exclusive with [include_all]\n Names of the report configurations for which the reports need to be listed",
+            "title": "Report Config Names",
+            "x-displayname": "Report Config Names",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/report_configReportConfigurationNamesList"
+              }
+            ]
           }
         }
       },
@@ -2371,10 +2726,24 @@
         "x-ves-proto-message": "ves.io.schema.report_config.ListReportsHistoryResponseItem",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/schemareportSpecType"
+            "description": " Specification of the report object (without the reports data)",
+            "title": "Report Spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemareportSpecType"
+              }
+            ]
           }
         }
       },
@@ -2431,7 +2800,14 @@
             "x-displayname": "Disabled"
           },
           "get_spec": {
-            "$ref": "#/components/schemas/schemareport_configGetSpecType"
+            "description": " If ListRequest has any specified report_fields, it will appear in object",
+            "title": "get_spec",
+            "x-displayname": "Get Specification",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemareport_configGetSpecType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -2440,7 +2816,14 @@
             "x-displayname": "Labels"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " If list request has report_fields set then metadata will\n contain all the metadata associated with the object.",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "name": {
             "type": "string",
@@ -2457,7 +2840,14 @@
             "x-ves-example": "ns1"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "status_set": {
             "type": "array",
@@ -2469,7 +2859,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " If list request has report_fields set then system_metadata will\n contain all the system generated details of this object.",
+            "title": "system_metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -2521,10 +2918,24 @@
         "x-ves-proto-message": "ves.io.schema.report_config.ReplaceRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/report_configReplaceSpecType"
+            "description": " Specification of the report config object.",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/report_configReplaceSpecType"
+              }
+            ]
           }
         }
       },
@@ -2540,10 +2951,22 @@
         "x-ves-proto-message": "ves.io.schema.report_config.ReplaceSpecType",
         "properties": {
           "report_recipients": {
-            "$ref": "#/components/schemas/report_configReportRecipients"
+            "description": " list of recipients to send the report",
+            "x-displayname": "Report recipients",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/report_configReportRecipients"
+              }
+            ]
           },
           "waap": {
-            "$ref": "#/components/schemas/report_configReportTypeWaap"
+            "description": "Exclusive with [bot_defense]\n",
+            "x-displayname": "Web App & API Protection",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/report_configReportTypeWaap"
+              }
+            ]
           }
         }
       },
@@ -2601,7 +3024,20 @@
         "x-ves-proto-message": "ves.io.schema.report_config.ReportFreqMonthly",
         "properties": {
           "date": {
-            "$ref": "#/components/schemas/report_configReportGenerationDate"
+            "description": " Choose the date of the month, when the report should be generated\n\nExample: ` \"3\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.enum.not_in: 0\n  ves.io.schema.rules.message.required: true\n",
+            "title": "day report is generated",
+            "x-displayname": "Day Report is Generated",
+            "x-ves-example": "3",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.enum.not_in": "0",
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/report_configReportGenerationDate"
+              }
+            ]
           },
           "report_generation_time": {
             "type": "string",
@@ -2626,7 +3062,20 @@
         "x-ves-proto-message": "ves.io.schema.report_config.ReportFreqWeekly",
         "properties": {
           "day": {
-            "$ref": "#/components/schemas/report_configReportGenerationWeekday"
+            "description": " Choose the day of the week, when the report should be generated\n\nExample: ` \"Monday\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.enum.not_in: 0\n  ves.io.schema.rules.message.required: true\n",
+            "title": "report day",
+            "x-displayname": "Report Generation Weekday",
+            "x-ves-example": "Monday",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.enum.not_in": "0",
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/report_configReportGenerationWeekday"
+              }
+            ]
           },
           "report_generation_time": {
             "type": "string",
@@ -2734,19 +3183,57 @@
         "x-ves-proto-message": "ves.io.schema.report_config.ReportTypeWaap",
         "properties": {
           "current_namespace": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [namespaces]\n Report will include data from current namespace",
+            "title": "Current namespace",
+            "x-displayname": "Current namespace",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "daily": {
-            "$ref": "#/components/schemas/report_configReportFreqDaily"
+            "description": "Exclusive with [monthly weekly]\n\n\nExample: ` \"08:30:00 PM\"`",
+            "title": "report frequency daily",
+            "x-displayname": "Every Day",
+            "x-ves-example": "08:30:00 PM",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/report_configReportFreqDaily"
+              }
+            ]
           },
           "monthly": {
-            "$ref": "#/components/schemas/report_configReportFreqMonthly"
+            "description": "Exclusive with [daily weekly]\n\n\nExample: ` \"January\"`",
+            "title": "report frequency monthly",
+            "x-displayname": "Every Month",
+            "x-ves-example": "January",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/report_configReportFreqMonthly"
+              }
+            ]
           },
           "namespaces": {
-            "$ref": "#/components/schemas/report_configNamespaces"
+            "description": "Exclusive with [current_namespace]\n Report will include only data from selected namespaces.",
+            "title": "List of namespaces",
+            "x-displayname": "Specific namespaces",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/report_configNamespaces"
+              }
+            ]
           },
           "weekly": {
-            "$ref": "#/components/schemas/report_configReportFreqWeekly"
+            "description": "Exclusive with [daily monthly]\n\n\nExample: ` \"Monday\"`",
+            "title": "report frequency weekly",
+            "x-displayname": "Every Week",
+            "x-ves-example": "Monday",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/report_configReportFreqWeekly"
+              }
+            ]
           }
         }
       },
@@ -2767,7 +3254,14 @@
             "x-displayname": "Conditions"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaStatusMetaType"
+            "description": " Standard status's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusMetaType"
+              }
+            ]
           },
           "object_refs": {
             "type": "array",
@@ -2783,10 +3277,26 @@
             }
           },
           "report_delivery_status": {
-            "$ref": "#/components/schemas/reportReportDeliveryStatus"
+            "description": " report delivery status\n\nExample: ` \"Pending, June 3 8PM 2022\"`",
+            "title": "report delivery status",
+            "x-displayname": "Report Delivery Status",
+            "x-ves-example": "Pending, June 3 8PM 2022",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/reportReportDeliveryStatus"
+              }
+            ]
           },
           "report_generation_status": {
-            "$ref": "#/components/schemas/reportReportGenerationStatus"
+            "description": " report generation status\n\nExample: ` \"Error, June 3 8PM 2022\"`",
+            "title": "report generation status",
+            "x-displayname": "Report Generation Status",
+            "x-ves-example": "Error, June 3 8PM 2022",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/reportReportGenerationStatus"
+              }
+            ]
           },
           "reports": {
             "type": "array",
@@ -2913,10 +3423,24 @@
         "x-ves-proto-message": "ves.io.schema.ErrorType",
         "properties": {
           "code": {
-            "$ref": "#/components/schemas/schemaErrorCode"
+            "description": " A simple general code by category",
+            "title": "code",
+            "x-displayname": "Code",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaErrorCode"
+              }
+            ]
           },
           "error_obj": {
-            "$ref": "#/components/schemas/protobufAny"
+            "description": " A structured error object for machine parsing",
+            "title": "error_obj",
+            "x-displayname": "Error Object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protobufAny"
+              }
+            ]
           },
           "message": {
             "type": "string",
@@ -2959,7 +3483,14 @@
             "x-displayname": "Pending"
           },
           "result": {
-            "$ref": "#/components/schemas/schemaStatusType"
+            "description": " If result is set with the Failure field, the object will be persisted to storage and then deleted,\n ensuring that other clients can observe the deletion.",
+            "title": "result",
+            "x-displayname": "Result",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusType"
+              }
+            ]
           }
         }
       },
@@ -3274,7 +3805,14 @@
             "x-ves-example": "ver-instance-1"
           },
           "publish": {
-            "$ref": "#/components/schemas/schemaStatusPublishType"
+            "description": " Decides wether this status object will be propagated to user.",
+            "title": "publish",
+            "x-displayname": "Publish",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusPublishType"
+              }
+            ]
           },
           "status_id": {
             "type": "string",
@@ -3389,7 +3927,14 @@
             "x-ves-example": "value"
           },
           "initializers": {
-            "$ref": "#/components/schemas/schemaInitializersType"
+            "description": " An initializer is a controller which enforces some system invariant at object creation time.\n This field is a list of initializers that have not yet acted on this object. If nil or empty,\n this object has been completely initialized. Otherwise, the object is considered uninitialized\n and is hidden (in list/watch and get calls) from clients that haven't explicitly asked to\n observe uninitialized objects.\n\n When an object is created, the system will populate this list with the current set of initializers.\n Only privileged users may set or modify this list. Once it is empty, it may not be modified further\n by any user.",
+            "title": "initializers",
+            "x-displayname": "Initializers",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaInitializersType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -3414,7 +3959,14 @@
             "x-ves-example": "0"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -3491,7 +4043,14 @@
             "x-ves-example": "value"
           },
           "initializers": {
-            "$ref": "#/components/schemas/schemaInitializersType"
+            "description": " An initializer is a controller which enforces some system invariant at object creation time.\n This field is a list of initializers that have not yet acted on this object. If nil or empty,\n this object has been completely initialized. Otherwise, the object is considered uninitialized\n and is hidden (in list/watch and get calls) from clients that haven't explicitly asked to\n observe uninitialized objects.\n\n When an object is created, the system will populate this list with the current set of initializers.\n Only privileged users may set or modify this list. Once it is empty, it may not be modified further\n by any user.",
+            "title": "initializers",
+            "x-displayname": "Initializers",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaInitializersType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -3529,7 +4088,14 @@
             "x-ves-example": "0"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "revision": {
             "type": "string",
@@ -3611,7 +4177,15 @@
             "x-ves-example": "200.00"
           },
           "sentiment": {
-            "$ref": "#/components/schemas/schemaTrendSentiment"
+            "description": "\n\nExample: ` \"Positive\"`",
+            "title": "Sentiment",
+            "x-displayname": "Sentiment",
+            "x-ves-example": "Positive",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaTrendSentiment"
+              }
+            ]
           },
           "value": {
             "type": "string",
@@ -3668,16 +4242,46 @@
         "x-ves-proto-message": "ves.io.schema.report.GetSpecType",
         "properties": {
           "atb": {
-            "$ref": "#/components/schemas/reportReportDataATB"
+            "description": "Exclusive with [waap]\n Report ATB\n\nExample: ` \"\"`",
+            "x-displayname": "Report ATB",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/reportReportDataATB"
+              }
+            ]
           },
           "report_config": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": " Reference to the Report configuration object",
+            "x-displayname": "Report Configuration Object Reference",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "report_creator_method": {
-            "$ref": "#/components/schemas/reportReportCreatorMethod"
+            "description": " report creator method\n\nExample: ` \"Periodic\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.enum.not_in: 0\n  ves.io.schema.rules.message.required: true\n",
+            "x-displayname": "Report Creator Method",
+            "x-ves-example": "Periodic",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.enum.not_in": "0",
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/reportReportCreatorMethod"
+              }
+            ]
           },
           "report_delivery_status": {
-            "$ref": "#/components/schemas/reportReportDeliveryStatus"
+            "description": " report delivery status",
+            "x-displayname": "Report Delivery Status",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/reportReportDeliveryStatus"
+              }
+            ]
           },
           "report_frequency": {
             "type": "string",
@@ -3689,7 +4293,13 @@
             }
           },
           "report_generation_status": {
-            "$ref": "#/components/schemas/reportReportGenerationStatus"
+            "description": " report generation status",
+            "x-displayname": "Report Generation Status",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/reportReportGenerationStatus"
+              }
+            ]
           },
           "report_id": {
             "type": "string",
@@ -3709,7 +4319,13 @@
             }
           },
           "waap": {
-            "$ref": "#/components/schemas/reportReportDataWAAP"
+            "description": "Exclusive with [atb]\n Report WAAP\n\nExample: ` \"\"`",
+            "x-displayname": "Report WAAP",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/reportReportDataWAAP"
+              }
+            ]
           }
         }
       },
@@ -3722,16 +4338,50 @@
         "x-ves-proto-message": "ves.io.schema.report.GlobalSpecType",
         "properties": {
           "atb": {
-            "$ref": "#/components/schemas/reportReportDataATB"
+            "description": "Exclusive with [waap]\n Report ATB\n\nExample: ` \"\"`",
+            "title": "ATB report",
+            "x-displayname": "Report ATB",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/reportReportDataATB"
+              }
+            ]
           },
           "report_config": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": " Reference to the Report configuration object",
+            "title": "object_refs",
+            "x-displayname": "Report Configuration Object Reference",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "report_creator_method": {
-            "$ref": "#/components/schemas/reportReportCreatorMethod"
+            "description": " report creator method\n\nExample: ` \"Periodic\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.enum.not_in: 0\n  ves.io.schema.rules.message.required: true\n",
+            "title": "report creator method",
+            "x-displayname": "Report Creator Method",
+            "x-ves-example": "Periodic",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.enum.not_in": "0",
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/reportReportCreatorMethod"
+              }
+            ]
           },
           "report_delivery_status": {
-            "$ref": "#/components/schemas/reportReportDeliveryStatus"
+            "description": " report delivery status",
+            "title": "Report Delivery Status",
+            "x-displayname": "Report Delivery Status",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/reportReportDeliveryStatus"
+              }
+            ]
           },
           "report_frequency": {
             "type": "string",
@@ -3744,7 +4394,14 @@
             }
           },
           "report_generation_status": {
-            "$ref": "#/components/schemas/reportReportGenerationStatus"
+            "description": " report generation status",
+            "title": "Report Generation Status",
+            "x-displayname": "Report Generation Status",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/reportReportGenerationStatus"
+              }
+            ]
           },
           "sent_time": {
             "type": "string",
@@ -3758,7 +4415,14 @@
             }
           },
           "waap": {
-            "$ref": "#/components/schemas/reportReportDataWAAP"
+            "description": "Exclusive with [atb]\n Report WAAP\n\nExample: ` \"\"`",
+            "title": "waap report",
+            "x-displayname": "Report WAAP",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/reportReportDataWAAP"
+              }
+            ]
           }
         }
       },
@@ -3770,13 +4434,34 @@
         "x-ves-proto-message": "ves.io.schema.report.Object",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/schemareportSpecType"
+            "description": " Specification of the report object.",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemareportSpecType"
+              }
+            ]
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectMetaType"
+            "description": " System generated object's metadata",
+            "title": "system_metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectMetaType"
+              }
+            ]
           }
         }
       },
@@ -3788,7 +4473,13 @@
         "x-ves-proto-message": "ves.io.schema.report.SpecType",
         "properties": {
           "gc_spec": {
-            "$ref": "#/components/schemas/schemareportGlobalSpecType"
+            "title": "gc_spec",
+            "x-displayname": "GC Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemareportGlobalSpecType"
+              }
+            ]
           }
         }
       },
@@ -3801,10 +4492,22 @@
         "x-ves-proto-message": "ves.io.schema.report_config.GetSpecType",
         "properties": {
           "report_recipients": {
-            "$ref": "#/components/schemas/report_configReportRecipients"
+            "description": " list of recipients to send the report",
+            "x-displayname": "Report recipients",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/report_configReportRecipients"
+              }
+            ]
           },
           "waap": {
-            "$ref": "#/components/schemas/report_configReportTypeWaap"
+            "description": "Exclusive with [bot_defense]\n",
+            "x-displayname": "Web App & API Protection",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/report_configReportTypeWaap"
+              }
+            ]
           }
         }
       },

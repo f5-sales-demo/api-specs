@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.views.gcp_vpc_site",
     "description": "GCP VPC site view defines a required parameters that can be used in CRUD, to create and manage a volterra site in GCP VPC.\nIt can be used to automatically site creation in the GCP VPC.",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -118,6 +117,7 @@
             }
           }
         },
+        "x-ves-proto-rpc": "ves.io.schema.views.gcp_vpc_site.API.Create",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -140,7 +140,6 @@
           },
           "required": true
         },
-        "x-ves-proto-rpc": "ves.io.schema.views.gcp_vpc_site.API.Create",
         "tags": ["config"]
       },
       "x-displayname": "Configure GCP VPC Site",
@@ -168,7 +167,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -178,7 +177,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -188,7 +187,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -198,7 +197,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -208,7 +207,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -218,7 +217,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -228,7 +227,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -238,7 +237,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -254,6 +253,7 @@
             }
           }
         },
+        "x-ves-proto-rpc": "ves.io.schema.views.gcp_vpc_site.API.Replace",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -286,7 +286,6 @@
           },
           "required": true
         },
-        "x-ves-proto-rpc": "ves.io.schema.views.gcp_vpc_site.API.Replace",
         "tags": ["config"]
       },
       "x-displayname": "Configure GCP VPC Site",
@@ -314,7 +313,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -324,7 +323,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -334,7 +333,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -344,7 +343,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -354,7 +353,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -364,7 +363,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -374,7 +373,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -384,7 +383,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -400,6 +399,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-gcp_vpc_site-customapi-setcloudsiteinfo"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.views.gcp_vpc_site.CustomAPI.SetCloudSiteInfo",
         "parameters": [
           {
             "name": "namespace",
@@ -432,11 +436,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-gcp_vpc_site-customapi-setcloudsiteinfo"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.views.gcp_vpc_site.CustomAPI.SetCloudSiteInfo",
         "tags": ["config"]
       },
       "x-displayname": "Configure GCP VPC Site",
@@ -464,7 +463,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -474,7 +473,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -484,7 +483,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -494,7 +493,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -504,7 +503,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -514,7 +513,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -524,7 +523,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -534,7 +533,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -550,6 +549,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-gcp_vpc_site-customapi-validateconfig"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.views.gcp_vpc_site.CustomAPI.ValidateConfig",
         "parameters": [
           {
             "name": "namespace",
@@ -582,11 +586,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-gcp_vpc_site-customapi-validateconfig"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.views.gcp_vpc_site.CustomAPI.ValidateConfig",
         "tags": ["config"]
       },
       "x-displayname": "Configure GCP VPC Site",
@@ -614,7 +613,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -624,7 +623,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -634,7 +633,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -644,7 +643,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -654,7 +653,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -664,7 +663,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -674,7 +673,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -684,7 +683,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -700,6 +699,7 @@
             }
           }
         },
+        "x-ves-proto-rpc": "ves.io.schema.views.gcp_vpc_site.API.List",
         "parameters": [
           {
             "name": "namespace",
@@ -727,12 +727,13 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           },
           {
@@ -741,16 +742,16 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Status Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           }
         ],
-        "x-ves-proto-rpc": "ves.io.schema.views.gcp_vpc_site.API.List",
         "tags": ["config"]
       },
       "x-displayname": "Configure GCP VPC Site",
@@ -778,7 +779,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -788,7 +789,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -798,7 +799,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -808,7 +809,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -818,7 +819,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -828,7 +829,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -838,7 +839,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -848,7 +849,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -864,6 +865,7 @@
             }
           }
         },
+        "x-ves-proto-rpc": "ves.io.schema.views.gcp_vpc_site.API.Get",
         "parameters": [
           {
             "name": "namespace",
@@ -892,7 +894,6 @@
             "required": false,
             "x-displayname": "Broken Referred Objects",
             "schema": {
-              "type": "string",
               "enum": [
                 "GET_RSP_FORMAT_DEFAULT",
                 "GET_RSP_FORMAT_FOR_CREATE",
@@ -902,11 +903,11 @@
                 "GET_RSP_FORMAT_REFERRING_OBJECTS",
                 "GET_RSP_FORMAT_BROKEN_REFERENCES"
               ],
-              "default": "GET_RSP_FORMAT_DEFAULT"
+              "default": "GET_RSP_FORMAT_DEFAULT",
+              "type": "string"
             }
           }
         ],
-        "x-ves-proto-rpc": "ves.io.schema.views.gcp_vpc_site.API.Get",
         "tags": ["config"]
       },
       "delete": {
@@ -927,7 +928,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -937,7 +938,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -947,7 +948,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -957,7 +958,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -967,7 +968,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -977,7 +978,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -987,7 +988,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -997,7 +998,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1013,6 +1014,7 @@
             }
           }
         },
+        "x-ves-proto-rpc": "ves.io.schema.views.gcp_vpc_site.API.Delete",
         "parameters": [
           {
             "name": "namespace",
@@ -1045,7 +1047,6 @@
           },
           "required": true
         },
-        "x-ves-proto-rpc": "ves.io.schema.views.gcp_vpc_site.API.Delete",
         "tags": ["config"]
       },
       "x-displayname": "Configure GCP VPC Site",
@@ -1055,6 +1056,7 @@
   },
   "x-displayname": "Configure GCP VPC Site",
   "x-ves-proto-package": "ves.io.schema.views.gcp_vpc_site",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "common_wafLiveSignaturesUpdate": {
@@ -1067,10 +1069,24 @@
         "x-ves-proto-message": "ves.io.schema.views.common_waf.LiveSignaturesUpdate",
         "properties": {
           "automatic": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [manual]\n New WAF signatures will be applied automatically as soon as they are released.",
+            "title": "Automatic update mode",
+            "x-displayname": "Automatic",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "manual": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [automatic]\n New WAF signatures will only be applied when an update is triggered manually.",
+            "title": "Manual update mode",
+            "x-displayname": "Manual",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1083,16 +1099,47 @@
         "x-ves-proto-message": "ves.io.schema.fleet.BlockedServices",
         "properties": {
           "dns": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ssh web_user_interface]\n Matches DNS port 53",
+            "title": "DNS",
+            "x-displayname": "DNS",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "network_type": {
-            "$ref": "#/components/schemas/schemaVirtualNetworkType"
+            "description": " Site Local VRF on which this service will be disabled\n\nValidation Rules:\n  ves.io.schema.rules.enum.in: [0,1,12,13]\n",
+            "title": "network_type",
+            "x-displayname": "Site Local VRF",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.enum.in": "[0,1,12,13]"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaVirtualNetworkType"
+              }
+            ]
           },
           "ssh": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [dns web_user_interface]\n",
+            "title": "SSH",
+            "x-displayname": "SSH",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "web_user_interface": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [dns ssh]\n",
+            "title": "Web UI",
+            "x-displayname": "Web UI",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1126,10 +1173,24 @@
         "x-ves-proto-message": "ves.io.schema.views.gcp_vpc_site.CreateRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/viewsgcp_vpc_siteCreateSpecType"
+            "description": " Specification of the desired behavior of the tenant",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsgcp_vpc_siteCreateSpecType"
+              }
+            ]
           }
         }
       },
@@ -1138,13 +1199,34 @@
         "x-ves-proto-message": "ves.io.schema.views.gcp_vpc_site.CreateResponse",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/viewsgcp_vpc_siteGetSpecType"
+            "description": " Specification of the desired behavior of the tenant",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsgcp_vpc_siteGetSpecType"
+              }
+            ]
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -1221,22 +1303,64 @@
         "x-ves-proto-message": "ves.io.schema.views.gcp_vpc_site.GCPVPCIngressEgressGwReplaceType",
         "properties": {
           "active_enhanced_firewall_policies": {
-            "$ref": "#/components/schemas/schemanetwork_firewallActiveEnhancedFirewallPoliciesType"
+            "description": "Exclusive with [active_network_policies no_network_policy]\n Enhanced Firewall Policies active for this site.\n These policies use session-based rules and provide all options available under firewall policies\n with an additional option for service insertion.",
+            "title": "Manage Firewall Policy (V2)",
+            "x-displayname": "Active Enhanced Firewall Policies",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemanetwork_firewallActiveEnhancedFirewallPoliciesType"
+              }
+            ]
           },
           "active_forward_proxy_policies": {
-            "$ref": "#/components/schemas/schemanetwork_firewallActiveForwardProxyPoliciesType"
+            "description": "Exclusive with [forward_proxy_allow_all no_forward_proxy]\n Enable Forward Proxy for this site and manage policies",
+            "title": "Enable Forward Proxy and Manage Policies",
+            "x-displayname": "Enable Forward Proxy and Manage Policies",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemanetwork_firewallActiveForwardProxyPoliciesType"
+              }
+            ]
           },
           "active_network_policies": {
-            "$ref": "#/components/schemas/network_firewallActiveNetworkPoliciesType"
+            "description": "Exclusive with [active_enhanced_firewall_policies no_network_policy]\n Firewall Policies active for this site.",
+            "title": "Manage Firewall Policy",
+            "x-displayname": "Active Firewall Policies",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_firewallActiveNetworkPoliciesType"
+              }
+            ]
           },
           "dc_cluster_group_inside_vn": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": "Exclusive with [dc_cluster_group_outside_vn no_dc_cluster_group]\n This site is member of dc cluster group connected via inside network",
+            "title": "Member of DC cluster Group via Inside Network",
+            "x-displayname": "Member of DC Cluster Group via Inside Network",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "dc_cluster_group_outside_vn": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": "Exclusive with [dc_cluster_group_inside_vn no_dc_cluster_group]\n This site is member of dc cluster group connected via outside network",
+            "title": "Member of DC cluster Group via Outside Network",
+            "x-displayname": "Member of DC Cluster Group via Outside Network",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "forward_proxy_allow_all": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [active_forward_proxy_policies no_forward_proxy]\n Enable Forward Proxy for this site and allow all requests.",
+            "title": "Enable Forward Proxy with Allow All Policy",
+            "x-displayname": "Enable Forward Proxy with Allow All Policy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "gcp_zone_names": {
             "type": "array",
@@ -1258,34 +1382,104 @@
             }
           },
           "global_network_list": {
-            "$ref": "#/components/schemas/viewsGlobalNetworkConnectionListType"
+            "description": "Exclusive with [no_global_network]\n List of global network connections",
+            "title": "Connect Global Networks",
+            "x-displayname": "Connect Global Networks",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGlobalNetworkConnectionListType"
+              }
+            ]
           },
           "inside_network": {
-            "$ref": "#/components/schemas/viewsGCPVPCNetworkChoiceType"
+            "description": " Network for the inside interface of the node",
+            "title": "Network",
+            "x-displayname": "VPC Network for Inside Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGCPVPCNetworkChoiceType"
+              }
+            ]
           },
           "inside_static_routes": {
-            "$ref": "#/components/schemas/viewsSiteStaticRoutesListType"
+            "description": "Exclusive with [no_inside_static_routes]\n Manage static routes for inside network.",
+            "title": "Manage Static routes",
+            "x-displayname": "Manage Static routes",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsSiteStaticRoutesListType"
+              }
+            ]
           },
           "inside_subnet": {
-            "$ref": "#/components/schemas/viewsGCPVPCSubnetChoiceType"
+            "description": " Subnet for the inside interface of the node.",
+            "title": "Subnet",
+            "x-displayname": "Subnet for Inside Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGCPVPCSubnetChoiceType"
+              }
+            ]
           },
           "no_dc_cluster_group": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [dc_cluster_group_inside_vn dc_cluster_group_outside_vn]\n This site is not a member of dc cluster group",
+            "title": "Not a Member of DC Cluster Group",
+            "x-displayname": "Not a Member of DC Cluster Group",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_forward_proxy": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [active_forward_proxy_policies forward_proxy_allow_all]\n Disable Forward Proxy for this site",
+            "title": "Disable Forward Proxy",
+            "x-displayname": "Disable Forward Proxy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_global_network": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [global_network_list]\n No global network to connect",
+            "title": "Do not Connect Global Networks",
+            "x-displayname": "Do Not Connect Global Networks",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_inside_static_routes": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [inside_static_routes]\n Static Routes disabled for inside network.",
+            "title": "Do Not Manage Static Routes",
+            "x-displayname": "Disable Static Routes",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_network_policy": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [active_enhanced_firewall_policies active_network_policies]\n Firewall Policy is disabled for this site.",
+            "title": "Do Not Manage Firewall Policy",
+            "x-displayname": "Disable Firewall Policy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_outside_static_routes": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [outside_static_routes]\n Static Routes disabled for outside network.",
+            "title": "Do Not Manage Static Routes",
+            "x-displayname": "Disable Static Routes",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "node_number": {
             "type": "integer",
@@ -1299,22 +1493,64 @@
             }
           },
           "outside_network": {
-            "$ref": "#/components/schemas/viewsGCPVPCNetworkChoiceType"
+            "description": " Network for the outside interface of the node",
+            "title": "Network",
+            "x-displayname": "VPC Network for Outside Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGCPVPCNetworkChoiceType"
+              }
+            ]
           },
           "outside_static_routes": {
-            "$ref": "#/components/schemas/viewsSiteStaticRoutesListType"
+            "description": "Exclusive with [no_outside_static_routes]\n Manage static routes for outside network.",
+            "title": "Manage Static routes",
+            "x-displayname": "Manage Static routes",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsSiteStaticRoutesListType"
+              }
+            ]
           },
           "outside_subnet": {
-            "$ref": "#/components/schemas/viewsGCPVPCSubnetChoiceType"
+            "description": " Subnet for the outside interface of the node.",
+            "title": "Subnet",
+            "x-displayname": "Subnet for Outside Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGCPVPCSubnetChoiceType"
+              }
+            ]
           },
           "performance_enhancement_mode": {
-            "$ref": "#/components/schemas/viewsPerformanceEnhancementModeType"
+            "description": " Performance Enhancement Mode to optimize for L3 or L7 networking",
+            "title": "Performance Enhancement Choice",
+            "x-displayname": "Performance Enhancement Mode",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsPerformanceEnhancementModeType"
+              }
+            ]
           },
           "sm_connection_public_ip": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [sm_connection_pvt_ip]\n Site Mesh Group Connection Via Public IP. This option will use elastic IP for\n creating ipsec between two sites which are part of the site mesh group",
+            "title": "Site Mesh Group Connection Via Public Ip",
+            "x-displayname": "Site Mesh Group Connection Via Public Ip",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "sm_connection_pvt_ip": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [sm_connection_public_ip]\n Site Mesh Group Connection Via Private IP. This option will use private IP for\n creating ipsec between two sites which are part of the site mesh group",
+            "title": "Site Mesh Group Connection Via Private Ip",
+            "x-displayname": "Site Mesh Group Connection Via  Private Ip",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1333,22 +1569,64 @@
         "x-ves-proto-message": "ves.io.schema.views.gcp_vpc_site.GCPVPCIngressEgressGwType",
         "properties": {
           "active_enhanced_firewall_policies": {
-            "$ref": "#/components/schemas/schemanetwork_firewallActiveEnhancedFirewallPoliciesType"
+            "description": "Exclusive with [active_network_policies no_network_policy]\n Enhanced Firewall Policies active for this site.\n These policies use session-based rules and provide all options available under firewall policies\n with an additional option for service insertion.",
+            "title": "Manage Firewall Policy (V2)",
+            "x-displayname": "Active Enhanced Firewall Policies",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemanetwork_firewallActiveEnhancedFirewallPoliciesType"
+              }
+            ]
           },
           "active_forward_proxy_policies": {
-            "$ref": "#/components/schemas/schemanetwork_firewallActiveForwardProxyPoliciesType"
+            "description": "Exclusive with [forward_proxy_allow_all no_forward_proxy]\n Enable Forward Proxy for this site and manage policies",
+            "title": "Enable Forward Proxy and Manage Policies",
+            "x-displayname": "Enable Forward Proxy and Manage Policies",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemanetwork_firewallActiveForwardProxyPoliciesType"
+              }
+            ]
           },
           "active_network_policies": {
-            "$ref": "#/components/schemas/network_firewallActiveNetworkPoliciesType"
+            "description": "Exclusive with [active_enhanced_firewall_policies no_network_policy]\n Firewall Policies active for this site.",
+            "title": "Manage Firewall Policy",
+            "x-displayname": "Active Firewall Policies",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_firewallActiveNetworkPoliciesType"
+              }
+            ]
           },
           "dc_cluster_group_inside_vn": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": "Exclusive with [dc_cluster_group_outside_vn no_dc_cluster_group]\n This site is member of dc cluster group connected via inside network",
+            "title": "Member of DC cluster Group via Inside Network",
+            "x-displayname": "Member of DC Cluster Group via Inside Network",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "dc_cluster_group_outside_vn": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": "Exclusive with [dc_cluster_group_inside_vn no_dc_cluster_group]\n This site is member of dc cluster group connected via outside network",
+            "title": "Member of DC cluster Group via Outside Network",
+            "x-displayname": "Member of DC Cluster Group via Outside Network",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "forward_proxy_allow_all": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [active_forward_proxy_policies no_forward_proxy]\n Enable Forward Proxy for this site and allow all requests.",
+            "title": "Enable Forward Proxy with Allow All Policy",
+            "x-displayname": "Enable Forward Proxy with Allow All Policy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "gcp_certified_hw": {
             "type": "string",
@@ -1384,34 +1662,104 @@
             }
           },
           "global_network_list": {
-            "$ref": "#/components/schemas/viewsGlobalNetworkConnectionListType"
+            "description": "Exclusive with [no_global_network]\n List of global network connections",
+            "title": "Connect Global Networks",
+            "x-displayname": "Connect Global Networks",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGlobalNetworkConnectionListType"
+              }
+            ]
           },
           "inside_network": {
-            "$ref": "#/components/schemas/viewsGCPVPCNetworkChoiceType"
+            "description": " Network for the inside interface of the node",
+            "title": "Network",
+            "x-displayname": "VPC Network for Inside Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGCPVPCNetworkChoiceType"
+              }
+            ]
           },
           "inside_static_routes": {
-            "$ref": "#/components/schemas/viewsSiteStaticRoutesListType"
+            "description": "Exclusive with [no_inside_static_routes]\n Manage static routes for inside network.",
+            "title": "Manage Static routes",
+            "x-displayname": "Manage Static routes",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsSiteStaticRoutesListType"
+              }
+            ]
           },
           "inside_subnet": {
-            "$ref": "#/components/schemas/viewsGCPVPCSubnetChoiceType"
+            "description": " Subnet for the inside interface of the node.",
+            "title": "Subnet",
+            "x-displayname": "Subnet for Inside Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGCPVPCSubnetChoiceType"
+              }
+            ]
           },
           "no_dc_cluster_group": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [dc_cluster_group_inside_vn dc_cluster_group_outside_vn]\n This site is not a member of dc cluster group",
+            "title": "Not a Member of DC Cluster Group",
+            "x-displayname": "Not a Member of DC Cluster Group",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_forward_proxy": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [active_forward_proxy_policies forward_proxy_allow_all]\n Disable Forward Proxy for this site",
+            "title": "Disable Forward Proxy",
+            "x-displayname": "Disable Forward Proxy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_global_network": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [global_network_list]\n No global network to connect",
+            "title": "Do not Connect Global Networks",
+            "x-displayname": "Do Not Connect Global Networks",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_inside_static_routes": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [inside_static_routes]\n Static Routes disabled for inside network.",
+            "title": "Do Not Manage Static Routes",
+            "x-displayname": "Disable Static Routes",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_network_policy": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [active_enhanced_firewall_policies active_network_policies]\n Firewall Policy is disabled for this site.",
+            "title": "Do Not Manage Firewall Policy",
+            "x-displayname": "Disable Firewall Policy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_outside_static_routes": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [outside_static_routes]\n Static Routes disabled for outside network.",
+            "title": "Do Not Manage Static Routes",
+            "x-displayname": "Disable Static Routes",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "node_number": {
             "type": "integer",
@@ -1425,22 +1773,64 @@
             }
           },
           "outside_network": {
-            "$ref": "#/components/schemas/viewsGCPVPCNetworkChoiceType"
+            "description": " Network for the outside interface of the node",
+            "title": "Network",
+            "x-displayname": "VPC Network for Outside Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGCPVPCNetworkChoiceType"
+              }
+            ]
           },
           "outside_static_routes": {
-            "$ref": "#/components/schemas/viewsSiteStaticRoutesListType"
+            "description": "Exclusive with [no_outside_static_routes]\n Manage static routes for outside network.",
+            "title": "Manage Static routes",
+            "x-displayname": "Manage Static routes",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsSiteStaticRoutesListType"
+              }
+            ]
           },
           "outside_subnet": {
-            "$ref": "#/components/schemas/viewsGCPVPCSubnetChoiceType"
+            "description": " Subnet for the outside interface of the node.",
+            "title": "Subnet",
+            "x-displayname": "Subnet for Outside Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGCPVPCSubnetChoiceType"
+              }
+            ]
           },
           "performance_enhancement_mode": {
-            "$ref": "#/components/schemas/viewsPerformanceEnhancementModeType"
+            "description": " Performance Enhancement Mode to optimize for L3 or L7 networking",
+            "title": "Performance Enhancement Choice",
+            "x-displayname": "Performance Enhancement Mode",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsPerformanceEnhancementModeType"
+              }
+            ]
           },
           "sm_connection_public_ip": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [sm_connection_pvt_ip]\n Site Mesh Group Connection Via Public IP. This option will use elastic IP for\n creating ipsec between two sites which are part of the site mesh group",
+            "title": "Site Mesh Group Connection Via Public Ip",
+            "x-displayname": "Site Mesh Group Connection Via Public Ip",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "sm_connection_pvt_ip": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [sm_connection_public_ip]\n Site Mesh Group Connection Via Private IP. This option will use private IP for\n creating ipsec between two sites which are part of the site mesh group",
+            "title": "Site Mesh Group Connection Via Private Ip",
+            "x-displayname": "Site Mesh Group Connection Via  Private Ip",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1471,10 +1861,24 @@
             }
           },
           "local_network": {
-            "$ref": "#/components/schemas/viewsGCPVPCNetworkChoiceType"
+            "description": " Network for the local interface of the node",
+            "title": "Network",
+            "x-displayname": "VPC Network for Local Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGCPVPCNetworkChoiceType"
+              }
+            ]
           },
           "local_subnet": {
-            "$ref": "#/components/schemas/viewsGCPVPCSubnetChoiceType"
+            "description": " Subnet for the local interface of the node.",
+            "title": "Subnet",
+            "x-displayname": "Subnet for Local Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGCPVPCSubnetChoiceType"
+              }
+            ]
           },
           "node_number": {
             "type": "integer",
@@ -1488,7 +1892,14 @@
             }
           },
           "performance_enhancement_mode": {
-            "$ref": "#/components/schemas/viewsPerformanceEnhancementModeType"
+            "description": " Performance Enhancement Mode to optimize for L3 or L7 networking",
+            "title": "Performance Enhancement Choice",
+            "x-displayname": "Performance Enhancement Mode",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsPerformanceEnhancementModeType"
+              }
+            ]
           }
         }
       },
@@ -1533,10 +1944,24 @@
             }
           },
           "local_network": {
-            "$ref": "#/components/schemas/viewsGCPVPCNetworkChoiceType"
+            "description": " Network for the local interface of the node",
+            "title": "Network",
+            "x-displayname": "VPC Network for Local Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGCPVPCNetworkChoiceType"
+              }
+            ]
           },
           "local_subnet": {
-            "$ref": "#/components/schemas/viewsGCPVPCSubnetChoiceType"
+            "description": " Subnet for the local interface of the node.",
+            "title": "Subnet",
+            "x-displayname": "Subnet for Local Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGCPVPCSubnetChoiceType"
+              }
+            ]
           },
           "node_number": {
             "type": "integer",
@@ -1550,7 +1975,14 @@
             }
           },
           "performance_enhancement_mode": {
-            "$ref": "#/components/schemas/viewsPerformanceEnhancementModeType"
+            "description": " Performance Enhancement Mode to optimize for L3 or L7 networking",
+            "title": "Performance Enhancement Choice",
+            "x-displayname": "Performance Enhancement Mode",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsPerformanceEnhancementModeType"
+              }
+            ]
           }
         }
       },
@@ -1612,19 +2044,54 @@
         "x-ves-proto-message": "ves.io.schema.views.gcp_vpc_site.GCPVPCVoltstackClusterReplaceType",
         "properties": {
           "active_enhanced_firewall_policies": {
-            "$ref": "#/components/schemas/schemanetwork_firewallActiveEnhancedFirewallPoliciesType"
+            "description": "Exclusive with [active_network_policies no_network_policy]\n Enhanced Firewall Policies active for this site.\n These policies use session-based rules and provide all options available under firewall policies\n with an additional option for service insertion.",
+            "title": "Manage Firewall Policy (V2)",
+            "x-displayname": "Active Enhanced Firewall Policies",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemanetwork_firewallActiveEnhancedFirewallPoliciesType"
+              }
+            ]
           },
           "active_forward_proxy_policies": {
-            "$ref": "#/components/schemas/schemanetwork_firewallActiveForwardProxyPoliciesType"
+            "description": "Exclusive with [forward_proxy_allow_all no_forward_proxy]\n Enable Forward Proxy for this site and manage policies",
+            "title": "Enable Forward Proxy and Manage Policies",
+            "x-displayname": "Enable Forward Proxy and Manage Policies",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemanetwork_firewallActiveForwardProxyPoliciesType"
+              }
+            ]
           },
           "active_network_policies": {
-            "$ref": "#/components/schemas/network_firewallActiveNetworkPoliciesType"
+            "description": "Exclusive with [active_enhanced_firewall_policies no_network_policy]\n Firewall Policies active for this site.",
+            "title": "Manage Firewall Policy",
+            "x-displayname": "Active Firewall Policies",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_firewallActiveNetworkPoliciesType"
+              }
+            ]
           },
           "dc_cluster_group": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": "Exclusive with [no_dc_cluster_group]\n This site is member of dc cluster group connected via outside network",
+            "title": "Member of DC cluster Group",
+            "x-displayname": "Member of DC Cluster Group",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "forward_proxy_allow_all": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [active_forward_proxy_policies no_forward_proxy]\n Enable Forward Proxy for this site and allow all requests.",
+            "title": "Enable Forward Proxy with Allow All Policy",
+            "x-displayname": "Enable Forward Proxy with Allow All Policy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "gcp_zone_names": {
             "type": "array",
@@ -1646,28 +2113,84 @@
             }
           },
           "global_network_list": {
-            "$ref": "#/components/schemas/viewsGlobalNetworkConnectionListType"
+            "description": "Exclusive with [no_global_network]\n List of global network connections",
+            "title": "Connect Global Networks",
+            "x-displayname": "Connect Global Networks",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGlobalNetworkConnectionListType"
+              }
+            ]
           },
           "k8s_cluster": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": "Exclusive with [no_k8s_cluster]\n Site Local K8s API access is enabled, using k8s_cluster object",
+            "title": "Enable Site Local K8s API access",
+            "x-displayname": "Enable Site Local K8s API access",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "no_dc_cluster_group": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [dc_cluster_group]\n This site is not a member of dc cluster group",
+            "title": "Not a Member",
+            "x-displayname": "Not a Member",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_forward_proxy": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [active_forward_proxy_policies forward_proxy_allow_all]\n Disable Forward Proxy for this site",
+            "title": "Disable Forward Proxy",
+            "x-displayname": "Disable Forward Proxy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_global_network": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [global_network_list]\n No global network to connect",
+            "title": "Do not Connect Global Networks",
+            "x-displayname": "Do Not Connect Global Networks",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_k8s_cluster": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [k8s_cluster]\n Site Local K8s API access is disabled",
+            "title": "Disable Site Local K8s API access",
+            "x-displayname": "Disable Site Local K8s API access",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_network_policy": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [active_enhanced_firewall_policies active_network_policies]\n Firewall Policy is disabled for this site.",
+            "title": "Do Not Manage Firewall Policy",
+            "x-displayname": "Disable Firewall Policy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_outside_static_routes": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [outside_static_routes]\n Static Routes disabled for outside network.",
+            "title": "Do Not Manage Static Routes",
+            "x-displayname": "Disable Static Routes",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "node_number": {
             "type": "integer",
@@ -1681,19 +2204,54 @@
             }
           },
           "outside_static_routes": {
-            "$ref": "#/components/schemas/viewsSiteStaticRoutesListType"
+            "description": "Exclusive with [no_outside_static_routes]\n Manage static routes for outside network.",
+            "title": "Manage Static routes",
+            "x-displayname": "Manage Static routes",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsSiteStaticRoutesListType"
+              }
+            ]
           },
           "site_local_network": {
-            "$ref": "#/components/schemas/viewsGCPVPCNetworkChoiceType"
+            "description": " Network for the local interface of the node",
+            "title": "Network",
+            "x-displayname": "VPC Network for Local Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGCPVPCNetworkChoiceType"
+              }
+            ]
           },
           "site_local_subnet": {
-            "$ref": "#/components/schemas/viewsGCPVPCSubnetChoiceType"
+            "description": " Subnet for the local interface of the node.",
+            "title": "Subnet",
+            "x-displayname": "Subnet for Local Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGCPVPCSubnetChoiceType"
+              }
+            ]
           },
           "sm_connection_public_ip": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [sm_connection_pvt_ip]\n Site Mesh Group Connection Via Public IP. This option will use elastic IP for\n creating ipsec between two sites which are part of the site mesh group",
+            "title": "Site Mesh Group Connection Via Public Ip",
+            "x-displayname": "Site Mesh Group Connection Via Public Ip",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "sm_connection_pvt_ip": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [sm_connection_public_ip]\n Site Mesh Group Connection Via Private IP. This option will use private IP for\n creating ipsec between two sites which are part of the site mesh group",
+            "title": "Site Mesh Group Connection Via Private Ip",
+            "x-displayname": "Site Mesh Group Connection Via  Private Ip",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1713,22 +2271,64 @@
         "x-ves-proto-message": "ves.io.schema.views.gcp_vpc_site.GCPVPCVoltstackClusterType",
         "properties": {
           "active_enhanced_firewall_policies": {
-            "$ref": "#/components/schemas/schemanetwork_firewallActiveEnhancedFirewallPoliciesType"
+            "description": "Exclusive with [active_network_policies no_network_policy]\n Enhanced Firewall Policies active for this site.\n These policies use session-based rules and provide all options available under firewall policies\n with an additional option for service insertion.",
+            "title": "Manage Firewall Policy (V2)",
+            "x-displayname": "Active Enhanced Firewall Policies",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemanetwork_firewallActiveEnhancedFirewallPoliciesType"
+              }
+            ]
           },
           "active_forward_proxy_policies": {
-            "$ref": "#/components/schemas/schemanetwork_firewallActiveForwardProxyPoliciesType"
+            "description": "Exclusive with [forward_proxy_allow_all no_forward_proxy]\n Enable Forward Proxy for this site and manage policies",
+            "title": "Enable Forward Proxy and Manage Policies",
+            "x-displayname": "Enable Forward Proxy and Manage Policies",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemanetwork_firewallActiveForwardProxyPoliciesType"
+              }
+            ]
           },
           "active_network_policies": {
-            "$ref": "#/components/schemas/network_firewallActiveNetworkPoliciesType"
+            "description": "Exclusive with [active_enhanced_firewall_policies no_network_policy]\n Firewall Policies active for this site.",
+            "title": "Manage Firewall Policy",
+            "x-displayname": "Active Firewall Policies",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_firewallActiveNetworkPoliciesType"
+              }
+            ]
           },
           "dc_cluster_group": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": "Exclusive with [no_dc_cluster_group]\n This site is member of dc cluster group connected via outside network",
+            "title": "Member of DC cluster Group via Outside Network",
+            "x-displayname": "Member of DC Cluster Group via Outside Network",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "default_storage": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [storage_class_list]\n Use standard storage class configured as AWS EBS",
+            "title": "Default Storage Class",
+            "x-displayname": "Default Storage Class",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "forward_proxy_allow_all": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [active_forward_proxy_policies no_forward_proxy]\n Enable Forward Proxy for this site and allow all requests.",
+            "title": "Enable Forward Proxy with Allow All Policy",
+            "x-displayname": "Enable Forward Proxy with Allow All Policy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "gcp_certified_hw": {
             "type": "string",
@@ -1764,28 +2364,84 @@
             }
           },
           "global_network_list": {
-            "$ref": "#/components/schemas/viewsGlobalNetworkConnectionListType"
+            "description": "Exclusive with [no_global_network]\n List of global network connections",
+            "title": "Connect Global Networks",
+            "x-displayname": "Connect Global Networks",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGlobalNetworkConnectionListType"
+              }
+            ]
           },
           "k8s_cluster": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": "Exclusive with [no_k8s_cluster]\n Site Local K8s API access is enabled, using k8s_cluster object",
+            "title": "Enable Site Local K8s API access",
+            "x-displayname": "Enable Site Local K8s API access",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "no_dc_cluster_group": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [dc_cluster_group]\n This site is not a member of dc cluster group",
+            "title": "Not a Member",
+            "x-displayname": "Not a Member of DC Cluster Group",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_forward_proxy": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [active_forward_proxy_policies forward_proxy_allow_all]\n Disable Forward Proxy for this site",
+            "title": "Disable Forward Proxy",
+            "x-displayname": "Disable Forward Proxy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_global_network": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [global_network_list]\n No global network to connect",
+            "title": "Do not Connect Global Networks",
+            "x-displayname": "Do Not Connect Global Networks",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_k8s_cluster": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [k8s_cluster]\n Site Local K8s API access is disabled",
+            "title": "Disable Site Local K8s API access",
+            "x-displayname": "Disable Site Local K8s API access",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_network_policy": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [active_enhanced_firewall_policies active_network_policies]\n Firewall Policy is disabled for this site.",
+            "title": "Do Not Manage Firewall Policy",
+            "x-displayname": "Disable Firewall Policy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_outside_static_routes": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [outside_static_routes]\n Static Routes disabled for outside network.",
+            "title": "Do Not Manage Static Routes",
+            "x-displayname": "Disable Static Routes",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "node_number": {
             "type": "integer",
@@ -1799,22 +2455,64 @@
             }
           },
           "outside_static_routes": {
-            "$ref": "#/components/schemas/viewsSiteStaticRoutesListType"
+            "description": "Exclusive with [no_outside_static_routes]\n Manage static routes for outside network.",
+            "title": "Manage Static routes",
+            "x-displayname": "Manage Static routes",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsSiteStaticRoutesListType"
+              }
+            ]
           },
           "site_local_network": {
-            "$ref": "#/components/schemas/viewsGCPVPCNetworkChoiceType"
+            "description": " Network for the local interface of the node",
+            "title": "Network",
+            "x-displayname": "VPC Network for Local Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGCPVPCNetworkChoiceType"
+              }
+            ]
           },
           "site_local_subnet": {
-            "$ref": "#/components/schemas/viewsGCPVPCSubnetChoiceType"
+            "description": " Subnet for the local interface of the node.",
+            "title": "Subnet",
+            "x-displayname": "Subnet for Local Interface",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGCPVPCSubnetChoiceType"
+              }
+            ]
           },
           "sm_connection_public_ip": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [sm_connection_pvt_ip]\n Site Mesh Group Connection Via Public IP. This option will use elastic IP for\n creating ipsec between two sites which are part of the site mesh group",
+            "title": "Site Mesh Group Connection Via Public Ip",
+            "x-displayname": "Site Mesh Group Connection Via Public Ip",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "sm_connection_pvt_ip": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [sm_connection_public_ip]\n Site Mesh Group Connection Via Private IP. This option will use private IP for\n creating ipsec between two sites which are part of the site mesh group",
+            "title": "Site Mesh Group Connection Via Private Ip",
+            "x-displayname": "Site Mesh Group Connection Via  Private Ip",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "storage_class_list": {
-            "$ref": "#/components/schemas/viewsStorageClassListType"
+            "description": "Exclusive with [default_storage]\n Add additional custom storage classes in kubernetes for site",
+            "title": "Custom Storage Class",
+            "x-displayname": "Add Custom Storage Class",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsStorageClassListType"
+              }
+            ]
           }
         }
       },
@@ -1826,7 +2524,14 @@
         "x-ves-proto-message": "ves.io.schema.views.gcp_vpc_site.GetResponse",
         "properties": {
           "create_form": {
-            "$ref": "#/components/schemas/gcp_vpc_siteCreateRequest"
+            "description": "Format used to create a new similar object",
+            "title": "create_form",
+            "x-displayname": "CreateRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/gcp_vpc_siteCreateRequest"
+              }
+            ]
           },
           "deleted_referred_objects": {
             "type": "array",
@@ -1847,7 +2552,14 @@
             "x-displayname": "Disabled Referred Objects"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "referring_objects": {
             "type": "array",
@@ -1859,10 +2571,24 @@
             "x-displayname": "Referring Objects"
           },
           "replace_form": {
-            "$ref": "#/components/schemas/gcp_vpc_siteReplaceRequest"
+            "description": "Format to replace changeable values in object",
+            "title": "replace_form",
+            "x-displayname": "ReplaceRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/gcp_vpc_siteReplaceRequest"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/viewsgcp_vpc_siteGetSpecType"
+            "description": " Specification of the desired behavior of the tenant",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsgcp_vpc_siteGetSpecType"
+              }
+            ]
           },
           "status": {
             "type": "array",
@@ -1874,7 +2600,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -1931,7 +2664,14 @@
             "x-displayname": "Disabled"
           },
           "get_spec": {
-            "$ref": "#/components/schemas/viewsgcp_vpc_siteGetSpecType"
+            "description": " If ListRequest has any specified report_fields, it will appear in object",
+            "title": "get_spec",
+            "x-displayname": "Get Specification",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsgcp_vpc_siteGetSpecType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -1940,7 +2680,14 @@
             "x-displayname": "Labels"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " If list request has report_fields set then metadata will\n contain all the metadata associated with the object.",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "name": {
             "type": "string",
@@ -1957,7 +2704,14 @@
             "x-ves-example": "ns1"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "status_set": {
             "type": "array",
@@ -1969,7 +2723,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " If list request has report_fields set then system_metadata will\n contain all the system generated details of this object.",
+            "title": "system_metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -1995,10 +2756,24 @@
         "x-ves-proto-message": "ves.io.schema.views.gcp_vpc_site.ReplaceRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/viewsgcp_vpc_siteReplaceSpecType"
+            "description": " Specification of the desired behavior of the tenant",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsgcp_vpc_siteReplaceSpecType"
+              }
+            ]
           }
         }
       },
@@ -2014,7 +2789,14 @@
         "x-ves-proto-message": "ves.io.schema.views.gcp_vpc_site.SetCloudSiteInfoRequest",
         "properties": {
           "aws_vpc_info": {
-            "$ref": "#/components/schemas/gcp_vpc_siteGCPVPCSiteInfoType"
+            "description": " GCP VPC Site Info Config",
+            "title": "GCP VPC Site Info Config",
+            "x-displayname": "GCP VPC Site Info Config",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/gcp_vpc_siteGCPVPCSiteInfoType"
+              }
+            ]
           },
           "name": {
             "type": "string",
@@ -2056,10 +2838,24 @@
             "x-displayname": "Conditions"
           },
           "deployment": {
-            "$ref": "#/components/schemas/terraform_parametersDeploymentStatusType"
+            "description": " Deployment status",
+            "title": "Deployment status",
+            "x-displayname": "Deployment status",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/terraform_parametersDeploymentStatusType"
+              }
+            ]
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaStatusMetaType"
+            "description": " Standard status's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusMetaType"
+              }
+            ]
           },
           "object_refs": {
             "type": "array",
@@ -2315,10 +3111,24 @@
         "x-ves-proto-message": "ves.io.schema.DualStackAddressType",
         "properties": {
           "ipv4": {
-            "$ref": "#/components/schemas/schemaIpv4AddressType"
+            "description": " IPv4 Address",
+            "title": "IPv4 Address",
+            "x-displayname": "IPv4 Address",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaIpv4AddressType"
+              }
+            ]
           },
           "ipv6": {
-            "$ref": "#/components/schemas/schemaIpv6AddressType"
+            "description": " IPv6 Address",
+            "title": "IPv6 Address",
+            "x-displayname": "IPv6 Address",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaIpv6AddressType"
+              }
+            ]
           }
         }
       },
@@ -2349,10 +3159,24 @@
         "x-ves-proto-message": "ves.io.schema.ErrorType",
         "properties": {
           "code": {
-            "$ref": "#/components/schemas/schemaErrorCode"
+            "description": " A simple general code by category",
+            "title": "code",
+            "x-displayname": "Code",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaErrorCode"
+              }
+            ]
           },
           "error_obj": {
-            "$ref": "#/components/schemas/protobufAny"
+            "description": " A structured error object for machine parsing",
+            "title": "error_obj",
+            "x-displayname": "Error Object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protobufAny"
+              }
+            ]
           },
           "message": {
             "type": "string",
@@ -2395,7 +3219,14 @@
             "x-displayname": "Pending"
           },
           "result": {
-            "$ref": "#/components/schemas/schemaStatusType"
+            "description": " If result is set with the Failure field, the object will be persisted to storage and then deleted,\n ensuring that other clients can observe the deletion.",
+            "title": "result",
+            "x-displayname": "Result",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusType"
+              }
+            ]
           }
         }
       },
@@ -2409,13 +3240,34 @@
         "x-ves-proto-message": "ves.io.schema.IpAddressType",
         "properties": {
           "dual_stack": {
-            "$ref": "#/components/schemas/schemaDualStackAddressType"
+            "description": "Exclusive with [ipv4 ipv6]\n Both IPv4 and IPv6 addresses are specified together",
+            "title": "Dual-stack Address (IPv4 + IPv6)",
+            "x-displayname": "Dual-stack Address",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaDualStackAddressType"
+              }
+            ]
           },
           "ipv4": {
-            "$ref": "#/components/schemas/schemaIpv4AddressType"
+            "description": "Exclusive with [dual_stack ipv6]\n IPv4 Address",
+            "title": "IPv4 Address",
+            "x-displayname": "IPv4 Address",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaIpv4AddressType"
+              }
+            ]
           },
           "ipv6": {
-            "$ref": "#/components/schemas/schemaIpv6AddressType"
+            "description": "Exclusive with [dual_stack ipv4]\n IPv6 Address",
+            "title": "IPv6 ADDRESS",
+            "x-displayname": "IPv6 Address",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaIpv6AddressType"
+              }
+            ]
           }
         }
       },
@@ -2429,10 +3281,24 @@
         "x-ves-proto-message": "ves.io.schema.IpSubnetType",
         "properties": {
           "ipv4": {
-            "$ref": "#/components/schemas/schemaIpv4SubnetType"
+            "description": "Exclusive with [ipv6]\n IPv4 Subnet Address",
+            "title": "IPv4 Subnet",
+            "x-displayname": "IPv4 Subnet",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaIpv4SubnetType"
+              }
+            ]
           },
           "ipv6": {
-            "$ref": "#/components/schemas/schemaIpv6SubnetType"
+            "description": "Exclusive with [ipv4]\n IPv6 Subnet Address",
+            "title": "IPv6 Subnet",
+            "x-displayname": "IPv6 Subnet",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaIpv6SubnetType"
+              }
+            ]
           }
         }
       },
@@ -2555,10 +3421,24 @@
             }
           },
           "nexthop_address": {
-            "$ref": "#/components/schemas/schemaIpAddressType"
+            "description": " Nexthop address when type is \"Use-Configured\"",
+            "title": "Nexthop Address",
+            "x-displayname": "Address",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaIpAddressType"
+              }
+            ]
           },
           "type": {
-            "$ref": "#/components/schemas/schemaNextHopTypes"
+            "description": " Identifies the type of next-hop",
+            "title": "Type",
+            "x-displayname": "Type",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaNextHopTypes"
+              }
+            ]
           }
         }
       },
@@ -2800,13 +3680,34 @@
         "x-ves-proto-message": "ves.io.schema.SecretType",
         "properties": {
           "blindfold_secret_info": {
-            "$ref": "#/components/schemas/schemaBlindfoldSecretInfoType"
+            "description": "Exclusive with [clear_secret_info none]\n Blindfold Secret is used for the secrets managed by F5XC Secret Management Service",
+            "title": "Blindfold Secret",
+            "x-displayname": "Blindfold Secret",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaBlindfoldSecretInfoType"
+              }
+            ]
           },
           "clear_secret_info": {
-            "$ref": "#/components/schemas/schemaClearSecretInfoType"
+            "description": "Exclusive with [blindfold_secret_info none]\n Clear Secret is used for the secrets that are not encrypted",
+            "title": "Clear Secret",
+            "x-displayname": "Clear Secret",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaClearSecretInfoType"
+              }
+            ]
           },
           "none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [blindfold_secret_info clear_secret_info]\n No private key will be stored or used. Choose this only when you need a public certificate for verification (e.g., validating SAML/JWT signatures). Not suitable for TLS or any use case that requires presenting a certificate, those will fail without a private key.",
+            "title": "None",
+            "x-displayname": "None",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -2839,7 +3740,14 @@
             "x-ves-example": "value"
           },
           "nexthop": {
-            "$ref": "#/components/schemas/schemaNextHopType"
+            "description": " Nexthop for the route",
+            "title": "Nexthop",
+            "x-displayname": "Nexthop",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaNextHopType"
+              }
+            ]
           },
           "subnets": {
             "type": "array",
@@ -2887,7 +3795,14 @@
             "x-ves-example": "ver-instance-1"
           },
           "publish": {
-            "$ref": "#/components/schemas/schemaStatusPublishType"
+            "description": " Decides wether this status object will be propagated to user.",
+            "title": "publish",
+            "x-displayname": "Publish",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusPublishType"
+              }
+            ]
           },
           "status_id": {
             "type": "string",
@@ -3002,7 +3917,14 @@
             "x-ves-example": "value"
           },
           "initializers": {
-            "$ref": "#/components/schemas/schemaInitializersType"
+            "description": " An initializer is a controller which enforces some system invariant at object creation time.\n This field is a list of initializers that have not yet acted on this object. If nil or empty,\n this object has been completely initialized. Otherwise, the object is considered uninitialized\n and is hidden (in list/watch and get calls) from clients that haven't explicitly asked to\n observe uninitialized objects.\n\n When an object is created, the system will populate this list with the current set of initializers.\n Only privileged users may set or modify this list. Once it is empty, it may not be modified further\n by any user.",
+            "title": "initializers",
+            "x-displayname": "Initializers",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaInitializersType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -3027,7 +3949,14 @@
             "x-ves-example": "0"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -3293,7 +4222,14 @@
         "x-ves-proto-message": "ves.io.schema.views.terraform_parameters.ApplyStatus",
         "properties": {
           "apply_state": {
-            "$ref": "#/components/schemas/terraform_parametersApplyStageState"
+            "description": "Exclusive with [destroy_state infra_state]\n Terraform state during apply stage",
+            "title": "apply_state",
+            "x-displayname": "Apply State",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/terraform_parametersApplyStageState"
+              }
+            ]
           },
           "container_version": {
             "type": "string",
@@ -3302,7 +4238,14 @@
             "x-displayname": "Container image version"
           },
           "destroy_state": {
-            "$ref": "#/components/schemas/terraform_parametersDestroyStageState"
+            "description": "Exclusive with [apply_state infra_state]\n Terraform state during destroy stage",
+            "title": "destroy_state",
+            "x-displayname": "Destroy State",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/terraform_parametersDestroyStageState"
+              }
+            ]
           },
           "error_output": {
             "type": "string",
@@ -3312,7 +4255,14 @@
             "x-ves-example": "value"
           },
           "infra_state": {
-            "$ref": "#/components/schemas/terraform_parametersInfraState"
+            "description": "Exclusive with [apply_state destroy_state]\n Infrastructure state of the view provisioning",
+            "title": "infra_state",
+            "x-displayname": "Infra State",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/terraform_parametersInfraState"
+              }
+            ]
           },
           "modification_timestamp": {
             "type": "string",
@@ -3348,7 +4298,14 @@
         "x-ves-proto-message": "ves.io.schema.views.terraform_parameters.DeploymentStatusType",
         "properties": {
           "apply_status": {
-            "$ref": "#/components/schemas/terraform_parametersApplyStatus"
+            "description": " Status of Apply or Destroy action",
+            "title": "Apply Status",
+            "x-displayname": "Apply Status",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/terraform_parametersApplyStatus"
+              }
+            ]
           },
           "expected_container_version": {
             "type": "string",
@@ -3357,7 +4314,14 @@
             "x-displayname": "Expected container version"
           },
           "plan_status": {
-            "$ref": "#/components/schemas/terraform_parametersPlanStatus"
+            "description": " Status of Plan action.",
+            "title": "Plan Status",
+            "x-displayname": "Plan Status",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/terraform_parametersPlanStatus"
+              }
+            ]
           }
         }
       },
@@ -3407,7 +4371,14 @@
             "x-ves-example": "value"
           },
           "infra_state": {
-            "$ref": "#/components/schemas/terraform_parametersInfraState"
+            "description": "Exclusive with [plan_state]\n Infrastructure state of the view provisioning",
+            "title": "infra_state",
+            "x-displayname": "Infra State",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/terraform_parametersInfraState"
+              }
+            ]
           },
           "modification_timestamp": {
             "type": "string",
@@ -3417,7 +4388,14 @@
             "x-displayname": "Modification Timestamp"
           },
           "plan_state": {
-            "$ref": "#/components/schemas/terraform_parametersPlanStageState"
+            "description": "Exclusive with [infra_state]\n Terraform state during plan stage",
+            "title": "plan_state",
+            "x-displayname": "Plan State",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/terraform_parametersPlanStageState"
+              }
+            ]
           },
           "suggested_action": {
             "type": "string",
@@ -3548,13 +4526,34 @@
         "x-ves-proto-message": "ves.io.schema.views.GCPVPCNetworkChoiceType",
         "properties": {
           "existing_network": {
-            "$ref": "#/components/schemas/viewsGCPVPCNetworkType"
+            "description": "Exclusive with [new_network new_network_autogenerate]\n Name of existing VPC network.",
+            "title": "Existing VPC",
+            "x-displayname": "Existing VPC Network",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGCPVPCNetworkType"
+              }
+            ]
           },
           "new_network": {
-            "$ref": "#/components/schemas/viewsGCPVPCNetworkParamsType"
+            "description": "Exclusive with [existing_network new_network_autogenerate]\n Create new VPC network with specified name.",
+            "title": "New VPC",
+            "x-displayname": "Specify VPC Network Name",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGCPVPCNetworkParamsType"
+              }
+            ]
           },
           "new_network_autogenerate": {
-            "$ref": "#/components/schemas/viewsGCPVPCNetworkAutogenerateParamsType"
+            "description": "Exclusive with [existing_network new_network]\n Create new VPC network with autogenerated name.",
+            "title": "New VPC Autogenerate",
+            "x-displayname": "Autogenerate VPC Network Name",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGCPVPCNetworkAutogenerateParamsType"
+              }
+            ]
           }
         }
       },
@@ -3617,10 +4616,24 @@
         "x-ves-proto-message": "ves.io.schema.views.GCPVPCSubnetChoiceType",
         "properties": {
           "existing_subnet": {
-            "$ref": "#/components/schemas/viewsGCPSubnetType"
+            "description": "Exclusive with [new_subnet]\n Name of existing VPC subnet.",
+            "title": "Existing VPC",
+            "x-displayname": "Existing Subnet",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGCPSubnetType"
+              }
+            ]
           },
           "new_subnet": {
-            "$ref": "#/components/schemas/viewsGCPSubnetParamsType"
+            "description": "Exclusive with [existing_subnet]\n Parameters for creating a new VPC Subnet",
+            "title": "New VPC",
+            "x-displayname": "New Subnet Parameters",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGCPSubnetParamsType"
+              }
+            ]
           }
         }
       },
@@ -3632,7 +4645,18 @@
         "x-ves-proto-message": "ves.io.schema.views.GlobalConnectorType",
         "properties": {
           "global_vn": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": " Select Virtual Network of Global Type\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Virtual Network",
+            "x-displayname": "Global Virtual Network",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           }
         }
       },
@@ -3672,10 +4696,24 @@
         "x-ves-proto-message": "ves.io.schema.views.GlobalNetworkConnectionType",
         "properties": {
           "sli_to_global_dr": {
-            "$ref": "#/components/schemas/viewsGlobalConnectorType"
+            "description": "Exclusive with [slo_to_global_dr]\n Site local inside is connected directly to a given global network",
+            "title": "Site Local Inside to a Global Network\"",
+            "x-displayname": "Direct, Site Local Inside to a Global Network",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGlobalConnectorType"
+              }
+            ]
           },
           "slo_to_global_dr": {
-            "$ref": "#/components/schemas/viewsGlobalConnectorType"
+            "description": "Exclusive with [sli_to_global_dr]\n Site local outside is connected directly to a given global network",
+            "title": "Site Local Outside to a Global Network\"",
+            "x-displayname": "Direct, Site Local Outside to a Global Network",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsGlobalConnectorType"
+              }
+            ]
           }
         }
       },
@@ -3689,10 +4727,24 @@
         "x-ves-proto-message": "ves.io.schema.views.KubernetesUpgradeDrain",
         "properties": {
           "disable_upgrade_drain": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_upgrade_drain]\n",
+            "title": "Disable upgrade drain",
+            "x-displayname": "Disable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "enable_upgrade_drain": {
-            "$ref": "#/components/schemas/viewsKubernetesUpgradeDrainConfig"
+            "description": "Exclusive with [disable_upgrade_drain]\n",
+            "title": "Enable Node by Node Upgrade",
+            "x-displayname": "Enable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsKubernetesUpgradeDrainConfig"
+              }
+            ]
           }
         }
       },
@@ -3706,7 +4758,14 @@
         "x-ves-proto-message": "ves.io.schema.views.KubernetesUpgradeDrainConfig",
         "properties": {
           "disable_vega_upgrade_mode": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_vega_upgrade_mode]\n Disable Vega Upgrade Mode",
+            "title": "Disable Vega Upgrade Mode",
+            "x-displayname": "Disable Vega Upgrade Mode",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "drain_max_unavailable_node_count": {
             "type": "integer",
@@ -3734,7 +4793,14 @@
             }
           },
           "enable_vega_upgrade_mode": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [disable_vega_upgrade_mode]\n Enable Vega Upgrade Mode\n When enabled, vega will inform RE to stop traffic to the specific node.",
+            "title": "Enable Vega Upgrade Mode",
+            "x-displayname": "Enable Vega Upgrade Mode",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -3748,10 +4814,24 @@
         "x-ves-proto-message": "ves.io.schema.views.L3PerformanceEnhancementType",
         "properties": {
           "jumbo": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [no_jumbo]\n",
+            "title": "L3 Mode Enhanced Performance with jumbo frame support(9000)",
+            "x-displayname": "Enabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_jumbo": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [jumbo]\n",
+            "title": "L3 Mode Enhanced Performance with no jumbo frame support",
+            "x-displayname": "Disabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -3764,10 +4844,24 @@
         "x-ves-proto-message": "ves.io.schema.views.L7PerformanceEnhancementType",
         "properties": {
           "jumbo_disabled": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [jumbo_enabled]\n",
+            "title": "L7 Mode Enhanced Performance with no jumbo frame support",
+            "x-displayname": "Disabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "jumbo_enabled": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [jumbo_disabled]\n",
+            "title": "L7 Mode Enhanced Performance with jumbo frame support(9000)",
+            "x-displayname": "Enabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -3780,10 +4874,24 @@
         "x-ves-proto-message": "ves.io.schema.views.OfflineSurvivabilityModeType",
         "properties": {
           "enable_offline_survivability_mode": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [no_offline_survivability_mode]\n",
+            "title": "Enable Offline Survivability Mode",
+            "x-displayname": "Enabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_offline_survivability_mode": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_offline_survivability_mode]\n",
+            "title": "Disable Offline Survivability Mode",
+            "x-displayname": "Disabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -3797,7 +4905,14 @@
         "x-ves-proto-message": "ves.io.schema.views.OperatingSystemType",
         "properties": {
           "default_os_version": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [operating_system_version]\n Will assign latest available OS version",
+            "title": "Default OS Version",
+            "x-displayname": "Latest OS Version",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "operating_system_version": {
             "type": "string",
@@ -3822,10 +4937,24 @@
         "x-ves-proto-message": "ves.io.schema.views.PerformanceEnhancementModeType",
         "properties": {
           "perf_mode_l3_enhanced": {
-            "$ref": "#/components/schemas/viewsL3PerformanceEnhancementType"
+            "description": "Exclusive with [perf_mode_l7_enhanced]\n Site optimized for L3 traffic processing",
+            "title": "L3 Mode Enhanced Performance",
+            "x-displayname": "L3 Enhanced",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsL3PerformanceEnhancementType"
+              }
+            ]
           },
           "perf_mode_l7_enhanced": {
-            "$ref": "#/components/schemas/viewsL7PerformanceEnhancementType"
+            "description": "Exclusive with [perf_mode_l3_enhanced]\n Site optimized for L7 traffic processing",
+            "title": "Default Performance Mode",
+            "x-displayname": "L7 Enhanced",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsL7PerformanceEnhancementType"
+              }
+            ]
           }
         }
       },
@@ -3838,13 +4967,38 @@
         "x-ves-proto-message": "ves.io.schema.views.PrivateConnectConfigType",
         "properties": {
           "cloud_link": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": " Reference to Cloud Link\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Associate Cloud Link",
+            "x-displayname": "Associate Cloud Link",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "inside": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [outside]\n CloudLink will be associated, and routes will be propagated with the Site Local Inside Network of this Site",
+            "title": "Inside Network",
+            "x-displayname": "Inside Network",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "outside": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [inside]\n CloudLink will be associated, and routes will be propagated with the Site Local Outside Network of this Site",
+            "title": "Outside Network",
+            "x-displayname": "Outside Network",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -3913,7 +5067,14 @@
         "x-ves-proto-message": "ves.io.schema.views.SiteStaticRoutesType",
         "properties": {
           "custom_static_route": {
-            "$ref": "#/components/schemas/schemaStaticRouteType"
+            "description": "Exclusive with [simple_static_route]\n Use Custom static route to configure all advanced options",
+            "title": "Custom Static Route",
+            "x-displayname": "Custom Static Route",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStaticRouteType"
+              }
+            ]
           },
           "simple_static_route": {
             "type": "string",
@@ -4016,7 +5177,14 @@
         "x-ves-proto-message": "ves.io.schema.views.VolterraSoftwareType",
         "properties": {
           "default_sw_version": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [volterra_software_version]\n Will assign latest available F5XC Software Version",
+            "title": "Default SW Version",
+            "x-displayname": "Latest SW Version",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "volterra_software_version": {
             "type": "string",
@@ -4055,28 +5223,77 @@
             }
           },
           "admin_password": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " Admin password user for accessing site through serial console .",
+            "x-displayname": "Admin Password",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "block_all_services": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [blocked_services default_blocked_services]\n Block DNS, SSH & WebUI services on Site",
+            "x-displayname": " Block DNS, SSH & WebUI services on Site",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "blocked_services": {
-            "$ref": "#/components/schemas/fleetBlockedServicesListType"
+            "description": "Exclusive with [block_all_services default_blocked_services]\n Use custom blocked services configuration",
+            "x-displayname": "Custom Blocked Services Configuration",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetBlockedServicesListType"
+              }
+            ]
           },
           "cloud_credentials": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": "Exclusive with []\n Reference to GCP credentials for automatic deployment",
+            "x-displayname": "Cloud Credentials",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "coordinates": {
-            "$ref": "#/components/schemas/siteCoordinates"
+            "description": " Site longitude and latitude co-ordinates",
+            "x-displayname": "Co-ordinates",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/siteCoordinates"
+              }
+            ]
           },
           "custom_dns": {
-            "$ref": "#/components/schemas/viewsCustomDNS"
+            "description": " custom dns configure to the CE site",
+            "title": "custom_dns",
+            "x-displayname": "Custom DNS",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsCustomDNS"
+              }
+            ]
           },
           "default_blocked_services": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [block_all_services blocked_services]\n Allow access to DNS, SSH services on Site",
+            "x-displayname": "Allow access to DNS, SSH services on Site",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "disable_encryption": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_encryption]\n Disk attached to VM will not be encrypted with CMK",
+            "x-displayname": "Disable Encryption",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "disk_size": {
             "type": "integer",
@@ -4089,7 +5306,13 @@
             }
           },
           "enable_encryption": {
-            "$ref": "#/components/schemas/gcp_vpc_siteGCPDiskEncryption"
+            "description": "Exclusive with [disable_encryption]\n Disk will be encrypted with the specified key",
+            "x-displayname": "Enable Encryption",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/gcp_vpc_siteGCPDiskEncryption"
+              }
+            ]
           },
           "gcp_labels": {
             "type": "object",
@@ -4120,10 +5343,22 @@
             }
           },
           "ingress_egress_gw": {
-            "$ref": "#/components/schemas/gcp_vpc_siteGCPVPCIngressEgressGwType"
+            "description": "Exclusive with [ingress_gw voltstack_cluster]\n Two interface site is useful when site is used as ingress/egress gateway to the VPC network.",
+            "x-displayname": "Ingress/Egress Gateway (Two Interface)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/gcp_vpc_siteGCPVPCIngressEgressGwType"
+              }
+            ]
           },
           "ingress_gw": {
-            "$ref": "#/components/schemas/gcp_vpc_siteGCPVPCIngressGwType"
+            "description": "Exclusive with [ingress_egress_gw voltstack_cluster]\n One interface site is useful when site is only used as ingress gateway to the VPC network.",
+            "x-displayname": "Ingress Gateway (One Interface)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/gcp_vpc_siteGCPVPCIngressGwType"
+              }
+            ]
           },
           "instance_type": {
             "type": "string",
@@ -4138,25 +5373,68 @@
             }
           },
           "kubernetes_upgrade_drain": {
-            "$ref": "#/components/schemas/viewsKubernetesUpgradeDrain"
+            "description": " Enable Kubernetes Drain during OS or SW upgrade",
+            "x-displayname": "Kubernetes Upgrade Drain",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsKubernetesUpgradeDrain"
+              }
+            ]
           },
           "log_receiver": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": "Exclusive with [logs_streaming_disabled]\n Select log receiver for logs streaming",
+            "x-displayname": "Enable Logs Streaming",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "logs_streaming_disabled": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [log_receiver]\n Logs Streaming is disabled",
+            "x-displayname": "Disable Logs Streaming",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "offline_survivability_mode": {
-            "$ref": "#/components/schemas/viewsOfflineSurvivabilityModeType"
+            "description": " Enable/Disable offline survivability mode",
+            "x-displayname": "Offline Survivability Mode",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsOfflineSurvivabilityModeType"
+              }
+            ]
           },
           "os": {
-            "$ref": "#/components/schemas/viewsOperatingSystemType"
+            "description": " Operating System Details",
+            "title": "Operating System",
+            "x-displayname": "Operating System",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsOperatingSystemType"
+              }
+            ]
           },
           "private_connect_disabled": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [private_connectivity]\nDisable Private Connectivity to Site",
+            "x-displayname": "Disable Private Connectivity",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "private_connectivity": {
-            "$ref": "#/components/schemas/viewsPrivateConnectConfigType"
+            "description": "Exclusive with [private_connect_disabled]\n Enable Private Connectivity to Site",
+            "x-displayname": "Enable Private Connectivity",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsPrivateConnectConfigType"
+              }
+            ]
           },
           "ssh_key": {
             "type": "string",
@@ -4173,13 +5451,32 @@
             }
           },
           "sw": {
-            "$ref": "#/components/schemas/viewsVolterraSoftwareType"
+            "description": " F5XC Software Details",
+            "title": "F5XC Software",
+            "x-displayname": "F5XC Software",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsVolterraSoftwareType"
+              }
+            ]
           },
           "voltstack_cluster": {
-            "$ref": "#/components/schemas/gcp_vpc_siteGCPVPCVoltstackClusterType"
+            "description": "Exclusive with [ingress_egress_gw ingress_gw]\n App Stack Cluster using single interface, useful for deploying K8s cluster.",
+            "x-displayname": "App Stack Cluster (One Interface)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/gcp_vpc_siteGCPVPCVoltstackClusterType"
+              }
+            ]
           },
           "waf_signatures": {
-            "$ref": "#/components/schemas/common_wafLiveSignaturesUpdate"
+            "description": " Select WAF Signatures Update Mode for the site. By default, new signatures will be applied manually.",
+            "x-displayname": "WAF Signatures Update Mode",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common_wafLiveSignaturesUpdate"
+              }
+            ]
           }
         }
       },
@@ -4207,31 +5504,86 @@
             }
           },
           "admin_password": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " Admin password user for accessing site through serial console .",
+            "x-displayname": "Admin Password",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "block_all_services": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [blocked_services default_blocked_services]\n Block DNS, SSH & WebUI services on Site",
+            "x-displayname": " Block DNS, SSH & WebUI services on Site",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "blocked_services": {
-            "$ref": "#/components/schemas/fleetBlockedServicesListType"
+            "description": "Exclusive with [block_all_services default_blocked_services]\n Use custom blocked services configuration",
+            "x-displayname": "Custom Blocked Services Configuration",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetBlockedServicesListType"
+              }
+            ]
           },
           "cloud_credentials": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": "Exclusive with []\n Reference to GCP credentials for automatic deployment",
+            "x-displayname": "Cloud Credentials",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "cloud_site_info": {
-            "$ref": "#/components/schemas/gcp_vpc_siteGCPVPCSiteInfoType"
+            "description": " GCP VPC Site information obtained after creating the site",
+            "x-displayname": "GCP VPC Site Info",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/gcp_vpc_siteGCPVPCSiteInfoType"
+              }
+            ]
           },
           "coordinates": {
-            "$ref": "#/components/schemas/siteCoordinates"
+            "description": " Site longitude and latitude co-ordinates",
+            "x-displayname": "Co-ordinates",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/siteCoordinates"
+              }
+            ]
           },
           "custom_dns": {
-            "$ref": "#/components/schemas/viewsCustomDNS"
+            "description": " custom dns configure to the CE site",
+            "title": "custom_dns",
+            "x-displayname": "Custom DNS",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsCustomDNS"
+              }
+            ]
           },
           "default_blocked_services": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [block_all_services blocked_services]\n Allow access to DNS, SSH services on Site",
+            "x-displayname": "Allow access to DNS, SSH services on Site",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "disable_encryption": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_encryption]\n Disk attached to VM will not be encrypted with CMK",
+            "x-displayname": "Disable Encryption",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "disk_size": {
             "type": "integer",
@@ -4244,7 +5596,13 @@
             }
           },
           "enable_encryption": {
-            "$ref": "#/components/schemas/gcp_vpc_siteGCPDiskEncryption"
+            "description": "Exclusive with [disable_encryption]\n Disk will be encrypted with the specified key",
+            "x-displayname": "Enable Encryption",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/gcp_vpc_siteGCPDiskEncryption"
+              }
+            ]
           },
           "error_description": {
             "type": "string",
@@ -4281,10 +5639,22 @@
             }
           },
           "ingress_egress_gw": {
-            "$ref": "#/components/schemas/gcp_vpc_siteGCPVPCIngressEgressGwType"
+            "description": "Exclusive with [ingress_gw voltstack_cluster]\n Two interface site is useful when site is used as ingress/egress gateway to the VPC network.",
+            "x-displayname": "Ingress/Egress Gateway (Two Interface)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/gcp_vpc_siteGCPVPCIngressEgressGwType"
+              }
+            ]
           },
           "ingress_gw": {
-            "$ref": "#/components/schemas/gcp_vpc_siteGCPVPCIngressGwType"
+            "description": "Exclusive with [ingress_egress_gw voltstack_cluster]\n One interface site is useful when site is only used as ingress gateway to the VPC network.",
+            "x-displayname": "Ingress Gateway (One Interface)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/gcp_vpc_siteGCPVPCIngressGwType"
+              }
+            ]
           },
           "instance_type": {
             "type": "string",
@@ -4299,22 +5669,58 @@
             }
           },
           "kubernetes_upgrade_drain": {
-            "$ref": "#/components/schemas/viewsKubernetesUpgradeDrain"
+            "description": " Enable Kubernetes Drain during OS or SW upgrade",
+            "x-displayname": "Kubernetes Upgrade Drain",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsKubernetesUpgradeDrain"
+              }
+            ]
           },
           "log_receiver": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": "Exclusive with [logs_streaming_disabled]\n Select log receiver for logs streaming",
+            "x-displayname": "Enable Logs Streaming",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "logs_streaming_disabled": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [log_receiver]\n Logs Streaming is disabled",
+            "x-displayname": "Disable Logs Streaming",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "offline_survivability_mode": {
-            "$ref": "#/components/schemas/viewsOfflineSurvivabilityModeType"
+            "description": " Enable/Disable offline survivability mode",
+            "x-displayname": "Offline Survivability Mode",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsOfflineSurvivabilityModeType"
+              }
+            ]
           },
           "private_connect_disabled": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [private_connectivity]\nDisable Private Connectivity to Site",
+            "x-displayname": "Disable Private Connectivity",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "private_connectivity": {
-            "$ref": "#/components/schemas/viewsPrivateConnectConfigType"
+            "description": "Exclusive with [private_connect_disabled]\n Enable Private Connectivity to Site",
+            "x-displayname": "Enable Private Connectivity",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsPrivateConnectConfigType"
+              }
+            ]
           },
           "site_errors": {
             "type": "array",
@@ -4326,7 +5732,14 @@
             "x-ves-example": "Site Errors"
           },
           "site_state": {
-            "$ref": "#/components/schemas/siteSiteState"
+            "description": "The operational phase of the site state machine.",
+            "title": "site_state",
+            "x-displayname": "Site State",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/siteSiteState"
+              }
+            ]
           },
           "ssh_key": {
             "type": "string",
@@ -4349,13 +5762,32 @@
             "x-ves-example": "value"
           },
           "validation_state": {
-            "$ref": "#/components/schemas/viewsConfigValidationState"
+            "description": " Validation State of the Site\n\nExample: ` \"Validation State\"`",
+            "x-displayname": "Validation State",
+            "x-ves-example": "Validation State",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsConfigValidationState"
+              }
+            ]
           },
           "voltstack_cluster": {
-            "$ref": "#/components/schemas/gcp_vpc_siteGCPVPCVoltstackClusterType"
+            "description": "Exclusive with [ingress_egress_gw ingress_gw]\n App Stack Cluster using single interface, useful for deploying K8s cluster.",
+            "x-displayname": "App Stack Cluster (One Interface)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/gcp_vpc_siteGCPVPCVoltstackClusterType"
+              }
+            ]
           },
           "waf_signatures": {
-            "$ref": "#/components/schemas/common_wafLiveSignaturesUpdate"
+            "description": " Select WAF Signatures Update Mode for the site. By default, new signatures will be applied manually.",
+            "x-displayname": "WAF Signatures Update Mode",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common_wafLiveSignaturesUpdate"
+              }
+            ]
           }
         }
       },
@@ -4382,22 +5814,59 @@
             }
           },
           "block_all_services": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [blocked_services default_blocked_services]\n Block DNS, SSH & WebUI services on Site",
+            "x-displayname": " Block DNS, SSH & WebUI services on Site",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "blocked_services": {
-            "$ref": "#/components/schemas/fleetBlockedServicesListType"
+            "description": "Exclusive with [block_all_services default_blocked_services]\n Use custom blocked services configuration",
+            "x-displayname": "Custom Blocked Services Configuration",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/fleetBlockedServicesListType"
+              }
+            ]
           },
           "cloud_credentials": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": "Exclusive with []\n Reference to GCP credentials for automatic deployment",
+            "x-displayname": "Cloud Credentials",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "coordinates": {
-            "$ref": "#/components/schemas/siteCoordinates"
+            "description": " Site longitude and latitude co-ordinates",
+            "x-displayname": "Co-ordinates",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/siteCoordinates"
+              }
+            ]
           },
           "custom_dns": {
-            "$ref": "#/components/schemas/viewsCustomDNS"
+            "description": " custom dns configure to the CE site",
+            "title": "custom_dns",
+            "x-displayname": "Custom DNS",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsCustomDNS"
+              }
+            ]
           },
           "default_blocked_services": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [block_all_services blocked_services]\n Allow access to DNS, SSH services on Site",
+            "x-displayname": "Allow access to DNS, SSH services on Site",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "disk_size": {
             "type": "integer",
@@ -4422,10 +5891,24 @@
             }
           },
           "ingress_egress_gw": {
-            "$ref": "#/components/schemas/gcp_vpc_siteGCPVPCIngressEgressGwReplaceType"
+            "description": "Exclusive with [ingress_gw voltstack_cluster]\n Two interface site is useful when site is used as ingress/egress gateway to the VPC network.",
+            "title": "Ingress Egress Gateway",
+            "x-displayname": "Ingress/Egress Gateway (Two Interface)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/gcp_vpc_siteGCPVPCIngressEgressGwReplaceType"
+              }
+            ]
           },
           "ingress_gw": {
-            "$ref": "#/components/schemas/gcp_vpc_siteGCPVPCIngressGwReplaceType"
+            "description": "Exclusive with [ingress_egress_gw voltstack_cluster]\n One interface site is useful when site is only used as ingress gateway to the VPC network.",
+            "title": "Ingress Gateway",
+            "x-displayname": "Ingress Gateway (One Interface)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/gcp_vpc_siteGCPVPCIngressGwReplaceType"
+              }
+            ]
           },
           "instance_type": {
             "type": "string",
@@ -4440,22 +5923,58 @@
             }
           },
           "kubernetes_upgrade_drain": {
-            "$ref": "#/components/schemas/viewsKubernetesUpgradeDrain"
+            "description": " Enable Kubernetes Drain during OS or SW upgrade",
+            "x-displayname": "Kubernetes Upgrade Drain",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsKubernetesUpgradeDrain"
+              }
+            ]
           },
           "log_receiver": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": "Exclusive with [logs_streaming_disabled]\n Select log receiver for logs streaming",
+            "x-displayname": "Enable Logs Streaming",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "logs_streaming_disabled": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [log_receiver]\n Logs Streaming is disabled",
+            "x-displayname": "Disable Logs Streaming",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "offline_survivability_mode": {
-            "$ref": "#/components/schemas/viewsOfflineSurvivabilityModeType"
+            "description": " Enable/Disable offline survivability mode",
+            "x-displayname": "Offline Survivability Mode",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsOfflineSurvivabilityModeType"
+              }
+            ]
           },
           "private_connect_disabled": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [private_connectivity]\nDisable Private Connectivity to Site",
+            "x-displayname": "Disable Private Connectivity",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "private_connectivity": {
-            "$ref": "#/components/schemas/viewsPrivateConnectConfigType"
+            "description": "Exclusive with [private_connect_disabled]\n Enable Private Connectivity to Site",
+            "x-displayname": "Enable Private Connectivity",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsPrivateConnectConfigType"
+              }
+            ]
           },
           "ssh_key": {
             "type": "string",
@@ -4472,10 +5991,23 @@
             }
           },
           "voltstack_cluster": {
-            "$ref": "#/components/schemas/gcp_vpc_siteGCPVPCVoltstackClusterReplaceType"
+            "description": "Exclusive with [ingress_egress_gw ingress_gw]\n App Stack Cluster using single interface, useful for deploying K8s cluster.",
+            "title": "App Stack Cluster",
+            "x-displayname": "App Stack Cluster (One Interface)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/gcp_vpc_siteGCPVPCVoltstackClusterReplaceType"
+              }
+            ]
           },
           "waf_signatures": {
-            "$ref": "#/components/schemas/common_wafLiveSignaturesUpdate"
+            "description": " Select WAF Signatures Update Mode for the site. By default, new signatures will be applied manually.",
+            "x-displayname": "WAF Signatures Update Mode",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common_wafLiveSignaturesUpdate"
+              }
+            ]
           }
         }
       }

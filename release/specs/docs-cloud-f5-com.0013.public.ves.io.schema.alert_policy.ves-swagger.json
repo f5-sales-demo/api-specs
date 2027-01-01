@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.alert_policy",
     "description": "Alert Policy is used to specify a set of routes to match the incoming alert and the set of receivers to\nsend the alert notification if there is a match.\nAn Alert policy object defines a node in the Alert policy routing tree. An incoming alert matches the\nroutes defined in the alert policy in order till a match is found. If the action defined in the matching route is send,\nthen the alert is sent to all the receivers associated with the alert policy, else the alert is not sent\nto any receiver.",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -118,6 +117,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-alert_policy-api-create"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.alert_policy.API.Create",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -140,11 +144,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-alert_policy-api-create"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.alert_policy.API.Create",
         "tags": ["config"]
       },
       "x-displayname": "Alert Policy",
@@ -172,7 +171,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -182,7 +181,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -192,7 +191,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -202,7 +201,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -212,7 +211,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -222,7 +221,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -232,7 +231,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -242,7 +241,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -258,6 +257,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-alert_policy-api-replace"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.alert_policy.API.Replace",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -290,11 +294,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-alert_policy-api-replace"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.alert_policy.API.Replace",
         "tags": ["config"]
       },
       "x-displayname": "Alert Policy",
@@ -322,7 +321,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -332,7 +331,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -342,7 +341,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -352,7 +351,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -362,7 +361,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -372,7 +371,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -382,7 +381,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -392,7 +391,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -408,6 +407,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-alert_policy-customapi-getalertpolicymatch"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.alert_policy.CustomAPI.GetAlertPolicyMatch",
         "parameters": [
           {
             "name": "namespace",
@@ -430,11 +434,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-alert_policy-customapi-getalertpolicymatch"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.alert_policy.CustomAPI.GetAlertPolicyMatch",
         "tags": ["alert"]
       },
       "x-displayname": "Alert Policy",
@@ -462,7 +461,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -472,7 +471,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -482,7 +481,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -492,7 +491,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -502,7 +501,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -512,7 +511,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -522,7 +521,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -532,7 +531,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -548,6 +547,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-alert_policy-api-list"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.alert_policy.API.List",
         "parameters": [
           {
             "name": "namespace",
@@ -575,12 +579,13 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           },
           {
@@ -589,20 +594,16 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Status Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-alert_policy-api-list"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.alert_policy.API.List",
         "tags": ["config"]
       },
       "x-displayname": "Alert Policy",
@@ -630,7 +631,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -640,7 +641,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -650,7 +651,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -660,7 +661,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -670,7 +671,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -680,7 +681,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -690,7 +691,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -700,7 +701,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -716,6 +717,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-alert_policy-api-get"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.alert_policy.API.Get",
         "parameters": [
           {
             "name": "namespace",
@@ -744,7 +750,6 @@
             "required": false,
             "x-displayname": "Broken Referred Objects",
             "schema": {
-              "type": "string",
               "enum": [
                 "GET_RSP_FORMAT_DEFAULT",
                 "GET_RSP_FORMAT_FOR_CREATE",
@@ -754,15 +759,11 @@
                 "GET_RSP_FORMAT_REFERRING_OBJECTS",
                 "GET_RSP_FORMAT_BROKEN_REFERENCES"
               ],
-              "default": "GET_RSP_FORMAT_DEFAULT"
+              "default": "GET_RSP_FORMAT_DEFAULT",
+              "type": "string"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-alert_policy-api-get"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.alert_policy.API.Get",
         "tags": ["config"]
       },
       "delete": {
@@ -783,7 +784,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -793,7 +794,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -803,7 +804,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -813,7 +814,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -823,7 +824,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -833,7 +834,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -843,7 +844,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -853,7 +854,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -869,6 +870,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-alert_policy-api-delete"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.alert_policy.API.Delete",
         "parameters": [
           {
             "name": "namespace",
@@ -901,11 +907,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-alert_policy-api-delete"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.alert_policy.API.Delete",
         "tags": ["config"]
       },
       "x-displayname": "Alert Policy",
@@ -915,6 +916,7 @@
   },
   "x-displayname": "Alert Policy",
   "x-ves-proto-package": "ves.io.schema.alert_policy",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "alert_policyAlertName": {
@@ -977,7 +979,14 @@
             "x-displayname": "Policy Name"
           },
           "policy_status": {
-            "$ref": "#/components/schemas/alert_policyAlertPolicyStatus"
+            "description": "\n\nExample: ` 1, ACTIVE`",
+            "title": "policy_status",
+            "x-displayname": "Policy Status",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_policyAlertPolicyStatus"
+              }
+            ]
           }
         }
       },
@@ -1048,10 +1057,24 @@
         "x-ves-proto-message": "ves.io.schema.alert_policy.CreateRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/alert_policyCreateSpecType"
+            "description": " Specification of the desired behavior of the alert policy",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_policyCreateSpecType"
+              }
+            ]
           }
         }
       },
@@ -1060,13 +1083,34 @@
         "x-ves-proto-message": "ves.io.schema.alert_policy.CreateResponse",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/alert_policyGetSpecType"
+            "description": " Specification of the desired behavior of the alert policy",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_policyGetSpecType"
+              }
+            ]
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -1078,7 +1122,13 @@
         "x-ves-proto-message": "ves.io.schema.alert_policy.CreateSpecType",
         "properties": {
           "notification_parameters": {
-            "$ref": "#/components/schemas/alert_policyNotificationParameters"
+            "description": " Notification parameters to decide how and when the alerts should be sent to the receivers.",
+            "x-displayname": "Receiver Default Notification Parameters",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_policyNotificationParameters"
+              }
+            ]
           },
           "receivers": {
             "type": "array",
@@ -1157,13 +1207,34 @@
             "maxProperties": 3
           },
           "alertname": {
-            "$ref": "#/components/schemas/alert_policyLabelMatcher"
+            "description": " Alertname Matcher",
+            "title": "Alertname",
+            "x-displayname": "Alertname",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_policyLabelMatcher"
+              }
+            ]
           },
           "group": {
-            "$ref": "#/components/schemas/alert_policyLabelMatcher"
+            "description": " Group Matcher",
+            "title": "Group",
+            "x-displayname": "Group",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_policyLabelMatcher"
+              }
+            ]
           },
           "severity": {
-            "$ref": "#/components/schemas/alert_policyLabelMatcher"
+            "description": " Severity Matcher",
+            "title": "Severity",
+            "x-displayname": "Severity",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_policyLabelMatcher"
+              }
+            ]
           }
         }
       },
@@ -1204,7 +1275,14 @@
         "x-ves-proto-message": "ves.io.schema.alert_policy.GetResponse",
         "properties": {
           "create_form": {
-            "$ref": "#/components/schemas/alert_policyCreateRequest"
+            "description": "Format used to create a new similar object",
+            "title": "create_form",
+            "x-displayname": "CreateRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_policyCreateRequest"
+              }
+            ]
           },
           "deleted_referred_objects": {
             "type": "array",
@@ -1225,7 +1303,14 @@
             "x-displayname": "Disabled Referred Objects"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "referring_objects": {
             "type": "array",
@@ -1237,10 +1322,24 @@
             "x-displayname": "Referring Objects"
           },
           "replace_form": {
-            "$ref": "#/components/schemas/alert_policyReplaceRequest"
+            "description": "Format to replace changeable values in object",
+            "title": "replace_form",
+            "x-displayname": "ReplaceRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_policyReplaceRequest"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/alert_policyGetSpecType"
+            "description": " Specification of the desired behavior of the alert policy",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_policyGetSpecType"
+              }
+            ]
           },
           "status": {
             "type": "array",
@@ -1252,7 +1351,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -1264,7 +1370,13 @@
         "x-ves-proto-message": "ves.io.schema.alert_policy.GetSpecType",
         "properties": {
           "notification_parameters": {
-            "$ref": "#/components/schemas/alert_policyNotificationParameters"
+            "description": " Notification parameters to decide how and when the alerts should be sent to the receivers.",
+            "x-displayname": "Receiver Default Notification Parameters",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_policyNotificationParameters"
+              }
+            ]
           },
           "receivers": {
             "type": "array",
@@ -1418,7 +1530,14 @@
             "x-displayname": "Disabled"
           },
           "get_spec": {
-            "$ref": "#/components/schemas/alert_policyGetSpecType"
+            "description": " If ListRequest has any specified report_fields, it will appear in object",
+            "title": "get_spec",
+            "x-displayname": "Get Specification",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_policyGetSpecType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -1427,7 +1546,14 @@
             "x-displayname": "Labels"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " If list request has report_fields set then metadata will\n contain all the metadata associated with the object.",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "name": {
             "type": "string",
@@ -1444,7 +1570,14 @@
             "x-ves-example": "ns1"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "status_set": {
             "type": "array",
@@ -1456,7 +1589,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " If list request has report_fields set then system_metadata will\n contain all the system generated details of this object.",
+            "title": "system_metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -1483,10 +1623,24 @@
         "x-ves-proto-message": "ves.io.schema.alert_policy.NotificationParameters",
         "properties": {
           "custom": {
-            "$ref": "#/components/schemas/alert_policyCustomGroupBy"
+            "description": "Exclusive with [default individual ves_io_group]\n Specify set of labels for grouping the alerts",
+            "title": "Custom",
+            "x-displayname": "Custom",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_policyCustomGroupBy"
+              }
+            ]
           },
           "default": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [custom individual ves_io_group]\n Group the alerts by severity, group name and alert name",
+            "title": "Default",
+            "x-displayname": "Default",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "group_interval": {
             "type": "string",
@@ -1513,7 +1667,14 @@
             }
           },
           "individual": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [custom default ves_io_group]\n This option disables grouping of alerts",
+            "title": "Individual",
+            "x-displayname": "Individual",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "repeat_interval": {
             "type": "string",
@@ -1528,7 +1689,14 @@
             }
           },
           "ves_io_group": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [custom default individual]\n Group the alerts by severity, group name and alert name",
+            "title": "F5XC Defined Group",
+            "x-displayname": "F5XC Defined Group",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1540,10 +1708,24 @@
         "x-ves-proto-message": "ves.io.schema.alert_policy.ReplaceRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/alert_policyReplaceSpecType"
+            "description": " Specification of the desired behavior of the alert policy",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_policyReplaceSpecType"
+              }
+            ]
           }
         }
       },
@@ -1559,7 +1741,13 @@
         "x-ves-proto-message": "ves.io.schema.alert_policy.ReplaceSpecType",
         "properties": {
           "notification_parameters": {
-            "$ref": "#/components/schemas/alert_policyNotificationParameters"
+            "description": " Notification parameters to decide how and when the alerts should be sent to the receivers.",
+            "x-displayname": "Receiver Default Notification Parameters",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_policyNotificationParameters"
+              }
+            ]
           },
           "receivers": {
             "type": "array",
@@ -1601,7 +1789,14 @@
         "x-ves-proto-message": "ves.io.schema.alert_policy.Route",
         "properties": {
           "alertname": {
-            "$ref": "#/components/schemas/alert_policyAlertName"
+            "description": "Exclusive with [alertname_regex any custom group severity]\n Matches the alertname of the alert",
+            "title": "Alertname",
+            "x-displayname": "Matching Alertname",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_policyAlertName"
+              }
+            ]
           },
           "alertname_regex": {
             "type": "string",
@@ -1610,25 +1805,74 @@
             "x-displayname": "Matching RegEx of Alertname"
           },
           "any": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [alertname alertname_regex custom group severity]\n Matches all alerts in the namespace",
+            "title": "Any",
+            "x-displayname": "Any",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "custom": {
-            "$ref": "#/components/schemas/alert_policyCustomMatcher"
+            "description": "Exclusive with [alertname alertname_regex any group severity]\n A set of custom equality/regex matchers an alert has to fulfill to match the route.",
+            "title": "Custom Match",
+            "x-displayname": "Matching Custom Criteria",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_policyCustomMatcher"
+              }
+            ]
           },
           "dont_send": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [send]\n Do not send the alert",
+            "title": "Do Not Send",
+            "x-displayname": "Do Not Send",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "group": {
-            "$ref": "#/components/schemas/alert_policyGroupMatcher"
+            "description": "Exclusive with [alertname alertname_regex any custom severity]\n Matches the group name of the alert",
+            "title": "Group",
+            "x-displayname": "Matching Group",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_policyGroupMatcher"
+              }
+            ]
           },
           "notification_parameters": {
-            "$ref": "#/components/schemas/alert_policyNotificationParameters"
+            "description": " Notification parameters to decide how and when the alerts should be sent to the receivers.\n If the notification_config is not specified for the route, then the route inherits the config from the\n notification_config defined in the policy.",
+            "title": "Notification Parameters",
+            "x-displayname": "Policy Rule Notification Parameters",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_policyNotificationParameters"
+              }
+            ]
           },
           "send": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [dont_send]\n Send the alert",
+            "title": "Send",
+            "x-displayname": "Send",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "severity": {
-            "$ref": "#/components/schemas/alert_policySeverityMatcher"
+            "description": "Exclusive with [alertname alertname_regex any custom group]\n Matches the severity level of the alert",
+            "title": "Severity",
+            "x-displayname": "Matching Severity",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_policySeverityMatcher"
+              }
+            ]
           }
         }
       },
@@ -1677,7 +1921,14 @@
             "x-displayname": "Conditions"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaStatusMetaType"
+            "description": " Standard status's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusMetaType"
+              }
+            ]
           },
           "object_refs": {
             "type": "array",
@@ -1815,10 +2066,24 @@
         "x-ves-proto-message": "ves.io.schema.ErrorType",
         "properties": {
           "code": {
-            "$ref": "#/components/schemas/schemaErrorCode"
+            "description": " A simple general code by category",
+            "title": "code",
+            "x-displayname": "Code",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaErrorCode"
+              }
+            ]
           },
           "error_obj": {
-            "$ref": "#/components/schemas/protobufAny"
+            "description": " A structured error object for machine parsing",
+            "title": "error_obj",
+            "x-displayname": "Error Object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protobufAny"
+              }
+            ]
           },
           "message": {
             "type": "string",
@@ -1861,7 +2126,14 @@
             "x-displayname": "Pending"
           },
           "result": {
-            "$ref": "#/components/schemas/schemaStatusType"
+            "description": " If result is set with the Failure field, the object will be persisted to storage and then deleted,\n ensuring that other clients can observe the deletion.",
+            "title": "result",
+            "x-displayname": "Result",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusType"
+              }
+            ]
           }
         }
       },
@@ -2143,7 +2415,14 @@
             "x-ves-example": "ver-instance-1"
           },
           "publish": {
-            "$ref": "#/components/schemas/schemaStatusPublishType"
+            "description": " Decides wether this status object will be propagated to user.",
+            "title": "publish",
+            "x-displayname": "Publish",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusPublishType"
+              }
+            ]
           },
           "status_id": {
             "type": "string",
@@ -2258,7 +2537,14 @@
             "x-ves-example": "value"
           },
           "initializers": {
-            "$ref": "#/components/schemas/schemaInitializersType"
+            "description": " An initializer is a controller which enforces some system invariant at object creation time.\n This field is a list of initializers that have not yet acted on this object. If nil or empty,\n this object has been completely initialized. Otherwise, the object is considered uninitialized\n and is hidden (in list/watch and get calls) from clients that haven't explicitly asked to\n observe uninitialized objects.\n\n When an object is created, the system will populate this list with the current set of initializers.\n Only privileged users may set or modify this list. Once it is empty, it may not be modified further\n by any user.",
+            "title": "initializers",
+            "x-displayname": "Initializers",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaInitializersType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -2283,7 +2569,14 @@
             "x-ves-example": "0"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",

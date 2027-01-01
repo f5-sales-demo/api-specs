@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.alert_receiver",
     "description": "Alert Receiver is used to specify a receiver (slack, pagerDuty, etc.,) to send the alert notifications.\nAn Alert Receiver may be associated with one or more Alert Policy objects, which defines one or more routes to match\nthe incoming alert.",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -118,6 +117,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-alert_receiver-api-create"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.alert_receiver.API.Create",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -140,11 +144,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-alert_receiver-api-create"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.alert_receiver.API.Create",
         "tags": ["config"]
       },
       "x-displayname": "Alert Receiver",
@@ -172,7 +171,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -182,7 +181,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -192,7 +191,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -202,7 +201,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -212,7 +211,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -222,7 +221,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -232,7 +231,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -242,7 +241,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -258,6 +257,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-alert_receiver-api-replace"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.alert_receiver.API.Replace",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -290,11 +294,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-alert_receiver-api-replace"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.alert_receiver.API.Replace",
         "tags": ["config"]
       },
       "x-displayname": "Alert Receiver",
@@ -322,7 +321,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -332,7 +331,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -342,7 +341,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -352,7 +351,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -362,7 +361,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -372,7 +371,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -382,7 +381,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -392,7 +391,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -408,6 +407,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-alert_receiver-api-list"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.alert_receiver.API.List",
         "parameters": [
           {
             "name": "namespace",
@@ -435,12 +439,13 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           },
           {
@@ -449,20 +454,16 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Status Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-alert_receiver-api-list"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.alert_receiver.API.List",
         "tags": ["config"]
       },
       "x-displayname": "Alert Receiver",
@@ -490,7 +491,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -500,7 +501,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -510,7 +511,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -520,7 +521,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -530,7 +531,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -540,7 +541,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -550,7 +551,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -560,7 +561,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -576,6 +577,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-alert_receiver-api-get"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.alert_receiver.API.Get",
         "parameters": [
           {
             "name": "namespace",
@@ -604,7 +610,6 @@
             "required": false,
             "x-displayname": "Broken Referred Objects",
             "schema": {
-              "type": "string",
               "enum": [
                 "GET_RSP_FORMAT_DEFAULT",
                 "GET_RSP_FORMAT_FOR_CREATE",
@@ -614,15 +619,11 @@
                 "GET_RSP_FORMAT_REFERRING_OBJECTS",
                 "GET_RSP_FORMAT_BROKEN_REFERENCES"
               ],
-              "default": "GET_RSP_FORMAT_DEFAULT"
+              "default": "GET_RSP_FORMAT_DEFAULT",
+              "type": "string"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-alert_receiver-api-get"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.alert_receiver.API.Get",
         "tags": ["config"]
       },
       "delete": {
@@ -643,7 +644,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -653,7 +654,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -663,7 +664,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -673,7 +674,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -683,7 +684,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -693,7 +694,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -703,7 +704,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -713,7 +714,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -729,6 +730,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-alert_receiver-api-delete"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.alert_receiver.API.Delete",
         "parameters": [
           {
             "name": "namespace",
@@ -761,11 +767,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-alert_receiver-api-delete"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.alert_receiver.API.Delete",
         "tags": ["config"]
       },
       "x-displayname": "Alert Receiver",
@@ -793,7 +794,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -803,7 +804,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -813,7 +814,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -823,7 +824,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -833,7 +834,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -843,7 +844,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -853,7 +854,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -863,7 +864,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -879,6 +880,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-alert_receiver-customapi-confirmalertreceiver"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.alert_receiver.CustomAPI.ConfirmAlertReceiver",
         "parameters": [
           {
             "name": "namespace",
@@ -911,11 +917,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-alert_receiver-customapi-confirmalertreceiver"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.alert_receiver.CustomAPI.ConfirmAlertReceiver",
         "tags": ["alert"]
       },
       "x-displayname": "Alert Receiver",
@@ -943,7 +944,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -953,7 +954,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -963,7 +964,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -973,7 +974,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -983,7 +984,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -993,7 +994,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1003,7 +1004,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1013,7 +1014,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1029,6 +1030,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-alert_receiver-customapi-testalertreceiver"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.alert_receiver.CustomAPI.TestAlertReceiver",
         "parameters": [
           {
             "name": "namespace",
@@ -1061,11 +1067,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-alert_receiver-customapi-testalertreceiver"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.alert_receiver.CustomAPI.TestAlertReceiver",
         "tags": ["alert"]
       },
       "x-displayname": "Alert Receiver",
@@ -1093,7 +1094,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1103,7 +1104,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1113,7 +1114,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1123,7 +1124,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1133,7 +1134,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1143,7 +1144,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1153,7 +1154,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1163,7 +1164,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1179,6 +1180,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-alert_receiver-customapi-verifyalertreceiver"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.alert_receiver.CustomAPI.VerifyAlertReceiver",
         "parameters": [
           {
             "name": "namespace",
@@ -1211,11 +1217,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-alert_receiver-customapi-verifyalertreceiver"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.alert_receiver.CustomAPI.VerifyAlertReceiver",
         "tags": ["alert"]
       },
       "x-displayname": "Alert Receiver",
@@ -1225,6 +1226,7 @@
   },
   "x-displayname": "Alert Receiver",
   "x-ves-proto-package": "ves.io.schema.alert_receiver",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "alert_receiverAuthToken": {
@@ -1235,7 +1237,18 @@
         "x-ves-proto-message": "ves.io.schema.alert_receiver.AuthToken",
         "properties": {
           "token": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " F5XC Secret. URL for token, needs to be fetched from this path\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "token",
+            "x-displayname": "Token",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           }
         }
       },
@@ -1335,10 +1348,24 @@
         "x-ves-proto-message": "ves.io.schema.alert_receiver.CreateRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/alert_receiverCreateSpecType"
+            "description": " Specification of the desired behavior of the alert receiver",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverCreateSpecType"
+              }
+            ]
           }
         }
       },
@@ -1347,13 +1374,34 @@
         "x-ves-proto-message": "ves.io.schema.alert_receiver.CreateResponse",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/alert_receiverGetSpecType"
+            "description": " Specification of the desired behavior of the alert receiver",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverGetSpecType"
+              }
+            ]
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -1366,22 +1414,58 @@
         "x-ves-proto-message": "ves.io.schema.alert_receiver.CreateSpecType",
         "properties": {
           "email": {
-            "$ref": "#/components/schemas/alert_receiverEmailConfig"
+            "description": "Exclusive with [opsgenie pagerduty slack sms webhook]\n Send alert notifications as Email",
+            "x-displayname": "Email",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverEmailConfig"
+              }
+            ]
           },
           "opsgenie": {
-            "$ref": "#/components/schemas/alert_receiverOpsGenieConfig"
+            "description": "Exclusive with [email pagerduty slack sms webhook]\n Send alert notifications to OpsGenie",
+            "x-displayname": "OpsGenie",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverOpsGenieConfig"
+              }
+            ]
           },
           "pagerduty": {
-            "$ref": "#/components/schemas/alert_receiverPagerDutyConfig"
+            "description": "Exclusive with [email opsgenie slack sms webhook]\n Send alert notifications to PagerDuty",
+            "x-displayname": "PagerDuty",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverPagerDutyConfig"
+              }
+            ]
           },
           "slack": {
-            "$ref": "#/components/schemas/alert_receiverSlackConfig"
+            "description": "Exclusive with [email opsgenie pagerduty sms webhook]\n Send alert notifications to Slack",
+            "x-displayname": "Slack",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverSlackConfig"
+              }
+            ]
           },
           "sms": {
-            "$ref": "#/components/schemas/alert_receiverSMSConfig"
+            "description": "Exclusive with [email opsgenie pagerduty slack webhook]\n Send alert notifications as SMS",
+            "x-displayname": "SMS",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverSMSConfig"
+              }
+            ]
           },
           "webhook": {
-            "$ref": "#/components/schemas/alert_receiverWebhookConfig"
+            "description": "Exclusive with [email opsgenie pagerduty slack sms]\n Send alert notifications to Webhook",
+            "x-displayname": "Webhook",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverWebhookConfig"
+              }
+            ]
           }
         }
       },
@@ -1440,7 +1524,14 @@
         "x-ves-proto-message": "ves.io.schema.alert_receiver.GetResponse",
         "properties": {
           "create_form": {
-            "$ref": "#/components/schemas/alert_receiverCreateRequest"
+            "description": "Format used to create a new similar object",
+            "title": "create_form",
+            "x-displayname": "CreateRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverCreateRequest"
+              }
+            ]
           },
           "deleted_referred_objects": {
             "type": "array",
@@ -1461,7 +1552,14 @@
             "x-displayname": "Disabled Referred Objects"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "referring_objects": {
             "type": "array",
@@ -1473,10 +1571,24 @@
             "x-displayname": "Referring Objects"
           },
           "replace_form": {
-            "$ref": "#/components/schemas/alert_receiverReplaceRequest"
+            "description": "Format to replace changeable values in object",
+            "title": "replace_form",
+            "x-displayname": "ReplaceRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverReplaceRequest"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/alert_receiverGetSpecType"
+            "description": " Specification of the desired behavior of the alert receiver",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverGetSpecType"
+              }
+            ]
           },
           "status": {
             "type": "array",
@@ -1488,7 +1600,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -1501,22 +1620,58 @@
         "x-ves-proto-message": "ves.io.schema.alert_receiver.GetSpecType",
         "properties": {
           "email": {
-            "$ref": "#/components/schemas/alert_receiverEmailConfig"
+            "description": "Exclusive with [opsgenie pagerduty slack sms webhook]\n Send alert notifications as Email",
+            "x-displayname": "Email",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverEmailConfig"
+              }
+            ]
           },
           "opsgenie": {
-            "$ref": "#/components/schemas/alert_receiverOpsGenieConfig"
+            "description": "Exclusive with [email pagerduty slack sms webhook]\n Send alert notifications to OpsGenie",
+            "x-displayname": "OpsGenie",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverOpsGenieConfig"
+              }
+            ]
           },
           "pagerduty": {
-            "$ref": "#/components/schemas/alert_receiverPagerDutyConfig"
+            "description": "Exclusive with [email opsgenie slack sms webhook]\n Send alert notifications to PagerDuty",
+            "x-displayname": "PagerDuty",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverPagerDutyConfig"
+              }
+            ]
           },
           "slack": {
-            "$ref": "#/components/schemas/alert_receiverSlackConfig"
+            "description": "Exclusive with [email opsgenie pagerduty sms webhook]\n Send alert notifications to Slack",
+            "x-displayname": "Slack",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverSlackConfig"
+              }
+            ]
           },
           "sms": {
-            "$ref": "#/components/schemas/alert_receiverSMSConfig"
+            "description": "Exclusive with [email opsgenie pagerduty slack webhook]\n Send alert notifications as SMS",
+            "x-displayname": "SMS",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverSMSConfig"
+              }
+            ]
           },
           "webhook": {
-            "$ref": "#/components/schemas/alert_receiverWebhookConfig"
+            "description": "Exclusive with [email opsgenie pagerduty slack sms]\n Send alert notifications to Webhook",
+            "x-displayname": "Webhook",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverWebhookConfig"
+              }
+            ]
           }
         }
       },
@@ -1531,13 +1686,34 @@
         "x-ves-proto-message": "ves.io.schema.alert_receiver.HTTPConfig",
         "properties": {
           "auth_token": {
-            "$ref": "#/components/schemas/alert_receiverAuthToken"
+            "description": "Exclusive with [basic_auth client_cert_obj no_authorization]\n Configure an Access Token for authentication to the HTTP(s) server (such as a Bearer Token)",
+            "title": "Token Authentication",
+            "x-displayname": "Token Authentication",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverAuthToken"
+              }
+            ]
           },
           "basic_auth": {
-            "$ref": "#/components/schemas/alert_receiverHttpBasicAuth"
+            "description": "Exclusive with [auth_token client_cert_obj no_authorization]\n Use HTTP Basic Auth for authentication to the HTTP(s) server",
+            "title": "Basic Authentication",
+            "x-displayname": "Basic Authentication",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverHttpBasicAuth"
+              }
+            ]
           },
           "client_cert_obj": {
-            "$ref": "#/components/schemas/alert_receiverClientCertificateObj"
+            "description": "Exclusive with [auth_token basic_auth no_authorization]\n Use certificate and key files for client cert authentication to the server.",
+            "title": "Enable TLS Auth With Certificate Object",
+            "x-displayname": "Enable TLS Auth With Certificate Object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverClientCertificateObj"
+              }
+            ]
           },
           "enable_http2": {
             "type": "boolean",
@@ -1554,13 +1730,34 @@
             "x-ves-example": "value"
           },
           "no_authorization": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [auth_token basic_auth client_cert_obj]\n Do not use authentication to the HTTP(s) server",
+            "title": "No Authentication",
+            "x-displayname": "None",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_tls": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [use_tls]\n",
+            "title": "No TLS",
+            "x-displayname": "Disable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "use_tls": {
-            "$ref": "#/components/schemas/alert_receiverTLSConfig"
+            "description": "Exclusive with [no_tls]\n",
+            "title": "Use TLS",
+            "x-displayname": "Enable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverTLSConfig"
+              }
+            ]
           }
         }
       },
@@ -1572,7 +1769,18 @@
         "x-ves-proto-message": "ves.io.schema.alert_receiver.HttpBasicAuth",
         "properties": {
           "password": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " HTTP Basic Auth Password\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "password",
+            "x-displayname": "Password",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "user_name": {
             "type": "string",
@@ -1642,7 +1850,14 @@
             "x-displayname": "Disabled"
           },
           "get_spec": {
-            "$ref": "#/components/schemas/alert_receiverGetSpecType"
+            "description": " If ListRequest has any specified report_fields, it will appear in object",
+            "title": "get_spec",
+            "x-displayname": "Get Specification",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverGetSpecType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -1651,7 +1866,14 @@
             "x-displayname": "Labels"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " If list request has report_fields set then metadata will\n contain all the metadata associated with the object.",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "name": {
             "type": "string",
@@ -1668,7 +1890,14 @@
             "x-ves-example": "ns1"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "status_set": {
             "type": "array",
@@ -1680,7 +1909,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " If list request has report_fields set then system_metadata will\n contain all the system generated details of this object.",
+            "title": "system_metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -1706,7 +1942,18 @@
         "x-ves-proto-message": "ves.io.schema.alert_receiver.OpsGenieConfig",
         "properties": {
           "api_key": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " API integration key to send alert notifications using REST API to OpsGenie service.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "API Key",
+            "x-displayname": "API Key",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "url": {
             "type": "string",
@@ -1730,7 +1977,18 @@
         "x-ves-proto-message": "ves.io.schema.alert_receiver.PagerDutyConfig",
         "properties": {
           "routing_key": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " PagerDuty integration key (choose Integration Type: Events API v2)\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Routing Key",
+            "x-displayname": "Integration Key",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "url": {
             "type": "string",
@@ -1754,10 +2012,24 @@
         "x-ves-proto-message": "ves.io.schema.alert_receiver.ReplaceRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/alert_receiverReplaceSpecType"
+            "description": " Specification of the desired behavior of the alert receiver",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverReplaceSpecType"
+              }
+            ]
           }
         }
       },
@@ -1774,22 +2046,58 @@
         "x-ves-proto-message": "ves.io.schema.alert_receiver.ReplaceSpecType",
         "properties": {
           "email": {
-            "$ref": "#/components/schemas/alert_receiverEmailConfig"
+            "description": "Exclusive with [opsgenie pagerduty slack sms webhook]\n Send alert notifications as Email",
+            "x-displayname": "Email",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverEmailConfig"
+              }
+            ]
           },
           "opsgenie": {
-            "$ref": "#/components/schemas/alert_receiverOpsGenieConfig"
+            "description": "Exclusive with [email pagerduty slack sms webhook]\n Send alert notifications to OpsGenie",
+            "x-displayname": "OpsGenie",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverOpsGenieConfig"
+              }
+            ]
           },
           "pagerduty": {
-            "$ref": "#/components/schemas/alert_receiverPagerDutyConfig"
+            "description": "Exclusive with [email opsgenie slack sms webhook]\n Send alert notifications to PagerDuty",
+            "x-displayname": "PagerDuty",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverPagerDutyConfig"
+              }
+            ]
           },
           "slack": {
-            "$ref": "#/components/schemas/alert_receiverSlackConfig"
+            "description": "Exclusive with [email opsgenie pagerduty sms webhook]\n Send alert notifications to Slack",
+            "x-displayname": "Slack",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverSlackConfig"
+              }
+            ]
           },
           "sms": {
-            "$ref": "#/components/schemas/alert_receiverSMSConfig"
+            "description": "Exclusive with [email opsgenie pagerduty slack webhook]\n Send alert notifications as SMS",
+            "x-displayname": "SMS",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverSMSConfig"
+              }
+            ]
           },
           "webhook": {
-            "$ref": "#/components/schemas/alert_receiverWebhookConfig"
+            "description": "Exclusive with [email opsgenie pagerduty slack sms]\n Send alert notifications to Webhook",
+            "x-displayname": "Webhook",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverWebhookConfig"
+              }
+            ]
           }
         }
       },
@@ -1831,7 +2139,18 @@
             }
           },
           "url": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " Incoming webhook url to send alert notifications.\n API Key is embedded in the webhook URL.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "URL",
+            "x-displayname": "Webhook URL",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           }
         }
       },
@@ -1852,7 +2171,14 @@
             "x-displayname": "Conditions"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaStatusMetaType"
+            "description": " Standard status's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusMetaType"
+              }
+            ]
           },
           "object_refs": {
             "type": "array",
@@ -1876,13 +2202,34 @@
         "x-ves-proto-message": "ves.io.schema.alert_receiver.TLSConfig",
         "properties": {
           "disable_sni": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [sni]\n Do not use SNI.",
+            "title": "disable_sni",
+            "x-displayname": "No SNI",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "max_version": {
-            "$ref": "#/components/schemas/schemaTlsProtocol"
+            "description": " Maximum TLS protocol version.",
+            "title": "maximum_protocol_version",
+            "x-displayname": "Maximum TLS version",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaTlsProtocol"
+              }
+            ]
           },
           "min_version": {
-            "$ref": "#/components/schemas/schemaTlsProtocol"
+            "description": " Minimum TLS protocol version.",
+            "title": "minimum_protocol_version",
+            "x-displayname": "Minimum TLS version",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaTlsProtocol"
+              }
+            ]
           },
           "sni": {
             "type": "string",
@@ -1896,10 +2243,24 @@
             }
           },
           "use_server_verification": {
-            "$ref": "#/components/schemas/alert_receiverUpstreamTlsValidationContext"
+            "description": "Exclusive with [volterra_trusted_ca]\n Perform server verification using the provided trusted CA list",
+            "title": "Use Server Verification",
+            "x-displayname": "Use Custom CA List",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverUpstreamTlsValidationContext"
+              }
+            ]
           },
           "volterra_trusted_ca": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [use_server_verification]\n Perform server verification using F5XC default trusted CA list",
+            "title": "F5XC Trusted CA",
+            "x-displayname": "Use Default Trusted CA List",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1945,7 +2306,14 @@
         "x-ves-proto-message": "ves.io.schema.alert_receiver.UpstreamTlsValidationContext",
         "properties": {
           "ca_cert_obj": {
-            "$ref": "#/components/schemas/alert_receiverCACertificateObj"
+            "description": " Trusted CA List for verification of Server's certificate",
+            "title": "trusted_ca",
+            "x-displayname": "Trusted CA List",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverCACertificateObj"
+              }
+            ]
           }
         }
       },
@@ -1991,10 +2359,34 @@
         "x-ves-proto-message": "ves.io.schema.alert_receiver.WebhookConfig",
         "properties": {
           "http_config": {
-            "$ref": "#/components/schemas/alert_receiverHTTPConfig"
+            "description": " Configuration for HTTP endpoint\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "HTTP Configuration",
+            "x-displayname": "HTTP Configuration",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/alert_receiverHTTPConfig"
+              }
+            ]
           },
           "url": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " Incoming webhook url to send alert notifications.\n\nExample: ` \"value\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n  ves.io.schema.rules.string.uri_ref: true\n",
+            "title": "URL",
+            "x-displayname": "Webhook URL",
+            "x-ves-example": "value",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true",
+              "ves.io.schema.rules.string.uri_ref": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           }
         }
       },
@@ -2190,10 +2582,24 @@
         "x-ves-proto-message": "ves.io.schema.ErrorType",
         "properties": {
           "code": {
-            "$ref": "#/components/schemas/schemaErrorCode"
+            "description": " A simple general code by category",
+            "title": "code",
+            "x-displayname": "Code",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaErrorCode"
+              }
+            ]
           },
           "error_obj": {
-            "$ref": "#/components/schemas/protobufAny"
+            "description": " A structured error object for machine parsing",
+            "title": "error_obj",
+            "x-displayname": "Error Object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protobufAny"
+              }
+            ]
           },
           "message": {
             "type": "string",
@@ -2236,7 +2642,14 @@
             "x-displayname": "Pending"
           },
           "result": {
-            "$ref": "#/components/schemas/schemaStatusType"
+            "description": " If result is set with the Failure field, the object will be persisted to storage and then deleted,\n ensuring that other clients can observe the deletion.",
+            "title": "result",
+            "x-displayname": "Result",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusType"
+              }
+            ]
           }
         }
       },
@@ -2498,13 +2911,34 @@
         "x-ves-proto-message": "ves.io.schema.SecretType",
         "properties": {
           "blindfold_secret_info": {
-            "$ref": "#/components/schemas/schemaBlindfoldSecretInfoType"
+            "description": "Exclusive with [clear_secret_info none]\n Blindfold Secret is used for the secrets managed by F5XC Secret Management Service",
+            "title": "Blindfold Secret",
+            "x-displayname": "Blindfold Secret",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaBlindfoldSecretInfoType"
+              }
+            ]
           },
           "clear_secret_info": {
-            "$ref": "#/components/schemas/schemaClearSecretInfoType"
+            "description": "Exclusive with [blindfold_secret_info none]\n Clear Secret is used for the secrets that are not encrypted",
+            "title": "Clear Secret",
+            "x-displayname": "Clear Secret",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaClearSecretInfoType"
+              }
+            ]
           },
           "none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [blindfold_secret_info clear_secret_info]\n No private key will be stored or used. Choose this only when you need a public certificate for verification (e.g., validating SAML/JWT signatures). Not suitable for TLS or any use case that requires presenting a certificate, those will fail without a private key.",
+            "title": "None",
+            "x-displayname": "None",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -2537,7 +2971,14 @@
             "x-ves-example": "ver-instance-1"
           },
           "publish": {
-            "$ref": "#/components/schemas/schemaStatusPublishType"
+            "description": " Decides wether this status object will be propagated to user.",
+            "title": "publish",
+            "x-displayname": "Publish",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusPublishType"
+              }
+            ]
           },
           "status_id": {
             "type": "string",
@@ -2652,7 +3093,14 @@
             "x-ves-example": "value"
           },
           "initializers": {
-            "$ref": "#/components/schemas/schemaInitializersType"
+            "description": " An initializer is a controller which enforces some system invariant at object creation time.\n This field is a list of initializers that have not yet acted on this object. If nil or empty,\n this object has been completely initialized. Otherwise, the object is considered uninitialized\n and is hidden (in list/watch and get calls) from clients that haven't explicitly asked to\n observe uninitialized objects.\n\n When an object is created, the system will populate this list with the current set of initializers.\n Only privileged users may set or modify this list. Once it is empty, it may not be modified further\n by any user.",
+            "title": "initializers",
+            "x-displayname": "Initializers",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaInitializersType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -2677,7 +3125,14 @@
             "x-ves-example": "0"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",

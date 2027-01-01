@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.subscription",
     "description": "Use this API to subscribe to XC addon services served by akar",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -118,6 +117,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-subscription-customapi-subscribe"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.subscription.CustomAPI.Subscribe",
         "requestBody": {
           "content": {
             "application/json": {
@@ -128,11 +132,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-subscription-customapi-subscribe"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.subscription.CustomAPI.Subscribe",
         "tags": ["web"]
       },
       "x-displayname": "Subscription API",
@@ -160,7 +159,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -170,7 +169,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -180,7 +179,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -190,7 +189,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -200,7 +199,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -210,7 +209,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -220,7 +219,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -230,7 +229,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -246,6 +245,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-subscription-customapi-unsubscribe"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.subscription.CustomAPI.Unsubscribe",
         "requestBody": {
           "content": {
             "application/json": {
@@ -256,11 +260,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-subscription-customapi-unsubscribe"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.subscription.CustomAPI.Unsubscribe",
         "tags": ["web"]
       },
       "x-displayname": "Subscription API",
@@ -270,6 +269,7 @@
   },
   "x-displayname": "Subscription API",
   "x-ves-proto-package": "ves.io.schema.subscription",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "protobufAny": {
@@ -324,52 +324,164 @@
         "x-ves-proto-message": "ves.io.schema.subscription.SubscribeRequest",
         "properties": {
           "f5xc_appstack_standard": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_big_ip_irule_standard f5xc_bigip_utilities_standard f5xc_bot_protection_standard f5xc_client_side_defense_standard f5xc_content_delivery_network_advanced f5xc_content_delivery_network_standard f5xc_delegated_access_standard f5xc_malware_protection_standard f5xc_securemesh_advanced f5xc_securemesh_standard f5xc_site_management_standard f5xc_synthetic_monitoring_standard f5xc_waap_advanced f5xc_waap_standard f5xc_web_app_scanning_standard]\n addon-Appstack tier-standard",
+            "title": "addon-Appstack tier-standard",
+            "x-displayname": "appstack standard",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "f5xc_big_ip_irule_standard": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_appstack_standard f5xc_bigip_utilities_standard f5xc_bot_protection_standard f5xc_client_side_defense_standard f5xc_content_delivery_network_advanced f5xc_content_delivery_network_standard f5xc_delegated_access_standard f5xc_malware_protection_standard f5xc_securemesh_advanced f5xc_securemesh_standard f5xc_site_management_standard f5xc_synthetic_monitoring_standard f5xc_waap_advanced f5xc_waap_standard f5xc_web_app_scanning_standard]\n addon-f5xc-big-ip-irule-standard",
+            "title": "addon-f5xc-big-ip-irule-standard",
+            "x-displayname": "BigIP Irule Standard",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "f5xc_bigip_utilities_standard": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_appstack_standard f5xc_big_ip_irule_standard f5xc_bot_protection_standard f5xc_client_side_defense_standard f5xc_content_delivery_network_advanced f5xc_content_delivery_network_standard f5xc_delegated_access_standard f5xc_malware_protection_standard f5xc_securemesh_advanced f5xc_securemesh_standard f5xc_site_management_standard f5xc_synthetic_monitoring_standard f5xc_waap_advanced f5xc_waap_standard f5xc_web_app_scanning_standard]\n addon-bigip-utilities tier-standard",
+            "title": "addon-bigip-utilities tier-standard",
+            "x-displayname": "BIG-IP Utilities standard",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "f5xc_bot_protection_standard": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_appstack_standard f5xc_big_ip_irule_standard f5xc_bigip_utilities_standard f5xc_client_side_defense_standard f5xc_content_delivery_network_advanced f5xc_content_delivery_network_standard f5xc_delegated_access_standard f5xc_malware_protection_standard f5xc_securemesh_advanced f5xc_securemesh_standard f5xc_site_management_standard f5xc_synthetic_monitoring_standard f5xc_waap_advanced f5xc_waap_standard f5xc_web_app_scanning_standard]\n addon-f5xc-bot-protection-standard",
+            "title": "addon-f5xc-bot-protection-standard",
+            "x-displayname": "Bot Protection Standard",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "f5xc_client_side_defense_standard": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_appstack_standard f5xc_big_ip_irule_standard f5xc_bigip_utilities_standard f5xc_bot_protection_standard f5xc_content_delivery_network_advanced f5xc_content_delivery_network_standard f5xc_delegated_access_standard f5xc_malware_protection_standard f5xc_securemesh_advanced f5xc_securemesh_standard f5xc_site_management_standard f5xc_synthetic_monitoring_standard f5xc_waap_advanced f5xc_waap_standard f5xc_web_app_scanning_standard]\n addon-f5xc-client-side-defense-standard",
+            "title": "addon-f5xc-client-side-defense-standard",
+            "x-displayname": "Client Side Defense Standard",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "f5xc_content_delivery_network_advanced": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_appstack_standard f5xc_big_ip_irule_standard f5xc_bigip_utilities_standard f5xc_bot_protection_standard f5xc_client_side_defense_standard f5xc_content_delivery_network_standard f5xc_delegated_access_standard f5xc_malware_protection_standard f5xc_securemesh_advanced f5xc_securemesh_standard f5xc_site_management_standard f5xc_synthetic_monitoring_standard f5xc_waap_advanced f5xc_waap_standard f5xc_web_app_scanning_standard]\n addon-content-delivery-network tier-advanced",
+            "title": "addon-content-delivery-network tier-advanced",
+            "x-displayname": "Content Delivery Network advanced",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "f5xc_content_delivery_network_standard": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_appstack_standard f5xc_big_ip_irule_standard f5xc_bigip_utilities_standard f5xc_bot_protection_standard f5xc_client_side_defense_standard f5xc_content_delivery_network_advanced f5xc_delegated_access_standard f5xc_malware_protection_standard f5xc_securemesh_advanced f5xc_securemesh_standard f5xc_site_management_standard f5xc_synthetic_monitoring_standard f5xc_waap_advanced f5xc_waap_standard f5xc_web_app_scanning_standard]\n addon-content-delivery-network tier-standard",
+            "title": "addon-content-delivery-network tier-standard",
+            "x-displayname": "Content Delivery Network standard",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "f5xc_delegated_access_standard": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_appstack_standard f5xc_big_ip_irule_standard f5xc_bigip_utilities_standard f5xc_bot_protection_standard f5xc_client_side_defense_standard f5xc_content_delivery_network_advanced f5xc_content_delivery_network_standard f5xc_malware_protection_standard f5xc_securemesh_advanced f5xc_securemesh_standard f5xc_site_management_standard f5xc_synthetic_monitoring_standard f5xc_waap_advanced f5xc_waap_standard f5xc_web_app_scanning_standard]\n addon-f5xc-delegated-access-standard",
+            "title": "addon-f5xc-delegated-access-standard",
+            "x-displayname": "Delegated Access standard",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "f5xc_malware_protection_standard": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_appstack_standard f5xc_big_ip_irule_standard f5xc_bigip_utilities_standard f5xc_bot_protection_standard f5xc_client_side_defense_standard f5xc_content_delivery_network_advanced f5xc_content_delivery_network_standard f5xc_delegated_access_standard f5xc_securemesh_advanced f5xc_securemesh_standard f5xc_site_management_standard f5xc_synthetic_monitoring_standard f5xc_waap_advanced f5xc_waap_standard f5xc_web_app_scanning_standard]\n addon-f5xc-malware-protection-standard",
+            "title": "addon-f5xc-malware-protection-standard",
+            "x-displayname": "Malware Protection Standard",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "f5xc_securemesh_advanced": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_appstack_standard f5xc_big_ip_irule_standard f5xc_bigip_utilities_standard f5xc_bot_protection_standard f5xc_client_side_defense_standard f5xc_content_delivery_network_advanced f5xc_content_delivery_network_standard f5xc_delegated_access_standard f5xc_malware_protection_standard f5xc_securemesh_standard f5xc_site_management_standard f5xc_synthetic_monitoring_standard f5xc_waap_advanced f5xc_waap_standard f5xc_web_app_scanning_standard]\n addon-Securemesh tier-advanced",
+            "title": "addon-Securemesh tier-advanced",
+            "x-displayname": "secure mesh advance",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "f5xc_securemesh_standard": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_appstack_standard f5xc_big_ip_irule_standard f5xc_bigip_utilities_standard f5xc_bot_protection_standard f5xc_client_side_defense_standard f5xc_content_delivery_network_advanced f5xc_content_delivery_network_standard f5xc_delegated_access_standard f5xc_malware_protection_standard f5xc_securemesh_advanced f5xc_site_management_standard f5xc_synthetic_monitoring_standard f5xc_waap_advanced f5xc_waap_standard f5xc_web_app_scanning_standard]\n addon-Securemesh tier-standard",
+            "title": "addon-Securemesh tier-standard",
+            "x-displayname": "secure mesh standard",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "f5xc_site_management_standard": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_appstack_standard f5xc_big_ip_irule_standard f5xc_bigip_utilities_standard f5xc_bot_protection_standard f5xc_client_side_defense_standard f5xc_content_delivery_network_advanced f5xc_content_delivery_network_standard f5xc_delegated_access_standard f5xc_malware_protection_standard f5xc_securemesh_advanced f5xc_securemesh_standard f5xc_synthetic_monitoring_standard f5xc_waap_advanced f5xc_waap_standard f5xc_web_app_scanning_standard]\n addon-Sitemanagement tier-standard",
+            "title": "addon-Sitemanagement tier-standard",
+            "x-displayname": "Site management standard",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "f5xc_synthetic_monitoring_standard": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_appstack_standard f5xc_big_ip_irule_standard f5xc_bigip_utilities_standard f5xc_bot_protection_standard f5xc_client_side_defense_standard f5xc_content_delivery_network_advanced f5xc_content_delivery_network_standard f5xc_delegated_access_standard f5xc_malware_protection_standard f5xc_securemesh_advanced f5xc_securemesh_standard f5xc_site_management_standard f5xc_waap_advanced f5xc_waap_standard f5xc_web_app_scanning_standard]\n addon-synthetic-monitoring tier-standard",
+            "title": "addon-synthetic-monitoring tier-standard",
+            "x-displayname": "Synthetic Monitoring standard",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "f5xc_waap_advanced": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_appstack_standard f5xc_big_ip_irule_standard f5xc_bigip_utilities_standard f5xc_bot_protection_standard f5xc_client_side_defense_standard f5xc_content_delivery_network_advanced f5xc_content_delivery_network_standard f5xc_delegated_access_standard f5xc_malware_protection_standard f5xc_securemesh_advanced f5xc_securemesh_standard f5xc_site_management_standard f5xc_synthetic_monitoring_standard f5xc_waap_standard f5xc_web_app_scanning_standard]\n addon-WAAP tier-advanced",
+            "title": "addon-WAAP tier-advanced",
+            "x-displayname": "WAAP advance",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "f5xc_waap_standard": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_appstack_standard f5xc_big_ip_irule_standard f5xc_bigip_utilities_standard f5xc_bot_protection_standard f5xc_client_side_defense_standard f5xc_content_delivery_network_advanced f5xc_content_delivery_network_standard f5xc_delegated_access_standard f5xc_malware_protection_standard f5xc_securemesh_advanced f5xc_securemesh_standard f5xc_site_management_standard f5xc_synthetic_monitoring_standard f5xc_waap_advanced f5xc_web_app_scanning_standard]\n addon-WAAP tier-standard",
+            "title": "addon-WAAP tier-standard",
+            "x-displayname": "WAAP standard",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "f5xc_web_app_scanning_standard": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_appstack_standard f5xc_big_ip_irule_standard f5xc_bigip_utilities_standard f5xc_bot_protection_standard f5xc_client_side_defense_standard f5xc_content_delivery_network_advanced f5xc_content_delivery_network_standard f5xc_delegated_access_standard f5xc_malware_protection_standard f5xc_securemesh_advanced f5xc_securemesh_standard f5xc_site_management_standard f5xc_synthetic_monitoring_standard f5xc_waap_advanced f5xc_waap_standard]\n addon-web-app-scanning tier-standard",
+            "title": "addon-web-app-scanning tier-standard",
+            "x-displayname": "Web App Scanning standard",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -389,52 +501,164 @@
         "x-ves-proto-message": "ves.io.schema.subscription.UnsubscribeRequest",
         "properties": {
           "f5xc_appstack_standard": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_big_ip_irule_standard f5xc_bigip_utilities_standard f5xc_bot_protection_standard f5xc_client_side_defense_standard f5xc_content_delivery_network_advanced f5xc_content_delivery_network_standard f5xc_delegated_access_standard f5xc_malware_protection_standard f5xc_securemesh_advanced f5xc_securemesh_standard f5xc_site_management_standard f5xc_synthetic_monitoring_standard f5xc_waap_advanced f5xc_waap_standard f5xc_web_app_scanning_standard]\n addon-Appstack tier-standard",
+            "title": "addon-Appstack tier-standard",
+            "x-displayname": "appstack standard",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "f5xc_big_ip_irule_standard": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_appstack_standard f5xc_bigip_utilities_standard f5xc_bot_protection_standard f5xc_client_side_defense_standard f5xc_content_delivery_network_advanced f5xc_content_delivery_network_standard f5xc_delegated_access_standard f5xc_malware_protection_standard f5xc_securemesh_advanced f5xc_securemesh_standard f5xc_site_management_standard f5xc_synthetic_monitoring_standard f5xc_waap_advanced f5xc_waap_standard f5xc_web_app_scanning_standard]\n addon-f5xc-big-ip-irule-standard",
+            "title": "addon-f5xc-big-ip-irule-standard",
+            "x-displayname": "BigIP Irule Standard",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "f5xc_bigip_utilities_standard": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_appstack_standard f5xc_big_ip_irule_standard f5xc_bot_protection_standard f5xc_client_side_defense_standard f5xc_content_delivery_network_advanced f5xc_content_delivery_network_standard f5xc_delegated_access_standard f5xc_malware_protection_standard f5xc_securemesh_advanced f5xc_securemesh_standard f5xc_site_management_standard f5xc_synthetic_monitoring_standard f5xc_waap_advanced f5xc_waap_standard f5xc_web_app_scanning_standard]\n addon-bigip-utilities tier-standard",
+            "title": "addon-bigip-utilities tier-standard",
+            "x-displayname": "BIG-IP Utilities standard",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "f5xc_bot_protection_standard": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_appstack_standard f5xc_big_ip_irule_standard f5xc_bigip_utilities_standard f5xc_client_side_defense_standard f5xc_content_delivery_network_advanced f5xc_content_delivery_network_standard f5xc_delegated_access_standard f5xc_malware_protection_standard f5xc_securemesh_advanced f5xc_securemesh_standard f5xc_site_management_standard f5xc_synthetic_monitoring_standard f5xc_waap_advanced f5xc_waap_standard f5xc_web_app_scanning_standard]\n addon-f5xc-bot-protection-standard",
+            "title": "addon-f5xc-bot-protection-standard",
+            "x-displayname": "Bot Protection Standard",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "f5xc_client_side_defense_standard": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_appstack_standard f5xc_big_ip_irule_standard f5xc_bigip_utilities_standard f5xc_bot_protection_standard f5xc_content_delivery_network_advanced f5xc_content_delivery_network_standard f5xc_delegated_access_standard f5xc_malware_protection_standard f5xc_securemesh_advanced f5xc_securemesh_standard f5xc_site_management_standard f5xc_synthetic_monitoring_standard f5xc_waap_advanced f5xc_waap_standard f5xc_web_app_scanning_standard]\n addon-f5xc-client-side-defense-standard",
+            "title": "addon-f5xc-client-side-defense-standard",
+            "x-displayname": "Client Side Defense Standard",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "f5xc_content_delivery_network_advanced": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_appstack_standard f5xc_big_ip_irule_standard f5xc_bigip_utilities_standard f5xc_bot_protection_standard f5xc_client_side_defense_standard f5xc_content_delivery_network_standard f5xc_delegated_access_standard f5xc_malware_protection_standard f5xc_securemesh_advanced f5xc_securemesh_standard f5xc_site_management_standard f5xc_synthetic_monitoring_standard f5xc_waap_advanced f5xc_waap_standard f5xc_web_app_scanning_standard]\n addon-content-delivery-network tier-advanced",
+            "title": "addon-content-delivery-network tier-advanced",
+            "x-displayname": "Content Delivery Network advanced",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "f5xc_content_delivery_network_standard": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_appstack_standard f5xc_big_ip_irule_standard f5xc_bigip_utilities_standard f5xc_bot_protection_standard f5xc_client_side_defense_standard f5xc_content_delivery_network_advanced f5xc_delegated_access_standard f5xc_malware_protection_standard f5xc_securemesh_advanced f5xc_securemesh_standard f5xc_site_management_standard f5xc_synthetic_monitoring_standard f5xc_waap_advanced f5xc_waap_standard f5xc_web_app_scanning_standard]\n addon-content-delivery-network tier-standard",
+            "title": "addon-content-delivery-network tier-standard",
+            "x-displayname": "Content Delivery Network standard",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "f5xc_delegated_access_standard": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_appstack_standard f5xc_big_ip_irule_standard f5xc_bigip_utilities_standard f5xc_bot_protection_standard f5xc_client_side_defense_standard f5xc_content_delivery_network_advanced f5xc_content_delivery_network_standard f5xc_malware_protection_standard f5xc_securemesh_advanced f5xc_securemesh_standard f5xc_site_management_standard f5xc_synthetic_monitoring_standard f5xc_waap_advanced f5xc_waap_standard f5xc_web_app_scanning_standard]\n addon-f5xc-delegated-access-standard",
+            "title": "addon-f5xc-delegated-access-standard",
+            "x-displayname": "Delegated Access standard",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "f5xc_malware_protection_standard": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_appstack_standard f5xc_big_ip_irule_standard f5xc_bigip_utilities_standard f5xc_bot_protection_standard f5xc_client_side_defense_standard f5xc_content_delivery_network_advanced f5xc_content_delivery_network_standard f5xc_delegated_access_standard f5xc_securemesh_advanced f5xc_securemesh_standard f5xc_site_management_standard f5xc_synthetic_monitoring_standard f5xc_waap_advanced f5xc_waap_standard f5xc_web_app_scanning_standard]\n addon-f5xc-malware-protection-standard",
+            "title": "addon-f5xc-malware-protection-standard",
+            "x-displayname": "Malware Protection Standard",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "f5xc_securemesh_advanced": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_appstack_standard f5xc_big_ip_irule_standard f5xc_bigip_utilities_standard f5xc_bot_protection_standard f5xc_client_side_defense_standard f5xc_content_delivery_network_advanced f5xc_content_delivery_network_standard f5xc_delegated_access_standard f5xc_malware_protection_standard f5xc_securemesh_standard f5xc_site_management_standard f5xc_synthetic_monitoring_standard f5xc_waap_advanced f5xc_waap_standard f5xc_web_app_scanning_standard]\n addon-Securemesh tier-advanced",
+            "title": "addon-Securemesh tier-advanced",
+            "x-displayname": "secure mesh advance",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "f5xc_securemesh_standard": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_appstack_standard f5xc_big_ip_irule_standard f5xc_bigip_utilities_standard f5xc_bot_protection_standard f5xc_client_side_defense_standard f5xc_content_delivery_network_advanced f5xc_content_delivery_network_standard f5xc_delegated_access_standard f5xc_malware_protection_standard f5xc_securemesh_advanced f5xc_site_management_standard f5xc_synthetic_monitoring_standard f5xc_waap_advanced f5xc_waap_standard f5xc_web_app_scanning_standard]\n addon-Securemesh tier-standard",
+            "title": "addon-Securemesh tier-standard",
+            "x-displayname": "secure mesh standard",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "f5xc_site_management_standard": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_appstack_standard f5xc_big_ip_irule_standard f5xc_bigip_utilities_standard f5xc_bot_protection_standard f5xc_client_side_defense_standard f5xc_content_delivery_network_advanced f5xc_content_delivery_network_standard f5xc_delegated_access_standard f5xc_malware_protection_standard f5xc_securemesh_advanced f5xc_securemesh_standard f5xc_synthetic_monitoring_standard f5xc_waap_advanced f5xc_waap_standard f5xc_web_app_scanning_standard]\n addon-Sitemanagement tier-standard",
+            "title": "addon-Sitemanagement tier-standard",
+            "x-displayname": "Site management standard",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "f5xc_synthetic_monitoring_standard": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_appstack_standard f5xc_big_ip_irule_standard f5xc_bigip_utilities_standard f5xc_bot_protection_standard f5xc_client_side_defense_standard f5xc_content_delivery_network_advanced f5xc_content_delivery_network_standard f5xc_delegated_access_standard f5xc_malware_protection_standard f5xc_securemesh_advanced f5xc_securemesh_standard f5xc_site_management_standard f5xc_waap_advanced f5xc_waap_standard f5xc_web_app_scanning_standard]\n addon-synthetic-monitoring tier-standard",
+            "title": "addon-synthetic-monitoring tier-standard",
+            "x-displayname": "Synthetic Monitoring standard",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "f5xc_waap_advanced": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_appstack_standard f5xc_big_ip_irule_standard f5xc_bigip_utilities_standard f5xc_bot_protection_standard f5xc_client_side_defense_standard f5xc_content_delivery_network_advanced f5xc_content_delivery_network_standard f5xc_delegated_access_standard f5xc_malware_protection_standard f5xc_securemesh_advanced f5xc_securemesh_standard f5xc_site_management_standard f5xc_synthetic_monitoring_standard f5xc_waap_standard f5xc_web_app_scanning_standard]\n addon-WAAP tier-advanced",
+            "title": "addon-WAAP tier-advanced",
+            "x-displayname": "WAAP advance",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "f5xc_waap_standard": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_appstack_standard f5xc_big_ip_irule_standard f5xc_bigip_utilities_standard f5xc_bot_protection_standard f5xc_client_side_defense_standard f5xc_content_delivery_network_advanced f5xc_content_delivery_network_standard f5xc_delegated_access_standard f5xc_malware_protection_standard f5xc_securemesh_advanced f5xc_securemesh_standard f5xc_site_management_standard f5xc_synthetic_monitoring_standard f5xc_waap_advanced f5xc_web_app_scanning_standard]\n addon-WAAP tier-standard",
+            "title": "addon-WAAP tier-standard",
+            "x-displayname": "WAAP standard",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "f5xc_web_app_scanning_standard": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [f5xc_appstack_standard f5xc_big_ip_irule_standard f5xc_bigip_utilities_standard f5xc_bot_protection_standard f5xc_client_side_defense_standard f5xc_content_delivery_network_advanced f5xc_content_delivery_network_standard f5xc_delegated_access_standard f5xc_malware_protection_standard f5xc_securemesh_advanced f5xc_securemesh_standard f5xc_site_management_standard f5xc_synthetic_monitoring_standard f5xc_waap_advanced f5xc_waap_standard]\n addon-web-app-scanning tier-standard",
+            "title": "addon-web-app-scanning tier-standard",
+            "x-displayname": "Web App Scanning standard",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           }
         }
       },

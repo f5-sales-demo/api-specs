@@ -98,4 +98,5 @@ def test_fresh_publish_passes_all_assets_to_github_cli_without_relisting(monkeyp
     command = commands[0]
     assert command[:3] == ("release", "create", TAG)
     assert "--prerelease" in command and "--latest=false" in command and "--draft" not in command
-    assert all(str(tmp_path / name) in command for name in prerelease._asset_names(TAG))
+    required = (f"api-specs-{TAG}.zip", "CHANGELOG.md", "upstream-index.zip")
+    assert all(str(tmp_path / name) in command for name in required)

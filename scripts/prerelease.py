@@ -240,16 +240,18 @@ def publish(repository: str, tag: str, commit: str, assets: Path, scratch: Path)
     matches = [entry for entry in _listed_releases(repository) if entry["tag_name"] == tag]
     if len(matches) > 1:
         raise ValueError(f"GitHub returned multiple releases for {tag}")
-    if not matches:
+    release = matches[0] if matches else None
+    if release is None:
+        # GitHub CLI uploads every asset to a draft before publishing it.
         _gh(
             "release",
             "create",
             tag,
+            *(str(assets / name) for name in _asset_names(tag)),
             "--repo",
             repository,
             "--target",
             commit,
-            "--draft",
             "--prerelease",
             "--latest=false",
             "--title",
@@ -257,11 +259,8 @@ def publish(repository: str, tag: str, commit: str, assets: Path, scratch: Path)
             "--notes",
             "OpenAPI 3.2.1 domains and aggregate, with per-file validation and upstream comparison evidence.",
         )
-        matches = [entry for entry in _listed_releases(repository) if entry["tag_name"] == tag]
-        if len(matches) != 1:
-            raise ValueError(f"could not resolve the newly created draft for {tag}")
-    release = matches[0]
-    if release["draft"]:
+        disposition = "Published"
+    elif release["draft"]:
         if release["target_commitish"] != commit or release["prerelease"] is not True:
             raise ValueError(f"existing draft does not match the requested prerelease: {tag}")
         previous_assets = _asset_metadata(release, tag)

@@ -1,8 +1,11 @@
-"""Convert the Swagger 2.0 structures used by F5 XC into OpenAPI 3.0.0."""
+"""Convert the Swagger 2.0 structures used by F5 XC into OpenAPI 3.2.1."""
 
 from __future__ import annotations
 
 from copy import deepcopy
+
+OPENAPI_VERSION = "3.2.1"
+SOURCE_OPERATION_ID = "x-f5-source-operation-id"
 
 HTTP_METHODS = frozenset({"get", "post", "put", "delete", "patch", "options", "head", "trace"})
 
@@ -36,8 +39,16 @@ def _schema_type(schema: dict) -> dict:
         # F5 emits format-only string schemas for standard error responses.
         schema["type"] = "string"
         del schema["format"]
-    if schema.get("x-nullable") is True:
-        schema["nullable"] = True
+    if schema.get("format") == "byte":
+        schema.pop("format")
+        schema["contentEncoding"] = "base64"
+    for bound, exclusive in (("minimum", "exclusiveMinimum"), ("maximum", "exclusiveMaximum")):
+        if isinstance(value := schema.get(exclusive), bool):
+            schema.pop(exclusive)
+            if value:
+                if bound not in schema:
+                    raise ValueError(f"Swagger {exclusive} requires {bound}")
+                schema[exclusive] = schema.pop(bound)
     return schema
 
 
@@ -61,7 +72,7 @@ def _parameter(parameter: dict, *, header: bool = False) -> dict:
             raise ValueError(f"unsupported Swagger array encoding {encoding!r} in {location!r}")
     if "allowEmptyValue" in parameter and parameter.get("in") != "query":
         raise ValueError("allowEmptyValue is only supported on query parameters")
-    parameter["schema"] = schema
+    parameter["schema"] = allow_null(schema) if parameter.get("x-nullable") is True else schema
     return parameter
 
 
@@ -152,17 +163,18 @@ def _security_scheme(scheme: dict) -> dict:
     return scheme
 
 
+def allow_null(schema: dict) -> dict:
+    """Allow JSON null alongside the original schema without relaxing its other constraints."""
+    null_schema = {"type": "null"}
+    if null_schema in schema.get("anyOf", []):
+        return schema
+    return {"anyOf": [null_schema, schema]}
+
+
 def _schema(schema: dict) -> dict:
     _schema_type(schema)
     if isinstance(ref := schema.get("$ref"), str):
-        ref = ref.replace("#/definitions/", "#/components/schemas/", 1)
-        if len(schema) == 1:
-            schema["$ref"] = ref
-        else:
-            # OpenAPI 3.0 ignores siblings of a Reference Object. Place the
-            # reference in a composition so validation and documentation both survive.
-            del schema["$ref"]
-            schema.setdefault("allOf", []).insert(0, {"$ref": ref})
+        schema["$ref"] = ref.replace("#/definitions/", "#/components/schemas/", 1)
     for child in schema.get("properties", {}).values():
         _schema(child)
     for key in ("items", "additionalProperties", "not"):
@@ -171,18 +183,22 @@ def _schema(schema: dict) -> dict:
     for key in ("allOf", "anyOf", "oneOf"):
         for child in schema.get(key, []):
             _schema(child)
+    if schema.get("x-nullable") is True:
+        original = {key: value for key, value in schema.items() if key != "x-nullable"}
+        schema.clear()
+        schema.update(allow_null(original), **{"x-nullable": True})
     return schema
 
 
 def convert_swagger(document: dict) -> dict:
-    """Move Swagger wire constructs into their OpenAPI 3.0 equivalents."""
+    """Move Swagger wire constructs into their OpenAPI 3.2 equivalents."""
     if document.get("swagger") != "2.0":
         raise ValueError("expected Swagger 2.0")
     spec = deepcopy(document)
     if unsupported := UNSUPPORTED_ROOT.intersection(spec):
         raise ValueError(f"unsupported Swagger root components: {', '.join(sorted(unsupported))}")
     spec.pop("swagger")
-    spec["openapi"] = "3.0.0"
+    spec["openapi"] = OPENAPI_VERSION
     if spec.get("tags") is None:
         spec.pop("tags", None)
     consumes = _media_types(spec, "consumes", [])

@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING, Any
 import yaml
 from rich.console import Console
 
+from .download import read_json
 from .transforms.corrections import (
     FIX_SPEC_STATUS,
     ONEOF_FIELD_PREFIX,
@@ -34,7 +35,7 @@ from .utils.map_constraints import project_map, schema_nodes
 from .utils.nullable_response import apply_nullable_response_corrections
 from .utils.spec_loader import save_spec_to_file
 from .utils.spec_sanitizers import strip_scripts_recursive
-from .utils.swagger import HTTP_METHODS, convert_swagger
+from .utils.swagger import HTTP_METHODS, SOURCE_OPERATION_ID, convert_swagger
 from .utils.text_replacements import (
     DEFAULT_EXAMPLE_PLACEHOLDER_FIELDS,
     DEFAULT_SPELLING_TEXT_FIELDS,
@@ -220,6 +221,7 @@ def deduplicate_operation_ids(
         for path_key, method in locations:
             count = method_counts.get(method, 0)
             operation = spec["paths"][path_key][method]
+            operation.setdefault(SOURCE_OPERATION_ID, op_id)
             if count == 0:
                 operation["operationId"] = f"{op_id}_{method}"
             else:
@@ -428,8 +430,7 @@ class SpecTransformer:
 
     def _transform_file(self, spec_path: Path) -> TransformResult:
         """Run every enabled transform on a single spec file."""
-        with spec_path.open() as fh:
-            spec = json.load(fh)
+        spec = read_json(spec_path)
 
         changes: list[dict] = []
         if spec.get("swagger") == "2.0":

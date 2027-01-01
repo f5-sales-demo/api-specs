@@ -43,7 +43,7 @@ def _zip_bytes() -> bytes:
     version = TAG.removeprefix("v")
     aggregate = json.dumps(
         {
-            "openapi": "3.0.0",
+            "openapi": "3.2.1",
             "info": {"title": "Aggregate", "version": version},
             "paths": {},
             "components": {"schemas": {}},
@@ -51,7 +51,7 @@ def _zip_bytes() -> bytes:
     ).encode()
     files = {
         "domains/widgets.json": json.dumps(
-            {"openapi": "3.0.0", "info": {"title": "Widgets", "version": "1"}, "paths": {}}
+            {"openapi": "3.2.1", "info": {"title": "Widgets", "version": "1"}, "paths": {}}
         ).encode(),
         "openapi.json": aggregate,
         "openapi.yaml": aggregate,

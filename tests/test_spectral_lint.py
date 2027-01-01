@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -182,7 +183,7 @@ class TestSpectralAdapterFailClosed:
         monkeypatch.setattr("shutil.which", lambda x: None if x == "node" else "/usr/bin/node")
         adapter = SpectralAdapter(ruleset=".spectral.mjs")
         with pytest.raises(SpectralOperationalError, match="node binary not found"):
-            adapter.run_lint(Path("specs"))
+            adapter.run_files([Path("spec.json")])
 
     def test_missing_runner_raises_operational_error(self, monkeypatch, tmp_path):
         monkeypatch.setattr("shutil.which", lambda x: "/usr/bin/node" if x == "node" else None)
@@ -190,7 +191,7 @@ class TestSpectralAdapterFailClosed:
             ruleset=".spectral.mjs", runner_path=tmp_path / "missing_runner.mjs"
         )
         with pytest.raises(SpectralOperationalError, match="spectral_runner.mjs not found"):
-            adapter.run_lint(Path("specs"))
+            adapter.run_files([Path("spec.json")])
 
     def test_missing_ruleset_raises_operational_error(self, monkeypatch, tmp_path):
         monkeypatch.setattr("shutil.which", lambda x: "/usr/bin/node" if x == "node" else None)
@@ -198,7 +199,7 @@ class TestSpectralAdapterFailClosed:
         runner.touch()
         adapter = SpectralAdapter(ruleset=tmp_path / "missing_ruleset.mjs", runner_path=runner)
         with pytest.raises(SpectralOperationalError, match="ruleset file not found"):
-            adapter.run_lint(Path("specs"))
+            adapter.run_files([Path("spec.json")])
 
     def test_empty_spec_directory_raises_operational_error(self, monkeypatch, tmp_path):
         monkeypatch.setattr("shutil.which", lambda x: "/usr/bin/node" if x == "node" else None)
@@ -210,7 +211,12 @@ class TestSpectralAdapterFailClosed:
         with pytest.raises(SpectralOperationalError, match="No JSON spec files found"):
             adapter.run_lint(tmp_path / "empty_dir")
 
-    def test_malformed_runner_json_raises_operational_error(self, monkeypatch, tmp_path):
+    @pytest.mark.parametrize(
+        "stdout", ["", "invalid json{}", "{}", "[{}]", '{"files":[],"findings":[]}']
+    )
+    def test_missing_or_invalid_findings_raise_operational_error(
+        self, monkeypatch, tmp_path, stdout
+    ):
         monkeypatch.setattr("shutil.which", lambda x: "/usr/bin/node" if x == "node" else None)
         runner = tmp_path / "runner.mjs"
         runner.touch()
@@ -220,14 +226,10 @@ class TestSpectralAdapterFailClosed:
         spec_dir.mkdir()
         (spec_dir / "spec.json").touch()
 
-        class MockCompletedProcess:
-            returncode = 0
-            stdout = "invalid json{}"
-            stderr = ""
-
-        monkeypatch.setattr("subprocess.run", lambda *args, **kwargs: MockCompletedProcess())
+        result = subprocess.CompletedProcess([], returncode=0, stdout=stdout, stderr="")
+        monkeypatch.setattr("subprocess.run", lambda *args, **kwargs: result)
         adapter = SpectralAdapter(ruleset=ruleset, runner_path=runner)
-        with pytest.raises(SpectralOperationalError, match="Failed to parse runner output"):
+        with pytest.raises(SpectralOperationalError, match="findings output"):
             adapter.run_lint(spec_dir)
 
     def test_nonzero_runner_execution_raises_operational_error(self, monkeypatch, tmp_path):

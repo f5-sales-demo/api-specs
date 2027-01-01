@@ -1,8 +1,10 @@
-"""Measured nullable response corrections for OpenAPI 3.0 schemas."""
+"""Measured nullable response corrections for OpenAPI 3.2 schemas."""
 
 from __future__ import annotations
 
 from typing import Any
+
+from .swagger import OPENAPI_VERSION, allow_null
 
 
 def apply_nullable_response_corrections(
@@ -12,10 +14,7 @@ def apply_nullable_response_corrections(
 ) -> dict[str, Any]:
     """Allow measured response properties to carry JSON ``null``.
 
-    OpenAPI 3.0 Reference Objects cannot have siblings. A nullable property
-    that originally contains only ``$ref`` is therefore converted into a
-    Schema Object with ``nullable`` and an ``allOf`` wrapper around the
-    reference. Exact targets fail closed when upstream structure changes.
+    Exact targets fail closed when upstream structure changes.
     """
     schemas = spec.get("components", {}).get("schemas", {})
 
@@ -42,11 +41,8 @@ def apply_nullable_response_corrections(
                     "nullable response correction property is missing: "
                     f"{filename}:{schema_name}.{property_name}"
                 )
-            if property_schema.get("nullable") is True:
-                continue
-            properties[property_name] = {
-                "nullable": True,
-                "allOf": [property_schema],
-            }
+            if spec.get("openapi") != OPENAPI_VERSION and property_schema.get("nullable") is True:
+                continue  # Keep the checked-in stable snapshot replayable.
+            properties[property_name] = allow_null(property_schema)
 
     return spec

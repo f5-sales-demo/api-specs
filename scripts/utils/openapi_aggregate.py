@@ -16,8 +16,50 @@ from scripts.utils.strict_data import (
     strict_yaml_loads,
     validate_json_data,
 )
+from scripts.utils.swagger import HTTP_METHODS, OPENAPI_VERSION, SOURCE_OPERATION_ID
 
-HTTP_METHODS = frozenset({"get", "put", "post", "delete", "options", "head", "patch", "trace"})
+REVIEWED_PATHS = {
+    "/api/config/namespaces/{namespace}/sites-signatures/update": (
+        "site-signatures",
+        "site-signature-update-apis",
+    ),
+    "/api/discovery/namespaces/{namespace}/suggest-values": (
+        "discovery-cloud",
+        "discovered-services",
+    ),
+}
+
+# These fields describe the originating documentation or protobuf symbol.
+# Contract fields, including arbitrary property names and other extensions, are retained.
+DOCUMENTATION_FIELDS = frozenset(
+    {
+        "description",
+        "title",
+        "summary",
+        "externalDocs",
+        "operationId",
+        SOURCE_OPERATION_ID,
+        "x-displayname",
+        "x-ves-proto-message",
+        "x-ves-proto-rpc",
+        "x-ves-proto-service",
+    }
+)
+NAMED_CONTRACT_FIELDS = frozenset(
+    {
+        "properties",
+        "patternProperties",
+        "$defs",
+        "dependentSchemas",
+        "responses",
+        "content",
+        "headers",
+        "encoding",
+        "examples",
+        "variables",
+    }
+)
+LITERAL_FIELDS = frozenset({"example", "default", "const", "enum", "x-ves-example"})
 
 
 def load_openapi_document(path: Path) -> dict[str, Any]:
@@ -227,7 +269,7 @@ def _common_root_value(
     return deepcopy(values[0])
 
 
-def _resolve_local_component_ref(ref: str, root: dict[str, Any]) -> None:
+def _resolve_local_component_ref(ref: str, root: dict[str, Any]) -> Any:
     tokens = _local_reference_tokens(ref)
     if len(tokens) < 3 or tokens[0] != "components" or not tokens[1] or not tokens[2]:
         raise ValueError(f"aggregate contains malformed local reference: {ref}")
@@ -242,16 +284,17 @@ def _resolve_local_component_ref(ref: str, root: dict[str, Any]) -> None:
                 current = current[index]
                 continue
         raise ValueError(f"aggregate contains unresolved local reference: {ref}")
+    return current
 
 
-def _assert_component_refs_resolve(
+def assert_component_refs_resolve(
     value: Any,
     root: dict[str, Any],
     location: str = "aggregate",
 ) -> None:
     if isinstance(value, list):
         for index, child in enumerate(value):
-            _assert_component_refs_resolve(child, root, f"{location}[{index}]")
+            assert_component_refs_resolve(child, root, f"{location}[{index}]")
         return
     if not isinstance(value, dict):
         return
@@ -264,12 +307,12 @@ def _assert_component_refs_resolve(
         except ValueError as error:
             raise ValueError(f"{error} at {location}.$ref") from error
     for key, child in value.items():
-        _assert_component_refs_resolve(child, root, f"{location}.{key}")
+        assert_component_refs_resolve(child, root, f"{location}.{key}")
 
 
 def _validate_documents(
     inputs: list[tuple[str, dict[str, Any]]],
-) -> tuple[list[tuple[str, dict[str, Any]]], str]:
+) -> list[tuple[str, dict[str, Any]]]:
     if not inputs:
         raise ValueError("at least one OpenAPI document is required")
     documents = sorted(inputs, key=lambda item: item[0])
@@ -282,14 +325,11 @@ def _validate_documents(
         if not isinstance(document, dict):
             raise ValueError(f"{source} must contain an OpenAPI object")
         validate_json_data(document, source)
-        if not isinstance(document.get("openapi"), str):
-            raise ValueError(f"{source} has no OpenAPI version")
+        if document.get("openapi") != OPENAPI_VERSION:
+            raise ValueError(f"{source} requires OpenAPI {OPENAPI_VERSION}")
         if not isinstance(document.get("paths", {}), dict):
             raise ValueError(f"{source} paths must be an object")
-    versions = {document["openapi"] for _, document in documents}
-    if len(versions) != 1:
-        raise ValueError("OpenAPI input versions conflict")
-    return documents, versions.pop()
+    return documents
 
 
 def _emit_components(
@@ -349,11 +389,54 @@ def _emit_component_groups(
     return variants
 
 
+def _same_contract(
+    left: Any,
+    right: Any,
+    root: dict[str, Any],
+    active: frozenset[tuple[str, str]] = frozenset(),
+    *,
+    named: bool = False,
+) -> bool:
+    if isinstance(left, list) and isinstance(right, list):
+        return len(left) == len(right) and all(
+            _same_contract(a, b, root, active) for a, b in zip(left, right, strict=True)
+        )
+    if not isinstance(left, dict) or not isinstance(right, dict):
+        return _canonical(left) == _canonical(right)
+    if not named and ("$ref" in left or "$ref" in right):
+        left_ref = left.get("$ref")
+        right_ref = right.get("$ref")
+        if not isinstance(left_ref, str) or not isinstance(right_ref, str):
+            return False
+        pair = (left_ref, right_ref)
+        if pair not in active and not _same_contract(
+            _resolve_local_component_ref(left_ref, root),
+            _resolve_local_component_ref(right_ref, root),
+            root,
+            active | {pair},
+        ):
+            return False
+    excluded = DOCUMENTATION_FIELDS | {"$ref"} if not named else frozenset()
+    keys = left.keys() - excluded
+    if keys != right.keys() - excluded:
+        return False
+    return all(
+        _canonical(left[key]) == _canonical(right[key])
+        if not named and key in LITERAL_FIELDS
+        else _same_contract(
+            left[key], right[key], root, active, named=not named and key in NAMED_CONTRACT_FIELDS
+        )
+        for key in keys
+    )
+
+
 def _merge_paths(
     documents: list[tuple[str, dict[str, Any]]],
     names: dict[str, dict[str, dict[str, str]]],
     common_security: Any,
     common_servers: Any,
+    components: dict[str, Any],
+    source_slugs: dict[str, str],
 ) -> dict[str, Any]:
     inventory: dict[str, dict[str, Any]] = defaultdict(dict)
     for source, document in documents:
@@ -365,17 +448,39 @@ def _merge_paths(
                 common_servers,
             )
             inventory[path][source] = _rewrite_refs(preserved, names[source])
-    return {path: _emit_path_values(values) for path, values in sorted(inventory.items())}
-
-
-def _emit_path_values(values: dict[str, Any]) -> Any:
-    groups = _group_values(values)
-    if len(groups) == 1:
-        return groups[0][1]
     return {
+        path: _emit_path_values(path, values, components, source_slugs)
+        for path, values in sorted(inventory.items())
+    }
+
+
+def _emit_path_values(
+    path: str,
+    values: dict[str, Any],
+    components: dict[str, Any],
+    source_slugs: dict[str, str],
+) -> Any:
+    if len(values) == 1:
+        return next(iter(values.values()))
+    by_slug = {source_slugs.get(source): source for source in values}
+    reviewed = REVIEWED_PATHS.get(path)
+    if reviewed is None or len(values) != len(reviewed) or set(by_slug) != set(reviewed):
+        raise ValueError(f"unreviewed duplicate route: {path} in {', '.join(sorted(values))}")
+    preferred, other = reviewed
+    selected = by_slug[preferred]
+    if not _same_contract(values[selected], values[by_slug[other]], {"components": components}):
+        raise ValueError(f"reviewed duplicate route has divergent contracts: {path}")
+    return {
+        **values[selected],
         "x-f5-path-variants": [
-            {"source": source, "value": values[source]} for source in sorted(values)
-        ]
+            {
+                "source": source,
+                "slug": slug,
+                "selected": source == selected,
+                "value": values[source],
+            }
+            for slug, source in sorted(by_slug.items())
+        ],
     }
 
 
@@ -408,18 +513,21 @@ def merge_openapi_documents(
     *,
     title: str,
     version: str,
+    source_slugs: dict[str, str] | None = None,
 ) -> dict[str, Any]:
-    """Merge inputs without silently selecting a path or component winner."""
-    documents, openapi_version = _validate_documents(inputs)
+    """Merge documents and emit reviewed duplicate routes with provenance."""
+    documents = _validate_documents(inputs)
     inventory = _component_inventory(documents)
     names = _component_names(documents, inventory)
     components, component_variants = _emit_components(inventory, names)
     common_security = _common_root_value(documents, "security")
     common_servers = _common_root_value(documents, "servers")
     aggregate: dict[str, Any] = {
-        "openapi": openapi_version,
+        "openapi": OPENAPI_VERSION,
         "info": {"title": title, "version": version},
-        "paths": _merge_paths(documents, names, common_security, common_servers),
+        "paths": _merge_paths(
+            documents, names, common_security, common_servers, components, source_slugs or {}
+        ),
         "components": components,
         "x-f5-domain-metadata": _domain_metadata(documents),
     }
@@ -432,5 +540,5 @@ def merge_openapi_documents(
         aggregate["tags"] = tags
     if component_variants:
         aggregate["x-f5-component-variants"] = component_variants
-    _assert_component_refs_resolve(aggregate, aggregate)
+    assert_component_refs_resolve(aggregate, aggregate)
     return aggregate

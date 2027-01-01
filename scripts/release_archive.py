@@ -14,15 +14,22 @@ from typing import Any
 
 from scripts.utils.strict_data import (
     StrictDataError,
+    canonical_json_bytes,
     canonical_posix_path,
     strict_json_loads,
     strict_yaml_loads,
 )
+from scripts.utils.swagger import OPENAPI_VERSION
 
 MANIFEST_FIELDS = frozenset({"schema_version", "version", "generated_at", "git_sha", "files"})
 SNAPSHOT_MANIFEST_FIELDS = MANIFEST_FIELDS | {"source_snapshot_sha256"}
 FILE_FIELDS = frozenset({"path", "size", "sha256"})
-VERSION_PATTERN = re.compile(r"[0-9]{4}\.[0-9]{2}\.[0-9]{2}-[1-9][0-9]*")
+VERSION_PATTERN = re.compile(
+    r"(?P<date>[0-9]{4}\.[0-9]{2}\.[0-9]{2})-(?:[1-9][0-9]*|oas3\.2\.1-[0-9a-f]{12}-[0-9a-f]{12})"
+)
+PRERELEASE_VERSION = re.compile(
+    r"[0-9]{4}\.[0-9]{2}\.[0-9]{2}-oas3\.2\.1-[0-9a-f]{12}-[0-9a-f]{12}"
+)
 COMMIT_PATTERN = re.compile(r"[0-9a-f]{40}")
 DIGEST_PATTERN = re.compile(r"[0-9a-f]{64}")
 MAX_ARCHIVE_FILES = 1_000
@@ -65,10 +72,10 @@ def _canonical_path(name: str) -> str:
 
 
 def _validate_version(value: Any, label: str) -> str:
-    if not isinstance(value, str) or VERSION_PATTERN.fullmatch(value) is None:
+    if not isinstance(value, str) or (match := VERSION_PATTERN.fullmatch(value)) is None:
         raise ReleaseArchiveError(f"{label} is not a canonical release version")
     try:
-        datetime.strptime(value.rsplit("-", 1)[0], "%Y.%m.%d")
+        datetime.strptime(match.group("date"), "%Y.%m.%d")
     except ValueError as error:
         raise ReleaseArchiveError(f"{label} contains an invalid date") from error
     return value
@@ -260,10 +267,12 @@ def _validate_release_shape(
 
     for path in domain_paths:
         _validate_openapi_document(parsed_documents[path], path)
+    if PRERELEASE_VERSION.fullmatch(expected_version):
+        _validate_quality_report(manifest, parsed_documents, domain_paths)
 
     aggregate_json = parsed_documents["openapi.json"]
     aggregate_yaml = parsed_documents["openapi.yaml"]
-    if aggregate_json != aggregate_yaml:
+    if canonical_json_bytes(aggregate_json) != canonical_json_bytes(aggregate_yaml):
         raise ReleaseArchiveError("aggregate JSON and YAML documents do not match")
     _validate_openapi_document(aggregate_json, "aggregate")
     info = aggregate_json.get("info")
@@ -271,6 +280,35 @@ def _validate_release_shape(
         raise ReleaseArchiveError("aggregate OpenAPI version does not match release version")
 
     _validate_report_timestamp(entries["VALIDATION_REPORT.md"], manifest["generated_at"])
+
+
+def _validate_quality_report(
+    manifest: dict[str, Any], documents: dict[str, Any], domains: list[str]
+) -> None:
+    report = documents.get("QUALITY_REPORT.json")
+    snapshot = manifest.get("source_snapshot_sha256")
+    if (
+        not isinstance(report, dict)
+        or report.get("openapi") != OPENAPI_VERSION
+        or not snapshot
+        or report.get("source_snapshot_sha256") != snapshot
+    ):
+        raise ReleaseArchiveError("quality report does not match OpenAPI release identity")
+    files = report.get("files")
+    if not isinstance(files, dict) or set(files) != {*domains, "openapi.json", "openapi.yaml"}:
+        raise ReleaseArchiveError("quality report does not cover the exact release inventory")
+    for name, file in files.items():
+        if (
+            not isinstance(file, dict)
+            or file.get("openapi_validation") != "passed"
+            or not isinstance(file.get("spectral_findings"), list)
+            or any(
+                not isinstance(finding, dict) or finding.get("severity") not in {1, 2, 3}
+                for finding in file["spectral_findings"]
+            )
+            or not isinstance(file.get("spelling_findings"), dict)
+        ):
+            raise ReleaseArchiveError(f"quality report does not prove passing gates for {name}")
 
 
 def _validate_report_timestamp(report_bytes: bytes, generated_at: str) -> None:
@@ -285,9 +323,8 @@ def _validate_report_timestamp(report_bytes: bytes, generated_at: str) -> None:
 def _validate_openapi_document(document: Any, path: str) -> None:
     if not isinstance(document, dict):
         raise ReleaseArchiveError(f"{path} is not an OpenAPI object")
-    version = document.get("openapi")
-    if not isinstance(version, str) or not version:
-        raise ReleaseArchiveError(f"{path} OpenAPI version is invalid")
+    if document.get("openapi") != OPENAPI_VERSION:
+        raise ReleaseArchiveError(f"{path} requires OpenAPI {OPENAPI_VERSION}")
     if not isinstance(document.get("paths"), dict):
         raise ReleaseArchiveError(f"{path} OpenAPI paths are not an object")
 

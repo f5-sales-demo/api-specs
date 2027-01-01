@@ -19,7 +19,9 @@ from typing import Any
 import yaml
 from rich.console import Console
 
-from scripts.download import DEFAULT_METADATA_FILE, snapshot_digest
+from scripts.download import DEFAULT_METADATA_FILE, read_json, snapshot_digest
+from scripts.release_archive import PRERELEASE_VERSION, VERSION_PATTERN
+from scripts.release_quality import append_quality_summary, write_quality_report
 from scripts.utils.constraint_validator import Discrepancy, DiscrepancyType
 from scripts.utils.discrepancy_fingerprint import fingerprint
 from scripts.utils.openapi_aggregate import load_openapi_document, merge_openapi_documents
@@ -31,7 +33,6 @@ BUILD_TIMESTAMP_PATTERN = re.compile(
     r"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}"
     r"(?:\.[0-9]{1,6})?(?:Z|[+-][0-9]{2}:[0-9]{2})$"
 )
-VERSION_PATTERN = re.compile(r"^(?P<date>[0-9]{4}\.[0-9]{2}\.[0-9]{2})-(?P<patch>[1-9][0-9]*)$")
 ZIP_MINIMUM_YEAR = 1980
 ZIP_MAXIMUM_YEAR = 2107
 CANONICAL_FILE_MODE = 0o100644
@@ -61,10 +62,10 @@ def parse_build_timestamp(value: str) -> datetime:
 def validate_version(value: str) -> str:
     """Require the one canonical release-version grammar used by the workflow."""
     if not isinstance(value, str):
-        raise ValueError("release version must use YYYY.MM.DD-N")
+        raise ValueError("invalid API specs release version")
     match = VERSION_PATTERN.fullmatch(value)
     if match is None:
-        raise ValueError("release version must use YYYY.MM.DD-N")
+        raise ValueError("invalid API specs release version")
     try:
         datetime.strptime(match.group("date"), "%Y.%m.%d")
     except ValueError as error:
@@ -257,6 +258,7 @@ class ReleaseBuilder:
         output_dir: Path,
         version: str,
         build_timestamp: str,
+        source_inventory: Path | None = None,
     ) -> None:
         """Initialize ReleaseBuilder with paths and version info."""
         self.specs_dir = Path(specs_dir)
@@ -264,6 +266,9 @@ class ReleaseBuilder:
         self.version = validate_version(version)
         self.build_datetime = parse_build_timestamp(build_timestamp)
         self.build_timestamp = self.build_datetime.isoformat()
+        self.source_inventory = source_inventory
+        if PRERELEASE_VERSION.fullmatch(self.version) and source_inventory is None:
+            raise ValueError("prerelease requires the verified raw source inventory")
 
         # Ensure output directory exists
         self.output_dir.mkdir(parents=True, exist_ok=True)
@@ -286,6 +291,9 @@ class ReleaseBuilder:
             self._copy_specs(staging_dir)
             self._copy_changelog(staging_dir)
             self._copy_report(staging_dir)
+            if self.source_inventory is not None:
+                write_quality_report(staging_dir, self.source_inventory)
+                append_quality_summary(staging_dir)
             self._generate_manifest(staging_dir)
             self._create_zip(staging_dir)
         finally:
@@ -331,10 +339,20 @@ class ReleaseBuilder:
             documents = [
                 (spec_file.name, load_openapi_document(spec_file)) for spec_file in domain_paths
             ]
+            metadata = self.specs_dir / DEFAULT_METADATA_FILE
+            source_slugs = (
+                {
+                    entry["filename"]: slug
+                    for slug, entry in read_json(metadata).get("sources", {}).items()
+                }
+                if metadata.is_file()
+                else {}
+            )
             merged = merge_openapi_documents(
                 documents,
                 title="F5 Distributed Cloud API (Fixed)",
                 version=self.version,
+                source_slugs=source_slugs,
             )
         except ValueError as error:
             raise ValueError(f"domain spec cannot be read or aggregated: {error}") from error
@@ -501,6 +519,7 @@ def main() -> int:
         help="Immutable ISO 8601 timestamp from spec metadata",
     )
 
+    parser.add_argument("--source-inventory", type=Path, required=True)
     args = parser.parse_args()
 
     specs_dir = args.specs_dir or Path("release/specs")
@@ -517,6 +536,7 @@ def main() -> int:
         output_dir=output_dir,
         version=args.version,
         build_timestamp=args.build_timestamp,
+        source_inventory=args.source_inventory,
     )
     builder.build()
 

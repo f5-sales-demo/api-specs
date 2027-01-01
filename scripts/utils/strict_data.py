@@ -5,9 +5,14 @@ from __future__ import annotations
 import json
 import math
 from pathlib import PurePosixPath
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import yaml
+
+if TYPE_CHECKING:
+    from yaml import SafeLoader as _SafeLoader
+else:
+    _SafeLoader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
 
 class StrictDataError(ValueError):
@@ -15,7 +20,7 @@ class StrictDataError(ValueError):
 
 
 def _construct_unique_mapping(
-    loader: yaml.SafeLoader,
+    loader: yaml.CSafeLoader | yaml.SafeLoader,
     node: yaml.nodes.MappingNode,
     deep: bool = False,
 ) -> dict[Any, Any]:
@@ -74,7 +79,7 @@ def strict_json_loads(content: str | bytes, location: str) -> Any:
     return document
 
 
-class _StrictSafeLoader(yaml.SafeLoader):
+class _StrictSafeLoader(_SafeLoader):
     """Safe loader with an isolated duplicate-key constructor registry."""
 
 

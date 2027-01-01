@@ -27,7 +27,7 @@ GENERATED_AT = "2026-08-02T07:08:10+00:00"
 def _content() -> dict[str, bytes]:
     aggregate = json.dumps(
         {
-            "openapi": "3.0.0",
+            "openapi": "3.2.1",
             "info": {"title": "Aggregate", "version": VERSION},
             "paths": {},
             "components": {"schemas": {}},
@@ -37,7 +37,7 @@ def _content() -> dict[str, bytes]:
     return {
         "domains/widgets.json": json.dumps(
             {
-                "openapi": "3.0.0",
+                "openapi": "3.2.1",
                 "info": {"title": "Widgets", "version": "2026.08.02"},
                 "paths": {},
             },

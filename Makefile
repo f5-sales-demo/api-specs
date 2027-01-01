@@ -94,7 +94,9 @@ verify-property-names:
 release:
 	@: "$${VERSION:?set VERSION to the exact release version}"
 	@: "$${BUILD_TIMESTAMP:?set BUILD_TIMESTAMP to specs/original/.spec_metadata.json spec_timestamp}"
-	$(BIN)/python -m scripts.release --version "$$VERSION" --build-timestamp "$$BUILD_TIMESTAMP"
+	$(BIN)/python -m scripts.release_quality --output reports/source_inventory.json
+	cp specs/original/.spec_metadata.json release/specs/.spec_metadata.json
+	PATH="$(BIN):$$PATH" $(BIN)/python -m scripts.release --version "$$VERSION" --build-timestamp "$$BUILD_TIMESTAMP" --source-inventory reports/source_inventory.json
 
 test:
 	$(BIN)/pytest tests/ -v --cov=scripts --cov-report=term-missing

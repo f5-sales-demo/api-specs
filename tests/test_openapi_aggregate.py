@@ -9,7 +9,11 @@ from pathlib import Path
 
 import pytest
 
-from scripts.utils.openapi_aggregate import load_openapi_document, merge_openapi_documents
+from scripts.utils.openapi_aggregate import (
+    REVIEWED_PATHS,
+    load_openapi_document,
+    merge_openapi_documents,
+)
 
 
 def _document(
@@ -20,7 +24,7 @@ def _document(
     root_extension: str,
 ) -> dict:
     return {
-        "openapi": "3.0.0",
+        "openapi": "3.2.1",
         "info": {"title": title, "version": "2026.08.02"},
         "servers": [{"url": "https://example.invalid"}],
         "security": [{"apiKeyAuth": []}],
@@ -137,34 +141,50 @@ def test_conflicting_self_references_converge_on_their_own_variant() -> None:
         assert schema["properties"]["next"]["$ref"] == (f"#/components/schemas/{emitted_name}")
 
 
-def test_conflicting_path_operations_are_preserved_as_sorted_source_variants() -> None:
+@pytest.mark.parametrize("path,slugs", REVIEWED_PATHS.items())
+def test_reviewed_duplicate_paths_emit_selected_operation_and_provenance(path, slugs) -> None:
     alpha = _document(
         "Alpha",
-        path="/shared",
-        schema_value={"type": "string"},
+        path=path,
+        schema_value={"type": "string", "title": "Alpha"},
         root_extension="alpha.package",
     )
     beta = _document(
         "Beta",
-        path="/shared",
-        schema_value={"type": "integer"},
+        path=path,
+        schema_value={"type": "string", "title": "Beta"},
         root_extension="beta.package",
     )
-
+    alpha["paths"][path]["x-displayname"] = "Preferred"
+    source_slugs = {"alpha.json": slugs[0], "beta.json": slugs[1]}
     merged = merge_openapi_documents(
         [("beta.json", beta), ("alpha.json", alpha)],
         title="Aggregate",
         version="2026.08.02-1",
+        source_slugs=source_slugs,
     )
+    item = merged["paths"][path]
+    assert item["x-displayname"] == "Preferred"
+    assert item["post"]["operationId"] == "createAlpha"
+    variants = {variant["slug"]: variant for variant in item["x-f5-path-variants"]}
+    assert variants[slugs[0]]["selected"] is True
+    assert variants[slugs[1]]["selected"] is False
+    assert variants[slugs[1]]["value"]["post"]["operationId"] == "createBeta"
 
-    path_item = merged["paths"]["/shared"]
-    assert set(path_item) == {"x-f5-path-variants"}
-    variants = path_item["x-f5-path-variants"]
-    assert [variant["source"] for variant in variants] == ["alpha.json", "beta.json"]
-    assert [variant["value"]["post"]["operationId"] for variant in variants] == [
-        "createAlpha",
-        "createBeta",
-    ]
+    beta["components"]["schemas"]["Resource"]["type"] = "integer"
+    with pytest.raises(ValueError, match="divergent contracts"):
+        merge_openapi_documents(
+            [("beta.json", beta), ("alpha.json", alpha)],
+            title="Aggregate",
+            version="2026.08.02-1",
+            source_slugs=source_slugs,
+        )
+    with pytest.raises(ValueError, match="unreviewed duplicate route"):
+        merge_openapi_documents(
+            [("beta.json", beta), ("alpha.json", alpha)],
+            title="Aggregate",
+            version="2026.08.02-1",
+        )
 
 
 def test_path_servers_override_differing_root_servers_without_operation_injection() -> None:
@@ -298,7 +318,7 @@ def test_json_and_yaml_inputs_are_loaded_strictly(tmp_path: Path) -> None:
             )
         )
     )
-    yaml_path.write_text("openapi: 3.0.0\ninfo:\n  title: Beta\n  version: '1'\npaths: {}\n")
+    yaml_path.write_text("openapi: 3.2.1\ninfo:\n  title: Beta\n  version: '1'\npaths: {}\n")
 
     assert load_openapi_document(json_path)["info"]["title"] == "Alpha"
     assert load_openapi_document(yaml_path)["info"]["title"] == "Beta"
@@ -307,9 +327,9 @@ def test_json_and_yaml_inputs_are_loaded_strictly(tmp_path: Path) -> None:
 @pytest.mark.parametrize(
     ("name", "content"),
     [
-        ("duplicate.json", '{"openapi":"3.0.0","paths":{},"paths":{}}'),
-        ("nan.json", '{"openapi":"3.0.0","paths":{},"value":NaN}'),
-        ("duplicate.yaml", "openapi: 3.0.0\npaths: {}\npaths: {}\n"),
+        ("duplicate.json", '{"openapi":"3.2.1","paths":{},"paths":{}}'),
+        ("nan.json", '{"openapi":"3.2.1","paths":{},"value":NaN}'),
+        ("duplicate.yaml", "openapi: 3.2.1\npaths: {}\npaths: {}\n"),
     ],
 )
 def test_duplicate_keys_and_nonfinite_values_fail_closed(
@@ -333,12 +353,20 @@ def test_current_domain_corpus_preserves_every_source_path_and_component() -> No
     )
     if not paths:
         pytest.skip("current reconciled domain corpus is not present")
-    documents = [(path.name, load_openapi_document(path)) for path in paths]
+    # This corpus is the stable snapshot used to check preservation at fleet scale.
+    documents = [(path.name, {**load_openapi_document(path), "openapi": "3.2.1"}) for path in paths]
+    source_slugs = {
+        entry["filename"]: slug
+        for slug, entry in json.loads((specs_dir / ".spec_metadata.json").read_text())[
+            "sources"
+        ].items()
+    }
 
     merged = merge_openapi_documents(
         documents,
         title="F5 Distributed Cloud API (Fixed)",
         version="2026.08.02-1",
+        source_slugs=source_slugs,
     )
 
     assert len(merged["x-f5-domain-metadata"]) == len(paths)

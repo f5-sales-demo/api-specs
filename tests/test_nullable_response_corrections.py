@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import yaml
+from jsonschema import Draft202012Validator
 
 from scripts.transform import TransformConfig, mark_nullable_response_fields
 
@@ -40,7 +41,7 @@ def _spec() -> dict:
     }
 
 
-def test_nullable_correction_wraps_references_without_ref_siblings() -> None:
+def test_nullable_correction_accepts_null_and_preserves_the_referenced_contract() -> None:
     transformed = mark_nullable_response_fields(
         _spec(),
         _config(),
@@ -49,10 +50,21 @@ def test_nullable_correction_wraps_references_without_ref_siblings() -> None:
 
     properties = transformed["components"]["schemas"]["api_groupListResponseItem"]["properties"]
     for name in ("get_spec", "metadata", "owner_view", "system_metadata"):
-        assert properties[name] == {
-            "nullable": True,
-            "allOf": [{"$ref": f"#/components/schemas/{name}"}],
+        transformed["components"]["schemas"][name] = {
+            "type": "object",
+            "required": ["value"],
+            "properties": {"value": {"type": "string"}},
         }
+        assert properties[name] == {
+            "anyOf": [{"type": "null"}, {"$ref": f"#/components/schemas/{name}"}],
+        }
+
+    transformed["$ref"] = "#/components/schemas/api_groupListResponseItem"
+    validator = Draft202012Validator(transformed)
+    assert validator.is_valid({"metadata": None})
+    assert validator.is_valid({"metadata": {"value": "example"}})
+    assert not validator.is_valid({"metadata": {"value": 5}})
+    assert not validator.is_valid({"metadata": "example"})
 
 
 def test_nullable_correction_is_idempotent() -> None:

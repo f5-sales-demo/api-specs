@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.shape.client_side_defense.subscription",
     "description": "Use this API to subscribe to Client-Side Defense",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -118,6 +117,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-client_side_defense-subscription-customapi-subscribe"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.shape.client_side_defense.subscription.CustomAPI.Subscribe",
         "requestBody": {
           "content": {
             "application/json": {
@@ -128,11 +132,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-client_side_defense-subscription-customapi-subscribe"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.shape.client_side_defense.subscription.CustomAPI.Subscribe",
         "tags": ["shape"]
       },
       "x-displayname": "Client-Side Defense Subscription API",
@@ -160,7 +159,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -170,7 +169,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -180,7 +179,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -190,7 +189,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -200,7 +199,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -210,7 +209,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -220,7 +219,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -230,7 +229,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -246,6 +245,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-client_side_defense-subscription-customapi-unsubscribe"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.shape.client_side_defense.subscription.CustomAPI.Unsubscribe",
         "requestBody": {
           "content": {
             "application/json": {
@@ -256,11 +260,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-client_side_defense-subscription-customapi-unsubscribe"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.shape.client_side_defense.subscription.CustomAPI.Unsubscribe",
         "tags": ["shape"]
       },
       "x-displayname": "Client-Side Defense Subscription API",
@@ -270,6 +269,7 @@
   },
   "x-displayname": "Client-Side Defense Subscription API",
   "x-ves-proto-package": "ves.io.schema.shape.client_side_defense.subscription",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "protobufAny": {

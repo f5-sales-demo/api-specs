@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.graph.connectivity",
     "description": "Connectivity graph APIs are used to get the connectivity data between sites.\nResponse includes all the tenant's Customer Sites (CEs) and the Regional Sites (REs)\nto which the CEs are connected. Connectivity graph includes reachability between the sites\nand its corresponding latency and other information like tunnel throughput, CPU, memory and\ndisk utilization. It is always scoped by system namespace.",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -118,6 +117,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-graph-connectivity-customapi-query"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.graph.connectivity.CustomAPI.Query",
         "parameters": [
           {
             "name": "namespace",
@@ -140,11 +144,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-graph-connectivity-customapi-query"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.graph.connectivity.CustomAPI.Query",
         "tags": ["data"]
       },
       "x-displayname": "Connectivity Graph",
@@ -172,7 +171,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -182,7 +181,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -192,7 +191,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -202,7 +201,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -212,7 +211,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -222,7 +221,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -232,7 +231,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -242,7 +241,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -258,6 +257,7 @@
             }
           }
         },
+        "x-ves-proto-rpc": "ves.io.schema.graph.connectivity.CustomAPI.EdgeQuery",
         "parameters": [
           {
             "name": "namespace",
@@ -280,7 +280,6 @@
           },
           "required": true
         },
-        "x-ves-proto-rpc": "ves.io.schema.graph.connectivity.CustomAPI.EdgeQuery",
         "tags": ["data"]
       },
       "x-displayname": "Connectivity Graph",
@@ -308,7 +307,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -318,7 +317,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -328,7 +327,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -338,7 +337,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -348,7 +347,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -358,7 +357,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -368,7 +367,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -378,7 +377,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -394,6 +393,7 @@
             }
           }
         },
+        "x-ves-proto-rpc": "ves.io.schema.graph.connectivity.CustomAPI.NodeQuery",
         "parameters": [
           {
             "name": "namespace",
@@ -416,7 +416,6 @@
           },
           "required": true
         },
-        "x-ves-proto-rpc": "ves.io.schema.graph.connectivity.CustomAPI.NodeQuery",
         "tags": ["data"]
       },
       "x-displayname": "Connectivity Graph",
@@ -426,6 +425,7 @@
   },
   "x-displayname": "Connectivity Graph",
   "x-ves-proto-package": "ves.io.schema.graph.connectivity",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "connectivityEdgeData": {
@@ -436,10 +436,24 @@
         "x-ves-proto-message": "ves.io.schema.graph.connectivity.EdgeData",
         "properties": {
           "dst_id": {
-            "$ref": "#/components/schemas/connectivityId"
+            "description": " Identifier for the destination of the edge",
+            "title": "Destination ID",
+            "x-displayname": "Destination ID",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivityId"
+              }
+            ]
           },
           "healthscore": {
-            "$ref": "#/components/schemas/graphHealthscoreData"
+            "description": " Healthscore data for the edge specified in the request",
+            "title": "Healthscore",
+            "x-displayname": "Healthscore",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/graphHealthscoreData"
+              }
+            ]
           },
           "metric": {
             "type": "array",
@@ -451,7 +465,14 @@
             "x-displayname": "Metric"
           },
           "src_id": {
-            "$ref": "#/components/schemas/connectivityId"
+            "description": " Identifier for the source of the edge",
+            "title": "Source ID",
+            "x-displayname": "Source ID",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivityId"
+              }
+            ]
           }
         }
       },
@@ -463,10 +484,24 @@
         "x-ves-proto-message": "ves.io.schema.graph.connectivity.EdgeFieldSelector",
         "properties": {
           "healthscore": {
-            "$ref": "#/components/schemas/graphHealthscoreSelector"
+            "description": " Selector for healthscore types.",
+            "title": "Healthscore",
+            "x-displayname": "Healthscore",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/graphHealthscoreSelector"
+              }
+            ]
           },
           "metric": {
-            "$ref": "#/components/schemas/graphconnectivityEdgeMetricSelector"
+            "description": " Selector for metric types.",
+            "title": "Metric",
+            "x-displayname": "Metric",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/graphconnectivityEdgeMetricSelector"
+              }
+            ]
           }
         }
       },
@@ -499,7 +534,18 @@
         "x-ves-proto-message": "ves.io.schema.graph.connectivity.EdgeRequest",
         "properties": {
           "dst_id": {
-            "$ref": "#/components/schemas/connectivityId"
+            "description": "\n Filter connectivity data for this destination site.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "dst_id",
+            "x-displayname": "Destination ID",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivityId"
+              }
+            ]
           },
           "end_time": {
             "type": "string",
@@ -512,7 +558,14 @@
             }
           },
           "field_selector": {
-            "$ref": "#/components/schemas/connectivityEdgeFieldSelector"
+            "description": "\n field_selector is used to specify the fields to be returned in the response, thereby limiting the\n amount of data returned in the response.\n\n Note: Selecting many/all fields may impact the query latency.\n\n Optional: If not specified, only the following fields are returned in the response.\n           EDGE_REACHABILITY, EDGE_LATENCY, EDGE_IN_THROUGHPUT, EDGE_OUT_THROUGHPUT, EDGE_IN_DROP_RATE, EDGE_OUT_DROP_RATE.",
+            "title": "field_selector",
+            "x-displayname": "Field Selector",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivityEdgeFieldSelector"
+              }
+            ]
           },
           "namespace": {
             "type": "string",
@@ -532,7 +585,18 @@
             }
           },
           "src_id": {
-            "$ref": "#/components/schemas/connectivityId"
+            "description": "\n Filter connectivity data for this source site.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "src_id",
+            "x-displayname": "Source ID",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivityId"
+              }
+            ]
           },
           "start_time": {
             "type": "string",
@@ -564,7 +628,14 @@
         "x-ves-proto-message": "ves.io.schema.graph.connectivity.EdgeResponse",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/connectivityEdgeData"
+            "description": " Data contains the time-series data for an edge",
+            "title": "Data",
+            "x-displayname": "Data",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivityEdgeData"
+              }
+            ]
           },
           "step": {
             "type": "string",
@@ -586,10 +657,24 @@
         "x-ves-proto-message": "ves.io.schema.graph.connectivity.FieldSelector",
         "properties": {
           "edge": {
-            "$ref": "#/components/schemas/connectivityEdgeFieldSelector"
+            "description": " Field Selector for edge",
+            "title": "Edge",
+            "x-displayname": "Edge",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivityEdgeFieldSelector"
+              }
+            ]
           },
           "node": {
-            "$ref": "#/components/schemas/connectivityNodeFieldSelector"
+            "description": " Field Selector for node",
+            "title": "Node",
+            "x-displayname": "Node",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivityNodeFieldSelector"
+              }
+            ]
           }
         }
       },
@@ -608,7 +693,14 @@
             "x-ves-example": "ce01"
           },
           "site_type": {
-            "$ref": "#/components/schemas/siteSiteType"
+            "description": " Site type indicates whether the site is CUSTOMER_EDGE or REGIONAL_EDGE",
+            "title": "Site type",
+            "x-displayname": "Site Type",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/siteSiteType"
+              }
+            ]
           }
         }
       },
@@ -629,10 +721,24 @@
         "x-ves-proto-message": "ves.io.schema.graph.connectivity.LabelFilter",
         "properties": {
           "label": {
-            "$ref": "#/components/schemas/graphconnectivityLabel"
+            "description": " Label name",
+            "title": "Label",
+            "x-displayname": "Label",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/graphconnectivityLabel"
+              }
+            ]
           },
           "op": {
-            "$ref": "#/components/schemas/graphQueryOp"
+            "description": " Operator to be applied on the label",
+            "title": "Operator",
+            "x-displayname": "Operator",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/graphQueryOp"
+              }
+            ]
           },
           "value": {
             "type": "string",
@@ -651,10 +757,24 @@
         "x-ves-proto-message": "ves.io.schema.graph.connectivity.NodeData",
         "properties": {
           "healthscore": {
-            "$ref": "#/components/schemas/graphHealthscoreData"
+            "description": " Healthscore data for the node requested by the user",
+            "title": "Healthscore",
+            "x-displayname": "Healthscore",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/graphHealthscoreData"
+              }
+            ]
           },
           "id": {
-            "$ref": "#/components/schemas/connectivityId"
+            "description": " Identifier for the node",
+            "title": "ID",
+            "x-displayname": "ID",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivityId"
+              }
+            ]
           },
           "instances": {
             "type": "array",
@@ -693,10 +813,24 @@
         "x-ves-proto-message": "ves.io.schema.graph.connectivity.NodeFieldSelector",
         "properties": {
           "healthscore": {
-            "$ref": "#/components/schemas/graphHealthscoreSelector"
+            "description": " Selector for healthscore types.",
+            "title": "Healthscore",
+            "x-displayname": "Healthscore",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/graphHealthscoreSelector"
+              }
+            ]
           },
           "metric": {
-            "$ref": "#/components/schemas/graphconnectivityNodeMetricSelector"
+            "description": " Selector for metric types.",
+            "title": "Metric",
+            "x-displayname": "Metric",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/graphconnectivityNodeMetricSelector"
+              }
+            ]
           }
         }
       },
@@ -733,13 +867,34 @@
         "x-ves-proto-message": "ves.io.schema.graph.connectivity.NodeInstanceMetricData",
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/connectivityNodeInstanceMetricType"
+            "description": " Identifies the metric type",
+            "title": "Type",
+            "x-displayname": "Type",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivityNodeInstanceMetricType"
+              }
+            ]
           },
           "unit": {
-            "$ref": "#/components/schemas/schemaUnitType"
+            "description": " Unit for the metric value",
+            "title": "Unit",
+            "x-displayname": "Unit",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaUnitType"
+              }
+            ]
           },
           "value": {
-            "$ref": "#/components/schemas/graphMetricFeatureData"
+            "description": " Metric value",
+            "title": "Value",
+            "x-displayname": "Value",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/graphMetricFeatureData"
+              }
+            ]
           }
         }
       },
@@ -814,13 +969,34 @@
         "x-ves-proto-message": "ves.io.schema.graph.connectivity.NodeInterfaceMetricData",
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/connectivityNodeInterfaceMetricType"
+            "description": " Identifies the metric type",
+            "title": "Type",
+            "x-displayname": "Type",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivityNodeInterfaceMetricType"
+              }
+            ]
           },
           "unit": {
-            "$ref": "#/components/schemas/schemaUnitType"
+            "description": " Unit for the metric value",
+            "title": "Unit",
+            "x-displayname": "Unit",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaUnitType"
+              }
+            ]
           },
           "value": {
-            "$ref": "#/components/schemas/graphMetricFeatureData"
+            "description": " Metric value",
+            "title": "Value",
+            "x-displayname": "Value",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/graphMetricFeatureData"
+              }
+            ]
           }
         }
       },
@@ -883,7 +1059,14 @@
             }
           },
           "field_selector": {
-            "$ref": "#/components/schemas/connectivityNodeFieldSelector"
+            "description": "\n field_selector is used to specify the fields to be returned in the response, thereby limiting the\n amount of data returned in the response.\n\n Note: Selecting many/all fields may impact the query latency.\n\n Optional: If not specified, only the following fields are returned in the response.\n           NODE_IN_THROUGHPUT, NODE_OUT_THROUGHPUT, NODE_IN_DROP_RATE, NODE_OUT_DROP_RATE, NODE_REACHABILITY.",
+            "title": "field_selector",
+            "x-displayname": "Field Selector",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivityNodeFieldSelector"
+              }
+            ]
           },
           "group_by": {
             "type": "array",
@@ -901,7 +1084,18 @@
             }
           },
           "id": {
-            "$ref": "#/components/schemas/connectivityId"
+            "description": "\n Filter connectivity data for a specific site.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "id",
+            "x-displayname": "ID",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivityId"
+              }
+            ]
           },
           "label_filter": {
             "type": "array",
@@ -959,7 +1153,14 @@
         "x-ves-proto-message": "ves.io.schema.graph.connectivity.NodeResponse",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/connectivityNodeData"
+            "description": " Time-series data for the site specified in the request.",
+            "title": "Data",
+            "x-displayname": "Data",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivityNodeData"
+              }
+            ]
           },
           "step": {
             "type": "string",
@@ -991,7 +1192,14 @@
             }
           },
           "field_selector": {
-            "$ref": "#/components/schemas/connectivityFieldSelector"
+            "description": "\n Select fields to be returned in the response. Entire graph could have huge data set.\n field_selector is used to specify the fields to be returned in the response, thereby limiting the\n amount of data returned in the response.\n\n Note: Selecting many/all fields may impact the query latency.\n\n Optional: If not specified, only the following fields are returned in the response.\n           NODE_IN_THROUGHPUT, NODE_OUT_THROUGHPUT, NODE_IN_DROP_RATE, NODE_OUT_DROP_RATE, NODE_REACHABILITY.\n           EDGE_REACHABILITY, EDGE_LATENCY, EDGE_IN_THROUGHPUT, EDGE_OUT_THROUGHPUT, EDGE_IN_DROP_RATE, EDGE_OUT_DROP_RATE.",
+            "title": "field_selector",
+            "x-displayname": "Field Selector",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivityFieldSelector"
+              }
+            ]
           },
           "group_by": {
             "type": "array",
@@ -1124,7 +1332,14 @@
             "x-ves-example": "Only one healthy RE connected"
           },
           "type": {
-            "$ref": "#/components/schemas/graphHealthscoreType"
+            "description": " Healthscore Type",
+            "title": "Type",
+            "x-displayname": "Type",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/graphHealthscoreType"
+              }
+            ]
           },
           "value": {
             "type": "array",
@@ -1217,13 +1432,34 @@
         "x-ves-proto-message": "ves.io.schema.graph.connectivity.EdgeMetricData",
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/connectivityEdgeMetricType"
+            "description": " Identifies the metric type",
+            "title": "Type",
+            "x-displayname": "Type",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivityEdgeMetricType"
+              }
+            ]
           },
           "unit": {
-            "$ref": "#/components/schemas/schemaUnitType"
+            "description": " Unit for the metric value",
+            "title": "Unit",
+            "x-displayname": "Unit",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaUnitType"
+              }
+            ]
           },
           "value": {
-            "$ref": "#/components/schemas/graphMetricFeatureData"
+            "description": " Metric value",
+            "title": "Value",
+            "x-displayname": "Value",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/graphMetricFeatureData"
+              }
+            ]
           }
         }
       },
@@ -1274,13 +1510,34 @@
         "x-ves-proto-message": "ves.io.schema.graph.connectivity.NodeMetricData",
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/connectivityNodeMetricType"
+            "description": " Identifies the metric type",
+            "title": "Type",
+            "x-displayname": "Type",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivityNodeMetricType"
+              }
+            ]
           },
           "unit": {
-            "$ref": "#/components/schemas/schemaUnitType"
+            "description": " Unit for the metric value",
+            "title": "Unit",
+            "x-displayname": "Unit",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaUnitType"
+              }
+            ]
           },
           "value": {
-            "$ref": "#/components/schemas/graphMetricFeatureData"
+            "description": " Metric value",
+            "title": "Value",
+            "x-displayname": "Value",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/graphMetricFeatureData"
+              }
+            ]
           }
         }
       },
@@ -1405,7 +1662,15 @@
             "x-ves-example": "200.00"
           },
           "sentiment": {
-            "$ref": "#/components/schemas/schemaTrendSentiment"
+            "description": "\n\nExample: ` \"Positive\"`",
+            "title": "Sentiment",
+            "x-displayname": "Sentiment",
+            "x-ves-example": "Positive",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaTrendSentiment"
+              }
+            ]
           },
           "value": {
             "type": "string",
@@ -1470,7 +1735,15 @@
             "x-ves-example": "1569528992"
           },
           "trend_value": {
-            "$ref": "#/components/schemas/schemaTrendValue"
+            "description": " trend value for the metric\n\nExample: ` \"100.000000\"`",
+            "title": "Trend value",
+            "x-displayname": "Trend Value",
+            "x-ves-example": "100.000000",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaTrendValue"
+              }
+            ]
           },
           "value": {
             "type": "string",

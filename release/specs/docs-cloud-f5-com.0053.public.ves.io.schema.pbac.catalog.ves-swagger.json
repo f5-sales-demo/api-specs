@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.pbac.catalog",
     "description": "Custom API of services catalog.",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -118,6 +117,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-pbac-catalog-customapi-list"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.pbac.catalog.CustomAPI.List",
         "requestBody": {
           "content": {
             "application/json": {
@@ -128,11 +132,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-pbac-catalog-customapi-list"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.pbac.catalog.CustomAPI.List",
         "tags": ["web"]
       },
       "x-displayname": "Catalog Custom API",
@@ -142,6 +141,7 @@
   },
   "x-displayname": "Catalog Custom API",
   "x-ves-proto-package": "ves.io.schema.pbac.catalog",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "catalogListRequest": {

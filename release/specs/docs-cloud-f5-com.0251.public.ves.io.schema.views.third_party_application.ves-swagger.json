@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.views.third_party_application",
     "description": "View will create following child objects.\n\n* Virtual-host\n* API-inventory\n* App-type\n* App-setting",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -118,6 +117,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-third_party_application-api-replace"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.views.third_party_application.API.Replace",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -150,11 +154,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-third_party_application-api-replace"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.views.third_party_application.API.Replace",
         "tags": ["config"]
       },
       "x-displayname": "Third Party Application",
@@ -182,7 +181,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -192,7 +191,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -202,7 +201,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -212,7 +211,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -222,7 +221,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -232,7 +231,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -242,7 +241,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -252,7 +251,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -268,6 +267,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-third_party_application-customapi-getsecurityconfig"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.views.third_party_application.CustomAPI.GetSecurityConfig",
         "parameters": [
           {
             "name": "namespace",
@@ -290,11 +294,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-third_party_application-customapi-getsecurityconfig"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.views.third_party_application.CustomAPI.GetSecurityConfig",
         "tags": ["config"]
       },
       "x-displayname": "Third Party Application",
@@ -322,7 +321,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -332,7 +331,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -342,7 +341,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -352,7 +351,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -362,7 +361,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -372,7 +371,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -382,7 +381,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -392,7 +391,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -408,6 +407,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-third_party_application-api-list"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.views.third_party_application.API.List",
         "parameters": [
           {
             "name": "namespace",
@@ -435,12 +439,13 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           },
           {
@@ -449,20 +454,16 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Status Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-third_party_application-api-list"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.views.third_party_application.API.List",
         "tags": ["config"]
       },
       "x-displayname": "Third Party Application",
@@ -490,7 +491,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -500,7 +501,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -510,7 +511,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -520,7 +521,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -530,7 +531,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -540,7 +541,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -550,7 +551,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -560,7 +561,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -576,6 +577,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-third_party_application-api-get"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.views.third_party_application.API.Get",
         "parameters": [
           {
             "name": "namespace",
@@ -604,7 +610,6 @@
             "required": false,
             "x-displayname": "Broken Referred Objects",
             "schema": {
-              "type": "string",
               "enum": [
                 "GET_RSP_FORMAT_DEFAULT",
                 "GET_RSP_FORMAT_FOR_REPLACE",
@@ -613,15 +618,11 @@
                 "GET_RSP_FORMAT_REFERRING_OBJECTS",
                 "GET_RSP_FORMAT_BROKEN_REFERENCES"
               ],
-              "default": "GET_RSP_FORMAT_DEFAULT"
+              "default": "GET_RSP_FORMAT_DEFAULT",
+              "type": "string"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-third_party_application-api-get"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.views.third_party_application.API.Get",
         "tags": ["config"]
       },
       "x-displayname": "Third Party Application",
@@ -649,7 +650,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -659,7 +660,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -669,7 +670,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -679,7 +680,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -689,7 +690,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -699,7 +700,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -709,7 +710,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -719,7 +720,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -735,6 +736,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-third_party_application-customapi-generatetoken"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.views.third_party_application.CustomAPI.GenerateToken",
         "parameters": [
           {
             "name": "namespace",
@@ -757,11 +763,6 @@
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-third_party_application-customapi-generatetoken"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.views.third_party_application.CustomAPI.GenerateToken",
         "tags": ["config"]
       },
       "x-displayname": "Third Party Application",
@@ -771,6 +772,7 @@
   },
   "x-displayname": "Third Party Application",
   "x-ves-proto-package": "ves.io.schema.views.third_party_application",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "app_typeDiscoveredAPISettings": {
@@ -858,7 +860,18 @@
         "x-ves-proto-message": "ves.io.schema.views.common_security.SensitiveDataPolicySettings",
         "properties": {
           "sensitive_data_policy_ref": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": " Specify Sensitive Data Discovery\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Specify Sensitive Data Discovery",
+            "x-displayname": "Specify Sensitive Data Discovery",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           }
         }
       },
@@ -871,16 +884,48 @@
         "x-ves-proto-message": "ves.io.schema.views.common_waf.APISpecificationSettings",
         "properties": {
           "api_definition": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": " Specify API definition which includes application API paths and methods derived from swagger files.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Use API Definition",
+            "x-displayname": "API Definition",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "validation_all_spec_endpoints": {
-            "$ref": "#/components/schemas/common_wafOpenApiValidationAllSpecEndpointsSettings"
+            "description": "Exclusive with [validation_custom_list validation_disabled]\n Validate all API endpoints specified by the API Inventory.\n  All other API endpoints would proceed according to \"Fall Through Mode\"",
+            "title": "validation_all_spec_endpoints",
+            "x-displayname": "API Inventory",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common_wafOpenApiValidationAllSpecEndpointsSettings"
+              }
+            ]
           },
           "validation_custom_list": {
-            "$ref": "#/components/schemas/common_wafValidateApiBySpecRule"
+            "description": "Exclusive with [validation_all_spec_endpoints validation_disabled]\n Define API groups, base paths, or API endpoints and their OpenAPI validation modes.\n  Any other end-points not listed will act according to \"Fall Through Mode\"",
+            "title": "Custom list",
+            "x-displayname": "Custom List",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common_wafValidateApiBySpecRule"
+              }
+            ]
           },
           "validation_disabled": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [validation_all_spec_endpoints validation_custom_list]\n Don't run OpenAPI validation",
+            "title": "Disabled",
+            "x-displayname": "Disabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -917,10 +962,24 @@
         "x-ves-proto-message": "ves.io.schema.views.common_waf.ApiCrawler",
         "properties": {
           "api_crawler_config": {
-            "$ref": "#/components/schemas/common_wafApiCrawlerConfiguration"
+            "description": "Exclusive with [disable_api_crawler]\n Select to activate the API Crawling",
+            "title": "Crawler Enabled Condition",
+            "x-displayname": "Enable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common_wafApiCrawlerConfiguration"
+              }
+            ]
           },
           "disable_api_crawler": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [api_crawler_config]\n Select to turn off the API Crawling. No API Crawling actions will be performed.",
+            "title": "Crawler Disable Condition",
+            "x-displayname": "Disable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -955,7 +1014,18 @@
         "x-ves-proto-message": "ves.io.schema.views.common_waf.ApiDiscoveryAdvancedSettings",
         "properties": {
           "api_discovery_ref": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": " Defines how discovery operates and how traffic is analyzed. Use policies to customize discovery behavior, authentication handling, and other related settings.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "API Discovery Settings Object",
+            "x-displayname": "Policy",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           }
         }
       },
@@ -995,25 +1065,74 @@
         "x-ves-proto-message": "ves.io.schema.views.common_waf.ApiDiscoverySetting",
         "properties": {
           "api_crawler": {
-            "$ref": "#/components/schemas/common_wafApiCrawler"
+            "description": " Configure Discovered API Settings.",
+            "title": "API Crawler",
+            "x-displayname": "API Crawling",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common_wafApiCrawler"
+              }
+            ]
           },
           "api_discovery_from_code_scan": {
-            "$ref": "#/components/schemas/common_wafApiDiscoveryFromCodeScan"
+            "description": " Select API code repositories to the load balancer to use them as a source for API endpoint discovery.",
+            "title": "Code Base Integration",
+            "x-displayname": "Code Repositories",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common_wafApiDiscoveryFromCodeScan"
+              }
+            ]
           },
           "custom_api_auth_discovery": {
-            "$ref": "#/components/schemas/common_wafApiDiscoveryAdvancedSettings"
+            "description": "Exclusive with [default_api_auth_discovery]\n Define classification rules to better match your application architecture and reduce noise.",
+            "title": "Apply Specified Custom API Auth Discovery",
+            "x-displayname": "Custom",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common_wafApiDiscoveryAdvancedSettings"
+              }
+            ]
           },
           "default_api_auth_discovery": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [custom_api_auth_discovery]\n Automatically discovers APIs from traffic and auth signals. No setup needed and recommended for most environments.",
+            "title": "default",
+            "x-displayname": "Built-in",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "disable_learn_from_redirect_traffic": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_learn_from_redirect_traffic]\n Disable learning API patterns from traffic with redirect response codes 3xx",
+            "title": "Disable learning from redirected request traffic",
+            "x-displayname": "Disable Learning From Redirect Traffic",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "discovered_api_settings": {
-            "$ref": "#/components/schemas/app_typeDiscoveredAPISettings"
+            "description": " Configure Discovered API Settings.",
+            "title": "Discovered API Settings",
+            "x-displayname": "Discovered API Settings",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeDiscoveredAPISettings"
+              }
+            ]
           },
           "enable_learn_from_redirect_traffic": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [disable_learn_from_redirect_traffic]\n Enable learning API patterns from traffic with redirect response codes 3xx",
+            "title": "Enable learning from redirected request traffic",
+            "x-displayname": "Enable Learning From Redirect Traffic",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1064,13 +1183,38 @@
         "x-ves-proto-message": "ves.io.schema.views.common_waf.CodeBaseIntegrationSelection",
         "properties": {
           "all_repos": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [selected_repos]\n",
+            "title": "All API Repositories",
+            "x-displayname": "All API Repositories",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "code_base_integration": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": " Select the code base integration for use in code-based API discovery\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Code Base Integration Selection",
+            "x-displayname": "Select Code Base",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "selected_repos": {
-            "$ref": "#/components/schemas/common_wafApiCodeRepos"
+            "description": "Exclusive with [all_repos]\n",
+            "title": "Selected API Repositories",
+            "x-displayname": "Selected API Repositories",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common_wafApiCodeRepos"
+              }
+            ]
           }
         }
       },
@@ -1120,7 +1264,14 @@
             }
           },
           "simple_login": {
-            "$ref": "#/components/schemas/common_wafSimpleLogin"
+            "description": " Enter the username and password to assign credentials for the selected domain to crawl",
+            "title": "The Domain credentials",
+            "x-displayname": "Credentials",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common_wafSimpleLogin"
+              }
+            ]
           }
         }
       },
@@ -1134,16 +1285,44 @@
         "x-ves-proto-message": "ves.io.schema.views.common_waf.FallThroughRule",
         "properties": {
           "action_block": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [action_report action_skip]\n Block the request and issue an API security event",
+            "title": "block",
+            "x-displayname": "Block",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "action_report": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [action_block action_skip]\n Continue processing the request and issue an API security event",
+            "title": "report",
+            "x-displayname": "Report",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "action_skip": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [action_block action_report]\n Continue processing the request",
+            "title": "skip",
+            "x-displayname": "Skip",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "api_endpoint": {
-            "$ref": "#/components/schemas/common_wafApiEndpointDetails"
+            "description": "Exclusive with [api_group base_path]\n The API endpoint (Path + Method) which this validation applies to",
+            "title": "API Endpoint",
+            "x-displayname": "API Endpoint",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common_wafApiEndpointDetails"
+              }
+            ]
           },
           "api_group": {
             "type": "string",
@@ -1169,7 +1348,18 @@
             }
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaMessageMetaType"
+            "description": " Common attributes for the rule including name and description.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaMessageMetaType"
+              }
+            ]
           }
         }
       },
@@ -1182,10 +1372,24 @@
         "x-ves-proto-message": "ves.io.schema.views.common_waf.OpenApiFallThroughMode",
         "properties": {
           "fall_through_mode_allow": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [fall_through_mode_custom]\n Allow any unprotected end point",
+            "title": "Allow",
+            "x-displayname": "Allow",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "fall_through_mode_custom": {
-            "$ref": "#/components/schemas/common_wafCustomFallThroughMode"
+            "description": "Exclusive with [fall_through_mode_allow]\n Custom rules for any unprotected end point",
+            "title": "Custom",
+            "x-displayname": "Custom",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common_wafCustomFallThroughMode"
+              }
+            ]
           }
         }
       },
@@ -1198,13 +1402,42 @@
         "x-ves-proto-message": "ves.io.schema.views.common_waf.OpenApiValidationAllSpecEndpointsSettings",
         "properties": {
           "fall_through_mode": {
-            "$ref": "#/components/schemas/common_wafOpenApiFallThroughMode"
+            "description": " Determine what to do with unprotected endpoints (not part of the API Inventory or doesn't have a specific rule in custom rules)\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Fall Through Mode",
+            "x-displayname": "Fall Through Mode",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common_wafOpenApiFallThroughMode"
+              }
+            ]
           },
           "settings": {
-            "$ref": "#/components/schemas/common_wafOpenApiValidationCommonSettings"
+            "description": " OpenAPI specification validation settings relevant for \"API Inventory\" enforcement and for \"Custom list\" enforcement",
+            "title": "OpenAPI specification validation common settings",
+            "x-displayname": "Common Settings",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common_wafOpenApiValidationCommonSettings"
+              }
+            ]
           },
           "validation_mode": {
-            "$ref": "#/components/schemas/common_wafOpenApiValidationMode"
+            "description": " Validation mode of OpenAPI specification.\n  When a validation mismatch occurs on a request to one of the API Inventory endpoints\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Validation Mode",
+            "x-displayname": "Validation Mode",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common_wafOpenApiValidationMode"
+              }
+            ]
           }
         }
       },
@@ -1219,16 +1452,44 @@
         "x-ves-proto-message": "ves.io.schema.views.common_waf.OpenApiValidationCommonSettings",
         "properties": {
           "oversized_body_fail_validation": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [oversized_body_skip_validation]\n Apply the request/response action (block or report) when the body length is too long to verify (default 64Kb)",
+            "title": "Fail the validation for over-sized body",
+            "x-displayname": "Fail Body Validation",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "oversized_body_skip_validation": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [oversized_body_fail_validation]\n Skip body validation when the body length is too long to verify (default 64Kb)",
+            "title": "Skip validation for over-sized body",
+            "x-displayname": "Skip Body Validation",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "property_validation_settings_custom": {
-            "$ref": "#/components/schemas/common_wafValidationPropertySetting"
+            "description": "Exclusive with [property_validation_settings_default]\n Use custom settings with Open API specification validation",
+            "title": "Custom settings",
+            "x-displayname": "Custom",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common_wafValidationPropertySetting"
+              }
+            ]
           },
           "property_validation_settings_default": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [property_validation_settings_custom]\n Keep the default settings of OpenAPI specification validation",
+            "title": "Default",
+            "x-displayname": "Default",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1242,16 +1503,44 @@
         "x-ves-proto-message": "ves.io.schema.views.common_waf.OpenApiValidationMode",
         "properties": {
           "response_validation_mode_active": {
-            "$ref": "#/components/schemas/common_wafOpenApiValidationModeActiveResponse"
+            "description": "Exclusive with [skip_response_validation]\n Enforce OpenAPI validation processing for this event",
+            "title": "Validate",
+            "x-displayname": "Validate",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common_wafOpenApiValidationModeActiveResponse"
+              }
+            ]
           },
           "skip_response_validation": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [response_validation_mode_active]\n Skip OpenAPI validation processing for this event",
+            "title": "Skip",
+            "x-displayname": "Skip",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "skip_validation": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [validation_mode_active]\n Skip OpenAPI validation processing for this event",
+            "title": "Skip",
+            "x-displayname": "Skip",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "validation_mode_active": {
-            "$ref": "#/components/schemas/common_wafOpenApiValidationModeActive"
+            "description": "Exclusive with [skip_validation]\n Enforce OpenAPI validation processing for this event",
+            "title": "Validate",
+            "x-displayname": "Validate",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common_wafOpenApiValidationModeActive"
+              }
+            ]
           }
         }
       },
@@ -1264,10 +1553,24 @@
         "x-ves-proto-message": "ves.io.schema.views.common_waf.OpenApiValidationModeActive",
         "properties": {
           "enforcement_block": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enforcement_report]\n Block the request, trigger an API security event",
+            "title": "Block",
+            "x-displayname": "Block",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "enforcement_report": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enforcement_block]\n Allow the request, trigger an API security event",
+            "title": "Report",
+            "x-displayname": "Report",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "request_validation_properties": {
             "type": "array",
@@ -1298,10 +1601,24 @@
         "x-ves-proto-message": "ves.io.schema.views.common_waf.OpenApiValidationModeActiveResponse",
         "properties": {
           "enforcement_block": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enforcement_report]\n Block the response, trigger an API security event",
+            "title": "Block",
+            "x-displayname": "Block",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "enforcement_report": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enforcement_block]\n Allow the response, trigger an API security event",
+            "title": "Report",
+            "x-displayname": "Report",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "response_validation_properties": {
             "type": "array",
@@ -1333,10 +1650,24 @@
         "x-ves-proto-message": "ves.io.schema.views.common_waf.OpenApiValidationRule",
         "properties": {
           "any_domain": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [specific_domain]\n The rule will apply for all domains.",
+            "title": "any domain",
+            "x-displayname": "Any Domain",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "api_endpoint": {
-            "$ref": "#/components/schemas/common_wafApiEndpointDetails"
+            "description": "Exclusive with [api_group base_path]\n The API endpoint (Path + Method) which this validation applies to",
+            "title": "API Endpoint",
+            "x-displayname": "API Endpoint",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common_wafApiEndpointDetails"
+              }
+            ]
           },
           "api_group": {
             "type": "string",
@@ -1362,7 +1693,18 @@
             }
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaMessageMetaType"
+            "description": " Common attributes for the rule including name and description.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaMessageMetaType"
+              }
+            ]
           },
           "specific_domain": {
             "type": "string",
@@ -1376,7 +1718,18 @@
             }
           },
           "validation_mode": {
-            "$ref": "#/components/schemas/common_wafOpenApiValidationMode"
+            "description": " Validation mode of OpenAPI specification.\n  When a validation mismatch occurs on a request to one of the endpoints listed on the OpenAPI specification file (a.k.a. swagger)\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Validation Mode",
+            "x-displayname": "Validation Mode",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common_wafOpenApiValidationMode"
+              }
+            ]
           }
         }
       },
@@ -1387,7 +1740,18 @@
         "x-ves-proto-message": "ves.io.schema.views.common_waf.SimpleLogin",
         "properties": {
           "password": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " Enter the password to assign credentials for the selected domain to crawl\n\nValidation Rules:\n  ves.io.schema.rules.string.max_len: 128\n",
+            "title": "The custom domain password authentication",
+            "maximum": 128,
+            "x-displayname": "Password",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.string.max_len": "128"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "user": {
             "type": "string",
@@ -1410,7 +1774,18 @@
         "x-ves-proto-message": "ves.io.schema.views.common_waf.ValidateApiBySpecRule",
         "properties": {
           "fall_through_mode": {
-            "$ref": "#/components/schemas/common_wafOpenApiFallThroughMode"
+            "description": " Determine what to do with unprotected endpoints (not in the OpenAPI specification file (a.k.a. swagger) or doesn't have a specific rule in custom rules)\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Fall Through Mode",
+            "x-displayname": "Fall Through Mode",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common_wafOpenApiFallThroughMode"
+              }
+            ]
           },
           "open_api_validation_rules": {
             "type": "array",
@@ -1429,7 +1804,14 @@
             }
           },
           "settings": {
-            "$ref": "#/components/schemas/common_wafOpenApiValidationCommonSettings"
+            "description": " OpenAPI specification validation settings relevant for \"API Inventory\" enforcement and for \"Custom list\" enforcement",
+            "title": "OpenAPI specification validation common settings",
+            "x-displayname": "OpenAPI specification validation settings",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common_wafOpenApiValidationCommonSettings"
+              }
+            ]
           }
         }
       },
@@ -1441,7 +1823,14 @@
         "x-ves-proto-message": "ves.io.schema.views.common_waf.ValidationPropertySetting",
         "properties": {
           "queryParameters": {
-            "$ref": "#/components/schemas/common_wafValidationSettingForQueryParameters"
+            "description": " Custom settings for query parameters validation",
+            "title": "Query parameters validation settings",
+            "x-displayname": "Validation Settings For Query Parameters",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common_wafValidationSettingForQueryParameters"
+              }
+            ]
           }
         }
       },
@@ -1454,10 +1843,24 @@
         "x-ves-proto-message": "ves.io.schema.views.common_waf.ValidationSettingForQueryParameters",
         "properties": {
           "allow_additional_parameters": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [disallow_additional_parameters]\n Allow extra query parameters (on top of what specified in the OAS documentation)",
+            "title": "Allow",
+            "x-displayname": "Allow",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "disallow_additional_parameters": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [allow_additional_parameters]\n Disallow extra query parameters (on top of what specified in the OAS documentation)",
+            "title": "Custom settings",
+            "x-displayname": "Disallow",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1697,10 +2100,24 @@
         "x-ves-proto-message": "ves.io.schema.ErrorType",
         "properties": {
           "code": {
-            "$ref": "#/components/schemas/schemaErrorCode"
+            "description": " A simple general code by category",
+            "title": "code",
+            "x-displayname": "Code",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaErrorCode"
+              }
+            ]
           },
           "error_obj": {
-            "$ref": "#/components/schemas/protobufAny"
+            "description": " A structured error object for machine parsing",
+            "title": "error_obj",
+            "x-displayname": "Error Object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protobufAny"
+              }
+            ]
           },
           "message": {
             "type": "string",
@@ -1752,7 +2169,14 @@
             "x-displayname": "Pending"
           },
           "result": {
-            "$ref": "#/components/schemas/schemaStatusType"
+            "description": " If result is set with the Failure field, the object will be persisted to storage and then deleted,\n ensuring that other clients can observe the deletion.",
+            "title": "result",
+            "x-displayname": "Result",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusType"
+              }
+            ]
           }
         }
       },
@@ -1955,13 +2379,34 @@
         "x-ves-proto-message": "ves.io.schema.SecretType",
         "properties": {
           "blindfold_secret_info": {
-            "$ref": "#/components/schemas/schemaBlindfoldSecretInfoType"
+            "description": "Exclusive with [clear_secret_info none]\n Blindfold Secret is used for the secrets managed by F5XC Secret Management Service",
+            "title": "Blindfold Secret",
+            "x-displayname": "Blindfold Secret",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaBlindfoldSecretInfoType"
+              }
+            ]
           },
           "clear_secret_info": {
-            "$ref": "#/components/schemas/schemaClearSecretInfoType"
+            "description": "Exclusive with [blindfold_secret_info none]\n Clear Secret is used for the secrets that are not encrypted",
+            "title": "Clear Secret",
+            "x-displayname": "Clear Secret",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaClearSecretInfoType"
+              }
+            ]
           },
           "none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [blindfold_secret_info clear_secret_info]\n No private key will be stored or used. Choose this only when you need a public certificate for verification (e.g., validating SAML/JWT signatures). Not suitable for TLS or any use case that requires presenting a certificate, those will fail without a private key.",
+            "title": "None",
+            "x-displayname": "None",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1994,7 +2439,14 @@
             "x-ves-example": "ver-instance-1"
           },
           "publish": {
-            "$ref": "#/components/schemas/schemaStatusPublishType"
+            "description": " Decides wether this status object will be propagated to user.",
+            "title": "publish",
+            "x-displayname": "Publish",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusPublishType"
+              }
+            ]
           },
           "status_id": {
             "type": "string",
@@ -2109,7 +2561,14 @@
             "x-ves-example": "value"
           },
           "initializers": {
-            "$ref": "#/components/schemas/schemaInitializersType"
+            "description": " An initializer is a controller which enforces some system invariant at object creation time.\n This field is a list of initializers that have not yet acted on this object. If nil or empty,\n this object has been completely initialized. Otherwise, the object is considered uninitialized\n and is hidden (in list/watch and get calls) from clients that haven't explicitly asked to\n observe uninitialized objects.\n\n When an object is created, the system will populate this list with the current set of initializers.\n Only privileged users may set or modify this list. Once it is empty, it may not be modified further\n by any user.",
+            "title": "initializers",
+            "x-displayname": "Initializers",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaInitializersType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -2134,7 +2593,14 @@
             "x-ves-example": "0"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -2276,7 +2742,14 @@
             "x-displayname": "Disabled Referred Objects"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "referring_objects": {
             "type": "array",
@@ -2288,10 +2761,24 @@
             "x-displayname": "Referring Objects"
           },
           "replace_form": {
-            "$ref": "#/components/schemas/third_party_applicationReplaceRequest"
+            "description": "Format to replace changeable values in object",
+            "title": "replace_form",
+            "x-displayname": "ReplaceRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/third_party_applicationReplaceRequest"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/viewsthird_party_applicationGetSpecType"
+            "description": " Specification of the desired behavior of the tenant",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsthird_party_applicationGetSpecType"
+              }
+            ]
           },
           "status": {
             "type": "array",
@@ -2303,7 +2790,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -2316,7 +2810,14 @@
         "x-ves-proto-message": "ves.io.schema.views.third_party_application.GetSecurityConfigReq",
         "properties": {
           "all_third_party_applications": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [third_party_applications_list]\n",
+            "title": "all third party applications",
+            "x-displayname": "All Third Party Applications",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "namespace": {
             "type": "string",
@@ -2330,7 +2831,14 @@
             }
           },
           "third_party_applications_list": {
-            "$ref": "#/components/schemas/third_party_applicationThirdPartyApplicationList"
+            "description": "Exclusive with [all_third_party_applications]\n",
+            "title": "List of third party applications",
+            "x-displayname": "List of third party applications",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/third_party_applicationThirdPartyApplicationList"
+              }
+            ]
           }
         }
       },
@@ -2387,7 +2895,14 @@
             "x-displayname": "Disabled"
           },
           "get_spec": {
-            "$ref": "#/components/schemas/viewsthird_party_applicationGetSpecType"
+            "description": " If ListRequest has any specified report_fields, it will appear in object",
+            "title": "get_spec",
+            "x-displayname": "Get Specification",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsthird_party_applicationGetSpecType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -2396,7 +2911,14 @@
             "x-displayname": "Labels"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " If list request has report_fields set then metadata will\n contain all the metadata associated with the object.",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "name": {
             "type": "string",
@@ -2413,7 +2935,14 @@
             "x-ves-example": "ns1"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "status_set": {
             "type": "array",
@@ -2425,7 +2954,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " If list request has report_fields set then system_metadata will\n contain all the system generated details of this object.",
+            "title": "system_metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -2451,10 +2987,24 @@
         "x-ves-proto-message": "ves.io.schema.views.third_party_application.ReplaceRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/viewsthird_party_applicationReplaceSpecType"
+            "description": " Specification of the desired behavior of the tenant",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsthird_party_applicationReplaceSpecType"
+              }
+            ]
           }
         }
       },
@@ -2479,7 +3029,14 @@
             "x-displayname": "Conditions"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaStatusMetaType"
+            "description": " Standard status's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusMetaType"
+              }
+            ]
           },
           "object_refs": {
             "type": "array",
@@ -2533,22 +3090,58 @@
         "x-ves-proto-message": "ves.io.schema.views.third_party_application.GetSpecType",
         "properties": {
           "api_specification": {
-            "$ref": "#/components/schemas/common_wafAPISpecificationSettings"
+            "description": "Exclusive with [disable_api_definition]\n Specify API definition",
+            "x-displayname": "Enable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common_wafAPISpecificationSettings"
+              }
+            ]
           },
           "default_sensitive_data_policy": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [sensitive_data_policy]\n Apply system default sensitive data policy",
+            "x-displayname": "Default",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "disable_api_definition": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [api_specification]\n API Definition is not currently used for this virtual server",
+            "x-displayname": "Disable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "disable_api_discovery": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_api_discovery]\n",
+            "x-displayname": "Disable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "enable_api_discovery": {
-            "$ref": "#/components/schemas/common_wafApiDiscoverySetting"
+            "description": "Exclusive with [disable_api_discovery]\n",
+            "x-displayname": "Enable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common_wafApiDiscoverySetting"
+              }
+            ]
           },
           "sensitive_data_policy": {
-            "$ref": "#/components/schemas/common_securitySensitiveDataPolicySettings"
+            "description": "Exclusive with [default_sensitive_data_policy]\n Apply custom sensitive data policy",
+            "x-displayname": "Custom",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common_securitySensitiveDataPolicySettings"
+              }
+            ]
           }
         }
       },
@@ -2563,22 +3156,58 @@
         "x-ves-proto-message": "ves.io.schema.views.third_party_application.ReplaceSpecType",
         "properties": {
           "api_specification": {
-            "$ref": "#/components/schemas/common_wafAPISpecificationSettings"
+            "description": "Exclusive with [disable_api_definition]\n Specify API definition",
+            "x-displayname": "Enable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common_wafAPISpecificationSettings"
+              }
+            ]
           },
           "default_sensitive_data_policy": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [sensitive_data_policy]\n Apply system default sensitive data policy",
+            "x-displayname": "Default",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "disable_api_definition": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [api_specification]\n API Definition is not currently used for this virtual server",
+            "x-displayname": "Disable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "disable_api_discovery": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_api_discovery]\n",
+            "x-displayname": "Disable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "enable_api_discovery": {
-            "$ref": "#/components/schemas/common_wafApiDiscoverySetting"
+            "description": "Exclusive with [disable_api_discovery]\n",
+            "x-displayname": "Enable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common_wafApiDiscoverySetting"
+              }
+            ]
           },
           "sensitive_data_policy": {
-            "$ref": "#/components/schemas/common_securitySensitiveDataPolicySettings"
+            "description": "Exclusive with [default_sensitive_data_policy]\n Apply custom sensitive data policy",
+            "x-displayname": "Custom",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common_securitySensitiveDataPolicySettings"
+              }
+            ]
           }
         }
       }

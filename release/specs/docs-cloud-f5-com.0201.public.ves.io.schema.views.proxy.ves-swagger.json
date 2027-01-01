@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.views.proxy",
     "description": "Proxy view defines a required parameters that can be used in CRUD, to create and manage a Proxy.\n\nView will create following child objects.\n\n* virtual_host\n* advertise_policy\n* service_policy_set",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -118,6 +117,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-proxy-api-create"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.views.proxy.API.Create",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -140,11 +144,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-proxy-api-create"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.views.proxy.API.Create",
         "tags": ["config"]
       },
       "x-displayname": "Proxy",
@@ -172,7 +171,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -182,7 +181,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -192,7 +191,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -202,7 +201,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -212,7 +211,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -222,7 +221,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -232,7 +231,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -242,7 +241,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -258,6 +257,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-proxy-api-replace"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.views.proxy.API.Replace",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -290,11 +294,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-proxy-api-replace"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.views.proxy.API.Replace",
         "tags": ["config"]
       },
       "x-displayname": "Proxy",
@@ -322,7 +321,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -332,7 +331,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -342,7 +341,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -352,7 +351,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -362,7 +361,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -372,7 +371,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -382,7 +381,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -392,7 +391,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -408,6 +407,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-proxy-api-list"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.views.proxy.API.List",
         "parameters": [
           {
             "name": "namespace",
@@ -435,12 +439,13 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           },
           {
@@ -449,20 +454,16 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Status Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-proxy-api-list"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.views.proxy.API.List",
         "tags": ["config"]
       },
       "x-displayname": "Proxy",
@@ -490,7 +491,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -500,7 +501,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -510,7 +511,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -520,7 +521,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -530,7 +531,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -540,7 +541,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -550,7 +551,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -560,7 +561,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -576,6 +577,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-proxy-api-get"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.views.proxy.API.Get",
         "parameters": [
           {
             "name": "namespace",
@@ -604,7 +610,6 @@
             "required": false,
             "x-displayname": "Broken Referred Objects",
             "schema": {
-              "type": "string",
               "enum": [
                 "GET_RSP_FORMAT_DEFAULT",
                 "GET_RSP_FORMAT_FOR_CREATE",
@@ -614,15 +619,11 @@
                 "GET_RSP_FORMAT_REFERRING_OBJECTS",
                 "GET_RSP_FORMAT_BROKEN_REFERENCES"
               ],
-              "default": "GET_RSP_FORMAT_DEFAULT"
+              "default": "GET_RSP_FORMAT_DEFAULT",
+              "type": "string"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-proxy-api-get"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.views.proxy.API.Get",
         "tags": ["config"]
       },
       "delete": {
@@ -643,7 +644,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -653,7 +654,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -663,7 +664,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -673,7 +674,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -683,7 +684,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -693,7 +694,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -703,7 +704,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -713,7 +714,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -729,6 +730,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-proxy-api-delete"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.views.proxy.API.Delete",
         "parameters": [
           {
             "name": "namespace",
@@ -761,11 +767,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-proxy-api-delete"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.views.proxy.API.Delete",
         "tags": ["config"]
       },
       "x-displayname": "Proxy",
@@ -793,7 +794,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -803,7 +804,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -813,7 +814,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -823,7 +824,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -833,7 +834,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -843,7 +844,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -853,7 +854,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -863,7 +864,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -879,6 +880,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-proxy-customapi-getproxyservercacert"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.views.proxy.CustomAPI.GetProxyServerCACert",
         "parameters": [
           {
             "name": "namespace",
@@ -901,11 +907,6 @@
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-proxy-customapi-getproxyservercacert"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.views.proxy.CustomAPI.GetProxyServerCACert",
         "tags": ["config"]
       },
       "x-displayname": "Proxy",
@@ -915,6 +916,7 @@
   },
   "x-displayname": "Proxy",
   "x-ves-proto-package": "ves.io.schema.views.proxy",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "apiHttpBody": {
@@ -951,10 +953,24 @@
         "x-ves-proto-message": "ves.io.schema.views.http_loadbalancer.AdvancedOptionsType",
         "properties": {
           "buffer_policy": {
-            "$ref": "#/components/schemas/schemaBufferConfigType"
+            "description": " Some upstream applications are not capable of handling streamed data and high network latency.\n This config enables buffering the entire request before sending to upstream application. We can\n specify the maximum buffer size and buffer interval with this config.",
+            "title": "Buffer configuration for requests",
+            "x-displayname": "Buffer Policy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaBufferConfigType"
+              }
+            ]
           },
           "compression_params": {
-            "$ref": "#/components/schemas/virtual_hostCompressionType"
+            "description": " Enables load balancer to compress dispatched data from an upstream service upon client request.\n Only GZIP compression is supported",
+            "title": "Compression configuration",
+            "x-displayname": "Compression Parameters",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/virtual_hostCompressionType"
+              }
+            ]
           },
           "custom_errors": {
             "type": "object",
@@ -981,16 +997,44 @@
             "x-displayname": "Disable Default Error Pages"
           },
           "disable_http10": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_http10]\n Reject HTTP/1.0 and HTTP/0.9 traffic on this LB.",
+            "title": "Disable HTTP/1.0",
+            "x-displayname": "Disable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "disable_path_normalize": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_path_normalize]\n",
+            "title": "Disable Path normalization",
+            "x-displayname": "Disable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "enable_http10": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [disable_http10]\n Allow HTTP/1.0 and HTTP/0.9 traffic on this LB.",
+            "title": "Enable HTTP/1.0",
+            "x-displayname": "Enable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "enable_path_normalize": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [disable_path_normalize]\n",
+            "title": "Enable Path normalization",
+            "x-displayname": "Enable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "idle_timeout": {
             "type": "integer",
@@ -1026,7 +1070,14 @@
             }
           },
           "no_request_limit_per_connection": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [max_requests_per_connection]\n This option disables the maximum requests per connection limit.\n When selected, no limit is enforced, and connections can handle unlimited requests.",
+            "title": "Disable the max requests per connection option",
+            "x-displayname": "No Request Limit",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "request_cookies_to_add": {
             "type": "array",
@@ -1234,10 +1285,24 @@
         "x-ves-proto-message": "ves.io.schema.views.proxy.CreateRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/viewsproxyCreateSpecType"
+            "description": " Specification of the desired behavior of the tenant",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsproxyCreateSpecType"
+              }
+            ]
           }
         }
       },
@@ -1246,13 +1311,34 @@
         "x-ves-proto-message": "ves.io.schema.views.proxy.CreateResponse",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/viewsproxyGetSpecType"
+            "description": " Specification of the desired behavior of the tenant",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsproxyGetSpecType"
+              }
+            ]
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -1293,7 +1379,14 @@
         "x-ves-proto-message": "ves.io.schema.views.proxy.DynamicHttpProxyType",
         "properties": {
           "more_option": {
-            "$ref": "#/components/schemas/http_loadbalancerAdvancedOptionsType"
+            "description": " Advanced More options like header manipulation, compression etc.",
+            "title": "AdvancedMore Options",
+            "x-displayname": "Advanced Options",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/http_loadbalancerAdvancedOptionsType"
+              }
+            ]
           }
         }
       },
@@ -1305,10 +1398,24 @@
         "x-ves-proto-message": "ves.io.schema.views.proxy.DynamicHttpsProxyType",
         "properties": {
           "more_option": {
-            "$ref": "#/components/schemas/http_loadbalancerAdvancedOptionsType"
+            "description": " Advanced More options like header manipulation, compression etc.",
+            "title": "AdvancedMore Options",
+            "x-displayname": "Advanced Options",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/http_loadbalancerAdvancedOptionsType"
+              }
+            ]
           },
           "tls_params": {
-            "$ref": "#/components/schemas/schemaviewsDownstreamTlsParamsType"
+            "description": " Fake down stream TLS Parameters like certificate, private key, etc for all destinations of proxy",
+            "title": "Down Stream TLS Parameters",
+            "x-displayname": "Down Stream TLS Parameters",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsDownstreamTlsParamsType"
+              }
+            ]
           }
         }
       },
@@ -1321,7 +1428,14 @@
         "x-ves-proto-message": "ves.io.schema.views.proxy.DynamicProxyType",
         "properties": {
           "disable_dns_masquerade": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_dns_masquerade]\n DNS queries for proxy domains will not be resolved to proxy VIP.",
+            "title": "Disable DNS Masquerade",
+            "x-displayname": "Disable DNS Masquerade",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "domains": {
             "type": "array",
@@ -1348,16 +1462,44 @@
             }
           },
           "enable_dns_masquerade": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [disable_dns_masquerade]\n DNS queries for proxy domains will be resolved to proxy VIP.",
+            "title": "Enable DNS Masquerade",
+            "x-displayname": "Enable DNS Masquerade",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "http_proxy": {
-            "$ref": "#/components/schemas/proxyDynamicHttpProxyType"
+            "description": "Exclusive with [https_proxy sni_proxy]\n Destination is determined based on Host header in HTTP connections",
+            "title": "HTTP proxy",
+            "x-displayname": "HTTP proxy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/proxyDynamicHttpProxyType"
+              }
+            ]
           },
           "https_proxy": {
-            "$ref": "#/components/schemas/proxyDynamicHttpsProxyType"
+            "description": "Exclusive with [http_proxy sni_proxy]\n Connections are selected based on SNI and destination is determined based on Host header in HTTP connections",
+            "title": "HTTPS proxy",
+            "x-displayname": "HTTPS proxy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/proxyDynamicHttpsProxyType"
+              }
+            ]
           },
           "sni_proxy": {
-            "$ref": "#/components/schemas/proxyDynamicSniProxyType"
+            "description": "Exclusive with [http_proxy https_proxy]\n Destination is determined based on SNI in TLS connections",
+            "title": "SNI proxy",
+            "x-displayname": "SNI proxy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/proxyDynamicSniProxyType"
+              }
+            ]
           }
         }
       },
@@ -1389,7 +1531,14 @@
         "x-ves-proto-message": "ves.io.schema.views.proxy.GetResponse",
         "properties": {
           "create_form": {
-            "$ref": "#/components/schemas/proxyCreateRequest"
+            "description": "Format used to create a new similar object",
+            "title": "create_form",
+            "x-displayname": "CreateRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/proxyCreateRequest"
+              }
+            ]
           },
           "deleted_referred_objects": {
             "type": "array",
@@ -1410,7 +1559,14 @@
             "x-displayname": "Disabled Referred Objects"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "referring_objects": {
             "type": "array",
@@ -1422,10 +1578,24 @@
             "x-displayname": "Referring Objects"
           },
           "replace_form": {
-            "$ref": "#/components/schemas/proxyReplaceRequest"
+            "description": "Format to replace changeable values in object",
+            "title": "replace_form",
+            "x-displayname": "ReplaceRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/proxyReplaceRequest"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/viewsproxyGetSpecType"
+            "description": " Specification of the desired behavior of the tenant",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsproxyGetSpecType"
+              }
+            ]
           },
           "status": {
             "type": "array",
@@ -1437,7 +1607,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -1450,10 +1627,24 @@
         "x-ves-proto-message": "ves.io.schema.views.proxy.HttpConnectProxyType",
         "properties": {
           "enable_http": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with []\n HTTP connect transaction is in cleartext(unencrypted)",
+            "title": "HTTP Connect",
+            "x-displayname": "HTTP Connect",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "more_option": {
-            "$ref": "#/components/schemas/http_loadbalancerAdvancedOptionsType"
+            "description": " Advanced More options like header manipulation, compression etc.",
+            "title": "AdvancedMore Options",
+            "x-displayname": "Advanced Options",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/http_loadbalancerAdvancedOptionsType"
+              }
+            ]
           }
         }
       },
@@ -1510,7 +1701,14 @@
             "x-displayname": "Disabled"
           },
           "get_spec": {
-            "$ref": "#/components/schemas/viewsproxyGetSpecType"
+            "description": " If ListRequest has any specified report_fields, it will appear in object",
+            "title": "get_spec",
+            "x-displayname": "Get Specification",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsproxyGetSpecType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -1519,7 +1717,14 @@
             "x-displayname": "Labels"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " If list request has report_fields set then metadata will\n contain all the metadata associated with the object.",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "name": {
             "type": "string",
@@ -1536,7 +1741,14 @@
             "x-ves-example": "ns1"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "status_set": {
             "type": "array",
@@ -1548,7 +1760,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " If list request has report_fields set then system_metadata will\n contain all the system generated details of this object.",
+            "title": "system_metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -1574,10 +1793,24 @@
         "x-ves-proto-message": "ves.io.schema.views.proxy.ReplaceRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/viewsproxyReplaceSpecType"
+            "description": " Specification of the desired behavior of the tenant",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsproxyReplaceSpecType"
+              }
+            ]
           }
         }
       },
@@ -1602,7 +1835,14 @@
             "x-displayname": "Conditions"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaStatusMetaType"
+            "description": " Standard status's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusMetaType"
+              }
+            ]
           },
           "object_refs": {
             "type": "array",
@@ -1814,7 +2054,14 @@
             "x-displayname": "Overwrite"
           },
           "secret_value": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": "Exclusive with [value]\n Secret Value of the Cookie header",
+            "title": "Secret Value",
+            "x-displayname": "Secret Value",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "value": {
             "type": "string",
@@ -1907,10 +2154,24 @@
         "x-ves-proto-message": "ves.io.schema.ErrorType",
         "properties": {
           "code": {
-            "$ref": "#/components/schemas/schemaErrorCode"
+            "description": " A simple general code by category",
+            "title": "code",
+            "x-displayname": "Code",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaErrorCode"
+              }
+            ]
           },
           "error_obj": {
-            "$ref": "#/components/schemas/protobufAny"
+            "description": " A structured error object for machine parsing",
+            "title": "error_obj",
+            "x-displayname": "Error Object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protobufAny"
+              }
+            ]
           },
           "message": {
             "type": "string",
@@ -1985,7 +2246,14 @@
             }
           },
           "secret_value": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": "Exclusive with [value]\n Secret Value of the HTTP header.",
+            "title": "Secret Value",
+            "x-displayname": "Secret Value",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "value": {
             "type": "string",
@@ -2031,7 +2299,14 @@
             "x-displayname": "Pending"
           },
           "result": {
-            "$ref": "#/components/schemas/schemaStatusType"
+            "description": " If result is set with the Failure field, the object will be persisted to storage and then deleted,\n ensuring that other clients can observe the deletion.",
+            "title": "result",
+            "x-displayname": "Result",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusType"
+              }
+            ]
           }
         }
       },
@@ -2249,13 +2524,34 @@
         "x-ves-proto-message": "ves.io.schema.SecretType",
         "properties": {
           "blindfold_secret_info": {
-            "$ref": "#/components/schemas/schemaBlindfoldSecretInfoType"
+            "description": "Exclusive with [clear_secret_info none]\n Blindfold Secret is used for the secrets managed by F5XC Secret Management Service",
+            "title": "Blindfold Secret",
+            "x-displayname": "Blindfold Secret",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaBlindfoldSecretInfoType"
+              }
+            ]
           },
           "clear_secret_info": {
-            "$ref": "#/components/schemas/schemaClearSecretInfoType"
+            "description": "Exclusive with [blindfold_secret_info none]\n Clear Secret is used for the secrets that are not encrypted",
+            "title": "Clear Secret",
+            "x-displayname": "Clear Secret",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaClearSecretInfoType"
+              }
+            ]
           },
           "none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [blindfold_secret_info clear_secret_info]\n No private key will be stored or used. Choose this only when you need a public certificate for verification (e.g., validating SAML/JWT signatures). Not suitable for TLS or any use case that requires presenting a certificate, those will fail without a private key.",
+            "title": "None",
+            "x-displayname": "None",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -2299,10 +2595,24 @@
             }
           },
           "add_httponly": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ignore_httponly]\n",
+            "title": "add_httponly",
+            "x-displayname": "Add",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "add_partitioned": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ignore_partitioned]\n",
+            "title": "add_partitioned",
+            "x-displayname": "Add",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "add_path": {
             "type": "string",
@@ -2316,34 +2626,104 @@
             }
           },
           "add_secure": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ignore_secure]\n",
+            "title": "add_secure",
+            "x-displayname": "Add",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ignore_domain": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [add_domain]\n Ignore max age attribute",
+            "title": "ignore_domain",
+            "x-displayname": "Ignore Domain",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ignore_expiry": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [add_expiry]\n Ignore expiry attribute",
+            "title": "ignore_expiry",
+            "x-displayname": "Ignore Expiry",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ignore_httponly": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [add_httponly]\n",
+            "title": "ignore_httponly",
+            "x-displayname": "Ignore",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ignore_max_age": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [max_age_value]\n Ignore max age attribute",
+            "title": "ignore_max_age",
+            "x-displayname": "Ignore Max Age",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ignore_partitioned": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [add_partitioned]\n",
+            "title": "ignore_partitioned",
+            "x-displayname": "Ignore",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ignore_path": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [add_path]\n Ignore path attribute",
+            "title": "ignore_domain",
+            "x-displayname": "Ignore Path",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ignore_samesite": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [samesite_lax samesite_none samesite_strict]\n Ignore Samesite attribute",
+            "title": "ignore_samesite",
+            "x-displayname": "Ignore",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ignore_secure": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [add_secure]\n",
+            "title": "ignore_secure",
+            "x-displayname": "Ignore",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ignore_value": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [secret_value value]\n Ignore value of cookie",
+            "title": "ignore_value",
+            "x-displayname": "Ignore",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "max_age_value": {
             "type": "integer",
@@ -2376,16 +2756,44 @@
             "x-displayname": "Overwrite"
           },
           "samesite_lax": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ignore_samesite samesite_none samesite_strict]\n Add Samesite attribute with Lax. Means that the cookie is not sent on cross-site requests",
+            "title": "lax",
+            "x-displayname": "Lax",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "samesite_none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ignore_samesite samesite_lax samesite_strict]\n Add Samesite attribute with None. Means that the browser sends the cookie with both cross-site and same-site requests",
+            "title": "none",
+            "x-displayname": "None",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "samesite_strict": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ignore_samesite samesite_lax samesite_none]\n Add Samesite attribute with Strict. Means that the browser sends the cookie only for same-site requests",
+            "title": "strict",
+            "x-displayname": "Strict",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "secret_value": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": "Exclusive with [ignore_value value]\n Secret Value of the Cookie header",
+            "title": "Secret Value",
+            "x-displayname": "Secret Value",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "value": {
             "type": "string",
@@ -2428,7 +2836,14 @@
             "x-ves-example": "ver-instance-1"
           },
           "publish": {
-            "$ref": "#/components/schemas/schemaStatusPublishType"
+            "description": " Decides wether this status object will be propagated to user.",
+            "title": "publish",
+            "x-displayname": "Publish",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusPublishType"
+              }
+            ]
           },
           "status_id": {
             "type": "string",
@@ -2543,7 +2958,14 @@
             "x-ves-example": "value"
           },
           "initializers": {
-            "$ref": "#/components/schemas/schemaInitializersType"
+            "description": " An initializer is a controller which enforces some system invariant at object creation time.\n This field is a list of initializers that have not yet acted on this object. If nil or empty,\n this object has been completely initialized. Otherwise, the object is considered uninitialized\n and is hidden (in list/watch and get calls) from clients that haven't explicitly asked to\n observe uninitialized objects.\n\n When an object is created, the system will populate this list with the current set of initializers.\n Only privileged users may set or modify this list. Once it is empty, it may not be modified further\n by any user.",
+            "title": "initializers",
+            "x-displayname": "Initializers",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaInitializersType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -2568,7 +2990,14 @@
             "x-ves-example": "0"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -2611,7 +3040,14 @@
             }
           },
           "custom_hash_algorithms": {
-            "$ref": "#/components/schemas/schemaHashAlgorithms"
+            "description": "Exclusive with [disable_ocsp_stapling use_system_defaults]\n Use hash algorithms in the custom order. F5XC will try to fetch ocsp response from the CA in the given order. Additionally, LoadBalancer will not become active until ocspResponse cannot be fetched if the certificate has MustStaple extension set.",
+            "title": "Use Custom Order for Hash Algorithms",
+            "x-displayname": "Use hash algorithms in custom order",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaHashAlgorithms"
+              }
+            ]
           },
           "description": {
             "type": "string",
@@ -2621,13 +3057,38 @@
             "x-ves-example": "Certificate used in production environment"
           },
           "disable_ocsp_stapling": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [custom_hash_algorithms use_system_defaults]\n Disable OCSP Stapling. F5XC will not fetch and staple OCSP Response for this certificate.\n This is the default behavior if no choice is selected.",
+            "title": "Disable OCSP Stapling",
+            "x-displayname": "Disable OCSP Stapling",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "private_key": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " TLS Private Key data in unencrypted PEM format including the PEM headers. The data may be optionally secured using BlindFold. TLS key has to match the accompanying certificate.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "private_key",
+            "x-displayname": "Private Key",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "use_system_defaults": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [custom_hash_algorithms disable_ocsp_stapling]\n Use F5XC Default Settings to fetch and staple OCSP Response.\n OCSP Response will be stapled if it can be fetched. Additionally, LoadBalancer will not become active until ocspResponse cannot be fetched if the certificate has MustStaple extension set.\n F5XC will try to fetch OCSPResponse with sha256 and sha1 as HashAlgorithm, in that order.",
+            "title": "Fetch with F5XC default settings",
+            "x-displayname": "Fetch with F5XC default settings",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -2667,13 +3128,38 @@
         "x-ves-proto-message": "ves.io.schema.TlsInterceptionRule",
         "properties": {
           "disable_interception": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_interception]\n Disable Interception",
+            "title": "Disable Interception",
+            "x-displayname": "Disable Interception",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "domain_match": {
-            "$ref": "#/components/schemas/schemaDomainType"
+            "description": " Domain value or regular expression to match\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Domain Match",
+            "x-displayname": "Match Domain",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaDomainType"
+              }
+            ]
           },
           "enable_interception": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [disable_interception]\n Enable Interception",
+            "title": "Enable Interception",
+            "x-displayname": "Enable Interception",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -2688,13 +3174,34 @@
         "x-ves-proto-message": "ves.io.schema.TlsInterceptionType",
         "properties": {
           "custom_certificate": {
-            "$ref": "#/components/schemas/schemaTlsCertificateType"
+            "description": "Exclusive with [volterra_certificate]\n Certificates for generating intermediate certificate for TLS interception.",
+            "title": "Custom Signing Certificate",
+            "x-displayname": "Custom Signing Certificate",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaTlsCertificateType"
+              }
+            ]
           },
           "enable_for_all_domains": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [policy]\n Enable interception for all domains",
+            "title": "Enable For All Domains",
+            "x-displayname": "Enable For All Domains",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "policy": {
-            "$ref": "#/components/schemas/schemaTlsInterceptionPolicy"
+            "description": "Exclusive with [enable_for_all_domains]\n Policy to enable/disable specific domains, with implicit enable all domains",
+            "title": "Policy for specific domains",
+            "x-displayname": "Enable/Disable for Specific Domains",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaTlsInterceptionPolicy"
+              }
+            ]
           },
           "trusted_ca_url": {
             "type": "string",
@@ -2708,10 +3215,24 @@
             }
           },
           "volterra_certificate": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [custom_certificate]\n F5XC certificates for generating intermediate certificate for TLS interception.",
+            "title": "F5XC Signing Certificate",
+            "x-displayname": "F5XC Signing Certificate",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "volterra_trusted_ca": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [trusted_ca_url]\n F5XC Root CA Certificate for validating upstream server certificate",
+            "title": "F5XC List",
+            "x-displayname": "F5XC Default Root CA Certificate",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -2805,7 +3326,14 @@
         "x-ves-proto-message": "ves.io.schema.views.DownstreamTlsParamsType",
         "properties": {
           "no_mtls": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [use_mtls]\n",
+            "title": "No mTLS",
+            "x-displayname": "Disable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "tls_certificates": {
             "type": "array",
@@ -2825,10 +3353,24 @@
             }
           },
           "tls_config": {
-            "$ref": "#/components/schemas/viewsTlsConfig"
+            "description": " Configuration of TLS settings such as min/max TLS version and ciphersuites",
+            "title": "TLS Config",
+            "x-displayname": "TLS",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsTlsConfig"
+              }
+            ]
           },
           "use_mtls": {
-            "$ref": "#/components/schemas/viewsDownstreamTlsValidationContext"
+            "description": "Exclusive with [no_mtls]\n",
+            "title": "Use mTLS",
+            "x-displayname": "Enable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsDownstreamTlsValidationContext"
+              }
+            ]
           }
         }
       },
@@ -2930,10 +3472,24 @@
             }
           },
           "max_version": {
-            "$ref": "#/components/schemas/schemaTlsProtocol"
+            "description": " Maximum TLS protocol version.",
+            "title": "maximum_protocol_version",
+            "x-displayname": "Maximum TLS version",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaTlsProtocol"
+              }
+            ]
           },
           "min_version": {
-            "$ref": "#/components/schemas/schemaTlsProtocol"
+            "description": " Minimum TLS protocol version.",
+            "title": "minimum_protocol_version",
+            "x-displayname": "Minimum TLS version",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaTlsProtocol"
+              }
+            ]
           }
         }
       },
@@ -2954,13 +3510,34 @@
             "x-displayname": "Client Certificate Optional"
           },
           "crl": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": "Exclusive with [no_crl]\n\n Client certificate is verified against CRL.\n Specify the CRL server information to download the certificate revocation list",
+            "title": "Verify client certificate with CRL",
+            "x-displayname": "CRL",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "no_crl": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [crl]\n Client certificate revocation status is not verified",
+            "title": "No client certificate verification with CRL",
+            "x-displayname": "No CRL",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "trusted_ca": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": "Exclusive with [trusted_ca_url]\n Select/Add a Root CA Certificate object to associate with this Load Balancer",
+            "title": "trusted_ca",
+            "x-displayname": "Root CA Certificate",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "trusted_ca_url": {
             "type": "string",
@@ -2976,10 +3553,24 @@
             }
           },
           "xfcc_disabled": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [xfcc_options]\n No X-Forwarded-Client-Cert header will be added",
+            "title": "No XFCC header",
+            "x-displayname": "Disabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "xfcc_options": {
-            "$ref": "#/components/schemas/viewsXfccHeaderKeys"
+            "description": "Exclusive with [xfcc_disabled]\n X-Forwarded-Client-Cert header will be added with the configured fields",
+            "title": "Add XFCC header",
+            "x-displayname": "Enabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsXfccHeaderKeys"
+              }
+            ]
           }
         }
       },
@@ -3010,16 +3601,44 @@
         "x-ves-proto-message": "ves.io.schema.views.TlsConfig",
         "properties": {
           "custom_security": {
-            "$ref": "#/components/schemas/viewsCustomCiphers"
+            "description": "Exclusive with [default_security low_security medium_security]\n Custom selection of TLS versions and cipher suites",
+            "title": "Custom Security",
+            "x-displayname": "Custom",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsCustomCiphers"
+              }
+            ]
           },
           "default_security": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [custom_security low_security medium_security]\n TLS v1.2+ with PFS ciphers and strong crypto algorithms.",
+            "title": "Default Security",
+            "x-displayname": "High",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "low_security": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [custom_security default_security medium_security]\n TLS v1.0+ including non-PFS ciphers and weak crypto algorithms.",
+            "title": "Low Security",
+            "x-displayname": "Low",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "medium_security": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [custom_security default_security low_security]\n TLS v1.0+ with PFS ciphers and medium strength crypto algorithms.",
+            "title": "Medium Security",
+            "x-displayname": "Medium",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -3042,10 +3661,32 @@
             }
           },
           "network": {
-            "$ref": "#/components/schemas/viewsSiteNetwork"
+            "description": " Select network types to be used on site\n By default VIP chosen as ip address of primary network interface in the network\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Network",
+            "x-displayname": "Network",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsSiteNetwork"
+              }
+            ]
           },
           "site": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": " Reference to site object\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Site",
+            "x-displayname": "Site Reference",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           }
         }
       },
@@ -3071,13 +3712,34 @@
             }
           },
           "site": {
-            "$ref": "#/components/schemas/viewsWhereSite"
+            "description": "Exclusive with [virtual_site]\n Advertise on a customer site and a given network.",
+            "title": "Site",
+            "x-displayname": "Site",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsWhereSite"
+              }
+            ]
           },
           "use_default_port": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [port]\n For HTTP, default is 80. For HTTPS/SNI-Proxy, default is 443.",
+            "title": "Use Default port",
+            "x-displayname": "Use Default Listen Port",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "virtual_site": {
-            "$ref": "#/components/schemas/viewsWhereVirtualSite"
+            "description": "Exclusive with [site]\n Advertise on a customer virtual site and a given network.",
+            "title": "Virtual Site",
+            "x-displayname": "Virtual Site",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsWhereVirtualSite"
+              }
+            ]
           }
         }
       },
@@ -3090,10 +3752,32 @@
         "x-ves-proto-message": "ves.io.schema.views.WhereVirtualSite",
         "properties": {
           "network": {
-            "$ref": "#/components/schemas/viewsSiteNetwork"
+            "description": " Select network types to be used on site.\n IP address of primary network interface in the network\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Network",
+            "x-displayname": "Network",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsSiteNetwork"
+              }
+            ]
           },
           "virtual_site": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": " Reference to virtual site object\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Virtual Site",
+            "x-displayname": "Virtual Site Reference",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           }
         }
       },
@@ -3134,7 +3818,13 @@
         "x-ves-proto-message": "ves.io.schema.views.proxy.CreateSpecType",
         "properties": {
           "active_forward_proxy_policies": {
-            "$ref": "#/components/schemas/schemanetwork_firewallActiveForwardProxyPoliciesType"
+            "description": "Exclusive with [no_forward_proxy_policy]\n Forward proxy policies active for this proxy",
+            "x-displayname": "Active Proxy Policies",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemanetwork_firewallActiveForwardProxyPoliciesType"
+              }
+            ]
           },
           "connection_timeout": {
             "type": "integer",
@@ -3147,31 +3837,85 @@
             }
           },
           "do_not_advertise": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [site_virtual_sites]\n Do not Instantiate this Proxy",
+            "x-displayname": "Do Not Instantiate",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "dynamic_proxy": {
-            "$ref": "#/components/schemas/proxyDynamicProxyType"
+            "description": "Exclusive with [http_proxy]\n This is dynamic reverse proxy, Upstream connection will be determined based on Host header or SNI header",
+            "x-displayname": "Dynamic Reverse Proxy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/proxyDynamicProxyType"
+              }
+            ]
           },
           "http_proxy": {
-            "$ref": "#/components/schemas/proxyHttpConnectProxyType"
+            "description": "Exclusive with [dynamic_proxy]\n This is HTTP connect Proxy, Upstream connection will be determined based on HTTP connect protocol",
+            "x-displayname": "HTTP Connect Proxy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/proxyHttpConnectProxyType"
+              }
+            ]
           },
           "no_forward_proxy_policy": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [active_forward_proxy_policies]\n Proxy Policy is disabled for this proxy.",
+            "x-displayname": "Disable Proxy Policy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_interception": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [tls_intercept]\n\n TLS interception is not enabled",
+            "x-displayname": "No TLS Interception",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "site_local_inside_network": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [site_local_network]\n Interface belongs to site local network inside",
+            "x-displayname": "Site Local Network Inside",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "site_local_network": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [site_local_inside_network]\n Interface belongs to site local network (outside)",
+            "x-displayname": "Site Local Network (Outside)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "site_virtual_sites": {
-            "$ref": "#/components/schemas/viewsAdvertiseSiteVsite"
+            "description": "Exclusive with [do_not_advertise]\n Instantiate this proxy on specific sites and/or virtual sites",
+            "x-displayname": "Site or Virtual Site",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsAdvertiseSiteVsite"
+              }
+            ]
           },
           "tls_intercept": {
-            "$ref": "#/components/schemas/schemaTlsInterceptionType"
+            "description": "Exclusive with [no_interception]\n\n Specify TLS interception configuration",
+            "x-displayname": "TLS Interception",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaTlsInterceptionType"
+              }
+            ]
           }
         }
       },
@@ -3188,7 +3932,13 @@
         "x-ves-proto-message": "ves.io.schema.views.proxy.GetSpecType",
         "properties": {
           "active_forward_proxy_policies": {
-            "$ref": "#/components/schemas/schemanetwork_firewallActiveForwardProxyPoliciesType"
+            "description": "Exclusive with [no_forward_proxy_policy]\n Forward proxy policies active for this proxy",
+            "x-displayname": "Active Proxy Policies",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemanetwork_firewallActiveForwardProxyPoliciesType"
+              }
+            ]
           },
           "connection_timeout": {
             "type": "integer",
@@ -3201,31 +3951,85 @@
             }
           },
           "do_not_advertise": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [site_virtual_sites]\n Do not Instantiate this Proxy",
+            "x-displayname": "Do Not Instantiate",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "dynamic_proxy": {
-            "$ref": "#/components/schemas/proxyDynamicProxyType"
+            "description": "Exclusive with [http_proxy]\n This is dynamic reverse proxy, Upstream connection will be determined based on Host header or SNI header",
+            "x-displayname": "Dynamic Reverse Proxy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/proxyDynamicProxyType"
+              }
+            ]
           },
           "http_proxy": {
-            "$ref": "#/components/schemas/proxyHttpConnectProxyType"
+            "description": "Exclusive with [dynamic_proxy]\n This is HTTP connect Proxy, Upstream connection will be determined based on HTTP connect protocol",
+            "x-displayname": "HTTP Connect Proxy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/proxyHttpConnectProxyType"
+              }
+            ]
           },
           "no_forward_proxy_policy": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [active_forward_proxy_policies]\n Proxy Policy is disabled for this proxy.",
+            "x-displayname": "Disable Proxy Policy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_interception": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [tls_intercept]\n\n TLS interception is not enabled",
+            "x-displayname": "No TLS Interception",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "site_local_inside_network": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [site_local_network]\n Interface belongs to site local network inside",
+            "x-displayname": "Site Local Network Inside",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "site_local_network": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [site_local_inside_network]\n Interface belongs to site local network (outside)",
+            "x-displayname": "Site Local Network (Outside)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "site_virtual_sites": {
-            "$ref": "#/components/schemas/viewsAdvertiseSiteVsite"
+            "description": "Exclusive with [do_not_advertise]\n Instantiate this proxy on specific sites and/or virtual sites",
+            "x-displayname": "Site or Virtual Site",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsAdvertiseSiteVsite"
+              }
+            ]
           },
           "tls_intercept": {
-            "$ref": "#/components/schemas/schemaTlsInterceptionType"
+            "description": "Exclusive with [no_interception]\n\n Specify TLS interception configuration",
+            "x-displayname": "TLS Interception",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaTlsInterceptionType"
+              }
+            ]
           }
         }
       },
@@ -3242,7 +4046,13 @@
         "x-ves-proto-message": "ves.io.schema.views.proxy.ReplaceSpecType",
         "properties": {
           "active_forward_proxy_policies": {
-            "$ref": "#/components/schemas/schemanetwork_firewallActiveForwardProxyPoliciesType"
+            "description": "Exclusive with [no_forward_proxy_policy]\n Forward proxy policies active for this proxy",
+            "x-displayname": "Active Proxy Policies",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemanetwork_firewallActiveForwardProxyPoliciesType"
+              }
+            ]
           },
           "connection_timeout": {
             "type": "integer",
@@ -3255,31 +4065,85 @@
             }
           },
           "do_not_advertise": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [site_virtual_sites]\n Do not Instantiate this Proxy",
+            "x-displayname": "Do Not Instantiate",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "dynamic_proxy": {
-            "$ref": "#/components/schemas/proxyDynamicProxyType"
+            "description": "Exclusive with [http_proxy]\n This is dynamic reverse proxy, Upstream connection will be determined based on Host header or SNI header",
+            "x-displayname": "Dynamic Reverse Proxy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/proxyDynamicProxyType"
+              }
+            ]
           },
           "http_proxy": {
-            "$ref": "#/components/schemas/proxyHttpConnectProxyType"
+            "description": "Exclusive with [dynamic_proxy]\n This is HTTP connect Proxy, Upstream connection will be determined based on HTTP connect protocol",
+            "x-displayname": "HTTP Connect Proxy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/proxyHttpConnectProxyType"
+              }
+            ]
           },
           "no_forward_proxy_policy": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [active_forward_proxy_policies]\n Proxy Policy is disabled for this proxy.",
+            "x-displayname": "Disable Proxy Policy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_interception": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [tls_intercept]\n\n TLS interception is not enabled",
+            "x-displayname": "No TLS Interception",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "site_local_inside_network": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [site_local_network]\n Interface belongs to site local network inside",
+            "x-displayname": "Site Local Network Inside",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "site_local_network": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [site_local_inside_network]\n Interface belongs to site local network (outside)",
+            "x-displayname": "Site Local Network (Outside)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "site_virtual_sites": {
-            "$ref": "#/components/schemas/viewsAdvertiseSiteVsite"
+            "description": "Exclusive with [do_not_advertise]\n Instantiate this proxy on specific sites and/or virtual sites",
+            "x-displayname": "Site or Virtual Site",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsAdvertiseSiteVsite"
+              }
+            ]
           },
           "tls_intercept": {
-            "$ref": "#/components/schemas/schemaTlsInterceptionType"
+            "description": "Exclusive with [no_interception]\n\n Specify TLS interception configuration",
+            "x-displayname": "TLS Interception",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaTlsInterceptionType"
+              }
+            ]
           }
         }
       },

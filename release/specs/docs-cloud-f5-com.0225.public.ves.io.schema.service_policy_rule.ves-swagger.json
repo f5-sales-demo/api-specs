@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.service_policy_rule",
     "description": "A service_policy_rule object consists of an unordered list of predicates and an action. The predicates are evaluated against a set of input fields that are\nextracted from or derived from an L7 request API. A request API is considered to match a rule if all predicates in the rule evaluate to true for that request.\nAny predicates that are not specified in a rule are implicitly considered to be true. If a request API matches a rule, the action specified for the rule is\nenforced for that request.\n\nA service_policy_rule can be part of exactly one service_policy and must belong to the same namespace as the service policy.",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -118,6 +117,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-service_policy_rule-api-create"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.service_policy_rule.API.Create",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -140,11 +144,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-service_policy_rule-api-create"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.service_policy_rule.API.Create",
         "tags": ["config"]
       },
       "x-displayname": "Service Policy Rule",
@@ -172,7 +171,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -182,7 +181,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -192,7 +191,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -202,7 +201,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -212,7 +211,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -222,7 +221,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -232,7 +231,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -242,7 +241,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -258,6 +257,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-service_policy_rule-api-replace"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.service_policy_rule.API.Replace",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -290,11 +294,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-service_policy_rule-api-replace"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.service_policy_rule.API.Replace",
         "tags": ["config"]
       },
       "x-displayname": "Service Policy Rule",
@@ -322,7 +321,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -332,7 +331,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -342,7 +341,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -352,7 +351,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -362,7 +361,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -372,7 +371,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -382,7 +381,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -392,7 +391,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -408,6 +407,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-service_policy_rule-api-list"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.service_policy_rule.API.List",
         "parameters": [
           {
             "name": "namespace",
@@ -435,12 +439,13 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           },
           {
@@ -449,20 +454,16 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Status Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-service_policy_rule-api-list"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.service_policy_rule.API.List",
         "tags": ["config"]
       },
       "x-displayname": "Service Policy Rule",
@@ -490,7 +491,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -500,7 +501,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -510,7 +511,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -520,7 +521,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -530,7 +531,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -540,7 +541,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -550,7 +551,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -560,7 +561,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -576,6 +577,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-service_policy_rule-api-get"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.service_policy_rule.API.Get",
         "parameters": [
           {
             "name": "namespace",
@@ -604,7 +610,6 @@
             "required": false,
             "x-displayname": "Broken Referred Objects",
             "schema": {
-              "type": "string",
               "enum": [
                 "GET_RSP_FORMAT_DEFAULT",
                 "GET_RSP_FORMAT_FOR_CREATE",
@@ -614,15 +619,11 @@
                 "GET_RSP_FORMAT_REFERRING_OBJECTS",
                 "GET_RSP_FORMAT_BROKEN_REFERENCES"
               ],
-              "default": "GET_RSP_FORMAT_DEFAULT"
+              "default": "GET_RSP_FORMAT_DEFAULT",
+              "type": "string"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-service_policy_rule-api-get"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.service_policy_rule.API.Get",
         "tags": ["config"]
       },
       "delete": {
@@ -643,7 +644,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -653,7 +654,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -663,7 +664,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -673,7 +674,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -683,7 +684,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -693,7 +694,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -703,7 +704,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -713,7 +714,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -729,6 +730,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-service_policy_rule-api-delete"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.service_policy_rule.API.Delete",
         "parameters": [
           {
             "name": "namespace",
@@ -761,11 +767,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-service_policy_rule-api-delete"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.service_policy_rule.API.Delete",
         "tags": ["config"]
       },
       "x-displayname": "Service Policy Rule",
@@ -775,6 +776,7 @@
   },
   "x-displayname": "Service Policy Rule",
   "x-ves-proto-package": "ves.io.schema.service_policy_rule",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "app_firewallAppFirewallViolationType": {
@@ -923,7 +925,18 @@
         "x-ves-proto-message": "ves.io.schema.policy.AppFirewallAttackTypeContext",
         "properties": {
           "context": {
-            "$ref": "#/components/schemas/policyDetectionContext"
+            "description": "\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Context",
+            "x-displayname": "Context",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyDetectionContext"
+              }
+            ]
           },
           "context_name": {
             "type": "string",
@@ -937,7 +950,19 @@
             }
           },
           "exclude_attack_type": {
-            "$ref": "#/components/schemas/app_firewallAttackType"
+            "description": "\nExample: ` \"ATTACK_TYPE_SQL_INJECTION\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "AttackType",
+            "x-displayname": "Attack Type",
+            "x-ves-example": "ATTACK_TYPE_SQL_INJECTION",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_firewallAttackType"
+              }
+            ]
           }
         }
       },
@@ -1014,7 +1039,18 @@
         "x-ves-proto-message": "ves.io.schema.policy.AppFirewallSignatureContext",
         "properties": {
           "context": {
-            "$ref": "#/components/schemas/policyDetectionContext"
+            "description": "\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Context",
+            "x-displayname": "Context",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyDetectionContext"
+              }
+            ]
           },
           "context_name": {
             "type": "string",
@@ -1051,7 +1087,18 @@
         "x-ves-proto-message": "ves.io.schema.policy.AppFirewallViolationContext",
         "properties": {
           "context": {
-            "$ref": "#/components/schemas/policyDetectionContext"
+            "description": "\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Context",
+            "x-displayname": "Context",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyDetectionContext"
+              }
+            ]
           },
           "context_name": {
             "type": "string",
@@ -1065,7 +1112,19 @@
             }
           },
           "exclude_violation": {
-            "$ref": "#/components/schemas/app_firewallAppFirewallViolationType"
+            "description": "\nExample: ` \"VIOL_MANDATORY_HEADER\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "ViolationType",
+            "x-displayname": "Violation Type",
+            "x-ves-example": "VIOL_MANDATORY_HEADER",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_firewallAppFirewallViolationType"
+              }
+            ]
           }
         }
       },
@@ -1079,10 +1138,24 @@
         "x-ves-proto-message": "ves.io.schema.policy.ArgMatcherType",
         "properties": {
           "check_not_present": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [check_present item]\n Check that the argument is not present.",
+            "title": "check_not_present",
+            "x-displayname": "Not Present",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "check_present": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [check_not_present item]\n Check that the argument is present.",
+            "title": "check_present",
+            "x-displayname": "Present",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "invert_matcher": {
             "type": "boolean",
@@ -1091,7 +1164,14 @@
             "x-displayname": "Invert Matcher"
           },
           "item": {
-            "$ref": "#/components/schemas/policyMatcherType"
+            "description": "Exclusive with [check_not_present check_present]\n Criteria for matching the values for the Arg. The match is successful if any of the values in the input satisfies the criteria in the matcher.",
+            "title": "item",
+            "x-displayname": "Match Values",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyMatcherType"
+              }
+            ]
           },
           "name": {
             "type": "string",
@@ -1192,10 +1272,24 @@
         "x-ves-proto-message": "ves.io.schema.policy.CookieMatcherType",
         "properties": {
           "check_not_present": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [check_present item]\n Check that the cookie is not present.",
+            "title": "check_not_present",
+            "x-displayname": "Not Present",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "check_present": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [check_not_present item]\n Check that the cookie is present.",
+            "title": "check_present",
+            "x-displayname": "Present",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "invert_matcher": {
             "type": "boolean",
@@ -1204,7 +1298,14 @@
             "x-displayname": "Invert Matcher"
           },
           "item": {
-            "$ref": "#/components/schemas/policyMatcherType"
+            "description": "Exclusive with [check_not_present check_present]\n Criteria for matching the values for the cookie. The match is successful if any of the values in the input satisfies the criteria in the matcher.",
+            "title": "item",
+            "x-displayname": "Match Values",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyMatcherType"
+              }
+            ]
           },
           "name": {
             "type": "string",
@@ -1357,10 +1458,24 @@
         "x-ves-proto-message": "ves.io.schema.policy.JWTClaimMatcherType",
         "properties": {
           "check_not_present": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [check_present item]\n Check that the JWT Claim is not present.",
+            "title": "check_not_present",
+            "x-displayname": "Not Present",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "check_present": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [check_not_present item]\n Check that the JWT Claim is present.",
+            "title": "check_present",
+            "x-displayname": "Present",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "invert_matcher": {
             "type": "boolean",
@@ -1369,7 +1484,14 @@
             "x-displayname": "Invert Matcher"
           },
           "item": {
-            "$ref": "#/components/schemas/policyMatcherType"
+            "description": "Exclusive with [check_not_present check_present]\n Criteria for matching the values for the JWT Claim. The match is successful if any of the values in the input satisfies the criteria in the matcher.",
+            "title": "item",
+            "x-displayname": "Match Values",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyMatcherType"
+              }
+            ]
           },
           "name": {
             "type": "string",
@@ -1525,10 +1647,24 @@
         "x-ves-proto-message": "ves.io.schema.policy.ModifyAction",
         "properties": {
           "default": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [skip_processing]\n Perform the default enforcement for this request",
+            "title": "Do not modify",
+            "x-displayname": "Do not modify",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "skip_processing": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [default]\n Do not perform enforcement for this request",
+            "title": "Skip Processing",
+            "x-displayname": "Skip Processing",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1596,7 +1732,14 @@
             }
           },
           "max_cookie_count_none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [max_cookie_count_exceeds]\n",
+            "title": "max_cookie_count_none",
+            "x-displayname": "Not Configured",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "max_cookie_key_size_exceeds": {
             "type": "integer",
@@ -1611,7 +1754,14 @@
             }
           },
           "max_cookie_key_size_none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [max_cookie_key_size_exceeds]\n",
+            "title": "max_cookie_key_size_none",
+            "x-displayname": "Not Configured",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "max_cookie_value_size_exceeds": {
             "type": "integer",
@@ -1626,7 +1776,14 @@
             }
           },
           "max_cookie_value_size_none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [max_cookie_value_size_exceeds]\n",
+            "title": "max_cookie_value_size_none",
+            "x-displayname": "Not Configured",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "max_header_count_exceeds": {
             "type": "integer",
@@ -1641,7 +1798,14 @@
             }
           },
           "max_header_count_none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [max_header_count_exceeds]\n",
+            "title": "max_header_count_none",
+            "x-displayname": "Not Configured",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "max_header_key_size_exceeds": {
             "type": "integer",
@@ -1656,7 +1820,14 @@
             }
           },
           "max_header_key_size_none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [max_header_key_size_exceeds]\n",
+            "title": "max_header_key_size_none",
+            "x-displayname": "Not Configured",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "max_header_value_size_exceeds": {
             "type": "integer",
@@ -1671,7 +1842,14 @@
             }
           },
           "max_header_value_size_none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [max_header_value_size_exceeds]\n",
+            "title": "max_header_value_size_none",
+            "x-displayname": "Not Configured",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "max_parameter_count_exceeds": {
             "type": "integer",
@@ -1686,7 +1864,14 @@
             }
           },
           "max_parameter_count_none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [max_parameter_count_exceeds]\n",
+            "title": "max_parameter_count_none",
+            "x-displayname": "Not Configured",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "max_parameter_name_size_exceeds": {
             "type": "integer",
@@ -1701,7 +1886,14 @@
             }
           },
           "max_parameter_name_size_none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [max_parameter_name_size_exceeds]\n",
+            "title": "max_parameter_name_size_none",
+            "x-displayname": "Not Configured",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "max_parameter_value_size_exceeds": {
             "type": "integer",
@@ -1716,7 +1908,14 @@
             }
           },
           "max_parameter_value_size_none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [max_parameter_value_size_exceeds]\n",
+            "title": "max_parameter_value_size_none",
+            "x-displayname": "Not Configured",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "max_query_size_exceeds": {
             "type": "integer",
@@ -1731,7 +1930,14 @@
             }
           },
           "max_query_size_none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [max_query_size_exceeds]\n",
+            "title": "max_query_size_none",
+            "x-displayname": "Not Configured",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "max_request_line_size_exceeds": {
             "type": "integer",
@@ -1746,7 +1952,14 @@
             }
           },
           "max_request_line_size_none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [max_request_line_size_exceeds]\n",
+            "title": "max_request_line_size_none",
+            "x-displayname": "Not Configured",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "max_request_size_exceeds": {
             "type": "integer",
@@ -1761,7 +1974,14 @@
             }
           },
           "max_request_size_none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [max_request_size_exceeds]\n",
+            "title": "max_request_size_none",
+            "x-displayname": "Not Configured",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "max_url_size_exceeds": {
             "type": "integer",
@@ -1776,7 +1996,14 @@
             }
           },
           "max_url_size_none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [max_url_size_exceeds]\n",
+            "title": "max_url_size_none",
+            "x-displayname": "Not Configured",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1799,19 +2026,54 @@
         "x-ves-proto-message": "ves.io.schema.policy.SegmentPolicyType",
         "properties": {
           "dst_any": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [dst_segments intra_segment]\n Traffic is not matched against any segment",
+            "title": "Any segment",
+            "x-displayname": "Any",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "dst_segments": {
-            "$ref": "#/components/schemas/viewsSegmentRefList"
+            "description": "Exclusive with [dst_any intra_segment]\n Traffic is matched against destination segment in selected segments",
+            "title": "List of segments",
+            "x-displayname": "Segments",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsSegmentRefList"
+              }
+            ]
           },
           "intra_segment": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [dst_any dst_segments]\n Traffic is matched for source and destination on the same segment",
+            "title": "Intra Segment Policy",
+            "x-displayname": "Intra Segment",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "src_any": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [src_segments]\n Traffic is not matched against any segment",
+            "title": "Any segment",
+            "x-displayname": "Any",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "src_segments": {
-            "$ref": "#/components/schemas/viewsSegmentRefList"
+            "description": "Exclusive with [src_any]\n Source traffic is matched against selected segments",
+            "title": "List of segments",
+            "x-displayname": "Segments",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsSegmentRefList"
+              }
+            ]
           }
         }
       },
@@ -1931,13 +2193,37 @@
         "x-ves-proto-message": "ves.io.schema.policy.WafAction",
         "properties": {
           "app_firewall_detection_control": {
-            "$ref": "#/components/schemas/policyAppFirewallDetectionControl"
+            "description": "Exclusive with [none waf_skip_processing]\n Define the list of Signature IDs, Violations, Attack Types and Bot Names that should be excluded from triggering on the defined match criteria.\n\nValidation Rules:\n  ves.io.schema.rules.message.required_one_nonzero_field: true\n",
+            "title": "App Firewall Detection control",
+            "x-displayname": "App Firewall Detection Control",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required_one_nonzero_field": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyAppFirewallDetectionControl"
+              }
+            ]
           },
           "none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [app_firewall_detection_control waf_skip_processing]\n Perform normal App Firewall processing for this request",
+            "title": "Normal App Firewall Processing",
+            "x-displayname": "Do not modify App Firewall Processing",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "waf_skip_processing": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [app_firewall_detection_control none]\n Skip all App Firewall processing for this request",
+            "title": "Skip App Firewall Processing",
+            "x-displayname": "Skip App Firewall Processing",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -2059,10 +2345,24 @@
         "x-ves-proto-message": "ves.io.schema.ErrorType",
         "properties": {
           "code": {
-            "$ref": "#/components/schemas/schemaErrorCode"
+            "description": " A simple general code by category",
+            "title": "code",
+            "x-displayname": "Code",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaErrorCode"
+              }
+            ]
           },
           "error_obj": {
-            "$ref": "#/components/schemas/protobufAny"
+            "description": " A structured error object for machine parsing",
+            "title": "error_obj",
+            "x-displayname": "Error Object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protobufAny"
+              }
+            ]
           },
           "message": {
             "type": "string",
@@ -2114,7 +2414,14 @@
             "x-displayname": "Pending"
           },
           "result": {
-            "$ref": "#/components/schemas/schemaStatusType"
+            "description": " If result is set with the Failure field, the object will be persisted to storage and then deleted,\n ensuring that other clients can observe the deletion.",
+            "title": "result",
+            "x-displayname": "Result",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusType"
+              }
+            ]
           }
         }
       },
@@ -2410,7 +2717,14 @@
             "x-ves-example": "ver-instance-1"
           },
           "publish": {
-            "$ref": "#/components/schemas/schemaStatusPublishType"
+            "description": " Decides wether this status object will be propagated to user.",
+            "title": "publish",
+            "x-displayname": "Publish",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusPublishType"
+              }
+            ]
           },
           "status_id": {
             "type": "string",
@@ -2525,7 +2839,14 @@
             "x-ves-example": "value"
           },
           "initializers": {
-            "$ref": "#/components/schemas/schemaInitializersType"
+            "description": " An initializer is a controller which enforces some system invariant at object creation time.\n This field is a list of initializers that have not yet acted on this object. If nil or empty,\n this object has been completely initialized. Otherwise, the object is considered uninitialized\n and is hidden (in list/watch and get calls) from clients that haven't explicitly asked to\n observe uninitialized objects.\n\n When an object is created, the system will populate this list with the current set of initializers.\n Only privileged users may set or modify this list. Once it is empty, it may not be modified further\n by any user.",
+            "title": "initializers",
+            "x-displayname": "Initializers",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaInitializersType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -2550,7 +2871,14 @@
             "x-ves-example": "0"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -2614,10 +2942,24 @@
         "x-ves-proto-message": "ves.io.schema.policy.BotAction",
         "properties": {
           "bot_skip_processing": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [none]\n Skip all Bot processing for this request",
+            "title": "Skip Bot Processing",
+            "x-displayname": "Skip Bot Processing",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [bot_skip_processing]\n Perform normal Bot processing for this request",
+            "title": "Normal Bot Processing",
+            "x-displayname": "Do not modify Bot Processing",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -2631,10 +2973,24 @@
         "x-ves-proto-message": "ves.io.schema.policy.HeaderMatcherType",
         "properties": {
           "check_not_present": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [check_present item]\n Check that the header is not present.",
+            "title": "check_not_present",
+            "x-displayname": "Not Present",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "check_present": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [check_not_present item]\n Check that the header is present.",
+            "title": "check_present",
+            "x-displayname": "Present",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "invert_matcher": {
             "type": "boolean",
@@ -2643,7 +2999,14 @@
             "x-displayname": "Invert Header Matcher"
           },
           "item": {
-            "$ref": "#/components/schemas/policyMatcherType"
+            "description": "Exclusive with [check_not_present check_present]\n Criteria for matching the values for the header. The match is successful if any of the values in the input satisfies the criteria in the matcher.",
+            "title": "item",
+            "x-displayname": "Match Values",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyMatcherType"
+              }
+            ]
           },
           "name": {
             "type": "string",
@@ -2815,10 +3178,24 @@
         "x-ves-proto-message": "ves.io.schema.policy.QueryParameterMatcherType",
         "properties": {
           "check_not_present": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [check_present item]\n Check that the query parameter is not present.",
+            "title": "check_not_present",
+            "x-displayname": "Not Present",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "check_present": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [check_not_present item]\n Check that the query parameter is present.",
+            "title": "check_present",
+            "x-displayname": "Present",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "invert_matcher": {
             "type": "boolean",
@@ -2827,7 +3204,14 @@
             "x-displayname": "Invert Query Parameter Matcher"
           },
           "item": {
-            "$ref": "#/components/schemas/policyMatcherType"
+            "description": "Exclusive with [check_not_present check_present]\n Criteria for matching the values for the given query parameter. The match is successful if any of the values for the query parameter satisfies the\n criteria in the matcher.",
+            "title": "item",
+            "x-displayname": "Match Values",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyMatcherType"
+              }
+            ]
           },
           "key": {
             "type": "string",
@@ -2858,19 +3242,53 @@
         "x-ves-proto-message": "ves.io.schema.service_policy_rule.CreateSpecType",
         "properties": {
           "action": {
-            "$ref": "#/components/schemas/policyRuleAction"
+            "description": " Action to be enforced if the input request matches the rule.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "x-displayname": "Action",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyRuleAction"
+              }
+            ]
           },
           "any_asn": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [asn_list asn_matcher]\n Any origin ASN.",
+            "x-displayname": "Any Source ASN",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "any_client": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [client_name client_name_matcher client_selector ip_threat_category_list]\n Any Client",
+            "x-displayname": "Any Client",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "any_ip": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ip_matcher ip_prefix_list]\n Any Source IP",
+            "x-displayname": "Any Source IP",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "api_group_matcher": {
-            "$ref": "#/components/schemas/policyStringMatcherType"
+            "description": " The list of expected API group names to which the request API belongs. The actual list of API group names for the request API is determined from the api\n group and api group element configuration objects using the HTTP method and the HTTP path as inputs.\n The predicate evaluates to true if any of the actual API group names for the request is equal to any of the values in the api group matcher.",
+            "x-displayname": "API Group Matcher",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyStringMatcherType"
+              }
+            ]
           },
           "arg_matchers": {
             "type": "array",
@@ -2885,16 +3303,40 @@
             }
           },
           "asn_list": {
-            "$ref": "#/components/schemas/policyAsnMatchList"
+            "description": "Exclusive with [any_asn asn_matcher]\n List of 4-byte ASN values.\n The predicate evaluates to true if the origin ASN is present in the ASN list.",
+            "x-displayname": "ASN List",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyAsnMatchList"
+              }
+            ]
           },
           "asn_matcher": {
-            "$ref": "#/components/schemas/policyAsnMatcherType"
+            "description": "Exclusive with [any_asn asn_list]\n List of references to BGP ASN Set objects.\n The predicate evaluates to true if the origin ASN is present in one of the BGP ASN Set objects.",
+            "x-displayname": "BGP ASN Sets",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyAsnMatcherType"
+              }
+            ]
           },
           "body_matcher": {
-            "$ref": "#/components/schemas/policyMatcherType"
+            "description": " Predicate for matching the request body string. The criteria for matching the request body is described in MatcherType.\n The actual request body value is extracted from the request API as a string. A request body greater than 64KB will not be evaluated.",
+            "x-displayname": "Request Body Matcher",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyMatcherType"
+              }
+            ]
           },
           "bot_action": {
-            "$ref": "#/components/schemas/schemapolicyBotAction"
+            "description": " Bot action to be enforced if the input request matches the rule.",
+            "x-displayname": "Bot Action",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemapolicyBotAction"
+              }
+            ]
           },
           "client_name": {
             "type": "string",
@@ -2907,10 +3349,22 @@
             }
           },
           "client_name_matcher": {
-            "$ref": "#/components/schemas/policyMatcherTypeBasic"
+            "description": "Exclusive with [any_client client_name client_selector ip_threat_category_list]\n A list of exact values and/or regular expressions for the expected name of the client.\n This is a generalized version of the client name predicate that allows the same rule to be applicable to a set of clients rather than a single client.\n The predicate evaluates to true if any of the client's actual names match any of the exact values or regular expressions in the client name matcher.",
+            "x-displayname": "Group of Clients by Name",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyMatcherTypeBasic"
+              }
+            ]
           },
           "client_selector": {
-            "$ref": "#/components/schemas/schemaLabelSelectorType"
+            "description": "Exclusive with [any_client client_name client_name_matcher ip_threat_category_list]\n A label selector that describes the expected set of clients. The labels associated with the client making the API request are used to evaluate the label\n expressions in the selector. These labels can be derived from the client TLS certificate or from the volterra internal control plane.\n This is a more flexible and powerful version of the client name matcher predicate that allows a given rule to be applicable to a set of clients based on the\n client labels rather than being limited to relying on patterns in the client name.\n The predicate evaluates to true if the expressions in the label selector are true for the client labels.",
+            "x-displayname": "Group of Clients by Label Selector",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaLabelSelectorType"
+              }
+            ]
           },
           "cookie_matchers": {
             "type": "array",
@@ -2925,7 +3379,13 @@
             }
           },
           "domain_matcher": {
-            "$ref": "#/components/schemas/policyMatcherTypeBasic"
+            "description": " A list of exact values and/or regular expressions for the expected name of the domain. The actual value of domain is the host component\n from the URL. The predicate evaluates to true if the domain value matches any of the exact values or regular expressions in the domain\n matcher.",
+            "x-displayname": "Domain Matcher",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyMatcherTypeBasic"
+              }
+            ]
           },
           "expiration_timestamp": {
             "type": "string",
@@ -2947,19 +3407,49 @@
             }
           },
           "http_method": {
-            "$ref": "#/components/schemas/policyHttpMethodMatcherType"
+            "description": " The list of expected values for the HTTP method in the request API. The actual value of the HTTP method is extracted from the HTTP request.\n The predicate evaluates to true if the actual HTTP method belongs is present in the list of expected values.",
+            "x-displayname": "HTTP Method",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyHttpMethodMatcherType"
+              }
+            ]
           },
           "ip_matcher": {
-            "$ref": "#/components/schemas/policyIpMatcherType"
+            "description": "Exclusive with [any_ip ip_prefix_list]\n List of references to IP Prefix Set objects.\n The predicate evaluates to true if the client IP Address is covered by one or more of the IP Prefixes in the IP Prefix Sets.",
+            "x-displayname": "IP Prefix Sets",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyIpMatcherType"
+              }
+            ]
           },
           "ip_prefix_list": {
-            "$ref": "#/components/schemas/policyPrefixMatchList"
+            "description": "Exclusive with [any_ip ip_matcher]\n List of IP Prefixes values.\n The predicate evaluates to true if the client IP Address is covered by one or more of the IP Prefixes from the list.",
+            "x-displayname": "IP Prefix List",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyPrefixMatchList"
+              }
+            ]
           },
           "ip_threat_category_list": {
-            "$ref": "#/components/schemas/schemaservice_policy_ruleIPThreatCategoryListType"
+            "description": "Exclusive with [any_client client_name client_name_matcher client_selector]\n IP threat categories to choose from",
+            "x-displayname": "List of IP Threat Categories",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaservice_policy_ruleIPThreatCategoryListType"
+              }
+            ]
           },
           "ja4_tls_fingerprint": {
-            "$ref": "#/components/schemas/policyJA4TlsFingerprintMatcherType"
+            "description": "Exclusive with [tls_fingerprint_matcher]\n An extended version of JA3 that includes additional fields for more comprehensive fingerprinting of\n SSL/TLS clients and potentially has a different structure and length.",
+            "x-displayname": "JA4 TLS Fingerprint",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyJA4TlsFingerprintMatcherType"
+              }
+            ]
           },
           "jwt_claims": {
             "type": "array",
@@ -2974,7 +3464,14 @@
             }
           },
           "label_matcher": {
-            "$ref": "#/components/schemas/schemaLabelMatcherType"
+            "description": " A list of label keys that identify the label values that need to be the same for the client and server. Note that the actual label values are not specified\n here, just the label keys. This predicate facilitates reuse of rules and policies across multiple dimensions such as deployment, environment, and location.\n The predicate evaluates to true if the values of the client and server labels for all the keys specified in the label matcher are equal. The values of any\n other labels do not matter.\n\nExample: ` \"['environment', 'location', 'deployment']\"`",
+            "x-displayname": "Label Matcher",
+            "x-ves-example": "['environment', 'location', 'deployment']",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaLabelMatcherType"
+              }
+            ]
           },
           "log_rule_evaluation": {
             "type": "boolean",
@@ -2982,13 +3479,31 @@
             "x-displayname": "Log Rule Evaluation"
           },
           "mum_action": {
-            "$ref": "#/components/schemas/policyModifyAction"
+            "description": " Specifies how Malicious User Mitigation is handled",
+            "x-displayname": "Malicious User Mitigation Action",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyModifyAction"
+              }
+            ]
           },
           "path": {
-            "$ref": "#/components/schemas/schemapolicyPathMatcherType"
+            "description": " A list of exact values, prefixes and regular expressions for the expected value of the HTTP path. The actual value of the HTTP path is the unescaped path\n value extracted from the HTTP URL Resource, excluding any query and fragment information.\n The predicate evaluates to true if the actual path value matches any of the exact or prefix values or regular expressions in the path matcher.",
+            "x-displayname": "HTTP Path",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemapolicyPathMatcherType"
+              }
+            ]
           },
           "port_matcher": {
-            "$ref": "#/components/schemas/schemapolicyPortMatcherType"
+            "description": " The list of port ranges to which the destination port should belong. In case of an HTTP Connect, the port is extracted from the desired destination.",
+            "x-displayname": "Port Matcher",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemapolicyPortMatcherType"
+              }
+            ]
           },
           "query_params": {
             "type": "array",
@@ -3003,16 +3518,44 @@
             }
           },
           "request_constraints": {
-            "$ref": "#/components/schemas/policyRequestConstraintType"
+            "description": " Place limits on request based on the request attributes. The request matches if any of the attribute sizes exceed the corresponding maximum value.",
+            "x-displayname": "Request Constraints",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyRequestConstraintType"
+              }
+            ]
           },
           "segment_policy": {
-            "$ref": "#/components/schemas/policySegmentPolicyType"
+            "description": " Select source and destination segments where rule is applied\n Skip the configuration or set option as Any to ignore corresponding segment match",
+            "x-displayname": "Configure Segments",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policySegmentPolicyType"
+              }
+            ]
           },
           "tls_fingerprint_matcher": {
-            "$ref": "#/components/schemas/policyTlsFingerprintMatcherType"
+            "description": "Exclusive with [ja4_tls_fingerprint]\n A method for uniquely identifying SSL/TLS clients by creating a 32-character MD5 hash based on the\n parameters of the Client Hello packet during the handshake.",
+            "x-displayname": "JA3 TLS Fingerprint",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyTlsFingerprintMatcherType"
+              }
+            ]
           },
           "waf_action": {
-            "$ref": "#/components/schemas/policyWafAction"
+            "description": " App Firewall action to be enforced if the input request matches the rule.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "x-displayname": "App Firewall Action",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyWafAction"
+              }
+            ]
           }
         }
       },
@@ -3030,19 +3573,53 @@
         "x-ves-proto-message": "ves.io.schema.service_policy_rule.GetSpecType",
         "properties": {
           "action": {
-            "$ref": "#/components/schemas/policyRuleAction"
+            "description": " Action to be enforced if the input request matches the rule.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "x-displayname": "Action",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyRuleAction"
+              }
+            ]
           },
           "any_asn": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [asn_list asn_matcher]\n Any origin ASN.",
+            "x-displayname": "Any Source ASN",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "any_client": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [client_name client_name_matcher client_selector ip_threat_category_list]\n Any Client",
+            "x-displayname": "Any Client",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "any_ip": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ip_matcher ip_prefix_list]\n Any Source IP",
+            "x-displayname": "Any Source IP",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "api_group_matcher": {
-            "$ref": "#/components/schemas/policyStringMatcherType"
+            "description": " The list of expected API group names to which the request API belongs. The actual list of API group names for the request API is determined from the api\n group and api group element configuration objects using the HTTP method and the HTTP path as inputs.\n The predicate evaluates to true if any of the actual API group names for the request is equal to any of the values in the api group matcher.",
+            "x-displayname": "API Group Matcher",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyStringMatcherType"
+              }
+            ]
           },
           "arg_matchers": {
             "type": "array",
@@ -3057,16 +3634,40 @@
             }
           },
           "asn_list": {
-            "$ref": "#/components/schemas/policyAsnMatchList"
+            "description": "Exclusive with [any_asn asn_matcher]\n List of 4-byte ASN values.\n The predicate evaluates to true if the origin ASN is present in the ASN list.",
+            "x-displayname": "ASN List",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyAsnMatchList"
+              }
+            ]
           },
           "asn_matcher": {
-            "$ref": "#/components/schemas/policyAsnMatcherType"
+            "description": "Exclusive with [any_asn asn_list]\n List of references to BGP ASN Set objects.\n The predicate evaluates to true if the origin ASN is present in one of the BGP ASN Set objects.",
+            "x-displayname": "BGP ASN Sets",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyAsnMatcherType"
+              }
+            ]
           },
           "body_matcher": {
-            "$ref": "#/components/schemas/policyMatcherType"
+            "description": " Predicate for matching the request body string. The criteria for matching the request body is described in MatcherType.\n The actual request body value is extracted from the request API as a string. A request body greater than 64KB will not be evaluated.",
+            "x-displayname": "Request Body Matcher",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyMatcherType"
+              }
+            ]
           },
           "bot_action": {
-            "$ref": "#/components/schemas/schemapolicyBotAction"
+            "description": " Bot action to be enforced if the input request matches the rule.",
+            "x-displayname": "Bot Action",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemapolicyBotAction"
+              }
+            ]
           },
           "client_name": {
             "type": "string",
@@ -3079,10 +3680,22 @@
             }
           },
           "client_name_matcher": {
-            "$ref": "#/components/schemas/policyMatcherTypeBasic"
+            "description": "Exclusive with [any_client client_name client_selector ip_threat_category_list]\n A list of exact values and/or regular expressions for the expected name of the client.\n This is a generalized version of the client name predicate that allows the same rule to be applicable to a set of clients rather than a single client.\n The predicate evaluates to true if any of the client's actual names match any of the exact values or regular expressions in the client name matcher.",
+            "x-displayname": "Group of Clients by Name",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyMatcherTypeBasic"
+              }
+            ]
           },
           "client_selector": {
-            "$ref": "#/components/schemas/schemaLabelSelectorType"
+            "description": "Exclusive with [any_client client_name client_name_matcher ip_threat_category_list]\n A label selector that describes the expected set of clients. The labels associated with the client making the API request are used to evaluate the label\n expressions in the selector. These labels can be derived from the client TLS certificate or from the volterra internal control plane.\n This is a more flexible and powerful version of the client name matcher predicate that allows a given rule to be applicable to a set of clients based on the\n client labels rather than being limited to relying on patterns in the client name.\n The predicate evaluates to true if the expressions in the label selector are true for the client labels.",
+            "x-displayname": "Group of Clients by Label Selector",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaLabelSelectorType"
+              }
+            ]
           },
           "cookie_matchers": {
             "type": "array",
@@ -3097,7 +3710,13 @@
             }
           },
           "domain_matcher": {
-            "$ref": "#/components/schemas/policyMatcherTypeBasic"
+            "description": " A list of exact values and/or regular expressions for the expected name of the domain. The actual value of domain is the host component\n from the URL. The predicate evaluates to true if the domain value matches any of the exact values or regular expressions in the domain\n matcher.",
+            "x-displayname": "Domain Matcher",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyMatcherTypeBasic"
+              }
+            ]
           },
           "expiration_timestamp": {
             "type": "string",
@@ -3119,19 +3738,49 @@
             }
           },
           "http_method": {
-            "$ref": "#/components/schemas/policyHttpMethodMatcherType"
+            "description": " The list of expected values for the HTTP method in the request API. The actual value of the HTTP method is extracted from the HTTP request.\n The predicate evaluates to true if the actual HTTP method belongs is present in the list of expected values.",
+            "x-displayname": "HTTP Method",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyHttpMethodMatcherType"
+              }
+            ]
           },
           "ip_matcher": {
-            "$ref": "#/components/schemas/policyIpMatcherType"
+            "description": "Exclusive with [any_ip ip_prefix_list]\n List of references to IP Prefix Set objects.\n The predicate evaluates to true if the client IP Address is covered by one or more of the IP Prefixes in the IP Prefix Sets.",
+            "x-displayname": "IP Prefix Sets",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyIpMatcherType"
+              }
+            ]
           },
           "ip_prefix_list": {
-            "$ref": "#/components/schemas/policyPrefixMatchList"
+            "description": "Exclusive with [any_ip ip_matcher]\n List of IP Prefixes values.\n The predicate evaluates to true if the client IP Address is covered by one or more of the IP Prefixes from the list.",
+            "x-displayname": "IP Prefix List",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyPrefixMatchList"
+              }
+            ]
           },
           "ip_threat_category_list": {
-            "$ref": "#/components/schemas/schemaservice_policy_ruleIPThreatCategoryListType"
+            "description": "Exclusive with [any_client client_name client_name_matcher client_selector]\n IP threat categories to choose from",
+            "x-displayname": "List of IP Threat Categories",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaservice_policy_ruleIPThreatCategoryListType"
+              }
+            ]
           },
           "ja4_tls_fingerprint": {
-            "$ref": "#/components/schemas/policyJA4TlsFingerprintMatcherType"
+            "description": "Exclusive with [tls_fingerprint_matcher]\n An extended version of JA3 that includes additional fields for more comprehensive fingerprinting of\n SSL/TLS clients and potentially has a different structure and length.",
+            "x-displayname": "JA4 TLS Fingerprint",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyJA4TlsFingerprintMatcherType"
+              }
+            ]
           },
           "jwt_claims": {
             "type": "array",
@@ -3146,7 +3795,14 @@
             }
           },
           "label_matcher": {
-            "$ref": "#/components/schemas/schemaLabelMatcherType"
+            "description": " A list of label keys that identify the label values that need to be the same for the client and server. Note that the actual label values are not specified\n here, just the label keys. This predicate facilitates reuse of rules and policies across multiple dimensions such as deployment, environment, and location.\n The predicate evaluates to true if the values of the client and server labels for all the keys specified in the label matcher are equal. The values of any\n other labels do not matter.\n\nExample: ` \"['environment', 'location', 'deployment']\"`",
+            "x-displayname": "Label Matcher",
+            "x-ves-example": "['environment', 'location', 'deployment']",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaLabelMatcherType"
+              }
+            ]
           },
           "log_rule_evaluation": {
             "type": "boolean",
@@ -3154,13 +3810,31 @@
             "x-displayname": "Log Rule Evaluation"
           },
           "mum_action": {
-            "$ref": "#/components/schemas/policyModifyAction"
+            "description": " Specifies how Malicious User Mitigation is handled",
+            "x-displayname": "Malicious User Mitigation Action",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyModifyAction"
+              }
+            ]
           },
           "path": {
-            "$ref": "#/components/schemas/schemapolicyPathMatcherType"
+            "description": " A list of exact values, prefixes and regular expressions for the expected value of the HTTP path. The actual value of the HTTP path is the unescaped path\n value extracted from the HTTP URL Resource, excluding any query and fragment information.\n The predicate evaluates to true if the actual path value matches any of the exact or prefix values or regular expressions in the path matcher.",
+            "x-displayname": "HTTP Path",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemapolicyPathMatcherType"
+              }
+            ]
           },
           "port_matcher": {
-            "$ref": "#/components/schemas/schemapolicyPortMatcherType"
+            "description": " The list of port ranges to which the destination port should belong. In case of an HTTP Connect, the port is extracted from the desired destination.",
+            "x-displayname": "Port Matcher",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemapolicyPortMatcherType"
+              }
+            ]
           },
           "query_params": {
             "type": "array",
@@ -3175,16 +3849,44 @@
             }
           },
           "request_constraints": {
-            "$ref": "#/components/schemas/policyRequestConstraintType"
+            "description": " Place limits on request based on the request attributes. The request matches if any of the attribute sizes exceed the corresponding maximum value.",
+            "x-displayname": "Request Constraints",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyRequestConstraintType"
+              }
+            ]
           },
           "segment_policy": {
-            "$ref": "#/components/schemas/policySegmentPolicyType"
+            "description": " Select source and destination segments where rule is applied\n Skip the configuration or set option as Any to ignore corresponding segment match",
+            "x-displayname": "Configure Segments",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policySegmentPolicyType"
+              }
+            ]
           },
           "tls_fingerprint_matcher": {
-            "$ref": "#/components/schemas/policyTlsFingerprintMatcherType"
+            "description": "Exclusive with [ja4_tls_fingerprint]\n A method for uniquely identifying SSL/TLS clients by creating a 32-character MD5 hash based on the\n parameters of the Client Hello packet during the handshake.",
+            "x-displayname": "JA3 TLS Fingerprint",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyTlsFingerprintMatcherType"
+              }
+            ]
           },
           "waf_action": {
-            "$ref": "#/components/schemas/policyWafAction"
+            "description": " App Firewall action to be enforced if the input request matches the rule.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "x-displayname": "App Firewall Action",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyWafAction"
+              }
+            ]
           }
         }
       },
@@ -3227,19 +3929,53 @@
         "x-ves-proto-message": "ves.io.schema.service_policy_rule.ReplaceSpecType",
         "properties": {
           "action": {
-            "$ref": "#/components/schemas/policyRuleAction"
+            "description": " Action to be enforced if the input request matches the rule.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "x-displayname": "Action",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyRuleAction"
+              }
+            ]
           },
           "any_asn": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [asn_list asn_matcher]\n Any origin ASN.",
+            "x-displayname": "Any Source ASN",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "any_client": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [client_name client_name_matcher client_selector ip_threat_category_list]\n Any Client",
+            "x-displayname": "Any Client",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "any_ip": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ip_matcher ip_prefix_list]\n Any Source IP",
+            "x-displayname": "Any Source IP",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "api_group_matcher": {
-            "$ref": "#/components/schemas/policyStringMatcherType"
+            "description": " The list of expected API group names to which the request API belongs. The actual list of API group names for the request API is determined from the api\n group and api group element configuration objects using the HTTP method and the HTTP path as inputs.\n The predicate evaluates to true if any of the actual API group names for the request is equal to any of the values in the api group matcher.",
+            "x-displayname": "API Group Matcher",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyStringMatcherType"
+              }
+            ]
           },
           "arg_matchers": {
             "type": "array",
@@ -3254,16 +3990,40 @@
             }
           },
           "asn_list": {
-            "$ref": "#/components/schemas/policyAsnMatchList"
+            "description": "Exclusive with [any_asn asn_matcher]\n List of 4-byte ASN values.\n The predicate evaluates to true if the origin ASN is present in the ASN list.",
+            "x-displayname": "ASN List",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyAsnMatchList"
+              }
+            ]
           },
           "asn_matcher": {
-            "$ref": "#/components/schemas/policyAsnMatcherType"
+            "description": "Exclusive with [any_asn asn_list]\n List of references to BGP ASN Set objects.\n The predicate evaluates to true if the origin ASN is present in one of the BGP ASN Set objects.",
+            "x-displayname": "BGP ASN Sets",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyAsnMatcherType"
+              }
+            ]
           },
           "body_matcher": {
-            "$ref": "#/components/schemas/policyMatcherType"
+            "description": " Predicate for matching the request body string. The criteria for matching the request body is described in MatcherType.\n The actual request body value is extracted from the request API as a string. A request body greater than 64KB will not be evaluated.",
+            "x-displayname": "Request Body Matcher",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyMatcherType"
+              }
+            ]
           },
           "bot_action": {
-            "$ref": "#/components/schemas/schemapolicyBotAction"
+            "description": " Bot action to be enforced if the input request matches the rule.",
+            "x-displayname": "Bot Action",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemapolicyBotAction"
+              }
+            ]
           },
           "client_name": {
             "type": "string",
@@ -3276,10 +4036,22 @@
             }
           },
           "client_name_matcher": {
-            "$ref": "#/components/schemas/policyMatcherTypeBasic"
+            "description": "Exclusive with [any_client client_name client_selector ip_threat_category_list]\n A list of exact values and/or regular expressions for the expected name of the client.\n This is a generalized version of the client name predicate that allows the same rule to be applicable to a set of clients rather than a single client.\n The predicate evaluates to true if any of the client's actual names match any of the exact values or regular expressions in the client name matcher.",
+            "x-displayname": "Group of Clients by Name",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyMatcherTypeBasic"
+              }
+            ]
           },
           "client_selector": {
-            "$ref": "#/components/schemas/schemaLabelSelectorType"
+            "description": "Exclusive with [any_client client_name client_name_matcher ip_threat_category_list]\n A label selector that describes the expected set of clients. The labels associated with the client making the API request are used to evaluate the label\n expressions in the selector. These labels can be derived from the client TLS certificate or from the volterra internal control plane.\n This is a more flexible and powerful version of the client name matcher predicate that allows a given rule to be applicable to a set of clients based on the\n client labels rather than being limited to relying on patterns in the client name.\n The predicate evaluates to true if the expressions in the label selector are true for the client labels.",
+            "x-displayname": "Group of Clients by Label Selector",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaLabelSelectorType"
+              }
+            ]
           },
           "cookie_matchers": {
             "type": "array",
@@ -3294,7 +4066,13 @@
             }
           },
           "domain_matcher": {
-            "$ref": "#/components/schemas/policyMatcherTypeBasic"
+            "description": " A list of exact values and/or regular expressions for the expected name of the domain. The actual value of domain is the host component\n from the URL. The predicate evaluates to true if the domain value matches any of the exact values or regular expressions in the domain\n matcher.",
+            "x-displayname": "Domain Matcher",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyMatcherTypeBasic"
+              }
+            ]
           },
           "expiration_timestamp": {
             "type": "string",
@@ -3316,19 +4094,49 @@
             }
           },
           "http_method": {
-            "$ref": "#/components/schemas/policyHttpMethodMatcherType"
+            "description": " The list of expected values for the HTTP method in the request API. The actual value of the HTTP method is extracted from the HTTP request.\n The predicate evaluates to true if the actual HTTP method belongs is present in the list of expected values.",
+            "x-displayname": "HTTP Method",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyHttpMethodMatcherType"
+              }
+            ]
           },
           "ip_matcher": {
-            "$ref": "#/components/schemas/policyIpMatcherType"
+            "description": "Exclusive with [any_ip ip_prefix_list]\n List of references to IP Prefix Set objects.\n The predicate evaluates to true if the client IP Address is covered by one or more of the IP Prefixes in the IP Prefix Sets.",
+            "x-displayname": "IP Prefix Sets",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyIpMatcherType"
+              }
+            ]
           },
           "ip_prefix_list": {
-            "$ref": "#/components/schemas/policyPrefixMatchList"
+            "description": "Exclusive with [any_ip ip_matcher]\n List of IP Prefixes values.\n The predicate evaluates to true if the client IP Address is covered by one or more of the IP Prefixes from the list.",
+            "x-displayname": "IP Prefix List",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyPrefixMatchList"
+              }
+            ]
           },
           "ip_threat_category_list": {
-            "$ref": "#/components/schemas/schemaservice_policy_ruleIPThreatCategoryListType"
+            "description": "Exclusive with [any_client client_name client_name_matcher client_selector]\n IP threat categories to choose from",
+            "x-displayname": "List of IP Threat Categories",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaservice_policy_ruleIPThreatCategoryListType"
+              }
+            ]
           },
           "ja4_tls_fingerprint": {
-            "$ref": "#/components/schemas/policyJA4TlsFingerprintMatcherType"
+            "description": "Exclusive with [tls_fingerprint_matcher]\n An extended version of JA3 that includes additional fields for more comprehensive fingerprinting of\n SSL/TLS clients and potentially has a different structure and length.",
+            "x-displayname": "JA4 TLS Fingerprint",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyJA4TlsFingerprintMatcherType"
+              }
+            ]
           },
           "jwt_claims": {
             "type": "array",
@@ -3343,7 +4151,14 @@
             }
           },
           "label_matcher": {
-            "$ref": "#/components/schemas/schemaLabelMatcherType"
+            "description": " A list of label keys that identify the label values that need to be the same for the client and server. Note that the actual label values are not specified\n here, just the label keys. This predicate facilitates reuse of rules and policies across multiple dimensions such as deployment, environment, and location.\n The predicate evaluates to true if the values of the client and server labels for all the keys specified in the label matcher are equal. The values of any\n other labels do not matter.\n\nExample: ` \"['environment', 'location', 'deployment']\"`",
+            "x-displayname": "Label Matcher",
+            "x-ves-example": "['environment', 'location', 'deployment']",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaLabelMatcherType"
+              }
+            ]
           },
           "log_rule_evaluation": {
             "type": "boolean",
@@ -3351,13 +4166,31 @@
             "x-displayname": "Log Rule Evaluation"
           },
           "mum_action": {
-            "$ref": "#/components/schemas/policyModifyAction"
+            "description": " Specifies how Malicious User Mitigation is handled",
+            "x-displayname": "Malicious User Mitigation Action",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyModifyAction"
+              }
+            ]
           },
           "path": {
-            "$ref": "#/components/schemas/schemapolicyPathMatcherType"
+            "description": " A list of exact values, prefixes and regular expressions for the expected value of the HTTP path. The actual value of the HTTP path is the unescaped path\n value extracted from the HTTP URL Resource, excluding any query and fragment information.\n The predicate evaluates to true if the actual path value matches any of the exact or prefix values or regular expressions in the path matcher.",
+            "x-displayname": "HTTP Path",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemapolicyPathMatcherType"
+              }
+            ]
           },
           "port_matcher": {
-            "$ref": "#/components/schemas/schemapolicyPortMatcherType"
+            "description": " The list of port ranges to which the destination port should belong. In case of an HTTP Connect, the port is extracted from the desired destination.",
+            "x-displayname": "Port Matcher",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemapolicyPortMatcherType"
+              }
+            ]
           },
           "query_params": {
             "type": "array",
@@ -3372,16 +4205,44 @@
             }
           },
           "request_constraints": {
-            "$ref": "#/components/schemas/policyRequestConstraintType"
+            "description": " Place limits on request based on the request attributes. The request matches if any of the attribute sizes exceed the corresponding maximum value.",
+            "x-displayname": "Request Constraints",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyRequestConstraintType"
+              }
+            ]
           },
           "segment_policy": {
-            "$ref": "#/components/schemas/policySegmentPolicyType"
+            "description": " Select source and destination segments where rule is applied\n Skip the configuration or set option as Any to ignore corresponding segment match",
+            "x-displayname": "Configure Segments",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policySegmentPolicyType"
+              }
+            ]
           },
           "tls_fingerprint_matcher": {
-            "$ref": "#/components/schemas/policyTlsFingerprintMatcherType"
+            "description": "Exclusive with [ja4_tls_fingerprint]\n A method for uniquely identifying SSL/TLS clients by creating a 32-character MD5 hash based on the\n parameters of the Client Hello packet during the handshake.",
+            "x-displayname": "JA3 TLS Fingerprint",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyTlsFingerprintMatcherType"
+              }
+            ]
           },
           "waf_action": {
-            "$ref": "#/components/schemas/policyWafAction"
+            "description": " App Firewall action to be enforced if the input request matches the rule.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "x-displayname": "App Firewall Action",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policyWafAction"
+              }
+            ]
           }
         }
       },
@@ -3439,10 +4300,24 @@
         "x-ves-proto-message": "ves.io.schema.service_policy_rule.CreateRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/schemaservice_policy_ruleCreateSpecType"
+            "description": " Specification of the desired behavior of the service_policy_rule",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaservice_policy_ruleCreateSpecType"
+              }
+            ]
           }
         }
       },
@@ -3451,13 +4326,34 @@
         "x-ves-proto-message": "ves.io.schema.service_policy_rule.CreateResponse",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/schemaservice_policy_ruleGetSpecType"
+            "description": " Specification of the desired behavior of the service_policy_rule",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaservice_policy_ruleGetSpecType"
+              }
+            ]
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -3498,7 +4394,14 @@
         "x-ves-proto-message": "ves.io.schema.service_policy_rule.GetResponse",
         "properties": {
           "create_form": {
-            "$ref": "#/components/schemas/service_policy_ruleCreateRequest"
+            "description": "Format used to create a new similar object",
+            "title": "create_form",
+            "x-displayname": "CreateRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service_policy_ruleCreateRequest"
+              }
+            ]
           },
           "deleted_referred_objects": {
             "type": "array",
@@ -3519,7 +4422,14 @@
             "x-displayname": "Disabled Referred Objects"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "referring_objects": {
             "type": "array",
@@ -3531,10 +4441,24 @@
             "x-displayname": "Referring Objects"
           },
           "replace_form": {
-            "$ref": "#/components/schemas/service_policy_ruleReplaceRequest"
+            "description": "Format to replace changeable values in object",
+            "title": "replace_form",
+            "x-displayname": "ReplaceRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service_policy_ruleReplaceRequest"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/schemaservice_policy_ruleGetSpecType"
+            "description": " Specification of the desired behavior of the service_policy_rule",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaservice_policy_ruleGetSpecType"
+              }
+            ]
           },
           "status": {
             "type": "array",
@@ -3546,7 +4470,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -3603,7 +4534,14 @@
             "x-displayname": "Disabled"
           },
           "get_spec": {
-            "$ref": "#/components/schemas/schemaservice_policy_ruleGetSpecType"
+            "description": " If ListRequest has any specified report_fields, it will appear in object",
+            "title": "get_spec",
+            "x-displayname": "Get Specification",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaservice_policy_ruleGetSpecType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -3612,7 +4550,14 @@
             "x-displayname": "Labels"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " If list request has report_fields set then metadata will\n contain all the metadata associated with the object.",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "name": {
             "type": "string",
@@ -3629,7 +4574,14 @@
             "x-ves-example": "ns1"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "status_set": {
             "type": "array",
@@ -3641,7 +4593,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " If list request has report_fields set then system_metadata will\n contain all the system generated details of this object.",
+            "title": "system_metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -3667,10 +4626,24 @@
         "x-ves-proto-message": "ves.io.schema.service_policy_rule.ReplaceRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/schemaservice_policy_ruleReplaceSpecType"
+            "description": " Specification of the desired behavior of the service_policy_rule",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaservice_policy_ruleReplaceSpecType"
+              }
+            ]
           }
         }
       },
@@ -3695,7 +4668,14 @@
             "x-displayname": "Conditions"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaStatusMetaType"
+            "description": " Standard status's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusMetaType"
+              }
+            ]
           },
           "object_refs": {
             "type": "array",

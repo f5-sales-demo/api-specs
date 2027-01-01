@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.graph.service",
     "description": "graph/service api is query used to get monitoring information for service mesh of given application type. Service mesh is defined when ves.io/app_type label\nis added to group of services or virtual_host. It returns graph which is set of nodes and edges. Each node represents service and\nedge is access between services. Edges are directed from client to server. Two edges can be present for a given pair of service.\nOnly method post is supported. Query parameters are present in the request body. It is always scoped by namespace.",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -118,6 +117,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-graph-service-customapi-queryallnamespaces"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.graph.service.CustomAPI.QueryAllNamespaces",
         "requestBody": {
           "content": {
             "application/json": {
@@ -128,11 +132,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-graph-service-customapi-queryallnamespaces"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.graph.service.CustomAPI.QueryAllNamespaces",
         "tags": ["data"]
       },
       "x-displayname": "Service Graph",
@@ -160,7 +159,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -170,7 +169,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -180,7 +179,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -190,7 +189,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -200,7 +199,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -210,7 +209,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -220,7 +219,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -230,7 +229,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -246,6 +245,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-graph-service-customapi-lbcachecontent"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.graph.service.CustomAPI.LBCacheContent",
         "parameters": [
           {
             "name": "namespace",
@@ -268,11 +272,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-graph-service-customapi-lbcachecontent"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.graph.service.CustomAPI.LBCacheContent",
         "tags": ["data"]
       },
       "x-displayname": "Service Graph",
@@ -300,7 +299,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -310,7 +309,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -320,7 +319,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -330,7 +329,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -340,7 +339,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -350,7 +349,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -360,7 +359,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -370,7 +369,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -386,6 +385,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-graph-service-customapi-query"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.graph.service.CustomAPI.Query",
         "parameters": [
           {
             "name": "namespace",
@@ -408,11 +412,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-graph-service-customapi-query"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.graph.service.CustomAPI.Query",
         "tags": ["data"]
       },
       "x-displayname": "Service Graph",
@@ -440,7 +439,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -450,7 +449,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -460,7 +459,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -470,7 +469,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -480,7 +479,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -490,7 +489,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -500,7 +499,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -510,7 +509,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -526,6 +525,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-graph-service-customapi-apptypelist"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.graph.service.CustomAPI.AppTypeList",
         "parameters": [
           {
             "name": "namespace",
@@ -558,11 +562,6 @@
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-graph-service-customapi-apptypelist"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.graph.service.CustomAPI.AppTypeList",
         "tags": ["data"]
       },
       "x-displayname": "Service Graph",
@@ -590,7 +589,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -600,7 +599,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -610,7 +609,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -620,7 +619,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -630,7 +629,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -640,7 +639,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -650,7 +649,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -660,7 +659,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -676,6 +675,7 @@
             }
           }
         },
+        "x-ves-proto-rpc": "ves.io.schema.graph.service.CustomAPI.EdgeQuery",
         "parameters": [
           {
             "name": "namespace",
@@ -698,7 +698,6 @@
           },
           "required": true
         },
-        "x-ves-proto-rpc": "ves.io.schema.graph.service.CustomAPI.EdgeQuery",
         "tags": ["data"]
       },
       "x-displayname": "Service Graph",
@@ -726,7 +725,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -736,7 +735,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -746,7 +745,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -756,7 +755,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -766,7 +765,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -776,7 +775,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -786,7 +785,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -796,7 +795,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -812,6 +811,7 @@
             }
           }
         },
+        "x-ves-proto-rpc": "ves.io.schema.graph.service.CustomAPI.NodeQuery",
         "parameters": [
           {
             "name": "namespace",
@@ -834,7 +834,6 @@
           },
           "required": true
         },
-        "x-ves-proto-rpc": "ves.io.schema.graph.service.CustomAPI.NodeQuery",
         "tags": ["data"]
       },
       "x-displayname": "Service Graph",
@@ -862,7 +861,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -872,7 +871,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -882,7 +881,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -892,7 +891,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -902,7 +901,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -912,7 +911,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -922,7 +921,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -932,7 +931,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -948,6 +947,7 @@
             }
           }
         },
+        "x-ves-proto-rpc": "ves.io.schema.graph.service.CustomAPI.InstanceQuery",
         "parameters": [
           {
             "name": "namespace",
@@ -970,7 +970,6 @@
           },
           "required": true
         },
-        "x-ves-proto-rpc": "ves.io.schema.graph.service.CustomAPI.InstanceQuery",
         "tags": ["data"]
       },
       "x-displayname": "Service Graph",
@@ -998,7 +997,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1008,7 +1007,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1018,7 +1017,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1028,7 +1027,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1038,7 +1037,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1048,7 +1047,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1058,7 +1057,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1068,7 +1067,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1084,6 +1083,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-graph-service-customapi-instancesquery"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.graph.service.CustomAPI.InstancesQuery",
         "parameters": [
           {
             "name": "namespace",
@@ -1106,11 +1110,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-graph-service-customapi-instancesquery"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.graph.service.CustomAPI.InstancesQuery",
         "tags": ["data"]
       },
       "x-displayname": "Service Graph",
@@ -1120,6 +1119,7 @@
   },
   "x-displayname": "Service Graph",
   "x-ves-proto-package": "ves.io.schema.graph.service",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "app_typeAPIEPCategory": {
@@ -1189,7 +1189,14 @@
             "x-displayname": "API Groups membership"
           },
           "api_type": {
-            "$ref": "#/components/schemas/app_typeAPIType"
+            "description": " Signifies api endpoint type.\n\nExample: ` API_TYPE_GRAPHQL, API_TYPE_REST, API_TYPE_GRPC`",
+            "title": "api_type",
+            "x-displayname": "API Type",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeAPIType"
+              }
+            ]
           },
           "attributes": {
             "type": "array",
@@ -1201,7 +1208,14 @@
             "x-displayname": "Attributes"
           },
           "authentication_state": {
-            "$ref": "#/components/schemas/app_typeAuthenticationState"
+            "description": " The authentication state of the endpoint.\n\nExample: ` AUTH_STATE_AUTHENTICATED, AUTH_STATE_UNAUTHENTICATED, AUTH_STATE_UNKNOWN`",
+            "title": "authentication_state",
+            "x-displayname": "Authentication State",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeAuthenticationState"
+              }
+            ]
           },
           "authentication_types": {
             "type": "array",
@@ -1324,10 +1338,24 @@
             "x-displayname": "OWASP Categories"
           },
           "pdf_info": {
-            "$ref": "#/components/schemas/app_typeAPIEPPDFInfo"
+            "description": " Metrics supported currently are request_size response_size latency_with_data, latency_no_data, request_rate, error_rate, response_throughput.\n PDF is calculated for each combination of (Tenant, App type, API endpoint).\n API endpoint is determined from automatically identified API (collapsed_url) and method.",
+            "title": "Probability Density Function",
+            "x-displayname": "PDF(Value)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeAPIEPPDFInfo"
+              }
+            ]
           },
           "pii_level": {
-            "$ref": "#/components/schemas/app_typeAPIEPPIILevel"
+            "description": " Signifies if the pii data is detected.\n\nExample: ` APIEP_PII_NOT_DETECTED, APIEP_PII_DETECTED`",
+            "title": "pii_level",
+            "x-displayname": "PII Level",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeAPIEPPIILevel"
+              }
+            ]
           },
           "req_rate": {
             "type": "number",
@@ -1353,7 +1381,14 @@
             "x-ves-example": "1234"
           },
           "risk_score": {
-            "$ref": "#/components/schemas/app_typeRiskScore"
+            "description": " Risk score for this API Endpoint.",
+            "title": "risk_score",
+            "x-displayname": "Risk score",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeRiskScore"
+              }
+            ]
           },
           "schema_status": {
             "type": "string",
@@ -1371,7 +1406,14 @@
             "x-ves-example": "1234"
           },
           "security_risk": {
-            "$ref": "#/components/schemas/app_typeAPIEPSecurityRisk"
+            "description": " Signifies api endpoint security risk level.\n\nExample: ` APIEP_SEC_RISK_LOW, APIEP_SEC_RISK_MED, APIEP_SEC_RISK_HIGH`",
+            "title": "security_risk",
+            "x-displayname": "Security Risk Level",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeAPIEPSecurityRisk"
+              }
+            ]
           },
           "sensitive_data": {
             "type": "array",
@@ -1429,7 +1471,14 @@
             "x-displayname": "PDF(Error Rate)"
           },
           "error_rate_stat": {
-            "$ref": "#/components/schemas/app_typePDFStat"
+            "description": " Mean and 95th percentile for PDF for error rate",
+            "title": "PDFStat(error rate)",
+            "x-displayname": "PDFStat(Error Rate)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typePDFStat"
+              }
+            ]
           },
           "latency_no_data": {
             "type": "array",
@@ -1441,7 +1490,14 @@
             "x-displayname": "PDF(Latency Begin)"
           },
           "latency_no_data_stat": {
-            "$ref": "#/components/schemas/app_typePDFStat"
+            "description": " Mean and 95th percentile for PDF for latency of response begin",
+            "title": "PDFStat(response latency to first byte)",
+            "x-displayname": "PDFStat(Latency Begin)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typePDFStat"
+              }
+            ]
           },
           "latency_with_data": {
             "type": "array",
@@ -1453,7 +1509,14 @@
             "x-displayname": "PDF(Latency End)"
           },
           "latency_with_data_stat": {
-            "$ref": "#/components/schemas/app_typePDFStat"
+            "description": " Mean and 95th percentile for PDF for latency of response end",
+            "title": "PDFStat(response latency)",
+            "x-displayname": "PDFStat(Latency End)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typePDFStat"
+              }
+            ]
           },
           "request_rate": {
             "type": "array",
@@ -1465,7 +1528,14 @@
             "x-displayname": "PDF(Request Rate)"
           },
           "request_rate_stat": {
-            "$ref": "#/components/schemas/app_typePDFStat"
+            "description": " Mean and 95th percentile for PDF for request rate",
+            "title": "PDFStat(request rate)",
+            "x-displayname": "PDFStat(Request Rate)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typePDFStat"
+              }
+            ]
           },
           "request_size": {
             "type": "array",
@@ -1477,7 +1547,14 @@
             "x-displayname": "PDF(Request)"
           },
           "request_size_stat": {
-            "$ref": "#/components/schemas/app_typePDFStat"
+            "description": " Mean and 95th percentile for PDF for request size",
+            "title": "PDFStat(request_size)",
+            "x-displayname": "PDFStat(Request)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typePDFStat"
+              }
+            ]
           },
           "response_size": {
             "type": "array",
@@ -1489,7 +1566,14 @@
             "x-displayname": "PDF(Response)"
           },
           "response_size_stat": {
-            "$ref": "#/components/schemas/app_typePDFStat"
+            "description": " Mean and 95th percentile for PDF for response size",
+            "title": "PDFStat(response_size)",
+            "x-displayname": "PDFStat(Response)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typePDFStat"
+              }
+            ]
           },
           "response_throughput": {
             "type": "array",
@@ -1501,7 +1585,14 @@
             "x-displayname": "PDF(Response Throughput)"
           },
           "response_throughput_stat": {
-            "$ref": "#/components/schemas/app_typePDFStat"
+            "description": " Mean and 95th percentile for PDF for response throughput",
+            "title": "PDFStat(response throughput)",
+            "x-displayname": "PDF(Response Throughput)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typePDFStat"
+              }
+            ]
           }
         }
       },
@@ -1591,10 +1682,24 @@
             "x-ves-example": "Basic"
           },
           "location": {
-            "$ref": "#/components/schemas/app_typeAuthenticationLocation"
+            "description": " The detected authentication location",
+            "title": "location",
+            "x-displayname": "Authentication Location",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeAuthenticationLocation"
+              }
+            ]
           },
           "type": {
-            "$ref": "#/components/schemas/app_typeAuthenticationType"
+            "description": " The detected authentication type",
+            "title": "type",
+            "x-displayname": "Authentication Type",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeAuthenticationType"
+              }
+            ]
           }
         }
       },
@@ -1662,7 +1767,14 @@
             "x-displayname": "Score"
           },
           "severity": {
-            "$ref": "#/components/schemas/app_typeAPIEPSecurityRisk"
+            "description": " Severity of the vulnerabilities found for this API Endpoint.",
+            "title": "severity",
+            "x-displayname": "Severity",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeAPIEPSecurityRisk"
+              }
+            ]
           }
         }
       },
@@ -1797,7 +1909,14 @@
             "x-ves-example": "Only one healthy RE connected"
           },
           "type": {
-            "$ref": "#/components/schemas/graphHealthscoreType"
+            "description": " Healthscore Type",
+            "title": "Type",
+            "x-displayname": "Type",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/graphHealthscoreType"
+              }
+            ]
           },
           "value": {
             "type": "array",
@@ -1818,13 +1937,34 @@
         "x-ves-proto-message": "ves.io.schema.graph.MetricData",
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/schemagraphMetricType"
+            "description": " Metric Type",
+            "title": "Type",
+            "x-displayname": "Type",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemagraphMetricType"
+              }
+            ]
           },
           "unit": {
-            "$ref": "#/components/schemas/schemaUnitType"
+            "description": " Unit for the metric value",
+            "title": "Unit",
+            "x-displayname": "Unit",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaUnitType"
+              }
+            ]
           },
           "value": {
-            "$ref": "#/components/schemas/graphMetricFeatureData"
+            "description": " Metric Value",
+            "title": "Value",
+            "x-displayname": "Value",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/graphMetricFeatureData"
+              }
+            ]
           }
         }
       },
@@ -2207,7 +2347,15 @@
             "x-ves-example": "200.00"
           },
           "sentiment": {
-            "$ref": "#/components/schemas/schemaTrendSentiment"
+            "description": "\n\nExample: ` \"Positive\"`",
+            "title": "Sentiment",
+            "x-displayname": "Sentiment",
+            "x-ves-example": "Positive",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaTrendSentiment"
+              }
+            ]
           },
           "value": {
             "type": "string",
@@ -2330,7 +2478,15 @@
             "x-ves-example": "1569528992"
           },
           "trend_value": {
-            "$ref": "#/components/schemas/schemaTrendValue"
+            "description": " trend value for the metric\n\nExample: ` \"100.000000\"`",
+            "title": "Trend value",
+            "x-displayname": "Trend Value",
+            "x-ves-example": "100.000000",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaTrendValue"
+              }
+            ]
           },
           "value": {
             "type": "string",
@@ -2393,7 +2549,14 @@
         "x-ves-proto-message": "ves.io.schema.graph.service.CacheableData",
         "properties": {
           "id": {
-            "$ref": "#/components/schemas/serviceId"
+            "description": " Identifier for the load balancer",
+            "title": "ID",
+            "x-displayname": "ID",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/serviceId"
+              }
+            ]
           },
           "metric": {
             "type": "array",
@@ -2414,10 +2577,24 @@
         "x-ves-proto-message": "ves.io.schema.graph.service.CdnMetricData",
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/schemagraphMetricType"
+            "description": " Metric Type",
+            "title": "Type",
+            "x-displayname": "Type",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemagraphMetricType"
+              }
+            ]
           },
           "unit": {
-            "$ref": "#/components/schemas/schemaUnitType"
+            "description": " Unit for the metric value",
+            "title": "Unit",
+            "x-displayname": "Unit",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaUnitType"
+              }
+            ]
           },
           "value": {
             "type": "array",
@@ -2438,10 +2615,24 @@
         "x-ves-proto-message": "ves.io.schema.graph.service.EdgeAPIEPData",
         "properties": {
           "api_ep": {
-            "$ref": "#/components/schemas/app_typeAPIEPInfo"
+            "description": " API Endpoint discovered between source and destination service.",
+            "title": "API Endpoint",
+            "x-displayname": "API Endpoint",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeAPIEPInfo"
+              }
+            ]
           },
           "pdf_info": {
-            "$ref": "#/components/schemas/app_typeAPIEPPDFInfo"
+            "description": " Probability Density Function of request size, response size and latency\n per API Endpoint.",
+            "title": "Probability Density Function",
+            "x-displayname": "Probability Density Function",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/app_typeAPIEPPDFInfo"
+              }
+            ]
           }
         }
       },
@@ -2460,13 +2651,34 @@
         "x-ves-proto-message": "ves.io.schema.graph.service.EdgeData",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/serviceEdgeFieldData"
+            "description": " Metric and healthscore data for an edge",
+            "title": "Data",
+            "x-displayname": "Data",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/serviceEdgeFieldData"
+              }
+            ]
           },
           "dst_id": {
-            "$ref": "#/components/schemas/serviceId"
+            "description": " Identifier for the destination of the edge",
+            "title": "Destination ID",
+            "x-displayname": "Destination ID",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/serviceId"
+              }
+            ]
           },
           "src_id": {
-            "$ref": "#/components/schemas/serviceId"
+            "description": " Identifier for the source of the edge",
+            "title": "Source ID",
+            "x-displayname": "Source ID",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/serviceId"
+              }
+            ]
           }
         }
       },
@@ -2487,10 +2699,24 @@
             "x-displayname": "API Endpoints"
           },
           "healthscore": {
-            "$ref": "#/components/schemas/graphHealthscoreData"
+            "description": " Healthscore data specified in the request",
+            "title": "Healthscore",
+            "x-displayname": "Healthscore",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/graphHealthscoreData"
+              }
+            ]
           },
           "metric": {
-            "$ref": "#/components/schemas/graphEdgeMetricData"
+            "description": " Metric data specified in the request for the edge",
+            "title": "Metric",
+            "x-displayname": "Metric",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/graphEdgeMetricData"
+              }
+            ]
           }
         }
       },
@@ -2502,13 +2728,34 @@
         "x-ves-proto-message": "ves.io.schema.graph.service.EdgeFieldSelector",
         "properties": {
           "api_endpoint": {
-            "$ref": "#/components/schemas/serviceEdgeAPIEPSelector"
+            "description": " Selector for API Endpoint.",
+            "title": "API Endpoint",
+            "x-displayname": "API Endpoint",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/serviceEdgeAPIEPSelector"
+              }
+            ]
           },
           "healthscore": {
-            "$ref": "#/components/schemas/graphHealthscoreSelector"
+            "description": " Selector for healthscore types.",
+            "title": "Healthscore",
+            "x-displayname": "Healthscore",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/graphHealthscoreSelector"
+              }
+            ]
           },
           "metric": {
-            "$ref": "#/components/schemas/graphEdgeMetricSelector"
+            "description": " Selector for metric types.",
+            "title": "Metric",
+            "x-displayname": "Metric",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/graphEdgeMetricSelector"
+              }
+            ]
           }
         }
       },
@@ -2520,7 +2767,18 @@
         "x-ves-proto-message": "ves.io.schema.graph.service.EdgeRequest",
         "properties": {
           "dst_id": {
-            "$ref": "#/components/schemas/serviceServiceRequestId"
+            "description": " desctination service id identifies the server service.\n app_type and service fields MUST be specified in the dst_id.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Destination Service Id",
+            "x-displayname": "Destination Service Id",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/serviceServiceRequestId"
+              }
+            ]
           },
           "end_time": {
             "type": "string",
@@ -2533,7 +2791,14 @@
             }
           },
           "field_selector": {
-            "$ref": "#/components/schemas/serviceEdgeFieldSelector"
+            "description": " field_selector is used to specify the fields to be returned in the response, thereby limiting the\n amount of data returned in the response.\n\n Note: Selecting many/all fields may impact the query latency.\n\n Optional: If not specified, only the following fields are returned in the response.\n           REQUEST_RATE, ERROR_RATE, RESPONSE_LATENCY, REQUEST_THROUGHPUT, RESPONSE_THROUGHPUT.",
+            "title": "Field Selector",
+            "x-displayname": "Field Selector",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/serviceEdgeFieldSelector"
+              }
+            ]
           },
           "namespace": {
             "type": "string",
@@ -2553,7 +2818,18 @@
             }
           },
           "src_id": {
-            "$ref": "#/components/schemas/serviceServiceRequestId"
+            "description": " source service id identifies the client service.\n app_type and service fields MUST be specified in the src_id.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Source Service Id",
+            "x-displayname": "Source Service Id",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/serviceServiceRequestId"
+              }
+            ]
           },
           "start_time": {
             "type": "string",
@@ -2585,7 +2861,14 @@
         "x-ves-proto-message": "ves.io.schema.graph.service.EdgeResponse",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/serviceEdgeFieldData"
+            "description": " Time-series monitoring data for an edge in the service mesh.",
+            "title": "Data",
+            "x-displayname": "Data",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/serviceEdgeFieldData"
+              }
+            ]
           },
           "step": {
             "type": "string",
@@ -2607,10 +2890,24 @@
         "x-ves-proto-message": "ves.io.schema.graph.service.FieldSelector",
         "properties": {
           "edge": {
-            "$ref": "#/components/schemas/serviceEdgeFieldSelector"
+            "description": " Field Selector for edge",
+            "title": "Edge",
+            "x-displayname": "Edge",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/serviceEdgeFieldSelector"
+              }
+            ]
           },
           "node": {
-            "$ref": "#/components/schemas/serviceNodeFieldSelector"
+            "description": " Field Selector for node",
+            "title": "Node",
+            "x-displayname": "Node",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/serviceNodeFieldSelector"
+              }
+            ]
           }
         }
       },
@@ -2742,10 +3039,24 @@
         "x-ves-proto-message": "ves.io.schema.graph.service.InstanceData",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/serviceNodeFieldData"
+            "description": " Metric and healthscore data for the service instance",
+            "title": "Data",
+            "x-displayname": "Data",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/serviceNodeFieldData"
+              }
+            ]
           },
           "id": {
-            "$ref": "#/components/schemas/instanceInstanceId"
+            "description": " Identifier for the service instance",
+            "title": "ID",
+            "x-displayname": "ID",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instanceInstanceId"
+              }
+            ]
           }
         }
       },
@@ -2767,10 +3078,28 @@
             }
           },
           "field_selector": {
-            "$ref": "#/components/schemas/serviceNodeFieldSelector"
+            "description": " field_selector is used to specify the fields to be returned in the response, thereby limiting the\n amount of data returned in the response.\n\n Note: Selecting many/all fields may impact the query latency.\n\n Optional: If not specified, only the following fields are returned in the response.\n           REQUEST_RATE, ERROR_RATE, RESPONSE_LATENCY, REQUEST_THROUGHPUT, RESPONSE_THROUGHPUT.",
+            "title": "Field Selector",
+            "x-displayname": "Field Selector",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/serviceNodeFieldSelector"
+              }
+            ]
           },
           "id": {
-            "$ref": "#/components/schemas/instanceInstanceRequestId"
+            "description": " Instance Id that identifies a specific instance of a service.\n app_type, service and instance fields MUST be specified in the id.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Instance Request Id",
+            "x-displayname": "Instace Request Id",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instanceInstanceRequestId"
+              }
+            ]
           },
           "namespace": {
             "type": "string",
@@ -2819,7 +3148,14 @@
         "x-ves-proto-message": "ves.io.schema.graph.service.InstanceResponse",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/serviceNodeFieldData"
+            "description": " Time-series data for a service instance",
+            "title": "Data",
+            "x-displayname": "Data",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/serviceNodeFieldData"
+              }
+            ]
           },
           "step": {
             "type": "string",
@@ -2869,7 +3205,14 @@
             }
           },
           "field_selector": {
-            "$ref": "#/components/schemas/serviceNodeFieldSelector"
+            "description": " field_selector is used to specify the fields to be returned in the response, thereby limiting the\n amount of data returned in the response.\n\n Note: Selecting many/all fields may impact the query latency.\n\n Optional: If not specified, only the following fields are returned in the response.\n           REQUEST_RATE, ERROR_RATE, RESPONSE_LATENCY, REQUEST_THROUGHPUT, RESPONSE_THROUGHPUT.",
+            "title": "Field Selector",
+            "x-displayname": "Field Selector",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/serviceNodeFieldSelector"
+              }
+            ]
           },
           "group_by": {
             "type": "array",
@@ -2936,7 +3279,14 @@
         "x-ves-proto-message": "ves.io.schema.graph.service.InstancesResponse",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/serviceInstancesData"
+            "description": " Monitoring data for service instances of a node in the service mesh.",
+            "title": "Data",
+            "x-displayname": "Data",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/serviceInstancesData"
+              }
+            ]
           },
           "step": {
             "type": "string",
@@ -3076,10 +3426,24 @@
         "x-ves-proto-message": "ves.io.schema.graph.service.LabelFilter",
         "properties": {
           "label": {
-            "$ref": "#/components/schemas/graphserviceLabel"
+            "description": " Label name",
+            "title": "Label",
+            "x-displayname": "Label",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/graphserviceLabel"
+              }
+            ]
           },
           "op": {
-            "$ref": "#/components/schemas/graphQueryOp"
+            "description": " Operator to be applied on the label",
+            "title": "Operator",
+            "x-displayname": "Operator",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/graphQueryOp"
+              }
+            ]
           },
           "value": {
             "type": "string",
@@ -3098,10 +3462,24 @@
         "x-ves-proto-message": "ves.io.schema.graph.service.NodeData",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/serviceNodeFieldData"
+            "description": " Metric and healthscore data for the node",
+            "title": "Data",
+            "x-displayname": "Data",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/serviceNodeFieldData"
+              }
+            ]
           },
           "id": {
-            "$ref": "#/components/schemas/serviceId"
+            "description": " Identifier for the node",
+            "title": "ID",
+            "x-displayname": "ID",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/serviceId"
+              }
+            ]
           }
         }
       },
@@ -3113,10 +3491,24 @@
         "x-ves-proto-message": "ves.io.schema.graph.service.NodeFieldData",
         "properties": {
           "healthscore": {
-            "$ref": "#/components/schemas/graphHealthscoreData"
+            "description": " Healthscore data for the node specified in the request",
+            "title": "Healthscore",
+            "x-displayname": "Healthscore",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/graphHealthscoreData"
+              }
+            ]
           },
           "metric": {
-            "$ref": "#/components/schemas/graphNodeMetricData"
+            "description": " Metric data for the node specified in the request",
+            "title": "Metric",
+            "x-displayname": "Metric",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/graphNodeMetricData"
+              }
+            ]
           }
         }
       },
@@ -3128,10 +3520,24 @@
         "x-ves-proto-message": "ves.io.schema.graph.service.NodeFieldSelector",
         "properties": {
           "healthscore": {
-            "$ref": "#/components/schemas/graphHealthscoreSelector"
+            "description": " Selector for healthscore types.",
+            "title": "Healthscore",
+            "x-displayname": "Healthscore",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/graphHealthscoreSelector"
+              }
+            ]
           },
           "metric": {
-            "$ref": "#/components/schemas/graphNodeMetricSelector"
+            "description": " Selector for metric types.",
+            "title": "Metric",
+            "x-displayname": "Metric",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/graphNodeMetricSelector"
+              }
+            ]
           }
         }
       },
@@ -3153,10 +3559,28 @@
             }
           },
           "field_selector": {
-            "$ref": "#/components/schemas/serviceNodeFieldSelector"
+            "description": " field_selector is used to specify the fields to be returned in the response, thereby limiting the\n amount of data returned in the response.\n\n Note: Selecting many/all fields may impact the query latency.\n\n Optional: If not specified, only the following fields are returned in the response.\n           REQUEST_RATE, ERROR_RATE, RESPONSE_LATENCY, REQUEST_THROUGHPUT, RESPONSE_THROUGHPUT.",
+            "title": "Field Selector",
+            "x-displayname": "Field Selector",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/serviceNodeFieldSelector"
+              }
+            ]
           },
           "id": {
-            "$ref": "#/components/schemas/serviceServiceRequestId"
+            "description": " Service Id that identifies a specific service.\n app_type and service fields MUST be specified in the id.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Service Request Id",
+            "x-displayname": "Service Request Id",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/serviceServiceRequestId"
+              }
+            ]
           },
           "namespace": {
             "type": "string",
@@ -3205,7 +3629,14 @@
         "x-ves-proto-message": "ves.io.schema.graph.service.NodeResponse",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/serviceNodeFieldData"
+            "description": " Time-series data for a node in the service mesh.",
+            "title": "Data",
+            "x-displayname": "Data",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/serviceNodeFieldData"
+              }
+            ]
           },
           "step": {
             "type": "string",
@@ -3237,7 +3668,14 @@
             }
           },
           "field_selector": {
-            "$ref": "#/components/schemas/serviceFieldSelector"
+            "description": " Select fields to be returned in the response. Entire graph could have huge data set.\n field_selector is used to specify the fields to be returned in the response, thereby limiting the\n amount of data returned in the response.\n\n Note: Selecting many/all fields may impact the query latency.\n\n Optional: If not specified, only the following fields are returned in the response.\n           REQUEST_RATE, ERROR_RATE, RESPONSE_LATENCY, REQUEST_THROUGHPUT, RESPONSE_THROUGHPUT.",
+            "title": "Field Selector",
+            "x-displayname": "Field Selector",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/serviceFieldSelector"
+              }
+            ]
           },
           "group_by": {
             "type": "array",
@@ -3310,7 +3748,14 @@
         "x-ves-proto-message": "ves.io.schema.graph.service.Response",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/serviceGraphData"
+            "description": " GraphData wraps the response for the service graph request that contains\n all the nodes and the edges. Each node contains the application traffic\n flowing from/to service and each edge contains the application traffic flowing\n from/to the source service and the destination service.",
+            "title": "Data",
+            "x-displayname": "Data",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/serviceGraphData"
+              }
+            ]
           },
           "step": {
             "type": "string",

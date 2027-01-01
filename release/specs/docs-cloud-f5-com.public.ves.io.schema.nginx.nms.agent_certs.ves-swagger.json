@@ -1,0 +1,436 @@
+{
+  "info": {
+    "title": "F5 Distributed Cloud Services API for ves.io.schema.nginx.nms.agent_certs",
+    "description": "Public Custom API definition for Agent Certs",
+    "version": "2027.01.01",
+    "contact": {
+      "name": "F5 Distributed Cloud",
+      "url": "https://docs.cloud.f5.com",
+      "email": "support@example.com"
+    }
+  },
+  "paths": {
+    "/api/nginx/nms/namespaces/system/agent-certs": {
+      "post": {
+        "summary": "Generate Agent Cert",
+        "description": "Generate an Agent Cert",
+        "operationId": "ves.io.schema.nginx.nms.agent_certs.CustomAPI.GenerateAgentCert",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/agent_certsGenerateAgentCertResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Returned when operation is not authorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Returned when there is no permission to access resource",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Returned when resource is not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Returned when operation on resource is conflicting with current value",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Returned when operation has been rejected as it is happening too frequently",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Returned when server encountered an error in processing API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Returned when service is unavailable temporarily",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Returned when server timed out processing request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-nginx-nms-agent_certs-customapi-generateagentcert"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.nginx.nms.agent_certs.CustomAPI.GenerateAgentCert",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/agent_certsGenerateAgentCertRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "tags": ["nginx"]
+      },
+      "x-displayname": "Agent Certs",
+      "x-ves-proto-service": "ves.io.schema.nginx.nms.agent_certs.CustomAPI",
+      "x-ves-proto-service-type": "CUSTOM_PUBLIC"
+    },
+    "/api/nginx/nms/namespaces/system/agent-certs/revoke": {
+      "post": {
+        "summary": "Revoke Agent Cert",
+        "description": "Revoke an Agent Cert",
+        "operationId": "ves.io.schema.nginx.nms.agent_certs.CustomAPI.RevokeAgentCert",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/agent_certsRevokeAgentCertResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Returned when operation is not authorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Returned when there is no permission to access resource",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Returned when resource is not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Returned when operation on resource is conflicting with current value",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Returned when operation has been rejected as it is happening too frequently",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Returned when server encountered an error in processing API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Returned when service is unavailable temporarily",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Returned when server timed out processing request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-nginx-nms-agent_certs-customapi-revokeagentcert"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.nginx.nms.agent_certs.CustomAPI.RevokeAgentCert",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/agent_certsRevokeAgentCertRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "tags": ["nginx"]
+      },
+      "x-displayname": "Agent Certs",
+      "x-ves-proto-service": "ves.io.schema.nginx.nms.agent_certs.CustomAPI",
+      "x-ves-proto-service-type": "CUSTOM_PUBLIC"
+    }
+  },
+  "x-displayname": "Agent Certs",
+  "x-ves-proto-package": "ves.io.schema.nginx.nms.agent_certs",
+  "openapi": "3.0.0",
+  "components": {
+    "schemas": {
+      "agent_certsGenerateAgentCertRequest": {
+        "type": "object",
+        "description": "Generate a new Agent Cert",
+        "title": "GenerateAgentCertRequest is used to generate a new agent cert",
+        "x-displayname": "Generate Agent Cert Request",
+        "x-ves-proto-message": "ves.io.schema.nginx.nms.agent_certs.GenerateAgentCertRequest",
+        "properties": {
+          "csr": {
+            "type": "string",
+            "description": " The base-64 encoded PEM certificate signing request\n\nExample: ` \"example base-64 encoded PEM certificate signing request\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "The base-64 encoded PEM certificate signing request",
+            "x-displayname": "The base-64 encoded PEM certificate signing request",
+            "x-ves-example": "example base-64 encoded PEM certificate signing request",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            }
+          },
+          "deployment_ref": {
+            "description": " The deployment for which the agent cert is requested\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "The deployment for which the agent cert is requested",
+            "x-displayname": "The deployment for which the agent cert is requested",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
+          },
+          "expiration_time": {
+            "type": "string",
+            "description": " The expirationTime for the agent certificate (ISO-8601 format)\n\n\nExample: ` \"2022-08-10 15:00:00.000\"`",
+            "title": "The expirationTime for the agent certificate (ISO-8601 format)",
+            "x-displayname": "The expirationTime for the agent certificate (ISO-8601 format)",
+            "x-ves-example": "2022-08-10 15:00:00.000"
+          }
+        }
+      },
+      "agent_certsGenerateAgentCertResponse": {
+        "type": "object",
+        "description": "Generate Agent Cert Response",
+        "title": "GenerateAgentCertResponse is the response from GenerateAgentCert API",
+        "x-displayname": "Generate Agent Cert Response",
+        "x-ves-proto-message": "ves.io.schema.nginx.nms.agent_certs.GenerateAgentCertResponse",
+        "properties": {
+          "certificate": {
+            "type": "string",
+            "description": " The base64 encoded PEM Agent certificate\n",
+            "title": "The base64 encoded PEM Agent certificate",
+            "x-displayname": "The base64 encoded PEM Agent certificate"
+          },
+          "serial_number": {
+            "type": "string",
+            "description": " The unique identifier for the created agent cert\n",
+            "title": "The unique identifier for the created agent cert",
+            "x-displayname": "The unique identifier for the created agent cert"
+          }
+        }
+      },
+      "agent_certsRevokeAgentCertRequest": {
+        "type": "object",
+        "description": "Revoke an Agent Cert",
+        "title": "RevokeAgentCertRequest is used to revoke an agent cert",
+        "x-displayname": "Revoke Agent Cert Request",
+        "x-ves-proto-message": "ves.io.schema.nginx.nms.agent_certs.RevokeAgentCertRequest",
+        "properties": {
+          "deployment_ref": {
+            "description": " The deployment for which the agent cert is requested\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "The deployment for which the agent cert is requested",
+            "x-displayname": "The deployment for which the agent cert is requested",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
+          },
+          "serial_number": {
+            "type": "string",
+            "description": " The unique identifier for the created agent cert\n\nExample: ` \"a uniquely identifiable serial number\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "The unique identifier for the created agent cert",
+            "x-displayname": "The unique identifier for the created agent cert",
+            "x-ves-example": "a uniquely identifiable serial number",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            }
+          }
+        }
+      },
+      "agent_certsRevokeAgentCertResponse": {
+        "type": "object",
+        "description": "Revoke Agent Cert Response",
+        "title": "RevokeAgentCertResponse is response received from RevokeAgentCert API",
+        "x-displayname": "Revoke Agent Cert Response",
+        "x-ves-proto-message": "ves.io.schema.nginx.nms.agent_certs.RevokeAgentCertResponse"
+      },
+      "schemaviewsObjectRefType": {
+        "type": "object",
+        "description": "This type establishes a direct reference from one object(the referrer) to another(the referred).\nSuch a reference is in form of tenant/namespace/name",
+        "title": "ObjectRefType",
+        "x-displayname": "Object reference",
+        "x-ves-proto-message": "ves.io.schema.views.ObjectRefType",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": " When a configuration object(e.g. virtual_host) refers to another(e.g route)\n then name will hold the referred object's(e.g. route's) name.\n\nExample: ` \"contacts-route\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n  ves.io.schema.rules.string.max_bytes: 128\n  ves.io.schema.rules.string.min_bytes: 1\n",
+            "title": "name",
+            "minLength": 1,
+            "maxLength": 128,
+            "x-displayname": "Name",
+            "x-ves-example": "contacts-route",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true",
+              "ves.io.schema.rules.string.max_bytes": "128",
+              "ves.io.schema.rules.string.min_bytes": "1"
+            }
+          },
+          "namespace": {
+            "type": "string",
+            "description": " When a configuration object(e.g. virtual_host) refers to another(e.g route)\n then namespace will hold the referred object's(e.g. route's) namespace.\n\nExample: ` \"ns1\"`\n\nValidation Rules:\n  ves.io.schema.rules.string.max_bytes: 64\n",
+            "title": "namespace",
+            "maxLength": 64,
+            "x-displayname": "Namespace",
+            "x-ves-example": "ns1",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.string.max_bytes": "64"
+            }
+          },
+          "tenant": {
+            "type": "string",
+            "description": " When a configuration object(e.g. virtual_host) refers to another(e.g route)\n then tenant will hold the referred object's(e.g. route's) tenant.\n\nExample: ` \"example-corp\"`\n\nValidation Rules:\n  ves.io.schema.rules.string.max_bytes: 64\n",
+            "title": "tenant",
+            "maxLength": 64,
+            "x-displayname": "Tenant",
+            "x-ves-example": "example-corp",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.string.max_bytes": "64"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "description": "F5 XC API Token (format: APIToken <token>)"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://{tenant}.console.ves.volterra.io",
+      "description": "F5 Distributed Cloud API",
+      "variables": {
+        "tenant": {
+          "default": "example-tenant",
+          "description": "Your F5 XC tenant name"
+        }
+      }
+    }
+  ],
+  "security": [
+    {
+      "apiKeyAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "nginx"
+    }
+  ]
+}

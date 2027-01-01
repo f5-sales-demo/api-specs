@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.shape.data_delivery",
     "description": "Custom handler in Data Delivery microservice will forward request(s) to backend API(s)",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -150,7 +149,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -160,7 +159,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -170,7 +169,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -180,7 +179,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -190,7 +189,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -200,7 +199,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -210,7 +209,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -220,7 +219,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -236,6 +235,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-data_delivery-customapi-getdatadictionary"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.shape.data_delivery.CustomAPI.GetDataDictionary",
         "parameters": [
           {
             "name": "dataset",
@@ -248,11 +252,6 @@
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-data_delivery-customapi-getdatadictionary"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.shape.data_delivery.CustomAPI.GetDataDictionary",
         "tags": ["data-intelligence"]
       },
       "x-displayname": "Data Delivery APIs",
@@ -280,7 +279,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -290,7 +289,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -300,7 +299,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -310,7 +309,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -320,7 +319,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -330,7 +329,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -340,7 +339,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -350,7 +349,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -366,6 +365,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-data_delivery-customapi-init"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.shape.data_delivery.CustomAPI.Init",
         "requestBody": {
           "content": {
             "application/json": {
@@ -376,11 +380,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-data_delivery-customapi-init"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.shape.data_delivery.CustomAPI.Init",
         "tags": ["data-intelligence"]
       },
       "x-displayname": "Data Delivery APIs",
@@ -408,7 +407,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -418,7 +417,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -428,7 +427,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -438,7 +437,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -448,7 +447,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -458,7 +457,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -468,7 +467,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -478,7 +477,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -494,6 +493,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-data_delivery-customapi-listdatasets"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.shape.data_delivery.CustomAPI.ListDataSets",
         "parameters": [
           {
             "name": "namespace",
@@ -506,11 +510,6 @@
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-data_delivery-customapi-listdatasets"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.shape.data_delivery.CustomAPI.ListDataSets",
         "tags": ["data-intelligence"]
       },
       "x-displayname": "Data Delivery APIs",
@@ -538,7 +537,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -548,7 +547,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -558,7 +557,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -568,7 +567,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -578,7 +577,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -588,7 +587,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -598,7 +597,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -608,7 +607,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -624,6 +623,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-data_delivery-customapi-listflowlabels"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.shape.data_delivery.CustomAPI.ListFlowLabels",
         "parameters": [
           {
             "name": "namespace",
@@ -636,11 +640,6 @@
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-data_delivery-customapi-listflowlabels"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.shape.data_delivery.CustomAPI.ListFlowLabels",
         "tags": ["data-intelligence"]
       },
       "x-displayname": "Data Delivery APIs",
@@ -668,7 +667,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -678,7 +677,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -688,7 +687,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -698,7 +697,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -708,7 +707,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -718,7 +717,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -728,7 +727,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -738,7 +737,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -754,6 +753,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-data_delivery-customapi-loadexecutivesummary"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.shape.data_delivery.CustomAPI.LoadExecutiveSummary",
         "parameters": [
           {
             "name": "namespace",
@@ -776,11 +780,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-data_delivery-customapi-loadexecutivesummary"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.shape.data_delivery.CustomAPI.LoadExecutiveSummary",
         "tags": ["data-intelligence"]
       },
       "x-displayname": "Data Delivery APIs",
@@ -808,7 +807,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -818,7 +817,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -828,7 +827,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -838,7 +837,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -848,7 +847,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -858,7 +857,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -868,7 +867,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -878,7 +877,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -894,6 +893,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-data_delivery-customapi-updatereceiverstatus"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.shape.data_delivery.CustomAPI.UpdateReceiverStatus",
         "parameters": [
           {
             "name": "namespace",
@@ -926,11 +930,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-data_delivery-customapi-updatereceiverstatus"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.shape.data_delivery.CustomAPI.UpdateReceiverStatus",
         "tags": ["data-intelligence"]
       },
       "x-displayname": "Data Delivery APIs",
@@ -958,7 +957,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -968,7 +967,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -978,7 +977,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -988,7 +987,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -998,7 +997,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1008,7 +1007,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1018,7 +1017,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1028,7 +1027,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1044,6 +1043,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-data_delivery-customapi-testreceiver"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.shape.data_delivery.CustomAPI.TestReceiver",
         "parameters": [
           {
             "name": "namespace",
@@ -1076,11 +1080,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-data_delivery-customapi-testreceiver"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.shape.data_delivery.CustomAPI.TestReceiver",
         "tags": ["data-intelligence"]
       },
       "x-displayname": "Data Delivery APIs",
@@ -1108,7 +1107,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1118,7 +1117,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1128,7 +1127,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1138,7 +1137,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1148,7 +1147,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1158,7 +1157,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1168,7 +1167,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1178,7 +1177,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1194,6 +1193,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-data_delivery-customapi-suggestvalues"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.shape.data_delivery.CustomAPI.SuggestValues",
         "parameters": [
           {
             "name": "namespace",
@@ -1216,11 +1220,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-shape-data_delivery-customapi-suggestvalues"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.shape.data_delivery.CustomAPI.SuggestValues",
         "tags": ["data-intelligence"]
       },
       "x-displayname": "Data Delivery APIs",
@@ -1230,6 +1229,7 @@
   },
   "x-displayname": "Data Delivery APIs",
   "x-ves-proto-package": "ves.io.schema.shape.data_delivery",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "data_deliveryDataPoint": {
@@ -1568,10 +1568,24 @@
             "x-ves-example": "high attempt value , high success volume"
           },
           "lineChartData": {
-            "$ref": "#/components/schemas/data_deliveryLineChartData"
+            "description": " top-level message representing the line chart data",
+            "title": "LineChartData",
+            "x-displayname": "Line Chart Data",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/data_deliveryLineChartData"
+              }
+            ]
           },
           "summary": {
-            "$ref": "#/components/schemas/data_deliverySummaryPanel"
+            "description": " panel to display the summary metrics",
+            "title": "SummaryPanel",
+            "x-displayname": "Summary Panel",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/data_deliverySummaryPanel"
+              }
+            ]
           }
         }
       },
@@ -1724,7 +1738,15 @@
             "x-ves-example": "Credentials invalid"
           },
           "status": {
-            "$ref": "#/components/schemas/data_deliveryTestReceiverStatusType"
+            "description": " The the status of page URL and script tag injection\n\nExample: ` \"Success\"`",
+            "title": "status",
+            "x-displayname": "Test Receiver Status",
+            "x-ves-example": "Success",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/data_deliveryTestReceiverStatusType"
+              }
+            ]
           }
         }
       },
@@ -1762,7 +1784,20 @@
             "x-ves-example": "foobar"
           },
           "type": {
-            "$ref": "#/components/schemas/shapedata_deliveryStatusType"
+            "description": " Receiver status\n\nExample: ` \"DISABLE\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.enum.defined_only: true\n  ves.io.schema.rules.message.required: true\n",
+            "title": "type",
+            "x-displayname": "Type",
+            "x-ves-example": "DISABLE",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.enum.defined_only": "true",
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/shapedata_deliveryStatusType"
+              }
+            ]
           }
         }
       },
@@ -1833,7 +1868,14 @@
             "x-ves-example": "foobar"
           },
           "request_body": {
-            "$ref": "#/components/schemas/protobufAny"
+            "description": " Body of the Create/Replace/Custom request in whose context the suggested values for the field are being requested.",
+            "title": "request_body",
+            "x-displayname": "Request Body",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protobufAny"
+              }
+            ]
           }
         }
       },
@@ -1870,7 +1912,14 @@
             "x-displayname": "Description"
           },
           "ref_value": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": "Exclusive with [str_value]\n",
+            "title": "str_value",
+            "x-displayname": "Object Reference",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "str_value": {
             "type": "string",

@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.views.tenant_configuration",
     "description": "Tenant configuration consists of three main parts:\n- Basic Configuration\n- Brute Force Detection Settings\n- Password Policy\nBasic configuration contains general parameters which can be adjusted within tenant.\nBrute force detection settings can be used to adjust some parameters of the brute force detection system.\nPassword policy allows you to configure your own password policy within tenant.\nEach user within tenant will have to comply with the configured policy when set or update the password.",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -118,6 +117,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-tenant_configuration-api-create"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.views.tenant_configuration.API.Create",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -140,11 +144,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-tenant_configuration-api-create"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.views.tenant_configuration.API.Create",
         "tags": ["config"]
       },
       "x-displayname": "Tenant Configuration",
@@ -172,7 +171,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -182,7 +181,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -192,7 +191,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -202,7 +201,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -212,7 +211,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -222,7 +221,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -232,7 +231,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -242,7 +241,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -258,6 +257,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-tenant_configuration-api-replace"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.views.tenant_configuration.API.Replace",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -290,11 +294,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-tenant_configuration-api-replace"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.views.tenant_configuration.API.Replace",
         "tags": ["config"]
       },
       "x-displayname": "Tenant Configuration",
@@ -322,7 +321,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -332,7 +331,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -342,7 +341,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -352,7 +351,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -362,7 +361,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -372,7 +371,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -382,7 +381,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -392,7 +391,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -408,6 +407,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-tenant_configuration-api-list"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.views.tenant_configuration.API.List",
         "parameters": [
           {
             "name": "namespace",
@@ -435,12 +439,13 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           },
           {
@@ -449,20 +454,16 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Status Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-tenant_configuration-api-list"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.views.tenant_configuration.API.List",
         "tags": ["config"]
       },
       "x-displayname": "Tenant Configuration",
@@ -490,7 +491,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -500,7 +501,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -510,7 +511,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -520,7 +521,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -530,7 +531,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -540,7 +541,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -550,7 +551,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -560,7 +561,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -576,6 +577,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-tenant_configuration-api-get"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.views.tenant_configuration.API.Get",
         "parameters": [
           {
             "name": "namespace",
@@ -604,7 +610,6 @@
             "required": false,
             "x-displayname": "Broken Referred Objects",
             "schema": {
-              "type": "string",
               "enum": [
                 "GET_RSP_FORMAT_DEFAULT",
                 "GET_RSP_FORMAT_FOR_CREATE",
@@ -614,15 +619,11 @@
                 "GET_RSP_FORMAT_REFERRING_OBJECTS",
                 "GET_RSP_FORMAT_BROKEN_REFERENCES"
               ],
-              "default": "GET_RSP_FORMAT_DEFAULT"
+              "default": "GET_RSP_FORMAT_DEFAULT",
+              "type": "string"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-tenant_configuration-api-get"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.views.tenant_configuration.API.Get",
         "tags": ["config"]
       },
       "delete": {
@@ -643,7 +644,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -653,7 +654,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -663,7 +664,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -673,7 +674,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -683,7 +684,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -693,7 +694,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -703,7 +704,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -713,7 +714,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -729,6 +730,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-tenant_configuration-api-delete"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.views.tenant_configuration.API.Delete",
         "parameters": [
           {
             "name": "namespace",
@@ -761,11 +767,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-views-tenant_configuration-api-delete"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.views.tenant_configuration.API.Delete",
         "tags": ["config"]
       },
       "x-displayname": "Tenant Configuration",
@@ -775,6 +776,7 @@
   },
   "x-displayname": "Tenant Configuration",
   "x-ves-proto-package": "ves.io.schema.views.tenant_configuration",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "ioschemaObjectRefType": {
@@ -939,10 +941,24 @@
         "x-ves-proto-message": "ves.io.schema.ErrorType",
         "properties": {
           "code": {
-            "$ref": "#/components/schemas/schemaErrorCode"
+            "description": " A simple general code by category",
+            "title": "code",
+            "x-displayname": "Code",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaErrorCode"
+              }
+            ]
           },
           "error_obj": {
-            "$ref": "#/components/schemas/protobufAny"
+            "description": " A structured error object for machine parsing",
+            "title": "error_obj",
+            "x-displayname": "Error Object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protobufAny"
+              }
+            ]
           },
           "message": {
             "type": "string",
@@ -985,7 +1001,14 @@
             "x-displayname": "Pending"
           },
           "result": {
-            "$ref": "#/components/schemas/schemaStatusType"
+            "description": " If result is set with the Failure field, the object will be persisted to storage and then deleted,\n ensuring that other clients can observe the deletion.",
+            "title": "result",
+            "x-displayname": "Result",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusType"
+              }
+            ]
           }
         }
       },
@@ -1088,7 +1111,14 @@
             "x-ves-example": "ver-instance-1"
           },
           "publish": {
-            "$ref": "#/components/schemas/schemaStatusPublishType"
+            "description": " Decides wether this status object will be propagated to user.",
+            "title": "publish",
+            "x-displayname": "Publish",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusPublishType"
+              }
+            ]
           },
           "status_id": {
             "type": "string",
@@ -1203,7 +1233,14 @@
             "x-ves-example": "value"
           },
           "initializers": {
-            "$ref": "#/components/schemas/schemaInitializersType"
+            "description": " An initializer is a controller which enforces some system invariant at object creation time.\n This field is a list of initializers that have not yet acted on this object. If nil or empty,\n this object has been completely initialized. Otherwise, the object is considered uninitialized\n and is hidden (in list/watch and get calls) from clients that haven't explicitly asked to\n observe uninitialized objects.\n\n When an object is created, the system will populate this list with the current set of initializers.\n Only privileged users may set or modify this list. Once it is empty, it may not be modified further\n by any user.",
+            "title": "initializers",
+            "x-displayname": "Initializers",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaInitializersType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -1228,7 +1265,14 @@
             "x-ves-example": "0"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -1376,7 +1420,14 @@
         "x-ves-proto-message": "ves.io.schema.views.tenant_configuration.CreateRequest",
         "properties": {
           "spec": {
-            "$ref": "#/components/schemas/tenant_configurationCreateSpecType"
+            "description": " Specification of the desired behavior of the tenant configuration",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/tenant_configurationCreateSpecType"
+              }
+            ]
           }
         }
       },
@@ -1385,13 +1436,34 @@
         "x-ves-proto-message": "ves.io.schema.views.tenant_configuration.CreateResponse",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/tenant_configurationGetSpecType"
+            "description": " Specification of the desired behavior of the tenant configuration",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/tenant_configurationGetSpecType"
+              }
+            ]
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -1403,16 +1475,40 @@
         "x-ves-proto-message": "ves.io.schema.views.tenant_configuration.CreateSpecType",
         "properties": {
           "brute_force_detection": {
-            "$ref": "#/components/schemas/tenant_configurationBruteForceDetectionSettings"
+            "description": " This system uses algorithms to temporarily lock accounts for a specified time period after detecting an attack.\n The lockout duration increases with longer persisting attack attempts.",
+            "x-displayname": "Brute Force Detection",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/tenant_configurationBruteForceDetectionSettings"
+              }
+            ]
           },
           "password_policy": {
-            "$ref": "#/components/schemas/tenant_configurationPasswordPolicy"
+            "description": " Define custom password requirements for your tenant.\n All tenant users must adhere to the policy when creating or updating their passwords.",
+            "x-displayname": "Password Policy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/tenant_configurationPasswordPolicy"
+              }
+            ]
           },
           "tenant_details": {
-            "$ref": "#/components/schemas/tenant_configurationBasicConfiguration"
+            "description": " Tenant details defines the metadata of the tenant.",
+            "x-displayname": "Tenant Details",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/tenant_configurationBasicConfiguration"
+              }
+            ]
           },
           "user_session_expiration": {
-            "$ref": "#/components/schemas/tenant_configurationUserSessionExpiration"
+            "description": " Changes take approximately 5 minutes to apply. Log in again to see the updates reflected. For more details,\n refer to [Tech Docs](https://docs.cloud.f5.com/docs-v2/administration/how-tos/user-mgmt/general-management).",
+            "x-displayname": "User Session Expiration",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/tenant_configurationUserSessionExpiration"
+              }
+            ]
           }
         }
       },
@@ -1454,10 +1550,24 @@
         "x-ves-proto-message": "ves.io.schema.views.tenant_configuration.DurationByUnitCookie",
         "properties": {
           "hours": {
-            "$ref": "#/components/schemas/tenant_configurationCookieHoursDuration"
+            "description": "Exclusive with [minutes]\n",
+            "title": "Hours",
+            "x-displayname": "Hours",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/tenant_configurationCookieHoursDuration"
+              }
+            ]
           },
           "minutes": {
-            "$ref": "#/components/schemas/tenant_configurationCookieMinutesDuration"
+            "description": "Exclusive with [hours]\n",
+            "title": "Minutes",
+            "x-displayname": "Minutes",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/tenant_configurationCookieMinutesDuration"
+              }
+            ]
           }
         }
       },
@@ -1470,10 +1580,24 @@
         "x-ves-proto-message": "ves.io.schema.views.tenant_configuration.DurationByUnitSession",
         "properties": {
           "hours": {
-            "$ref": "#/components/schemas/tenant_configurationSessionHoursDuration"
+            "description": "Exclusive with [minutes]\n",
+            "title": "Hours",
+            "x-displayname": "Hours",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/tenant_configurationSessionHoursDuration"
+              }
+            ]
           },
           "minutes": {
-            "$ref": "#/components/schemas/tenant_configurationSessionMinutesDuration"
+            "description": "Exclusive with [hours]\n",
+            "title": "Minutes",
+            "x-displayname": "Minutes",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/tenant_configurationSessionMinutesDuration"
+              }
+            ]
           }
         }
       },
@@ -1485,7 +1609,14 @@
         "x-ves-proto-message": "ves.io.schema.views.tenant_configuration.GetResponse",
         "properties": {
           "create_form": {
-            "$ref": "#/components/schemas/tenant_configurationCreateRequest"
+            "description": "Format used to create a new similar object",
+            "title": "create_form",
+            "x-displayname": "CreateRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/tenant_configurationCreateRequest"
+              }
+            ]
           },
           "deleted_referred_objects": {
             "type": "array",
@@ -1506,7 +1637,14 @@
             "x-displayname": "Disabled Referred Objects"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "referring_objects": {
             "type": "array",
@@ -1518,10 +1656,24 @@
             "x-displayname": "Referring Objects"
           },
           "replace_form": {
-            "$ref": "#/components/schemas/tenant_configurationReplaceRequest"
+            "description": "Format to replace changeable values in object",
+            "title": "replace_form",
+            "x-displayname": "ReplaceRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/tenant_configurationReplaceRequest"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/tenant_configurationGetSpecType"
+            "description": " Specification of the desired behavior of the tenant configuration",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/tenant_configurationGetSpecType"
+              }
+            ]
           },
           "status": {
             "type": "array",
@@ -1533,7 +1685,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -1545,16 +1704,40 @@
         "x-ves-proto-message": "ves.io.schema.views.tenant_configuration.GetSpecType",
         "properties": {
           "brute_force_detection": {
-            "$ref": "#/components/schemas/tenant_configurationBruteForceDetectionSettings"
+            "description": " This system uses algorithms to temporarily lock accounts for a specified time period after detecting an attack.\n The lockout duration increases with longer persisting attack attempts.",
+            "x-displayname": "Brute Force Detection",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/tenant_configurationBruteForceDetectionSettings"
+              }
+            ]
           },
           "password_policy": {
-            "$ref": "#/components/schemas/tenant_configurationPasswordPolicy"
+            "description": " Define custom password requirements for your tenant.\n All tenant users must adhere to the policy when creating or updating their passwords.",
+            "x-displayname": "Password Policy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/tenant_configurationPasswordPolicy"
+              }
+            ]
           },
           "tenant_details": {
-            "$ref": "#/components/schemas/tenant_configurationBasicConfiguration"
+            "description": " Tenant details defines the metadata of the tenant.",
+            "x-displayname": "Tenant Details",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/tenant_configurationBasicConfiguration"
+              }
+            ]
           },
           "user_session_expiration": {
-            "$ref": "#/components/schemas/tenant_configurationUserSessionExpiration"
+            "description": " Changes take approximately 5 minutes to apply. Log in again to see the updates reflected. For more details,\n refer to [Tech Docs](https://docs.cloud.f5.com/docs-v2/administration/how-tos/user-mgmt/general-management).",
+            "x-displayname": "User Session Expiration",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/tenant_configurationUserSessionExpiration"
+              }
+            ]
           }
         }
       },
@@ -1611,7 +1794,14 @@
             "x-displayname": "Disabled"
           },
           "get_spec": {
-            "$ref": "#/components/schemas/tenant_configurationGetSpecType"
+            "description": " If ListRequest has any specified report_fields, it will appear in object",
+            "title": "get_spec",
+            "x-displayname": "Get Specification",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/tenant_configurationGetSpecType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -1620,7 +1810,14 @@
             "x-displayname": "Labels"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " If list request has report_fields set then metadata will\n contain all the metadata associated with the object.",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "name": {
             "type": "string",
@@ -1637,7 +1834,14 @@
             "x-ves-example": "ns1"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "status_set": {
             "type": "array",
@@ -1649,7 +1853,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " If list request has report_fields set then system_metadata will\n contain all the system generated details of this object.",
+            "title": "system_metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -1765,7 +1976,14 @@
         "x-ves-proto-message": "ves.io.schema.views.tenant_configuration.ReplaceRequest",
         "properties": {
           "spec": {
-            "$ref": "#/components/schemas/tenant_configurationReplaceSpecType"
+            "description": " Specification of the desired behavior of the tenant configuration",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/tenant_configurationReplaceSpecType"
+              }
+            ]
           }
         }
       },
@@ -1781,16 +1999,40 @@
         "x-ves-proto-message": "ves.io.schema.views.tenant_configuration.ReplaceSpecType",
         "properties": {
           "brute_force_detection": {
-            "$ref": "#/components/schemas/tenant_configurationBruteForceDetectionSettings"
+            "description": " This system uses algorithms to temporarily lock accounts for a specified time period after detecting an attack.\n The lockout duration increases with longer persisting attack attempts.",
+            "x-displayname": "Brute Force Detection",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/tenant_configurationBruteForceDetectionSettings"
+              }
+            ]
           },
           "password_policy": {
-            "$ref": "#/components/schemas/tenant_configurationPasswordPolicy"
+            "description": " Define custom password requirements for your tenant.\n All tenant users must adhere to the policy when creating or updating their passwords.",
+            "x-displayname": "Password Policy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/tenant_configurationPasswordPolicy"
+              }
+            ]
           },
           "tenant_details": {
-            "$ref": "#/components/schemas/tenant_configurationBasicConfiguration"
+            "description": " Tenant details defines the metadata of the tenant.",
+            "x-displayname": "Tenant Details",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/tenant_configurationBasicConfiguration"
+              }
+            ]
           },
           "user_session_expiration": {
-            "$ref": "#/components/schemas/tenant_configurationUserSessionExpiration"
+            "description": " Changes take approximately 5 minutes to apply. Log in again to see the updates reflected. For more details,\n refer to [Tech Docs](https://docs.cloud.f5.com/docs-v2/administration/how-tos/user-mgmt/general-management).",
+            "x-displayname": "User Session Expiration",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/tenant_configurationUserSessionExpiration"
+              }
+            ]
           }
         }
       },
@@ -1855,7 +2097,14 @@
             "x-displayname": "Conditions"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaStatusMetaType"
+            "description": " Standard status's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusMetaType"
+              }
+            ]
           },
           "object_refs": {
             "type": "array",
@@ -1876,10 +2125,32 @@
         "x-ves-proto-message": "ves.io.schema.views.tenant_configuration.UserSessionExpiration",
         "properties": {
           "absolute_timeout": {
-            "$ref": "#/components/schemas/tenant_configurationDurationByUnitSession"
+            "description": " Maximum length of user session.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Absolute Timeout",
+            "x-displayname": "Absolute Timeout",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/tenant_configurationDurationByUnitSession"
+              }
+            ]
           },
           "idle_timeout": {
-            "$ref": "#/components/schemas/tenant_configurationDurationByUnitCookie"
+            "description": " Maximum user inactivity allowed in a session.\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Idle Timeout",
+            "x-displayname": "Idle Timeout",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/tenant_configurationDurationByUnitCookie"
+              }
+            ]
           }
         }
       }

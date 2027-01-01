@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.endpoint",
     "description": "Endpoint object represent the actual endpoint that provides the service (Origin Server).\nSometimes due to dynamic discovery of the endpoints, single endpoint object may result in\nmultiple actual discovered endpoints",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -118,6 +117,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-endpoint-api-create"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.endpoint.API.Create",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -140,11 +144,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-endpoint-api-create"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.endpoint.API.Create",
         "tags": ["config"]
       },
       "x-displayname": "Endpoint",
@@ -172,7 +171,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -182,7 +181,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -192,7 +191,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -202,7 +201,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -212,7 +211,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -222,7 +221,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -232,7 +231,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -242,7 +241,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -258,6 +257,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-endpoint-api-replace"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.endpoint.API.Replace",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -290,11 +294,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-endpoint-api-replace"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.endpoint.API.Replace",
         "tags": ["config"]
       },
       "x-displayname": "Endpoint",
@@ -322,7 +321,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -332,7 +331,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -342,7 +341,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -352,7 +351,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -362,7 +361,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -372,7 +371,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -382,7 +381,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -392,7 +391,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -408,6 +407,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-endpoint-api-list"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.endpoint.API.List",
         "parameters": [
           {
             "name": "namespace",
@@ -435,12 +439,13 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           },
           {
@@ -449,20 +454,16 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Status Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-endpoint-api-list"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.endpoint.API.List",
         "tags": ["config"]
       },
       "x-displayname": "Endpoint",
@@ -490,7 +491,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -500,7 +501,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -510,7 +511,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -520,7 +521,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -530,7 +531,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -540,7 +541,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -550,7 +551,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -560,7 +561,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -576,6 +577,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-endpoint-api-get"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.endpoint.API.Get",
         "parameters": [
           {
             "name": "namespace",
@@ -604,7 +610,6 @@
             "required": false,
             "x-displayname": "Broken Referred Objects",
             "schema": {
-              "type": "string",
               "enum": [
                 "GET_RSP_FORMAT_DEFAULT",
                 "GET_RSP_FORMAT_FOR_CREATE",
@@ -614,15 +619,11 @@
                 "GET_RSP_FORMAT_REFERRING_OBJECTS",
                 "GET_RSP_FORMAT_BROKEN_REFERENCES"
               ],
-              "default": "GET_RSP_FORMAT_DEFAULT"
+              "default": "GET_RSP_FORMAT_DEFAULT",
+              "type": "string"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-endpoint-api-get"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.endpoint.API.Get",
         "tags": ["config"]
       },
       "delete": {
@@ -643,7 +644,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -653,7 +654,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -663,7 +664,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -673,7 +674,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -683,7 +684,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -693,7 +694,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -703,7 +704,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -713,7 +714,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -729,6 +730,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-endpoint-api-delete"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.endpoint.API.Delete",
         "parameters": [
           {
             "name": "namespace",
@@ -761,11 +767,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-endpoint-api-delete"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.endpoint.API.Delete",
         "tags": ["config"]
       },
       "x-displayname": "Endpoint",
@@ -775,6 +776,7 @@
   },
   "x-displayname": "Endpoint",
   "x-ves-proto-package": "ves.io.schema.endpoint",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "endpointConsulInfo": {
@@ -814,10 +816,30 @@
         "x-ves-proto-message": "ves.io.schema.endpoint.CreateRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+            "description": " Standard object's metadata\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/schemaendpointCreateSpecType"
+            "description": " Specification of the desired behavior of the endpoint\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaendpointCreateSpecType"
+              }
+            ]
           }
         }
       },
@@ -826,13 +848,40 @@
         "x-ves-proto-message": "ves.io.schema.endpoint.CreateResponse",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/schemaendpointGetSpecType"
+            "description": " Specification of the desired behavior of the endpoint\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaendpointGetSpecType"
+              }
+            ]
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -893,13 +942,34 @@
         "x-ves-proto-message": "ves.io.schema.endpoint.DiscoveredInfoType",
         "properties": {
           "consul_info": {
-            "$ref": "#/components/schemas/endpointConsulInfo"
+            "description": "Exclusive with [dns_info k8s_info]\n Discovered Info of Consul service instance",
+            "title": "consul_info",
+            "x-displayname": "Consul Info",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/endpointConsulInfo"
+              }
+            ]
           },
           "dns_info": {
-            "$ref": "#/components/schemas/endpointDNSInfo"
+            "description": "Exclusive with [consul_info k8s_info]\n Discovered Info for DNS endpoints",
+            "title": "dns_info",
+            "x-displayname": "dns Info",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/endpointDNSInfo"
+              }
+            ]
           },
           "k8s_info": {
-            "$ref": "#/components/schemas/endpointK8SInfo"
+            "description": "Exclusive with [consul_info dns_info]\n Discovered Info Kubernetes endpoints",
+            "title": "k8s_info",
+            "x-displayname": "K8s Info",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/endpointK8SInfo"
+              }
+            ]
           }
         }
       },
@@ -945,7 +1015,14 @@
         "x-ves-proto-message": "ves.io.schema.endpoint.GetResponse",
         "properties": {
           "create_form": {
-            "$ref": "#/components/schemas/endpointCreateRequest"
+            "description": "Format used to create a new similar object",
+            "title": "create_form",
+            "x-displayname": "CreateRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/endpointCreateRequest"
+              }
+            ]
           },
           "deleted_referred_objects": {
             "type": "array",
@@ -966,7 +1043,17 @@
             "x-displayname": "Disabled Referred Objects"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "referring_objects": {
             "type": "array",
@@ -978,10 +1065,27 @@
             "x-displayname": "Referring Objects"
           },
           "replace_form": {
-            "$ref": "#/components/schemas/endpointReplaceRequest"
+            "description": "Format to replace changeable values in object",
+            "title": "replace_form",
+            "x-displayname": "ReplaceRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/endpointReplaceRequest"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/schemaendpointGetSpecType"
+            "description": " Specification of the desired behavior of the endpoint\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaendpointGetSpecType"
+              }
+            ]
           },
           "status": {
             "type": "array",
@@ -993,7 +1097,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -1005,7 +1116,14 @@
         "x-ves-proto-message": "ves.io.schema.endpoint.HealthCheckInfoType",
         "properties": {
           "health_check": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": " Health check object details",
+            "title": "health_check",
+            "x-displayname": "Health check",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "health_status": {
             "type": "string",
@@ -1141,7 +1259,14 @@
             "x-displayname": "Disabled"
           },
           "get_spec": {
-            "$ref": "#/components/schemas/schemaendpointGetSpecType"
+            "description": " If ListRequest has any specified report_fields, it will appear in object",
+            "title": "get_spec",
+            "x-displayname": "Get Specification",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaendpointGetSpecType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -1150,7 +1275,14 @@
             "x-displayname": "Labels"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " If list request has report_fields set then metadata will\n contain all the metadata associated with the object.",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "name": {
             "type": "string",
@@ -1167,7 +1299,14 @@
             "x-ves-example": "ns1"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "status_set": {
             "type": "array",
@@ -1179,7 +1318,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " If list request has report_fields set then system_metadata will\n contain all the system generated details of this object.",
+            "title": "system_metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -1214,10 +1360,30 @@
         "x-ves-proto-message": "ves.io.schema.endpoint.ReplaceRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+            "description": " Standard object's metadata\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/schemaendpointReplaceSpecType"
+            "description": " Specification of the desired behavior of the endpoint\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaendpointReplaceSpecType"
+              }
+            ]
           }
         }
       },
@@ -1235,7 +1401,19 @@
         "x-ves-proto-message": "ves.io.schema.endpoint.ServiceInfoType",
         "properties": {
           "discovery_type": {
-            "$ref": "#/components/schemas/schemaDiscoveryType"
+            "description": " Specifies whether the discovery is from Kubernetes or Consul cluster\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.enum.not_in: 0\n  ves.io.schema.rules.message.required: true\n",
+            "title": "discovery_type",
+            "x-displayname": "Discovery",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.enum.not_in": "0",
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaDiscoveryType"
+              }
+            ]
           },
           "service_name": {
             "type": "string",
@@ -1249,7 +1427,14 @@
             }
           },
           "service_selector": {
-            "$ref": "#/components/schemas/schemaLabelSelectorType"
+            "description": "Exclusive with [service_name]\n Labels of the service to discover\n By default services will be discovered from all discovery objects for the site.\n If user want to restrict discovery from specific discovery object, then\n he can configure implicit label with \"name.ves.io/discovery-cluster\" as key and\n the value as the cluster identifier of the discovery object in which\n discovery has to happen. This implicit label is added to service_selector",
+            "title": "service_selector",
+            "x-displayname": "Service Selector",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaLabelSelectorType"
+              }
+            ]
           }
         }
       },
@@ -1271,7 +1456,14 @@
             "x-displayname": "Conditions"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaStatusMetaType"
+            "description": " Standard status's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusMetaType"
+              }
+            ]
           },
           "object_refs": {
             "type": "array",
@@ -1287,7 +1479,14 @@
             }
           },
           "origin_span": {
-            "$ref": "#/components/schemas/endpointOriginSpanStatusType"
+            "description": " origin span defines whether this origin is reachable through local vips or globally through all other site vips",
+            "title": "Origin Span",
+            "x-displayname": "Origin Span",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/endpointOriginSpanStatusType"
+              }
+            ]
           },
           "ver_status": {
             "type": "array",
@@ -1308,13 +1507,34 @@
         "x-ves-proto-message": "ves.io.schema.endpoint.VerStatusType",
         "properties": {
           "allocated_ip": {
-            "$ref": "#/components/schemas/schemaIpv6AddressType"
+            "description": " Allocated AIN IP of the endpoint",
+            "title": "allocated_ip",
+            "x-displayname": "Allocated IP",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaIpv6AddressType"
+              }
+            ]
           },
           "discovered_info": {
-            "$ref": "#/components/schemas/endpointDiscoveredInfoType"
+            "description": " Discovered Information for endpoints",
+            "title": "DiscoveredInfoType",
+            "x-displayname": "Discovered Info",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/endpointDiscoveredInfoType"
+              }
+            ]
           },
           "discovered_ip": {
-            "$ref": "#/components/schemas/schemaIpAddressType"
+            "description": " Discovered IP of the endpoint",
+            "title": "discovered_ip",
+            "x-displayname": "Discovered IP",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaIpAddressType"
+              }
+            ]
           },
           "discovered_port": {
             "type": "integer",
@@ -1507,10 +1727,24 @@
         "x-ves-proto-message": "ves.io.schema.DualStackAddressType",
         "properties": {
           "ipv4": {
-            "$ref": "#/components/schemas/schemaIpv4AddressType"
+            "description": " IPv4 Address",
+            "title": "IPv4 Address",
+            "x-displayname": "IPv4 Address",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaIpv4AddressType"
+              }
+            ]
           },
           "ipv6": {
-            "$ref": "#/components/schemas/schemaIpv6AddressType"
+            "description": " IPv6 Address",
+            "title": "IPv6 Address",
+            "x-displayname": "IPv6 Address",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaIpv6AddressType"
+              }
+            ]
           }
         }
       },
@@ -1541,10 +1775,24 @@
         "x-ves-proto-message": "ves.io.schema.ErrorType",
         "properties": {
           "code": {
-            "$ref": "#/components/schemas/schemaErrorCode"
+            "description": " A simple general code by category",
+            "title": "code",
+            "x-displayname": "Code",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaErrorCode"
+              }
+            ]
           },
           "error_obj": {
-            "$ref": "#/components/schemas/protobufAny"
+            "description": " A structured error object for machine parsing",
+            "title": "error_obj",
+            "x-displayname": "Error Object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protobufAny"
+              }
+            ]
           },
           "message": {
             "type": "string",
@@ -1587,7 +1835,14 @@
             "x-displayname": "Pending"
           },
           "result": {
-            "$ref": "#/components/schemas/schemaStatusType"
+            "description": " If result is set with the Failure field, the object will be persisted to storage and then deleted,\n ensuring that other clients can observe the deletion.",
+            "title": "result",
+            "x-displayname": "Result",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusType"
+              }
+            ]
           }
         }
       },
@@ -1601,13 +1856,34 @@
         "x-ves-proto-message": "ves.io.schema.IpAddressType",
         "properties": {
           "dual_stack": {
-            "$ref": "#/components/schemas/schemaDualStackAddressType"
+            "description": "Exclusive with [ipv4 ipv6]\n Both IPv4 and IPv6 addresses are specified together",
+            "title": "Dual-stack Address (IPv4 + IPv6)",
+            "x-displayname": "Dual-stack Address",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaDualStackAddressType"
+              }
+            ]
           },
           "ipv4": {
-            "$ref": "#/components/schemas/schemaIpv4AddressType"
+            "description": "Exclusive with [dual_stack ipv6]\n IPv4 Address",
+            "title": "IPv4 Address",
+            "x-displayname": "IPv4 Address",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaIpv4AddressType"
+              }
+            ]
           },
           "ipv6": {
-            "$ref": "#/components/schemas/schemaIpv6AddressType"
+            "description": "Exclusive with [dual_stack ipv4]\n IPv6 Address",
+            "title": "IPv6 ADDRESS",
+            "x-displayname": "IPv6 Address",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaIpv6AddressType"
+              }
+            ]
           }
         }
       },
@@ -1712,13 +1988,34 @@
         "x-ves-proto-message": "ves.io.schema.NetworkSiteRefSelector",
         "properties": {
           "site": {
-            "$ref": "#/components/schemas/schemaSiteRefType"
+            "description": "Exclusive with [virtual_network virtual_site]\n Direct reference to site object",
+            "title": "site",
+            "x-displayname": "Site",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSiteRefType"
+              }
+            ]
           },
           "virtual_network": {
-            "$ref": "#/components/schemas/schemaNetworkRefType"
+            "description": "Exclusive with [site virtual_site]\n Direct reference to virtual network object",
+            "title": "virtual_network",
+            "x-displayname": "Virtual Network",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaNetworkRefType"
+              }
+            ]
           },
           "virtual_site": {
-            "$ref": "#/components/schemas/schemaVSiteRefType"
+            "description": "Exclusive with [site virtual_network]\n Direct reference to virtual site object",
+            "title": "virtual_site",
+            "x-displayname": "Virtual Site",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaVSiteRefType"
+              }
+            ]
           }
         }
       },
@@ -1936,13 +2233,34 @@
         "x-ves-proto-message": "ves.io.schema.SiteRefType",
         "properties": {
           "disable_internet_vip": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_internet_vip]\n Do not enable advertise on external internet vip.",
+            "title": "Disable advertise on internet vip",
+            "x-displayname": "Disable advertise on internet vip",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "enable_internet_vip": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [disable_internet_vip]\n Enable advertise on internet vip. Only supported for AWS TGW Site or AWS VPC Site.",
+            "title": "Enable advertise on internet vip",
+            "x-displayname": "Enable advertise on internet vip",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "network_type": {
-            "$ref": "#/components/schemas/schemaVirtualNetworkType"
+            "description": " The type of network on the referred site",
+            "title": "network_type",
+            "x-displayname": "Network Type",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaVirtualNetworkType"
+              }
+            ]
           },
           "ref": {
             "type": "array",
@@ -1990,7 +2308,14 @@
             "x-ves-example": "ver-instance-1"
           },
           "publish": {
-            "$ref": "#/components/schemas/schemaStatusPublishType"
+            "description": " Decides wether this status object will be propagated to user.",
+            "title": "publish",
+            "x-displayname": "Publish",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusPublishType"
+              }
+            ]
           },
           "status_id": {
             "type": "string",
@@ -2105,7 +2430,14 @@
             "x-ves-example": "value"
           },
           "initializers": {
-            "$ref": "#/components/schemas/schemaInitializersType"
+            "description": " An initializer is a controller which enforces some system invariant at object creation time.\n This field is a list of initializers that have not yet acted on this object. If nil or empty,\n this object has been completely initialized. Otherwise, the object is considered uninitialized\n and is hidden (in list/watch and get calls) from clients that haven't explicitly asked to\n observe uninitialized objects.\n\n When an object is created, the system will populate this list with the current set of initializers.\n Only privileged users may set or modify this list. Once it is empty, it may not be modified further\n by any user.",
+            "title": "initializers",
+            "x-displayname": "Initializers",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaInitializersType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -2130,7 +2462,14 @@
             "x-ves-example": "0"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -2157,13 +2496,34 @@
         "x-ves-proto-message": "ves.io.schema.VSiteRefType",
         "properties": {
           "disable_internet_vip": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_internet_vip]\n Do not enable advertise on external internet vip.",
+            "title": "Disable advertise on internet vip",
+            "x-displayname": "Disable advertise on internet vip",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "enable_internet_vip": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [disable_internet_vip]\n Enable advertise on internet vip. Only supported for AWS TGW Site or AWS VPC Site.",
+            "title": "Enable advertise on internet vip",
+            "x-displayname": "Enable advertise on internet vip",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "network_type": {
-            "$ref": "#/components/schemas/schemaVirtualNetworkType"
+            "description": " The type of network on the referred virtual_site",
+            "title": "network_type",
+            "x-displayname": "Network Type",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaVirtualNetworkType"
+              }
+            ]
           },
           "ref": {
             "type": "array",
@@ -2263,7 +2623,13 @@
             }
           },
           "dns_name_advanced": {
-            "$ref": "#/components/schemas/endpointDnsNameAdvancedType"
+            "description": "Exclusive with [dns_name ip service_info]\n Specifies name and TTL used for DNS resolution.",
+            "x-displayname": "Endpoint Name (Advanced)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/endpointDnsNameAdvancedType"
+              }
+            ]
           },
           "health_check_port": {
             "type": "integer",
@@ -2304,13 +2670,31 @@
             }
           },
           "service_info": {
-            "$ref": "#/components/schemas/endpointServiceInfoType"
+            "description": "Exclusive with [dns_name dns_name_advanced ip]\n It contains information about how the service is selected (either by service name or\n label selector) and where the service is discovered (either in K8s or Consul)\n\n   Service Name.\n\n     String represent name of the service. System will perform discovery based on the\n     discovery method.\n\n     In case of K8S, System will watch K8s API server and automatically discover services and\n     endpoints of interest.\n     In case Virtual K8s cluster, system already has access to it.\n     In case K8s cluster outside ves.io, K8s cluster credentials come from the site configuration.\n\n     In case of Consul, System will watch the consul server and automatically discover the\n     services and endpoints of interest.\n\n   Label selector for selecting the services\n\n     Label selector expression for selecting services or serverless functions\n     to automatically discover services and endpoint of interest.\n\n     discovery_type specifies where endpoint will be discovered\n\n     Endpoint can be discovered in K8S or Consul\n     In case of K8S, labels on the service is matched against service_selector\n     In case of Consul, tags on the service is matched against service_selector",
+            "x-displayname": "Service Selector Info",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/endpointServiceInfoType"
+              }
+            ]
           },
           "snat_pool": {
-            "$ref": "#/components/schemas/viewsSnatPoolConfiguration"
+            "description": " Configured SNAT Pool",
+            "x-displayname": "Configured SNAT Pool",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsSnatPoolConfiguration"
+              }
+            ]
           },
           "where": {
-            "$ref": "#/components/schemas/schemaNetworkSiteRefSelector"
+            "description": " This endpoint is present in site, virtual_site or virtual_network selected by following field.",
+            "x-displayname": "Where",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaNetworkSiteRefSelector"
+              }
+            ]
           }
         }
       },
@@ -2334,7 +2718,13 @@
             }
           },
           "dns_name_advanced": {
-            "$ref": "#/components/schemas/endpointDnsNameAdvancedType"
+            "description": "Exclusive with [dns_name ip service_info]\n Specifies name and TTL used for DNS resolution.",
+            "x-displayname": "Endpoint Name (Advanced)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/endpointDnsNameAdvancedType"
+              }
+            ]
           },
           "health_check_port": {
             "type": "integer",
@@ -2375,13 +2765,31 @@
             }
           },
           "service_info": {
-            "$ref": "#/components/schemas/endpointServiceInfoType"
+            "description": "Exclusive with [dns_name dns_name_advanced ip]\n It contains information about how the service is selected (either by service name or\n label selector) and where the service is discovered (either in K8s or Consul)\n\n   Service Name.\n\n     String represent name of the service. System will perform discovery based on the\n     discovery method.\n\n     In case of K8S, System will watch K8s API server and automatically discover services and\n     endpoints of interest.\n     In case Virtual K8s cluster, system already has access to it.\n     In case K8s cluster outside ves.io, K8s cluster credentials come from the site configuration.\n\n     In case of Consul, System will watch the consul server and automatically discover the\n     services and endpoints of interest.\n\n   Label selector for selecting the services\n\n     Label selector expression for selecting services or serverless functions\n     to automatically discover services and endpoint of interest.\n\n     discovery_type specifies where endpoint will be discovered\n\n     Endpoint can be discovered in K8S or Consul\n     In case of K8S, labels on the service is matched against service_selector\n     In case of Consul, tags on the service is matched against service_selector",
+            "x-displayname": "Service Selector Info",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/endpointServiceInfoType"
+              }
+            ]
           },
           "snat_pool": {
-            "$ref": "#/components/schemas/viewsSnatPoolConfiguration"
+            "description": " Configured SNAT Pool",
+            "x-displayname": "Configured SNAT Pool",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsSnatPoolConfiguration"
+              }
+            ]
           },
           "where": {
-            "$ref": "#/components/schemas/schemaNetworkSiteRefSelector"
+            "description": " This endpoint is present in site, virtual_site or virtual_network selected by following field.",
+            "x-displayname": "Where",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaNetworkSiteRefSelector"
+              }
+            ]
           }
         }
       },
@@ -2405,7 +2813,13 @@
             }
           },
           "dns_name_advanced": {
-            "$ref": "#/components/schemas/endpointDnsNameAdvancedType"
+            "description": "Exclusive with [dns_name ip service_info]\n Specifies name and TTL used for DNS resolution.",
+            "x-displayname": "Endpoint Name (Advanced)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/endpointDnsNameAdvancedType"
+              }
+            ]
           },
           "health_check_port": {
             "type": "integer",
@@ -2446,13 +2860,31 @@
             }
           },
           "service_info": {
-            "$ref": "#/components/schemas/endpointServiceInfoType"
+            "description": "Exclusive with [dns_name dns_name_advanced ip]\n It contains information about how the service is selected (either by service name or\n label selector) and where the service is discovered (either in K8s or Consul)\n\n   Service Name.\n\n     String represent name of the service. System will perform discovery based on the\n     discovery method.\n\n     In case of K8S, System will watch K8s API server and automatically discover services and\n     endpoints of interest.\n     In case Virtual K8s cluster, system already has access to it.\n     In case K8s cluster outside ves.io, K8s cluster credentials come from the site configuration.\n\n     In case of Consul, System will watch the consul server and automatically discover the\n     services and endpoints of interest.\n\n   Label selector for selecting the services\n\n     Label selector expression for selecting services or serverless functions\n     to automatically discover services and endpoint of interest.\n\n     discovery_type specifies where endpoint will be discovered\n\n     Endpoint can be discovered in K8S or Consul\n     In case of K8S, labels on the service is matched against service_selector\n     In case of Consul, tags on the service is matched against service_selector",
+            "x-displayname": "Service Selector Info",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/endpointServiceInfoType"
+              }
+            ]
           },
           "snat_pool": {
-            "$ref": "#/components/schemas/viewsSnatPoolConfiguration"
+            "description": " Configured SNAT Pool",
+            "x-displayname": "Configured SNAT Pool",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsSnatPoolConfiguration"
+              }
+            ]
           },
           "where": {
-            "$ref": "#/components/schemas/schemaNetworkSiteRefSelector"
+            "description": " This endpoint is present in site, virtual_site or virtual_network selected by following field.",
+            "x-displayname": "Where",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaNetworkSiteRefSelector"
+              }
+            ]
           }
         }
       },
@@ -2536,10 +2968,24 @@
         "x-ves-proto-message": "ves.io.schema.views.SnatPoolConfiguration",
         "properties": {
           "no_snat_pool": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [snat_pool]\n No configured SNAT Pool to reach Origin Server",
+            "title": "No SNAT Pool",
+            "x-displayname": "No SNAT Pool",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "snat_pool": {
-            "$ref": "#/components/schemas/viewsPrefixStringListType"
+            "description": "Exclusive with [no_snat_pool]\n Configure SNAT Pool to reach Origin Server",
+            "title": "SNAT Pool",
+            "x-displayname": "Configured SNAT Pool",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/viewsPrefixStringListType"
+              }
+            ]
           }
         }
       }

@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.usage.plan",
     "description": "Usage plan related RPCs. Used for billing and onboarding.",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -150,7 +149,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -160,7 +159,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -170,7 +169,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -180,7 +179,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -190,7 +189,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -200,7 +199,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -210,7 +209,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -220,7 +219,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -250,6 +249,7 @@
   },
   "x-displayname": "Usage plan",
   "x-ves-proto-package": "ves.io.schema.usage.plan",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "planAddonServiceDetails": {
@@ -355,7 +355,14 @@
             "x-displayname": "Current"
           },
           "default_quota": {
-            "$ref": "#/components/schemas/schemaquotaGlobalSpecType"
+            "description": " Default quota associated with the plan.",
+            "title": "Default quota",
+            "x-displayname": "Default quota",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaquotaGlobalSpecType"
+              }
+            ]
           },
           "description": {
             "type": "string",
@@ -388,10 +395,24 @@
             "x-ves-example": "free-p25-v2"
           },
           "renewal_period_unit": {
-            "$ref": "#/components/schemas/planPeriodUnitType"
+            "description": " Renewal period unit of the plan",
+            "title": "Renewal Period",
+            "x-displayname": "Renewal period",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/planPeriodUnitType"
+              }
+            ]
           },
           "state": {
-            "$ref": "#/components/schemas/planPlanState"
+            "description": " Transaction flow for customers wanting to migrate on this plan",
+            "title": "Transition flow",
+            "x-displayname": "Transition flow",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/planPlanState"
+              }
+            ]
           },
           "subtitle": {
             "type": "string",
@@ -401,7 +422,14 @@
             "x-ves-example": "Our free plan"
           },
           "tenant_type": {
-            "$ref": "#/components/schemas/schemaTenantType"
+            "description": " The type of tenant the plan is intended for - if subscribed to this plan the tenant would of this tenant type.",
+            "title": "Tenant type",
+            "x-displayname": "Tenant type",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaTenantType"
+              }
+            ]
           },
           "title": {
             "type": "string",
@@ -411,7 +439,14 @@
             "x-ves-example": "Free"
           },
           "transition_flow": {
-            "$ref": "#/components/schemas/planUsagePlanTransitionFlow"
+            "description": " Transaction flow for customers wanting to migrate on this plan",
+            "title": "Transition flow",
+            "x-displayname": "Transition flow",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/planUsagePlanTransitionFlow"
+              }
+            ]
           },
           "trial_period": {
             "type": "integer",
@@ -422,10 +457,24 @@
             "x-ves-example": "3"
           },
           "trial_period_unit": {
-            "$ref": "#/components/schemas/planPeriodUnitType"
+            "description": " Trial period unit of the plan",
+            "title": "Trial period unit",
+            "x-displayname": "Trial period unit",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/planPeriodUnitType"
+              }
+            ]
           },
           "usage_plan_type": {
-            "$ref": "#/components/schemas/schemaPlanType"
+            "description": " Usage plan type",
+            "title": "Usage plan type",
+            "x-displayname": "Usage plan type",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaPlanType"
+              }
+            ]
           }
         }
       },
@@ -474,7 +523,14 @@
         "x-ves-proto-message": "ves.io.schema.usage.plan.UsagePlanTransitionFlow",
         "properties": {
           "method": {
-            "$ref": "#/components/schemas/planPlanTransitionMethod"
+            "description": " Method to migrate onto this plan",
+            "title": "Method",
+            "x-displayname": "Method",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/planPlanTransitionMethod"
+              }
+            ]
           },
           "required_fields": {
             "type": "array",

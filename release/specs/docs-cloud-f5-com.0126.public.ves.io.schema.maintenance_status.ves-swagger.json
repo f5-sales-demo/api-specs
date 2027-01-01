@@ -1,8 +1,7 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.maintenance_status",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -31,7 +30,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -41,7 +40,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -51,7 +50,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -61,7 +60,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -71,7 +70,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -81,7 +80,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -91,7 +90,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -101,7 +100,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -131,6 +130,7 @@
   },
   "x-displayname": "F5xC Upgrade Status",
   "x-ves-proto-package": "ves.io.schema.maintenance_status",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "maintenance_statusGetUpgradeStatusResponse": {
@@ -142,13 +142,29 @@
         "x-ves-proto-message": "ves.io.schema.maintenance_status.GetUpgradeStatusResponse",
         "properties": {
           "upgrade_in_progress": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [upgrade_in_progress_with_config_downtime upgrade_not_in_progress]\nUpgrade in progress with no console downtime.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "upgrade_in_progress_with_config_downtime": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [upgrade_in_progress upgrade_not_in_progress]\n but there will be delay in configuration being applied.",
+            "x-displayname": "upgrade in progress with config downtime",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           },
           "upgrade_not_in_progress": {
-            "$ref": "#/components/schemas/schemaEmpty"
+            "description": "Exclusive with [upgrade_in_progress upgrade_in_progress_with_config_downtime]\nUpgrade is not in progress during this time.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaEmpty"
+              }
+            ]
           }
         }
       },

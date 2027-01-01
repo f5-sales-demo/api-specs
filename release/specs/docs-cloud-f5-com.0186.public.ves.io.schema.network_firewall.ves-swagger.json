@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.network_firewall",
     "description": "Network Firewall is applicable when referred to by a Fleet. The Network Firewall will be applied to all\nsites that are member of the referring Fleet.\n\nIt is applied on all virtual networks that are valid on this site that get instantiated due to fleet object.\nNetwork Firewall defines following,\n- network_policy_set - L3/L4 policies to be applied in all sites that are member of the fleet\n- forward_proxy_policy_set - L7 firewall to be applied in all sites that are member of the fleet\n- fast_acl_set - List of Fast ACL set to be applied in all sites that are member of the fleet.",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -118,6 +117,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-network_firewall-api-create"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.network_firewall.API.Create",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -140,11 +144,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-network_firewall-api-create"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.network_firewall.API.Create",
         "tags": ["config"]
       },
       "x-displayname": "Network Firewall",
@@ -172,7 +171,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -182,7 +181,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -192,7 +191,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -202,7 +201,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -212,7 +211,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -222,7 +221,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -232,7 +231,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -242,7 +241,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -258,6 +257,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-network_firewall-api-replace"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.network_firewall.API.Replace",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -290,11 +294,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-network_firewall-api-replace"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.network_firewall.API.Replace",
         "tags": ["config"]
       },
       "x-displayname": "Network Firewall",
@@ -322,7 +321,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -332,7 +331,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -342,7 +341,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -352,7 +351,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -362,7 +361,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -372,7 +371,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -382,7 +381,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -392,7 +391,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -408,6 +407,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-network_firewall-api-list"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.network_firewall.API.List",
         "parameters": [
           {
             "name": "namespace",
@@ -435,12 +439,13 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           },
           {
@@ -449,20 +454,16 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Status Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-network_firewall-api-list"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.network_firewall.API.List",
         "tags": ["config"]
       },
       "x-displayname": "Network Firewall",
@@ -490,7 +491,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -500,7 +501,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -510,7 +511,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -520,7 +521,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -530,7 +531,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -540,7 +541,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -550,7 +551,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -560,7 +561,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -576,6 +577,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-network_firewall-api-get"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.network_firewall.API.Get",
         "parameters": [
           {
             "name": "namespace",
@@ -604,7 +610,6 @@
             "required": false,
             "x-displayname": "Broken Referred Objects",
             "schema": {
-              "type": "string",
               "enum": [
                 "GET_RSP_FORMAT_DEFAULT",
                 "GET_RSP_FORMAT_FOR_CREATE",
@@ -614,15 +619,11 @@
                 "GET_RSP_FORMAT_REFERRING_OBJECTS",
                 "GET_RSP_FORMAT_BROKEN_REFERENCES"
               ],
-              "default": "GET_RSP_FORMAT_DEFAULT"
+              "default": "GET_RSP_FORMAT_DEFAULT",
+              "type": "string"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-network_firewall-api-get"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.network_firewall.API.Get",
         "tags": ["config"]
       },
       "delete": {
@@ -643,7 +644,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -653,7 +654,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -663,7 +664,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -673,7 +674,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -683,7 +684,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -693,7 +694,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -703,7 +704,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -713,7 +714,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -729,6 +730,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-network_firewall-api-delete"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.network_firewall.API.Delete",
         "parameters": [
           {
             "name": "namespace",
@@ -761,11 +767,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-network_firewall-api-delete"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.network_firewall.API.Delete",
         "tags": ["config"]
       },
       "x-displayname": "Network Firewall",
@@ -775,6 +776,7 @@
   },
   "x-displayname": "Network Firewall",
   "x-ves-proto-package": "ves.io.schema.network_firewall",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "ioschemaEmpty": {
@@ -940,10 +942,24 @@
         "x-ves-proto-message": "ves.io.schema.network_firewall.CreateRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/network_firewallCreateSpecType"
+            "description": " Specification of the desired behavior of the network firewall",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_firewallCreateSpecType"
+              }
+            ]
           }
         }
       },
@@ -952,13 +968,34 @@
         "x-ves-proto-message": "ves.io.schema.network_firewall.CreateResponse",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/network_firewallGetSpecType"
+            "description": " Specification of the desired behavior of the network firewall",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_firewallGetSpecType"
+              }
+            ]
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -973,25 +1010,74 @@
         "x-ves-proto-message": "ves.io.schema.network_firewall.CreateSpecType",
         "properties": {
           "active_enhanced_firewall_policies": {
-            "$ref": "#/components/schemas/network_firewallActiveEnhancedFirewallPoliciesType"
+            "description": "Exclusive with [active_network_policies disable_network_policy]\nActive Enhanced Firewall Policies for this network firewall(L3/L4 firewall).\nThese policies use session-based rules and provide all options available under firewall policies\nwith an additional option for service insertion.",
+            "title": "Active Enhanced Firewall Policies",
+            "x-displayname": "Enhanced Firewall Policies",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_firewallActiveEnhancedFirewallPoliciesType"
+              }
+            ]
           },
           "active_fast_acls": {
-            "$ref": "#/components/schemas/network_firewallActiveFastACLsType"
+            "description": "Exclusive with [disable_fast_acl]\nFast ACL Active for ths network firewall.",
+            "title": "Active Fast ACL(s)",
+            "x-displayname": "Active Fast ACL(s)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_firewallActiveFastACLsType"
+              }
+            ]
           },
           "active_forward_proxy_policies": {
-            "$ref": "#/components/schemas/network_firewallActiveForwardProxyPoliciesType"
+            "description": "Exclusive with [disable_forward_proxy_policy]\nL7 firewall for forward proxy.",
+            "title": "Active Forward Proxy Policies",
+            "x-displayname": "Active Forward Proxy Policies",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_firewallActiveForwardProxyPoliciesType"
+              }
+            ]
           },
           "active_network_policies": {
-            "$ref": "#/components/schemas/network_firewallActiveNetworkPoliciesType"
+            "description": "Exclusive with [active_enhanced_firewall_policies disable_network_policy]\nActive firewall policies for this network firewall(L3/L4 firewall).",
+            "title": "Active Firewall Policies",
+            "x-displayname": "Active Firewall Policies",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_firewallActiveNetworkPoliciesType"
+              }
+            ]
           },
           "disable_fast_acl": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [active_fast_acls]\nFast ACL is disabled for this network firewall",
+            "title": "Disable Fast ACL",
+            "x-displayname": "Disable Fast ACL",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "disable_forward_proxy_policy": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [active_forward_proxy_policies]\nForward Proxy Policy is disabled for this network firewall",
+            "title": "Disable Forward Proxy Policy",
+            "x-displayname": "Disable Forward Proxy Policy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "disable_network_policy": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [active_enhanced_firewall_policies active_network_policies]\nFirewall Policy is disabled for this network firewall",
+            "title": "Disable Firewall Policy",
+            "x-displayname": "Disable Firewall Policy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1032,7 +1118,14 @@
         "x-ves-proto-message": "ves.io.schema.network_firewall.GetResponse",
         "properties": {
           "create_form": {
-            "$ref": "#/components/schemas/network_firewallCreateRequest"
+            "description": "Format used to create a new similar object",
+            "title": "create_form",
+            "x-displayname": "CreateRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_firewallCreateRequest"
+              }
+            ]
           },
           "deleted_referred_objects": {
             "type": "array",
@@ -1053,7 +1146,14 @@
             "x-displayname": "Disabled Referred Objects"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "referring_objects": {
             "type": "array",
@@ -1065,10 +1165,24 @@
             "x-displayname": "Referring Objects"
           },
           "replace_form": {
-            "$ref": "#/components/schemas/network_firewallReplaceRequest"
+            "description": "Format to replace changeable values in object",
+            "title": "replace_form",
+            "x-displayname": "ReplaceRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_firewallReplaceRequest"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/network_firewallGetSpecType"
+            "description": " Specification of the desired behavior of the network firewall",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_firewallGetSpecType"
+              }
+            ]
           },
           "status": {
             "type": "array",
@@ -1080,7 +1194,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -1095,25 +1216,74 @@
         "x-ves-proto-message": "ves.io.schema.network_firewall.GetSpecType",
         "properties": {
           "active_enhanced_firewall_policies": {
-            "$ref": "#/components/schemas/network_firewallActiveEnhancedFirewallPoliciesType"
+            "description": "Exclusive with [active_network_policies disable_network_policy]\nActive Enhanced Firewall Policies for this network firewall(L3/L4 firewall).\nThese policies use session-based rules and provide all options available under firewall policies\nwith an additional option for service insertion.",
+            "title": "Active Enhanced Firewall Policies",
+            "x-displayname": "Enhanced Firewall Policies",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_firewallActiveEnhancedFirewallPoliciesType"
+              }
+            ]
           },
           "active_fast_acls": {
-            "$ref": "#/components/schemas/network_firewallActiveFastACLsType"
+            "description": "Exclusive with [disable_fast_acl]\nFast ACL Active for ths network firewall.",
+            "title": "Active Fast ACL(s)",
+            "x-displayname": "Active Fast ACL(s)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_firewallActiveFastACLsType"
+              }
+            ]
           },
           "active_forward_proxy_policies": {
-            "$ref": "#/components/schemas/network_firewallActiveForwardProxyPoliciesType"
+            "description": "Exclusive with [disable_forward_proxy_policy]\nL7 firewall for forward proxy.",
+            "title": "Active Forward Proxy Policies",
+            "x-displayname": "Active Forward Proxy Policies",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_firewallActiveForwardProxyPoliciesType"
+              }
+            ]
           },
           "active_network_policies": {
-            "$ref": "#/components/schemas/network_firewallActiveNetworkPoliciesType"
+            "description": "Exclusive with [active_enhanced_firewall_policies disable_network_policy]\nActive Firewall policies for this network firewall(L3/L4 firewall).",
+            "title": "Active Firewall Policies",
+            "x-displayname": "Active Firewall Policies",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_firewallActiveNetworkPoliciesType"
+              }
+            ]
           },
           "disable_fast_acl": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [active_fast_acls]\nFast ACL is disabled for this network firewall",
+            "title": "Disable Fast ACL",
+            "x-displayname": "Disable Fast ACL",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "disable_forward_proxy_policy": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [active_forward_proxy_policies]\nForward Proxy Policy is disabled for this network firewall",
+            "title": "Disable Forward Proxy Policy",
+            "x-displayname": "Disable Forward Proxy Policy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "disable_network_policy": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [active_enhanced_firewall_policies active_network_policies]\nFirewall Policy is disabled for this network firewall",
+            "title": "Disable Firewall Policy",
+            "x-displayname": "Disable Firewall Policy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1170,7 +1340,14 @@
             "x-displayname": "Disabled"
           },
           "get_spec": {
-            "$ref": "#/components/schemas/network_firewallGetSpecType"
+            "description": " If ListRequest has any specified report_fields, it will appear in object",
+            "title": "get_spec",
+            "x-displayname": "Get Specification",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_firewallGetSpecType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -1179,7 +1356,14 @@
             "x-displayname": "Labels"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " If list request has report_fields set then metadata will\n contain all the metadata associated with the object.",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "name": {
             "type": "string",
@@ -1196,7 +1380,14 @@
             "x-ves-example": "ns1"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "status_set": {
             "type": "array",
@@ -1208,7 +1399,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " If list request has report_fields set then system_metadata will\n contain all the system generated details of this object.",
+            "title": "system_metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -1249,10 +1447,24 @@
         "x-ves-proto-message": "ves.io.schema.network_firewall.ReplaceRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/network_firewallReplaceSpecType"
+            "description": " Specification of the desired behavior of the network firewall",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_firewallReplaceSpecType"
+              }
+            ]
           }
         }
       },
@@ -1271,25 +1483,74 @@
         "x-ves-proto-message": "ves.io.schema.network_firewall.ReplaceSpecType",
         "properties": {
           "active_enhanced_firewall_policies": {
-            "$ref": "#/components/schemas/network_firewallActiveEnhancedFirewallPoliciesType"
+            "description": "Exclusive with [active_network_policies disable_network_policy]\nActive Enhanced Network Policies for this network firewall(L3/L4 firewall).\nThese policies use session-based rules and provide all options available under firewall policies\nwith an additional option for service insertion.",
+            "title": "Active Enhanced Firewall Policies",
+            "x-displayname": "Enhanced Firewall Policies",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_firewallActiveEnhancedFirewallPoliciesType"
+              }
+            ]
           },
           "active_fast_acls": {
-            "$ref": "#/components/schemas/network_firewallActiveFastACLsType"
+            "description": "Exclusive with [disable_fast_acl]\nFast ACL Active for ths network firewall.",
+            "title": "Active Fast ACL(s)",
+            "x-displayname": "Active Fast ACL(s)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_firewallActiveFastACLsType"
+              }
+            ]
           },
           "active_forward_proxy_policies": {
-            "$ref": "#/components/schemas/network_firewallActiveForwardProxyPoliciesType"
+            "description": "Exclusive with [disable_forward_proxy_policy]\nL7 firewall for forward proxy.",
+            "title": "Active Forward Proxy Policies",
+            "x-displayname": "Active Forward Proxy Policies",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_firewallActiveForwardProxyPoliciesType"
+              }
+            ]
           },
           "active_network_policies": {
-            "$ref": "#/components/schemas/network_firewallActiveNetworkPoliciesType"
+            "description": "Exclusive with [active_enhanced_firewall_policies disable_network_policy]\nActive firewall policies for this network firewall(L3/L4 firewall).",
+            "title": "Active Firewall Policies",
+            "x-displayname": "Active Firewall Policies",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_firewallActiveNetworkPoliciesType"
+              }
+            ]
           },
           "disable_fast_acl": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [active_fast_acls]\nFast ACL is disabled for this network firewall",
+            "title": "Disable Fast ACL",
+            "x-displayname": "Disable Fast ACL",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "disable_forward_proxy_policy": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [active_forward_proxy_policies]\nForward Proxy Policy is disabled for this network firewall",
+            "title": "Disable Forward Proxy Policy",
+            "x-displayname": "Disable Forward Proxy Policy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "disable_network_policy": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [active_enhanced_firewall_policies active_network_policies]\nFirewall Policy is disabled for this network firewall",
+            "title": "Disable Firewall Policy",
+            "x-displayname": "Disable Firewall Policy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1310,7 +1571,14 @@
             "x-displayname": "Conditions"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaStatusMetaType"
+            "description": " Standard status's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusMetaType"
+              }
+            ]
           },
           "object_refs": {
             "type": "array",
@@ -1322,7 +1590,14 @@
             "x-displayname": "Config Object"
           },
           "status": {
-            "$ref": "#/components/schemas/network_firewallNetworkFirewallStatus"
+            "description": " Reports installed status of network firewall",
+            "title": "Installed Status",
+            "x-displayname": "Status",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network_firewallNetworkFirewallStatus"
+              }
+            ]
           }
         }
       },
@@ -1444,10 +1719,24 @@
         "x-ves-proto-message": "ves.io.schema.ErrorType",
         "properties": {
           "code": {
-            "$ref": "#/components/schemas/schemaErrorCode"
+            "description": " A simple general code by category",
+            "title": "code",
+            "x-displayname": "Code",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaErrorCode"
+              }
+            ]
           },
           "error_obj": {
-            "$ref": "#/components/schemas/protobufAny"
+            "description": " A structured error object for machine parsing",
+            "title": "error_obj",
+            "x-displayname": "Error Object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protobufAny"
+              }
+            ]
           },
           "message": {
             "type": "string",
@@ -1490,7 +1779,14 @@
             "x-displayname": "Pending"
           },
           "result": {
-            "$ref": "#/components/schemas/schemaStatusType"
+            "description": " If result is set with the Failure field, the object will be persisted to storage and then deleted,\n ensuring that other clients can observe the deletion.",
+            "title": "result",
+            "x-displayname": "Result",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusType"
+              }
+            ]
           }
         }
       },
@@ -1728,7 +2024,14 @@
             "x-ves-example": "ver-instance-1"
           },
           "publish": {
-            "$ref": "#/components/schemas/schemaStatusPublishType"
+            "description": " Decides wether this status object will be propagated to user.",
+            "title": "publish",
+            "x-displayname": "Publish",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusPublishType"
+              }
+            ]
           },
           "status_id": {
             "type": "string",
@@ -1843,7 +2146,14 @@
             "x-ves-example": "value"
           },
           "initializers": {
-            "$ref": "#/components/schemas/schemaInitializersType"
+            "description": " An initializer is a controller which enforces some system invariant at object creation time.\n This field is a list of initializers that have not yet acted on this object. If nil or empty,\n this object has been completely initialized. Otherwise, the object is considered uninitialized\n and is hidden (in list/watch and get calls) from clients that haven't explicitly asked to\n observe uninitialized objects.\n\n When an object is created, the system will populate this list with the current set of initializers.\n Only privileged users may set or modify this list. Once it is empty, it may not be modified further\n by any user.",
+            "title": "initializers",
+            "x-displayname": "Initializers",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaInitializersType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -1868,7 +2178,14 @@
             "x-ves-example": "0"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",

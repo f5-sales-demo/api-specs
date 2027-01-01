@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.route",
     "description": "route object is used to configuring L7 routing decision. route is made of three things\n1. Match condition for incoming request\n2. Actions to take if match is true\n3. Whether custom java script processing is enabled for this route match.",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -118,6 +117,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-route-api-create"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.route.API.Create",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -140,11 +144,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-route-api-create"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.route.API.Create",
         "tags": ["config"]
       },
       "x-displayname": "Route",
@@ -172,7 +171,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -182,7 +181,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -192,7 +191,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -202,7 +201,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -212,7 +211,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -222,7 +221,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -232,7 +231,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -242,7 +241,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -258,6 +257,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-route-api-replace"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.route.API.Replace",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -290,11 +294,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-route-api-replace"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.route.API.Replace",
         "tags": ["config"]
       },
       "x-displayname": "Route",
@@ -322,7 +321,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -332,7 +331,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -342,7 +341,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -352,7 +351,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -362,7 +361,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -372,7 +371,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -382,7 +381,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -392,7 +391,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -408,6 +407,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-route-api-list"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.route.API.List",
         "parameters": [
           {
             "name": "namespace",
@@ -435,12 +439,13 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           },
           {
@@ -449,20 +454,16 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Status Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-route-api-list"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.route.API.List",
         "tags": ["config"]
       },
       "x-displayname": "Route",
@@ -490,7 +491,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -500,7 +501,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -510,7 +511,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -520,7 +521,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -530,7 +531,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -540,7 +541,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -550,7 +551,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -560,7 +561,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -576,6 +577,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-route-api-get"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.route.API.Get",
         "parameters": [
           {
             "name": "namespace",
@@ -604,7 +610,6 @@
             "required": false,
             "x-displayname": "Broken Referred Objects",
             "schema": {
-              "type": "string",
               "enum": [
                 "GET_RSP_FORMAT_DEFAULT",
                 "GET_RSP_FORMAT_FOR_CREATE",
@@ -614,15 +619,11 @@
                 "GET_RSP_FORMAT_REFERRING_OBJECTS",
                 "GET_RSP_FORMAT_BROKEN_REFERENCES"
               ],
-              "default": "GET_RSP_FORMAT_DEFAULT"
+              "default": "GET_RSP_FORMAT_DEFAULT",
+              "type": "string"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-route-api-get"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.route.API.Get",
         "tags": ["config"]
       },
       "delete": {
@@ -643,7 +644,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -653,7 +654,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -663,7 +664,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -673,7 +674,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -683,7 +684,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -693,7 +694,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -703,7 +704,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -713,7 +714,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -729,6 +730,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-route-api-delete"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.route.API.Delete",
         "parameters": [
           {
             "name": "namespace",
@@ -761,11 +767,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-route-api-delete"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.route.API.Delete",
         "tags": ["config"]
       },
       "x-displayname": "Route",
@@ -775,6 +776,7 @@
   },
   "x-displayname": "Route",
   "x-ves-proto-package": "ves.io.schema.route",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "ioschemaEmpty": {
@@ -947,7 +949,14 @@
         "x-ves-proto-message": "ves.io.schema.PortMatcherType",
         "properties": {
           "no_port_match": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [port port_ranges]\n Disable matching of ports",
+            "title": "disable port Match",
+            "x-displayname": "No Port match",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "port": {
             "type": "integer",
@@ -1043,7 +1052,14 @@
         "x-ves-proto-message": "ves.io.schema.route.BotDefenseJavascriptInjectionType",
         "properties": {
           "javascript_location": {
-            "$ref": "#/components/schemas/routeJavaScriptLocation"
+            "description": " Select the location where you would like to insert the Javascript tag(s).",
+            "title": "javascript_location",
+            "x-displayname": "JavaScript Tag Location",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/routeJavaScriptLocation"
+              }
+            ]
           },
           "javascript_tags": {
             "type": "array",
@@ -1076,19 +1092,54 @@
         "x-ves-proto-message": "ves.io.schema.route.CookieForHashing",
         "properties": {
           "add_httponly": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ignore_httponly]\n Add httponly attribute",
+            "title": "add_httponly",
+            "x-displayname": "Add HttpOnly",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "add_secure": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ignore_secure]\n Add secure attribute",
+            "title": "add_secure",
+            "x-displayname": "Add Secure",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ignore_httponly": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [add_httponly]\n Ignore httponly attribute",
+            "title": "ignore_httponly",
+            "x-displayname": "Ignore HttpOnly",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ignore_samesite": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [samesite_lax samesite_none samesite_strict]\n Ignore Samesite attribute",
+            "title": "ignore_samesite",
+            "x-displayname": "Ignore Samesite",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ignore_secure": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [add_secure]\n Ignore secure attribute",
+            "title": "ignore_secure",
+            "x-displayname": "Ignore Secure",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "name": {
             "type": "string",
@@ -1113,13 +1164,34 @@
             "x-ves-example": "/Users/userid/browser/cookies"
           },
           "samesite_lax": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ignore_samesite samesite_none samesite_strict]\n Add Samesite attribute with Lax. Means that the cookie is not sent on cross-site requests",
+            "title": "lax",
+            "x-displayname": "Lax",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "samesite_none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ignore_samesite samesite_lax samesite_strict]\n Add Samesite attribute with None. Means that the browser sends the cookie with both cross-site and same-site requests",
+            "title": "none",
+            "x-displayname": "None",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "samesite_strict": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ignore_samesite samesite_lax samesite_none]\n Add Samesite attribute with Strict. Means that the browser sends the cookie only for same-site requests",
+            "title": "strict",
+            "x-displayname": "Strict",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ttl": {
             "type": "integer",
@@ -1139,10 +1211,24 @@
         "x-ves-proto-message": "ves.io.schema.route.CreateRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/schemarouteCreateSpecType"
+            "description": " Specification of the desired behavior of the route",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemarouteCreateSpecType"
+              }
+            ]
           }
         }
       },
@@ -1151,13 +1237,34 @@
         "x-ves-proto-message": "ves.io.schema.route.CreateResponse",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/schemarouteGetSpecType"
+            "description": " Specification of the desired behavior of the route",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemarouteGetSpecType"
+              }
+            ]
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -1198,7 +1305,14 @@
         "x-ves-proto-message": "ves.io.schema.route.GetResponse",
         "properties": {
           "create_form": {
-            "$ref": "#/components/schemas/routeCreateRequest"
+            "description": "Format used to create a new similar object",
+            "title": "create_form",
+            "x-displayname": "CreateRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/routeCreateRequest"
+              }
+            ]
           },
           "deleted_referred_objects": {
             "type": "array",
@@ -1219,7 +1333,14 @@
             "x-displayname": "Disabled Referred Objects"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "referring_objects": {
             "type": "array",
@@ -1231,10 +1352,24 @@
             "x-displayname": "Referring Objects"
           },
           "replace_form": {
-            "$ref": "#/components/schemas/routeReplaceRequest"
+            "description": "Format to replace changeable values in object",
+            "title": "replace_form",
+            "x-displayname": "ReplaceRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/routeReplaceRequest"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/schemarouteGetSpecType"
+            "description": " Specification of the desired behavior of the route",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemarouteGetSpecType"
+              }
+            ]
           },
           "status": {
             "type": "array",
@@ -1246,7 +1381,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -1259,7 +1401,14 @@
         "x-ves-proto-message": "ves.io.schema.route.HashPolicyType",
         "properties": {
           "cookie": {
-            "$ref": "#/components/schemas/routeCookieForHashing"
+            "description": "Exclusive with [header_name source_ip]\n Hash based on cookie",
+            "title": "Cookie",
+            "x-displayname": "Cookie",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/routeCookieForHashing"
+              }
+            ]
           },
           "header_name": {
             "type": "string",
@@ -1388,7 +1537,14 @@
             "x-displayname": "Disabled"
           },
           "get_spec": {
-            "$ref": "#/components/schemas/schemarouteGetSpecType"
+            "description": " If ListRequest has any specified report_fields, it will appear in object",
+            "title": "get_spec",
+            "x-displayname": "Get Specification",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemarouteGetSpecType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -1397,7 +1553,14 @@
             "x-displayname": "Labels"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " If list request has report_fields set then metadata will\n contain all the metadata associated with the object.",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "name": {
             "type": "string",
@@ -1414,7 +1577,14 @@
             "x-ves-example": "ns1"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "status_set": {
             "type": "array",
@@ -1426,7 +1596,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " If list request has report_fields set then system_metadata will\n contain all the system generated details of this object.",
+            "title": "system_metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -1467,7 +1644,14 @@
             }
           },
           "percent": {
-            "$ref": "#/components/schemas/schemaFractionalPercent"
+            "description": " Percentage of requests to be mirrored",
+            "title": "percent",
+            "x-displayname": "Mirror Percentage",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaFractionalPercent"
+              }
+            ]
           }
         }
       },
@@ -1480,7 +1664,14 @@
         "x-ves-proto-message": "ves.io.schema.route.QueryParamsSimpleRoute",
         "properties": {
           "remove_all_params": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [replace_params retain_all_params]\n",
+            "title": "Remove All Params",
+            "x-displayname": "Remove All Parameters",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "replace_params": {
             "type": "string",
@@ -1495,7 +1686,14 @@
             }
           },
           "retain_all_params": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [remove_all_params replace_params]\n",
+            "title": "Retain All Params",
+            "x-displayname": "Retain All Parameters",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1507,10 +1705,24 @@
         "x-ves-proto-message": "ves.io.schema.route.ReplaceRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/schemarouteReplaceSpecType"
+            "description": " Specification of the desired behavior of the route",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemarouteReplaceSpecType"
+              }
+            ]
           }
         }
       },
@@ -1593,13 +1805,34 @@
             "x-displayname": "Automatic Host Rewrite"
           },
           "buffer_policy": {
-            "$ref": "#/components/schemas/schemaBufferConfigType"
+            "description": " Buffering configuration for requests\n Some upstream applications are not capable of handling streamed data. This config\n enables buffering the entire request before sending to upstream application. We can\n specify the maximum buffer size and buffer interval with this config.\n Route level buffer configuration overrides any configuration at VirtualHost level.",
+            "title": "buffer_policy",
+            "x-displayname": "Buffer Policy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaBufferConfigType"
+              }
+            ]
           },
           "cors_policy": {
-            "$ref": "#/components/schemas/schemaCorsPolicy"
+            "description": " Cross-Origin Resource Sharing requests configuration\n\n CORS is a mechanism that uses additional HTTP headers to tell a browser to let\n a web application running at one origin (domain) have permission to access selected\n resources from a server at a different origin",
+            "title": "cors_policy",
+            "x-displayname": "CORS Policy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaCorsPolicy"
+              }
+            ]
           },
           "csrf_policy": {
-            "$ref": "#/components/schemas/schemaCsrfPolicy"
+            "description": " Cross-Site Request Forgery (CSRF) is an attack that occurs when a malicious third-party website exploits a vulnerability thats allows them to submit an undesired request on user's behalf.\n\n The policy checks where a request is coming from to determine if the request's origin is the same as its destination. The policy relies on two pieces of information used in determining if a request originated from the same host.\n\n 1. The origin that caused the user agent to issue the request (source origin).\n 2. The origin that the request is going to (target origin).\n When the policy evaluating a request, it ensures both pieces of information are present and compare their values. If the source origin is missing or origins do not match the request is rejected. The exception to this being the source-origin has been added to the policy as valid.\n Because CSRF attacks specifically target state-changing requests, the policy only acts on the HTTP requests that have state-changing method (PUT,POST, etc.).",
+            "title": "csrf_policy",
+            "x-displayname": "Cross-Site Request Forgery Protection",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaCsrfPolicy"
+              }
+            ]
           },
           "destinations": {
             "type": "array",
@@ -1617,7 +1850,14 @@
             }
           },
           "do_not_retract_cluster": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [retract_cluster]\n When this option is configured, cluster with no healthy\n endpoints is not retracted from route having weighted cluster\n configuration.",
+            "title": "do_not_retract_cluster",
+            "x-displayname": "Disable cluster retraction",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "endpoint_subsets": {
             "type": "object",
@@ -1657,7 +1897,14 @@
             }
           },
           "mirror_policy": {
-            "$ref": "#/components/schemas/routeMirrorPolicyType"
+            "description": " MirrorPolicy is used for shadowing traffic from one cluster to another. The current\n implementation is \"fire and forget,\" meaning it will not wait for the shadow cluster to\n respond before returning the response from the primary cluster. All normal statistics are\n collected for the shadow cluster making this feature useful for testing.\n\n During shadowing, the host/authority header is altered such that *-shadow* is appended. This is\n useful for logging. For example, *cluster1* becomes *cluster1-shadow*.",
+            "title": "mirror_policy",
+            "x-displayname": "Mirror Policy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/routeMirrorPolicyType"
+              }
+            ]
           },
           "prefix_rewrite": {
             "type": "string",
@@ -1672,22 +1919,65 @@
             }
           },
           "priority": {
-            "$ref": "#/components/schemas/schemaRoutingPriority"
+            "description": " Priority routing for each route. Different connection pools are used based on the priority of the route.\n Also, circuit-breaker configuration at destination cluster is chosen based on the route priority.",
+            "title": "priority",
+            "x-displayname": "Priority",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaRoutingPriority"
+              }
+            ]
           },
           "query_params": {
-            "$ref": "#/components/schemas/routeQueryParamsSimpleRoute"
+            "description": " Handling of incoming query parameters in simple route.",
+            "title": "query_params",
+            "x-displayname": "Query Parameters",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/routeQueryParamsSimpleRoute"
+              }
+            ]
           },
           "regex_rewrite": {
-            "$ref": "#/components/schemas/schemaRegexMatchRewrite"
+            "description": "Exclusive with [prefix_rewrite]\n regex_rewrite indicates that during forwarding, the matched regex should be swapped\n with the substitution value.\n\n Example :\n   gcSpec:\n     routes:\n     - match:\n       - headers: []\n         path:\n           regex : \"^/service/([^/]+)(/.*)$\"\n         query_params: []\n       routeDestination:\n         regexRewrite:\n              pattern: \"^/service/([^/]+)(/.*)$\"\n              substitution: \"\\\\2/instance/\\\\1\"\n         destinations:\n         - cluster:\n           - kind: cluster.Object\n             uid: cluster-1\n\n The path pattern \"^/service/([^/]+)(/.*)$\" paired with a substitution string of \"\\\\2/instance/\\\\1\"\n would transform \"/service/foo/v1/api\" into \"/v1/api/instance/foo\".\n\nExample: ` \"^/service/([^/]+)(/.*)$\"`",
+            "title": "regex_rewrite",
+            "x-displayname": "Regex Rewrite",
+            "x-ves-example": "^/service/([^/]+)(/.*)$",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaRegexMatchRewrite"
+              }
+            ]
           },
           "retract_cluster": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [do_not_retract_cluster]\n When this option is enabled, weighted cluster will not be considered\n for loadbalancing, if all its endpoints are unhealthy.\n Since the cluster with all unhealthy endpoints is removed, the traffic\n will be distributed among remaining clusters as per their weight.\n Also panic-threshold configuration is ignored for retracted cluster.\n\n This option is ignored when single destination cluster is configured\n for route",
+            "title": "retract_cluster",
+            "x-displayname": "Retract cluster with no healthy endpoints",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "retry_policy": {
-            "$ref": "#/components/schemas/schemaRetryPolicyType"
+            "description": " Indicates that the route has a retry policy.",
+            "title": "retry_policy",
+            "x-displayname": "Retry Policy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaRetryPolicyType"
+              }
+            ]
           },
           "spdy_config": {
-            "$ref": "#/components/schemas/routeSpdyConfigType"
+            "description": " SPDY configuration for each route",
+            "title": "spdy_config",
+            "x-displayname": "SPDY Configuration",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/routeSpdyConfigType"
+              }
+            ]
           },
           "timeout": {
             "type": "integer",
@@ -1701,7 +1991,14 @@
             }
           },
           "web_socket_config": {
-            "$ref": "#/components/schemas/routeWebsocketConfigType"
+            "description": " Websocket configuration for each route",
+            "title": "web_socket_config",
+            "x-displayname": "Websocket Configuration",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/routeWebsocketConfigType"
+              }
+            ]
           }
         }
       },
@@ -1790,7 +2087,14 @@
             }
           },
           "remove_all_params": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [replace_params retain_all_params]\n",
+            "title": "Remove All Params",
+            "x-displayname": "Remove All Parameters",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "replace_params": {
             "type": "string",
@@ -1816,7 +2120,14 @@
             }
           },
           "retain_all_params": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [remove_all_params replace_params]\n",
+            "title": "Retain All Params",
+            "x-displayname": "Retain All Parameters",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1832,7 +2143,14 @@
         "x-ves-proto-message": "ves.io.schema.route.RouteType",
         "properties": {
           "bot_defense_javascript_injection": {
-            "$ref": "#/components/schemas/routeBotDefenseJavascriptInjectionType"
+            "description": "Exclusive with [inherited_bot_defense_javascript_injection]\n Configuration for Bot Defense Javascript Injection",
+            "title": "Bot Defense Javascript Injection for inline bot defense deployments",
+            "x-displayname": "Enable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/routeBotDefenseJavascriptInjectionType"
+              }
+            ]
           },
           "disable_location_add": {
             "type": "boolean",
@@ -1841,10 +2159,24 @@
             "x-displayname": "Disable Location Addition"
           },
           "inherited_bot_defense_javascript_injection": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [bot_defense_javascript_injection]\n Bot Defense Javascript Injection configuration is taken from Load Balancer.\n Hence no custom configuration is applied on the route",
+            "title": "Inherited Bot Defense Javascript Injection",
+            "x-displayname": "Inherit Bot Defense Javascript Injection",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "inherited_waf_exclusion": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [waf_exclusion_policy]\n Any WAF Exclusion configuration that was configured on a higher level will be enforced",
+            "title": "Inherit",
+            "x-displayname": "Inherit",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "match": {
             "type": "array",
@@ -1986,22 +2318,68 @@
             }
           },
           "route_destination": {
-            "$ref": "#/components/schemas/routeRouteDestinationList"
+            "description": "Exclusive with [route_direct_response route_redirect]\n Send request to one of the destination from list of destinations",
+            "title": "route_destination",
+            "x-displayname": "Destination List",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/routeRouteDestinationList"
+              }
+            ]
           },
           "route_direct_response": {
-            "$ref": "#/components/schemas/routeRouteDirectResponse"
+            "description": "Exclusive with [route_destination route_redirect]\n Send direct response",
+            "title": "route_direct_response",
+            "x-displayname": "Direct Response",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/routeRouteDirectResponse"
+              }
+            ]
           },
           "route_redirect": {
-            "$ref": "#/components/schemas/routeRouteRedirect"
+            "description": "Exclusive with [route_destination route_direct_response]\n Send redirect response",
+            "title": "route_redirect",
+            "x-displayname": "Redirect",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/routeRouteRedirect"
+              }
+            ]
           },
           "service_policy": {
-            "$ref": "#/components/schemas/routeServicePolicyInfo"
+            "description": " service policy configuration at route level which overrides configuration at virtual-host level",
+            "title": "service_policy",
+            "x-displayname": "Service Policy",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/routeServicePolicyInfo"
+              }
+            ]
           },
           "waf_exclusion_policy": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": "Exclusive with [inherited_waf_exclusion]\n A direct reference to a WAF Exclusion Policy configuration object\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Custom Policy",
+            "x-displayname": "WAF Exclusion Policy",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "waf_type": {
-            "$ref": "#/components/schemas/schemaWafType"
+            "description": " WAF can be used to analyze inbound and outbound HTTP/HTTPS traffic.\n WAF can be configured either in BLOCKing Mode or ALERTing Mode.\n In BLOCKing mode if WAF detects suspicious inbound/outbound traffic it blocks the request or response.\n In ALERTing mode if suspicious traffic is detected, WAF generates ALERTs with details on the\n suspicious traffic (instead of blocking traffic).\n\n waf_type is the App Firewall profile to use.\n\n waf_type specified at route level overrides waf configuration at VirtualHost level",
+            "title": "Enable the WAF (Web Application Firewall) functionality for Route",
+            "x-displayname": "WAF",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaWafType"
+              }
+            ]
           }
         }
       },
@@ -2053,7 +2431,14 @@
             "x-displayname": "Conditions"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaStatusMetaType"
+            "description": " Standard status's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusMetaType"
+              }
+            ]
           },
           "object_refs": {
             "type": "array",
@@ -2083,7 +2468,15 @@
         "x-ves-proto-message": "ves.io.schema.route.TagAttribute",
         "properties": {
           "javascript_tag": {
-            "$ref": "#/components/schemas/routeTagAttributeName"
+            "description": " Select from one of the predefined tag attibutes.\n\nExample: ` \"ID\"`",
+            "title": "JavaScriptTags",
+            "x-displayname": "Name",
+            "x-ves-example": "ID",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/routeTagAttributeName"
+              }
+            ]
           },
           "tag_value": {
             "type": "string",
@@ -2379,7 +2772,14 @@
             "x-displayname": "Overwrite"
           },
           "secret_value": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": "Exclusive with [value]\n Secret Value of the Cookie header",
+            "title": "Secret Value",
+            "x-displayname": "Secret Value",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "value": {
             "type": "string",
@@ -2499,13 +2899,35 @@
         "x-ves-proto-message": "ves.io.schema.CsrfPolicy",
         "properties": {
           "all_load_balancer_domains": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [custom_domain_list disabled]\n Add All load balancer domains to source origin (allow) list.",
+            "title": "all_load_balancer_domains",
+            "x-displayname": "All HTTP Loadbalancer Domains",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "custom_domain_list": {
-            "$ref": "#/components/schemas/schemaDomainNameList"
+            "description": "Exclusive with [all_load_balancer_domains disabled]\n Add one or more domains to source origin (allow) list.\n\nExample: ` \"abc.xyz.com\"`",
+            "title": "custom_domain_list",
+            "x-displayname": "Specified domains",
+            "x-ves-example": "abc.xyz.com",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaDomainNameList"
+              }
+            ]
           },
           "disabled": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [all_load_balancer_domains custom_domain_list]\n Allow all source origin domains.",
+            "title": "disabled",
+            "x-displayname": "Disabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -2578,10 +3000,24 @@
         "x-ves-proto-message": "ves.io.schema.ErrorType",
         "properties": {
           "code": {
-            "$ref": "#/components/schemas/schemaErrorCode"
+            "description": " A simple general code by category",
+            "title": "code",
+            "x-displayname": "Code",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaErrorCode"
+              }
+            ]
           },
           "error_obj": {
-            "$ref": "#/components/schemas/protobufAny"
+            "description": " A structured error object for machine parsing",
+            "title": "error_obj",
+            "x-displayname": "Error Object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protobufAny"
+              }
+            ]
           },
           "message": {
             "type": "string",
@@ -2601,7 +3037,18 @@
         "x-ves-proto-message": "ves.io.schema.FractionalPercent",
         "properties": {
           "denominator": {
-            "$ref": "#/components/schemas/schemaDenominatorType"
+            "description": " Samples per denominator. numerator part per 100 or 10000 ro 1000000\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "denominator",
+            "x-displayname": "Denominator",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaDenominatorType"
+              }
+            ]
           },
           "numerator": {
             "type": "integer",
@@ -2645,7 +3092,14 @@
             }
           },
           "secret_value": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": "Exclusive with [value]\n Secret Value of the HTTP header.",
+            "title": "Secret Value",
+            "x-displayname": "Secret Value",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "value": {
             "type": "string",
@@ -2700,7 +3154,14 @@
             "x-displayname": "Pending"
           },
           "result": {
-            "$ref": "#/components/schemas/schemaStatusType"
+            "description": " If result is set with the Failure field, the object will be persisted to storage and then deleted,\n ensuring that other clients can observe the deletion.",
+            "title": "result",
+            "x-displayname": "Result",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusType"
+              }
+            ]
           }
         }
       },
@@ -2981,7 +3442,14 @@
         "x-ves-proto-message": "ves.io.schema.RetryPolicyType",
         "properties": {
           "back_off": {
-            "$ref": "#/components/schemas/schemaRetryBackOff"
+            "description": " Specifies parameters that control retry back off.\n This parameter is optional, in which case the default base\n interval is 25 milliseconds. The default maximum interval is\n 10 times the base interval",
+            "title": "Retry BackOff",
+            "x-displayname": "Retry BackOff interval",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaRetryBackOff"
+              }
+            ]
           },
           "num_retries": {
             "type": "integer",
@@ -3066,13 +3534,34 @@
             }
           },
           "http_method": {
-            "$ref": "#/components/schemas/schemaHttpMethod"
+            "description": " The name of the HTTP Method (GET, PUT, POST, etc)",
+            "title": "http_method",
+            "x-displayname": "HTTP Method",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaHttpMethod"
+              }
+            ]
           },
           "incoming_port": {
-            "$ref": "#/components/schemas/ioschemaPortMatcherType"
+            "description": " The port on which the request is received",
+            "title": "incoming_port",
+            "x-displayname": "Match LB port",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaPortMatcherType"
+              }
+            ]
           },
           "path": {
-            "$ref": "#/components/schemas/ioschemaPathMatcherType"
+            "description": " URI path of route",
+            "title": "path",
+            "x-displayname": "Path",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaPathMatcherType"
+              }
+            ]
           },
           "query_params": {
             "type": "array",
@@ -3108,13 +3597,34 @@
         "x-ves-proto-message": "ves.io.schema.SecretType",
         "properties": {
           "blindfold_secret_info": {
-            "$ref": "#/components/schemas/schemaBlindfoldSecretInfoType"
+            "description": "Exclusive with [clear_secret_info none]\n Blindfold Secret is used for the secrets managed by F5XC Secret Management Service",
+            "title": "Blindfold Secret",
+            "x-displayname": "Blindfold Secret",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaBlindfoldSecretInfoType"
+              }
+            ]
           },
           "clear_secret_info": {
-            "$ref": "#/components/schemas/schemaClearSecretInfoType"
+            "description": "Exclusive with [blindfold_secret_info none]\n Clear Secret is used for the secrets that are not encrypted",
+            "title": "Clear Secret",
+            "x-displayname": "Clear Secret",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaClearSecretInfoType"
+              }
+            ]
           },
           "none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [blindfold_secret_info clear_secret_info]\n No private key will be stored or used. Choose this only when you need a public certificate for verification (e.g., validating SAML/JWT signatures). Not suitable for TLS or any use case that requires presenting a certificate, those will fail without a private key.",
+            "title": "None",
+            "x-displayname": "None",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -3158,10 +3668,24 @@
             }
           },
           "add_httponly": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ignore_httponly]\n",
+            "title": "add_httponly",
+            "x-displayname": "Add",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "add_partitioned": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ignore_partitioned]\n",
+            "title": "add_partitioned",
+            "x-displayname": "Add",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "add_path": {
             "type": "string",
@@ -3175,34 +3699,104 @@
             }
           },
           "add_secure": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ignore_secure]\n",
+            "title": "add_secure",
+            "x-displayname": "Add",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ignore_domain": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [add_domain]\n Ignore max age attribute",
+            "title": "ignore_domain",
+            "x-displayname": "Ignore Domain",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ignore_expiry": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [add_expiry]\n Ignore expiry attribute",
+            "title": "ignore_expiry",
+            "x-displayname": "Ignore Expiry",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ignore_httponly": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [add_httponly]\n",
+            "title": "ignore_httponly",
+            "x-displayname": "Ignore",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ignore_max_age": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [max_age_value]\n Ignore max age attribute",
+            "title": "ignore_max_age",
+            "x-displayname": "Ignore Max Age",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ignore_partitioned": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [add_partitioned]\n",
+            "title": "ignore_partitioned",
+            "x-displayname": "Ignore",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ignore_path": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [add_path]\n Ignore path attribute",
+            "title": "ignore_domain",
+            "x-displayname": "Ignore Path",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ignore_samesite": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [samesite_lax samesite_none samesite_strict]\n Ignore Samesite attribute",
+            "title": "ignore_samesite",
+            "x-displayname": "Ignore",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ignore_secure": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [add_secure]\n",
+            "title": "ignore_secure",
+            "x-displayname": "Ignore",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ignore_value": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [secret_value value]\n Ignore value of cookie",
+            "title": "ignore_value",
+            "x-displayname": "Ignore",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "max_age_value": {
             "type": "integer",
@@ -3235,16 +3829,44 @@
             "x-displayname": "Overwrite"
           },
           "samesite_lax": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ignore_samesite samesite_none samesite_strict]\n Add Samesite attribute with Lax. Means that the cookie is not sent on cross-site requests",
+            "title": "lax",
+            "x-displayname": "Lax",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "samesite_none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ignore_samesite samesite_lax samesite_strict]\n Add Samesite attribute with None. Means that the browser sends the cookie with both cross-site and same-site requests",
+            "title": "none",
+            "x-displayname": "None",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "samesite_strict": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ignore_samesite samesite_lax samesite_none]\n Add Samesite attribute with Strict. Means that the browser sends the cookie only for same-site requests",
+            "title": "strict",
+            "x-displayname": "Strict",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "secret_value": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": "Exclusive with [ignore_value value]\n Secret Value of the Cookie header",
+            "title": "Secret Value",
+            "x-displayname": "Secret Value",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "value": {
             "type": "string",
@@ -3287,7 +3909,14 @@
             "x-ves-example": "ver-instance-1"
           },
           "publish": {
-            "$ref": "#/components/schemas/schemaStatusPublishType"
+            "description": " Decides wether this status object will be propagated to user.",
+            "title": "publish",
+            "x-displayname": "Publish",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusPublishType"
+              }
+            ]
           },
           "status_id": {
             "type": "string",
@@ -3402,7 +4031,14 @@
             "x-ves-example": "value"
           },
           "initializers": {
-            "$ref": "#/components/schemas/schemaInitializersType"
+            "description": " An initializer is a controller which enforces some system invariant at object creation time.\n This field is a list of initializers that have not yet acted on this object. If nil or empty,\n this object has been completely initialized. Otherwise, the object is considered uninitialized\n and is hidden (in list/watch and get calls) from clients that haven't explicitly asked to\n observe uninitialized objects.\n\n When an object is created, the system will populate this list with the current set of initializers.\n Only privileged users may set or modify this list. Once it is empty, it may not be modified further\n by any user.",
+            "title": "initializers",
+            "x-displayname": "Initializers",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaInitializersType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -3427,7 +4063,14 @@
             "x-ves-example": "0"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -3491,13 +4134,34 @@
         "x-ves-proto-message": "ves.io.schema.WafType",
         "properties": {
           "app_firewall": {
-            "$ref": "#/components/schemas/schemaAppFirewallRefType"
+            "description": "Exclusive with [disable_waf inherit_waf]\n A direct reference to an App Firewall configuration object",
+            "title": "app_firewall",
+            "x-displayname": "App Firewall",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaAppFirewallRefType"
+              }
+            ]
           },
           "disable_waf": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [app_firewall inherit_waf]\n No App Firewall enforcement",
+            "title": "disable app firewall",
+            "x-displayname": "Disable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "inherit_waf": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [app_firewall disable_waf]\n Any App Firewall configuration that was configured on a higher level will be enforced",
+            "title": "inherit app firewall",
+            "x-displayname": "Inherit",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },

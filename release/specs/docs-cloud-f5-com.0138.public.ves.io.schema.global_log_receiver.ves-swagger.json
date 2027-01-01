@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.global_log_receiver",
     "description": "Global Log Receiver is used to specify a receiver (s3 bucket, etc.) for periodic streaming of access logs",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -118,6 +117,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-global_log_receiver-api-create"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.global_log_receiver.API.Create",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -140,11 +144,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-global_log_receiver-api-create"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.global_log_receiver.API.Create",
         "tags": ["config"]
       },
       "x-displayname": "Global Log Receiver",
@@ -172,7 +171,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -182,7 +181,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -192,7 +191,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -202,7 +201,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -212,7 +211,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -222,7 +221,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -232,7 +231,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -242,7 +241,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -258,6 +257,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-global_log_receiver-api-replace"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.global_log_receiver.API.Replace",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -290,11 +294,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-global_log_receiver-api-replace"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.global_log_receiver.API.Replace",
         "tags": ["config"]
       },
       "x-displayname": "Global Log Receiver",
@@ -322,7 +321,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -332,7 +331,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -342,7 +341,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -352,7 +351,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -362,7 +361,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -372,7 +371,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -382,7 +381,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -392,7 +391,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -408,6 +407,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-global_log_receiver-customdataapi-globallogreceiverstatus"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.global_log_receiver.CustomDataAPI.GlobalLogReceiverStatus",
         "parameters": [
           {
             "name": "namespace",
@@ -430,11 +434,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-global_log_receiver-customdataapi-globallogreceiverstatus"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.global_log_receiver.CustomDataAPI.GlobalLogReceiverStatus",
         "tags": ["data"]
       },
       "x-displayname": "Global Log Receiver",
@@ -462,7 +461,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -472,7 +471,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -482,7 +481,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -492,7 +491,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -502,7 +501,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -512,7 +511,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -522,7 +521,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -532,7 +531,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -548,6 +547,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-global_log_receiver-api-list"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.global_log_receiver.API.List",
         "parameters": [
           {
             "name": "namespace",
@@ -575,12 +579,13 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           },
           {
@@ -589,20 +594,16 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Status Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-global_log_receiver-api-list"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.global_log_receiver.API.List",
         "tags": ["config"]
       },
       "x-displayname": "Global Log Receiver",
@@ -630,7 +631,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -640,7 +641,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -650,7 +651,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -660,7 +661,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -670,7 +671,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -680,7 +681,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -690,7 +691,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -700,7 +701,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -716,6 +717,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-global_log_receiver-api-get"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.global_log_receiver.API.Get",
         "parameters": [
           {
             "name": "namespace",
@@ -744,7 +750,6 @@
             "required": false,
             "x-displayname": "Broken Referred Objects",
             "schema": {
-              "type": "string",
               "enum": [
                 "GET_RSP_FORMAT_DEFAULT",
                 "GET_RSP_FORMAT_FOR_CREATE",
@@ -754,15 +759,11 @@
                 "GET_RSP_FORMAT_REFERRING_OBJECTS",
                 "GET_RSP_FORMAT_BROKEN_REFERENCES"
               ],
-              "default": "GET_RSP_FORMAT_DEFAULT"
+              "default": "GET_RSP_FORMAT_DEFAULT",
+              "type": "string"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-global_log_receiver-api-get"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.global_log_receiver.API.Get",
         "tags": ["config"]
       },
       "delete": {
@@ -783,7 +784,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -793,7 +794,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -803,7 +804,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -813,7 +814,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -823,7 +824,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -833,7 +834,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -843,7 +844,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -853,7 +854,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -869,6 +870,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-global_log_receiver-api-delete"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.global_log_receiver.API.Delete",
         "parameters": [
           {
             "name": "namespace",
@@ -901,11 +907,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-global_log_receiver-api-delete"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.global_log_receiver.API.Delete",
         "tags": ["config"]
       },
       "x-displayname": "Global Log Receiver",
@@ -933,7 +934,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -943,7 +944,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -953,7 +954,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -963,7 +964,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -973,7 +974,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -983,7 +984,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -993,7 +994,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1003,7 +1004,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -1019,6 +1020,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-global_log_receiver-customapi-testgloballogreceiver"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.global_log_receiver.CustomAPI.TestGlobalLogReceiver",
         "parameters": [
           {
             "name": "namespace",
@@ -1051,11 +1057,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-global_log_receiver-customapi-testgloballogreceiver"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.global_log_receiver.CustomAPI.TestGlobalLogReceiver",
         "tags": ["log_receiver"]
       },
       "x-displayname": "Global Log Receiver",
@@ -1065,6 +1066,7 @@
   },
   "x-displayname": "Global Log Receiver",
   "x-ves-proto-package": "ves.io.schema.global_log_receiver",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "global_log_receiverAWSCloudwatchConfig": {
@@ -1075,7 +1077,18 @@
         "x-ves-proto-message": "ves.io.schema.global_log_receiver.AWSCloudwatchConfig",
         "properties": {
           "aws_cred": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": " Reference to AWS Cloud Credentials for access to the Cloudwatch Logs\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "AWS Cloud Credentials",
+            "x-displayname": "AWS Cloud Credentials",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "aws_region": {
             "type": "string",
@@ -1090,10 +1103,24 @@
             }
           },
           "batch": {
-            "$ref": "#/components/schemas/global_log_receiverBatchOptionType"
+            "description": " Batch Options allow tuning of the conditions for how batches of logs are sent to the endpoint",
+            "title": "Batch Options",
+            "x-displayname": "Batch Options",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverBatchOptionType"
+              }
+            ]
           },
           "compression": {
-            "$ref": "#/components/schemas/global_log_receiverCompressionType"
+            "description": " Compression Options allows selection of how data should be compressed when sent to the endpoint",
+            "title": "Compression Options",
+            "x-displayname": "Compression Options",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverCompressionType"
+              }
+            ]
           },
           "group_name": {
             "type": "string",
@@ -1137,7 +1164,14 @@
         "x-ves-proto-message": "ves.io.schema.global_log_receiver.AuthToken",
         "properties": {
           "token": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " F5XC Secret. URL for token, needs to be fetched from this path",
+            "title": "token",
+            "x-displayname": "Token",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           }
         }
       },
@@ -1149,13 +1183,39 @@
         "x-ves-proto-message": "ves.io.schema.global_log_receiver.AzureBlobConfig",
         "properties": {
           "batch": {
-            "$ref": "#/components/schemas/global_log_receiverBatchOptionType"
+            "description": " Batch Options allow tuning of the conditions for how batches of logs are sent to the endpoint",
+            "title": "Batch Options",
+            "x-displayname": "Batch Options",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverBatchOptionType"
+              }
+            ]
           },
           "compression": {
-            "$ref": "#/components/schemas/global_log_receiverCompressionType"
+            "description": " Compression Options allows selection of how data should be compressed when sent to the endpoint",
+            "title": "Compression Options",
+            "x-displayname": "Compression Options",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverCompressionType"
+              }
+            ]
           },
           "connection_string": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " Azure Blob Storate Connection String.  Note that this field must contain: `AccountKey`, `AccountName` and should contain `DefaultEndpointsProtocol`\n\nExample: ` \"DefaultEndpointsProtocol=https;AccountName=example-account;AccountKey=SECRET;EndpointSuffix=core.windows.net\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Azure Blob Storage Connection String",
+            "x-displayname": "Azure Blob Storage Connection String",
+            "x-ves-example": "DefaultEndpointsProtocol=https;AccountName=example-account;AccountKey=SECRET;EndpointSuffix=core.windows.net",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "container_name": {
             "type": "string",
@@ -1174,7 +1234,14 @@
             }
           },
           "filename_options": {
-            "$ref": "#/components/schemas/global_log_receiverFilenameOptionsType"
+            "description": " Filename Options allow customization of filename and folder paths for the blob",
+            "title": "Filename Options",
+            "x-displayname": "Filename Options",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverFilenameOptionsType"
+              }
+            ]
           }
         }
       },
@@ -1186,7 +1253,19 @@
         "x-ves-proto-message": "ves.io.schema.global_log_receiver.AzureEventHubsConfig",
         "properties": {
           "connection_string": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " Azure Event Hubs Connection String.\n\nExample: ` \"Endpoint=sb://myhub.servicebus.windows.net/;SharedAccessKeyName=log-producer;SharedAccessKey=SECRET;EntityPath=vector\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Azure Event Hubs Connection String",
+            "x-displayname": "Connection String",
+            "x-ves-example": "Endpoint=sb://myhub.servicebus.windows.net/;SharedAccessKeyName=log-producer;SharedAccessKey=SECRET;EntityPath=vector",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "instance": {
             "type": "string",
@@ -1245,7 +1324,14 @@
             }
           },
           "max_bytes_disabled": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [max_bytes]\n Batch Bytes Disabled",
+            "title": "Batch Bytes Disabled",
+            "x-displayname": "Batch Bytes Disabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "max_events": {
             "type": "integer",
@@ -1260,7 +1346,14 @@
             }
           },
           "max_events_disabled": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [max_events]\n Max Events Disabled",
+            "title": "Max Events Disabled",
+            "x-displayname": "Max Events Disabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "timeout_seconds": {
             "type": "string",
@@ -1275,7 +1368,14 @@
             }
           },
           "timeout_seconds_default": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [timeout_seconds]\n Use Default Timeout (300 seconds)",
+            "title": "Default Timeout Seconds",
+            "x-displayname": "Default Timeout Seconds",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1288,13 +1388,34 @@
         "x-ves-proto-message": "ves.io.schema.global_log_receiver.CompressionType",
         "properties": {
           "compression_default": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [compression_gzip compression_none]\n Default Compression defaults to gzip for all endpoint types, except: HTTP, QRadar",
+            "title": "Default Compression",
+            "x-displayname": "default",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "compression_gzip": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [compression_default compression_none]\n Gzip Compression",
+            "title": "Gzip Compression",
+            "x-displayname": "gzip",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "compression_none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [compression_default compression_gzip]\n No Compression",
+            "title": "No Compression",
+            "x-displayname": "none",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1306,10 +1427,24 @@
         "x-ves-proto-message": "ves.io.schema.global_log_receiver.CreateRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/global_log_receiverCreateSpecType"
+            "description": " Specification of the desired behavior of the Global log receiver",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverCreateSpecType"
+              }
+            ]
           }
         }
       },
@@ -1318,13 +1453,34 @@
         "x-ves-proto-message": "ves.io.schema.global_log_receiver.CreateResponse",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/global_log_receiverGetSpecType"
+            "description": " Specification of the desired behavior of the Global log receiver",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverGetSpecType"
+              }
+            ]
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -1339,61 +1495,175 @@
         "x-ves-proto-message": "ves.io.schema.global_log_receiver.CreateSpecType",
         "properties": {
           "audit_logs": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [dns_logs request_logs security_events]\n Send Audit Logs (corresponding to Public Audit and Authentication)",
+            "x-displayname": "Audit Logs",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "aws_cloud_watch_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverAWSCloudwatchConfig"
+            "description": "Exclusive with [azure_event_hubs_receiver azure_receiver datadog_receiver gcp_bucket_receiver http_receiver kafka_receiver new_relic_receiver qradar_receiver s3_receiver splunk_receiver sumo_logic_receiver]\n Send logs to AWS Cloudwatch",
+            "x-displayname": "AWS Cloudwatch Receiver",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverAWSCloudwatchConfig"
+              }
+            ]
           },
           "azure_event_hubs_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverAzureEventHubsConfig"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_receiver datadog_receiver gcp_bucket_receiver http_receiver kafka_receiver new_relic_receiver qradar_receiver s3_receiver splunk_receiver sumo_logic_receiver]\n Send logs to Azure Event Hubs",
+            "x-displayname": "Azure Event Hubs",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverAzureEventHubsConfig"
+              }
+            ]
           },
           "azure_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverAzureBlobConfig"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_event_hubs_receiver datadog_receiver gcp_bucket_receiver http_receiver kafka_receiver new_relic_receiver qradar_receiver s3_receiver splunk_receiver sumo_logic_receiver]\n Send logs to Azure Blob Storage",
+            "x-displayname": "Azure Blob Storage",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverAzureBlobConfig"
+              }
+            ]
           },
           "datadog_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverDatadogConfig"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_event_hubs_receiver azure_receiver gcp_bucket_receiver http_receiver kafka_receiver new_relic_receiver qradar_receiver s3_receiver splunk_receiver sumo_logic_receiver]\n Send logs to a Datadog service",
+            "x-displayname": "Datadog Receiver",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverDatadogConfig"
+              }
+            ]
           },
           "dns_logs": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [audit_logs request_logs security_events]\n Send DNS Requests Logs (corresponding to DNS requests received)",
+            "x-displayname": "DNS Request Logs",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "gcp_bucket_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverGCPBucketConfig"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_event_hubs_receiver azure_receiver datadog_receiver http_receiver kafka_receiver new_relic_receiver qradar_receiver s3_receiver splunk_receiver sumo_logic_receiver]\n Send logs to a GCP Bucket",
+            "x-displayname": "GCP Bucket Receiver",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverGCPBucketConfig"
+              }
+            ]
           },
           "http_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverHTTPConfig"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_event_hubs_receiver azure_receiver datadog_receiver gcp_bucket_receiver kafka_receiver new_relic_receiver qradar_receiver s3_receiver splunk_receiver sumo_logic_receiver]\n Send logs to a generic HTTP(s) server",
+            "x-displayname": "HTTP Receiver",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverHTTPConfig"
+              }
+            ]
           },
           "kafka_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverKafkaConfig"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_event_hubs_receiver azure_receiver datadog_receiver gcp_bucket_receiver http_receiver new_relic_receiver qradar_receiver s3_receiver splunk_receiver sumo_logic_receiver]\n Send logs to a Kafka cluster",
+            "x-displayname": "Kafka Receiver",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverKafkaConfig"
+              }
+            ]
           },
           "new_relic_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverNewRelicConfig"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_event_hubs_receiver azure_receiver datadog_receiver gcp_bucket_receiver http_receiver kafka_receiver qradar_receiver s3_receiver splunk_receiver sumo_logic_receiver]\n Send logs to NewRelic",
+            "x-displayname": "NewRelic Receiver",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverNewRelicConfig"
+              }
+            ]
           },
           "ns_all": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ns_current ns_list]\n",
+            "x-displayname": "Select logs from all namespaces",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ns_current": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ns_all ns_list]\n",
+            "x-displayname": "Select logs from current namespace",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ns_list": {
-            "$ref": "#/components/schemas/global_log_receiverNSList"
+            "description": "Exclusive with [ns_all ns_current]\n",
+            "x-displayname": "Select logs in specific namespaces",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverNSList"
+              }
+            ]
           },
           "qradar_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverQRadarConfig"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_event_hubs_receiver azure_receiver datadog_receiver gcp_bucket_receiver http_receiver kafka_receiver new_relic_receiver s3_receiver splunk_receiver sumo_logic_receiver]\n Send logs to IBM QRadar",
+            "x-displayname": "IBM QRadar Receiver",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverQRadarConfig"
+              }
+            ]
           },
           "request_logs": {
-            "$ref": "#/components/schemas/global_log_receiverRequestLogsConfig"
+            "description": "Exclusive with [audit_logs dns_logs security_events]\n Send Request Logs (corresponding to Load Balancer access logs).\n Allows selection between sampled or unsampled (full) logs.",
+            "x-displayname": "Request Logs",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverRequestLogsConfig"
+              }
+            ]
           },
           "s3_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverS3Config"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_event_hubs_receiver azure_receiver datadog_receiver gcp_bucket_receiver http_receiver kafka_receiver new_relic_receiver qradar_receiver splunk_receiver sumo_logic_receiver]\n Send logs to an AWS S3 bucket",
+            "x-displayname": "S3 Receiver",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverS3Config"
+              }
+            ]
           },
           "security_events": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [audit_logs dns_logs request_logs]\n Send Security Events (corresponding to e.g. WAF blocked events or malicious requests)",
+            "x-displayname": "Security Events",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "splunk_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverSplunkConfig"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_event_hubs_receiver azure_receiver datadog_receiver gcp_bucket_receiver http_receiver kafka_receiver new_relic_receiver qradar_receiver s3_receiver sumo_logic_receiver]\n Send logs to a Splunk HEC Logs service",
+            "x-displayname": "Splunk Receiver",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverSplunkConfig"
+              }
+            ]
           },
           "sumo_logic_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverSumoLogicConfig"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_event_hubs_receiver azure_receiver datadog_receiver gcp_bucket_receiver http_receiver kafka_receiver new_relic_receiver qradar_receiver s3_receiver splunk_receiver]\n Send logs to SumoLogic",
+            "x-displayname": "SumoLogic Receiver",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverSumoLogicConfig"
+              }
+            ]
           }
         }
       },
@@ -1407,13 +1677,38 @@
         "x-ves-proto-message": "ves.io.schema.global_log_receiver.DatadogConfig",
         "properties": {
           "batch": {
-            "$ref": "#/components/schemas/global_log_receiverBatchOptionType"
+            "description": " Batch Options allow tuning of the conditions for how batches of logs are sent to the endpoint",
+            "title": "Batch Options",
+            "x-displayname": "Batch Options",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverBatchOptionType"
+              }
+            ]
           },
           "compression": {
-            "$ref": "#/components/schemas/global_log_receiverCompressionType"
+            "description": " Compression Options allows selection of how data should be compressed when sent to the endpoint",
+            "title": "Compression Options",
+            "x-displayname": "Compression Options",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverCompressionType"
+              }
+            ]
           },
           "datadog_api_key": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " Secret API key to access the datadog server\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Datadog API Key",
+            "x-displayname": "Datadog API Key",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "endpoint": {
             "type": "string",
@@ -1423,7 +1718,14 @@
             "x-ves-example": "example.com:9000"
           },
           "no_tls": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [use_tls]\n Do not use TLS for the client connection",
+            "title": "No TLS",
+            "x-displayname": "Disable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "site": {
             "type": "string",
@@ -1436,7 +1738,14 @@
             }
           },
           "use_tls": {
-            "$ref": "#/components/schemas/global_log_receiverTLSConfigType"
+            "description": "Exclusive with [no_tls]\n Use TLS for client connections to the endpoint",
+            "title": "Use TLS",
+            "x-displayname": "Use TLS",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverTLSConfigType"
+              }
+            ]
           }
         }
       },
@@ -1488,10 +1797,24 @@
             }
           },
           "log_type_folder": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [custom_folder no_folder]\n Use the name of the selected LogType as the name of the folder in the endpoint bucket or file\n depending on LogType selection, this will be one of: access, security, audit or dns",
+            "title": "Log Type Folder",
+            "x-displayname": "Log Type Folder",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "no_folder": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [custom_folder log_type_folder]\n Do not use a folder path",
+            "title": "No Folder",
+            "x-displayname": "No Folder",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1503,7 +1826,14 @@
         "x-ves-proto-message": "ves.io.schema.global_log_receiver.GCPBucketConfig",
         "properties": {
           "batch": {
-            "$ref": "#/components/schemas/global_log_receiverBatchOptionType"
+            "description": " Batch Options allow tuning of the conditions for how batches of logs are sent to the endpoint",
+            "title": "Batch Options",
+            "x-displayname": "Batch Options",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverBatchOptionType"
+              }
+            ]
           },
           "bucket": {
             "type": "string",
@@ -1522,13 +1852,38 @@
             }
           },
           "compression": {
-            "$ref": "#/components/schemas/global_log_receiverCompressionType"
+            "description": " Compression Options allows selection of how data should be compressed when sent to the endpoint",
+            "title": "Compression Options",
+            "x-displayname": "Compression Options",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverCompressionType"
+              }
+            ]
           },
           "filename_options": {
-            "$ref": "#/components/schemas/global_log_receiverFilenameOptionsType"
+            "description": " Filename Options allow customization of filename and folder paths for the bucket",
+            "title": "Filename Options",
+            "x-displayname": "Filename Options",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverFilenameOptionsType"
+              }
+            ]
           },
           "gcp_cred": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": " Reference to GCP Cloud Credentials for access to the GCP bucket\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "GCP Cloud Credentials",
+            "x-displayname": "GCP Cloud Credentials",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           }
         }
       },
@@ -1540,7 +1895,14 @@
         "x-ves-proto-message": "ves.io.schema.global_log_receiver.GetResponse",
         "properties": {
           "create_form": {
-            "$ref": "#/components/schemas/global_log_receiverCreateRequest"
+            "description": "Format used to create a new similar object",
+            "title": "create_form",
+            "x-displayname": "CreateRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverCreateRequest"
+              }
+            ]
           },
           "deleted_referred_objects": {
             "type": "array",
@@ -1561,7 +1923,14 @@
             "x-displayname": "Disabled Referred Objects"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "referring_objects": {
             "type": "array",
@@ -1573,10 +1942,24 @@
             "x-displayname": "Referring Objects"
           },
           "replace_form": {
-            "$ref": "#/components/schemas/global_log_receiverReplaceRequest"
+            "description": "Format to replace changeable values in object",
+            "title": "replace_form",
+            "x-displayname": "ReplaceRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverReplaceRequest"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/global_log_receiverGetSpecType"
+            "description": " Specification of the desired behavior of the Global log receiver",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverGetSpecType"
+              }
+            ]
           },
           "status": {
             "type": "array",
@@ -1588,7 +1971,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -1603,61 +1993,175 @@
         "x-ves-proto-message": "ves.io.schema.global_log_receiver.GetSpecType",
         "properties": {
           "audit_logs": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [dns_logs request_logs security_events]\n Send Audit Logs (corresponding to Public Audit and Authentication)",
+            "x-displayname": "Audit Logs",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "aws_cloud_watch_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverAWSCloudwatchConfig"
+            "description": "Exclusive with [azure_event_hubs_receiver azure_receiver datadog_receiver gcp_bucket_receiver http_receiver kafka_receiver new_relic_receiver qradar_receiver s3_receiver splunk_receiver sumo_logic_receiver]\n Send logs to AWS Cloudwatch",
+            "x-displayname": "AWS Cloudwatch Receiver",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverAWSCloudwatchConfig"
+              }
+            ]
           },
           "azure_event_hubs_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverAzureEventHubsConfig"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_receiver datadog_receiver gcp_bucket_receiver http_receiver kafka_receiver new_relic_receiver qradar_receiver s3_receiver splunk_receiver sumo_logic_receiver]\n Send logs to Azure Event Hubs",
+            "x-displayname": "Azure Event Hubs",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverAzureEventHubsConfig"
+              }
+            ]
           },
           "azure_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverAzureBlobConfig"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_event_hubs_receiver datadog_receiver gcp_bucket_receiver http_receiver kafka_receiver new_relic_receiver qradar_receiver s3_receiver splunk_receiver sumo_logic_receiver]\n Send logs to Azure Blob Storage",
+            "x-displayname": "Azure Blob Storage",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverAzureBlobConfig"
+              }
+            ]
           },
           "datadog_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverDatadogConfig"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_event_hubs_receiver azure_receiver gcp_bucket_receiver http_receiver kafka_receiver new_relic_receiver qradar_receiver s3_receiver splunk_receiver sumo_logic_receiver]\n Send logs to a Datadog service",
+            "x-displayname": "Datadog Receiver",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverDatadogConfig"
+              }
+            ]
           },
           "dns_logs": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [audit_logs request_logs security_events]\n Send DNS Requests Logs (corresponding to DNS requests received)",
+            "x-displayname": "DNS Request Logs",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "gcp_bucket_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverGCPBucketConfig"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_event_hubs_receiver azure_receiver datadog_receiver http_receiver kafka_receiver new_relic_receiver qradar_receiver s3_receiver splunk_receiver sumo_logic_receiver]\n Send logs to a GCP Bucket",
+            "x-displayname": "GCP Bucket Receiver",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverGCPBucketConfig"
+              }
+            ]
           },
           "http_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverHTTPConfig"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_event_hubs_receiver azure_receiver datadog_receiver gcp_bucket_receiver kafka_receiver new_relic_receiver qradar_receiver s3_receiver splunk_receiver sumo_logic_receiver]\n Send logs to a generic HTTP(s) server",
+            "x-displayname": "HTTP Receiver",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverHTTPConfig"
+              }
+            ]
           },
           "kafka_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverKafkaConfig"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_event_hubs_receiver azure_receiver datadog_receiver gcp_bucket_receiver http_receiver new_relic_receiver qradar_receiver s3_receiver splunk_receiver sumo_logic_receiver]\n Send logs to a Kafka cluster",
+            "x-displayname": "Kafka Receiver",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverKafkaConfig"
+              }
+            ]
           },
           "new_relic_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverNewRelicConfig"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_event_hubs_receiver azure_receiver datadog_receiver gcp_bucket_receiver http_receiver kafka_receiver qradar_receiver s3_receiver splunk_receiver sumo_logic_receiver]\n Send logs to NewRelic",
+            "x-displayname": "NewRelic Receiver",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverNewRelicConfig"
+              }
+            ]
           },
           "ns_all": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ns_current ns_list]\n",
+            "x-displayname": "Select logs from all namespaces",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ns_current": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ns_all ns_list]\n",
+            "x-displayname": "Select logs from current namespace",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ns_list": {
-            "$ref": "#/components/schemas/global_log_receiverNSList"
+            "description": "Exclusive with [ns_all ns_current]\n",
+            "x-displayname": "Select logs in specific namespaces",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverNSList"
+              }
+            ]
           },
           "qradar_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverQRadarConfig"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_event_hubs_receiver azure_receiver datadog_receiver gcp_bucket_receiver http_receiver kafka_receiver new_relic_receiver s3_receiver splunk_receiver sumo_logic_receiver]\n Send logs to IBM QRadar",
+            "x-displayname": "IBM QRadar Receiver",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverQRadarConfig"
+              }
+            ]
           },
           "request_logs": {
-            "$ref": "#/components/schemas/global_log_receiverRequestLogsConfig"
+            "description": "Exclusive with [audit_logs dns_logs security_events]\n Send Request Logs (corresponding to Load Balancer access logs).\n Allows selection between sampled or unsampled (full) logs.",
+            "x-displayname": "Request Logs",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverRequestLogsConfig"
+              }
+            ]
           },
           "s3_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverS3Config"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_event_hubs_receiver azure_receiver datadog_receiver gcp_bucket_receiver http_receiver kafka_receiver new_relic_receiver qradar_receiver splunk_receiver sumo_logic_receiver]\n Send logs to an AWS S3 bucket",
+            "x-displayname": "S3 Receiver",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverS3Config"
+              }
+            ]
           },
           "security_events": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [audit_logs dns_logs request_logs]\n Send Security Events (corresponding to e.g. WAF blocked events or malicious requests)",
+            "x-displayname": "Security Events",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "splunk_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverSplunkConfig"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_event_hubs_receiver azure_receiver datadog_receiver gcp_bucket_receiver http_receiver kafka_receiver new_relic_receiver qradar_receiver s3_receiver sumo_logic_receiver]\n Send logs to a Splunk HEC Logs service",
+            "x-displayname": "Splunk Receiver",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverSplunkConfig"
+              }
+            ]
           },
           "sumo_logic_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverSumoLogicConfig"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_event_hubs_receiver azure_receiver datadog_receiver gcp_bucket_receiver http_receiver kafka_receiver new_relic_receiver qradar_receiver s3_receiver splunk_receiver]\n Send logs to SumoLogic",
+            "x-displayname": "SumoLogic Receiver",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverSumoLogicConfig"
+              }
+            ]
           }
         }
       },
@@ -1795,22 +2299,64 @@
         "x-ves-proto-message": "ves.io.schema.global_log_receiver.HTTPConfig",
         "properties": {
           "auth_basic": {
-            "$ref": "#/components/schemas/global_log_receiverHttpAuthBasic"
+            "description": "Exclusive with [auth_none auth_token]\n Use HTTP Basic Auth for authentication to the HTPP(s) server",
+            "title": "Basic Authentication",
+            "x-displayname": "Basic Authentication",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverHttpAuthBasic"
+              }
+            ]
           },
           "auth_none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [auth_basic auth_token]\n No Authentication",
+            "title": "No Authentication",
+            "x-displayname": "None",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "auth_token": {
-            "$ref": "#/components/schemas/global_log_receiverAuthToken"
+            "description": "Exclusive with [auth_basic auth_none]\n Configure an Access Token for authentication to the HTTP(s) server (such as a Bearer Token)",
+            "title": "Token Authentication",
+            "x-displayname": "Token Authentication",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverAuthToken"
+              }
+            ]
           },
           "batch": {
-            "$ref": "#/components/schemas/global_log_receiverBatchOptionType"
+            "description": " Batch Options allow tuning of the conditions for how batches of logs are sent to the endpoint",
+            "title": "Batch Options",
+            "x-displayname": "Batch Options",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverBatchOptionType"
+              }
+            ]
           },
           "compression": {
-            "$ref": "#/components/schemas/global_log_receiverCompressionType"
+            "description": " Compression Options allows selection of how data should be compressed when sent to the endpoint",
+            "title": "Compression Options",
+            "x-displayname": "Compression Options",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverCompressionType"
+              }
+            ]
           },
           "no_tls": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [use_tls]\n Do not use TLS for the client connection",
+            "title": "No TLS",
+            "x-displayname": "Disable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "uri": {
             "type": "string",
@@ -1825,7 +2371,14 @@
             }
           },
           "use_tls": {
-            "$ref": "#/components/schemas/global_log_receiverTLSConfigType"
+            "description": "Exclusive with [no_tls]\n Use TLS for client connections to the endpoint",
+            "title": "Use TLS",
+            "x-displayname": "Use TLS",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverTLSConfigType"
+              }
+            ]
           }
         }
       },
@@ -1837,7 +2390,14 @@
         "x-ves-proto-message": "ves.io.schema.global_log_receiver.HttpAuthBasic",
         "properties": {
           "password": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " HTTP Basic Auth Password",
+            "title": "password",
+            "x-displayname": "Password",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "user_name": {
             "type": "string",
@@ -1861,7 +2421,14 @@
         "x-ves-proto-message": "ves.io.schema.global_log_receiver.KafkaConfig",
         "properties": {
           "batch": {
-            "$ref": "#/components/schemas/global_log_receiverBatchOptionType"
+            "description": " Batch Options allow tuning of the conditions for how batches of logs are sent to the endpoint",
+            "title": "Batch Options",
+            "x-displayname": "Batch Options",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverBatchOptionType"
+              }
+            ]
           },
           "bootstrap_servers": {
             "type": "array",
@@ -1886,7 +2453,14 @@
             }
           },
           "compression": {
-            "$ref": "#/components/schemas/global_log_receiverCompressionType"
+            "description": " Compression Options allows selection of how data should be compressed when sent to the endpoint",
+            "title": "Compression Options",
+            "x-displayname": "Compression Options",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverCompressionType"
+              }
+            ]
           },
           "kafka_topic": {
             "type": "string",
@@ -1905,10 +2479,24 @@
             }
           },
           "no_tls": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [use_tls]\n Do not use TLS for the client connection",
+            "title": "No TLS",
+            "x-displayname": "Disable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "use_tls": {
-            "$ref": "#/components/schemas/global_log_receiverTLSConfigType"
+            "description": "Exclusive with [no_tls]\n Use TLS for client connections to the endpoint",
+            "title": "Use TLS",
+            "x-displayname": "Use TLS",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverTLSConfigType"
+              }
+            ]
           }
         }
       },
@@ -1920,10 +2508,24 @@
         "x-ves-proto-message": "ves.io.schema.global_log_receiver.LabelFilter",
         "properties": {
           "label": {
-            "$ref": "#/components/schemas/schemaglobal_log_receiverLabel"
+            "description": " Label name",
+            "title": "Label",
+            "x-displayname": "Label",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaglobal_log_receiverLabel"
+              }
+            ]
           },
           "op": {
-            "$ref": "#/components/schemas/schemaMetricLabelOp"
+            "description": " Operator to be applied on the label",
+            "title": "Operator",
+            "x-displayname": "Operator",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaMetricLabelOp"
+              }
+            ]
           },
           "value": {
             "type": "string",
@@ -1987,7 +2589,14 @@
             "x-displayname": "Disabled"
           },
           "get_spec": {
-            "$ref": "#/components/schemas/global_log_receiverGetSpecType"
+            "description": " If ListRequest has any specified report_fields, it will appear in object",
+            "title": "get_spec",
+            "x-displayname": "Get Specification",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverGetSpecType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -1996,7 +2605,14 @@
             "x-displayname": "Labels"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " If list request has report_fields set then metadata will\n contain all the metadata associated with the object.",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "name": {
             "type": "string",
@@ -2013,7 +2629,14 @@
             "x-ves-example": "ns1"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "status_set": {
             "type": "array",
@@ -2025,7 +2648,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " If list request has report_fields set then system_metadata will\n contain all the system generated details of this object.",
+            "title": "system_metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -2077,13 +2707,38 @@
         "x-ves-proto-message": "ves.io.schema.global_log_receiver.NewRelicConfig",
         "properties": {
           "api_key": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " A New Relic License Key\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "License Key",
+            "x-displayname": "License Key",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "eu": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [us]\n EU Endpoint",
+            "title": "EU Endpoint",
+            "x-displayname": "EU",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "us": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [eu]\n US Endpoint",
+            "title": "US Endpoint",
+            "x-displayname": "US",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -2096,13 +2751,34 @@
         "x-ves-proto-message": "ves.io.schema.global_log_receiver.QRadarConfig",
         "properties": {
           "batch": {
-            "$ref": "#/components/schemas/global_log_receiverBatchOptionType"
+            "description": " Batch Options allow tuning of the conditions for how batches of logs are sent to the endpoint",
+            "title": "Batch Options",
+            "x-displayname": "Batch Options",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverBatchOptionType"
+              }
+            ]
           },
           "compression": {
-            "$ref": "#/components/schemas/global_log_receiverCompressionType"
+            "description": " Compression Options allows selection of how data should be compressed when sent to the endpoint",
+            "title": "Compression Options",
+            "x-displayname": "Compression Options",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverCompressionType"
+              }
+            ]
           },
           "no_tls": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [use_tls]\n Do not use TLS for the client connection",
+            "title": "No TLS",
+            "x-displayname": "Disable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "uri": {
             "type": "string",
@@ -2117,7 +2793,14 @@
             }
           },
           "use_tls": {
-            "$ref": "#/components/schemas/global_log_receiverTLSConfigType"
+            "description": "Exclusive with [no_tls]\n Use TLS for client connections to the endpoint",
+            "title": "Use TLS",
+            "x-displayname": "Use TLS",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverTLSConfigType"
+              }
+            ]
           }
         }
       },
@@ -2129,10 +2812,24 @@
         "x-ves-proto-message": "ves.io.schema.global_log_receiver.ReplaceRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/global_log_receiverReplaceSpecType"
+            "description": " Specification of the desired behavior of the Global log receiver",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverReplaceSpecType"
+              }
+            ]
           }
         }
       },
@@ -2151,61 +2848,175 @@
         "x-ves-proto-message": "ves.io.schema.global_log_receiver.ReplaceSpecType",
         "properties": {
           "audit_logs": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [dns_logs request_logs security_events]\n Send Audit Logs (corresponding to Public Audit and Authentication)",
+            "x-displayname": "Audit Logs",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "aws_cloud_watch_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverAWSCloudwatchConfig"
+            "description": "Exclusive with [azure_event_hubs_receiver azure_receiver datadog_receiver gcp_bucket_receiver http_receiver kafka_receiver new_relic_receiver qradar_receiver s3_receiver splunk_receiver sumo_logic_receiver]\n Send logs to AWS Cloudwatch",
+            "x-displayname": "AWS Cloudwatch Receiver",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverAWSCloudwatchConfig"
+              }
+            ]
           },
           "azure_event_hubs_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverAzureEventHubsConfig"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_receiver datadog_receiver gcp_bucket_receiver http_receiver kafka_receiver new_relic_receiver qradar_receiver s3_receiver splunk_receiver sumo_logic_receiver]\n Send logs to Azure Event Hubs",
+            "x-displayname": "Azure Event Hubs",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverAzureEventHubsConfig"
+              }
+            ]
           },
           "azure_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverAzureBlobConfig"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_event_hubs_receiver datadog_receiver gcp_bucket_receiver http_receiver kafka_receiver new_relic_receiver qradar_receiver s3_receiver splunk_receiver sumo_logic_receiver]\n Send logs to Azure Blob Storage",
+            "x-displayname": "Azure Blob Storage",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverAzureBlobConfig"
+              }
+            ]
           },
           "datadog_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverDatadogConfig"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_event_hubs_receiver azure_receiver gcp_bucket_receiver http_receiver kafka_receiver new_relic_receiver qradar_receiver s3_receiver splunk_receiver sumo_logic_receiver]\n Send logs to a Datadog service",
+            "x-displayname": "Datadog Receiver",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverDatadogConfig"
+              }
+            ]
           },
           "dns_logs": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [audit_logs request_logs security_events]\n Send DNS Requests Logs (corresponding to DNS requests received)",
+            "x-displayname": "DNS Request Logs",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "gcp_bucket_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverGCPBucketConfig"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_event_hubs_receiver azure_receiver datadog_receiver http_receiver kafka_receiver new_relic_receiver qradar_receiver s3_receiver splunk_receiver sumo_logic_receiver]\n Send logs to a GCP Bucket",
+            "x-displayname": "GCP Bucket Receiver",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverGCPBucketConfig"
+              }
+            ]
           },
           "http_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverHTTPConfig"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_event_hubs_receiver azure_receiver datadog_receiver gcp_bucket_receiver kafka_receiver new_relic_receiver qradar_receiver s3_receiver splunk_receiver sumo_logic_receiver]\n Send logs to a generic HTTP(s) server",
+            "x-displayname": "HTTP Receiver",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverHTTPConfig"
+              }
+            ]
           },
           "kafka_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverKafkaConfig"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_event_hubs_receiver azure_receiver datadog_receiver gcp_bucket_receiver http_receiver new_relic_receiver qradar_receiver s3_receiver splunk_receiver sumo_logic_receiver]\n Send logs to a Kafka cluster",
+            "x-displayname": "Kafka Receiver",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverKafkaConfig"
+              }
+            ]
           },
           "new_relic_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverNewRelicConfig"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_event_hubs_receiver azure_receiver datadog_receiver gcp_bucket_receiver http_receiver kafka_receiver qradar_receiver s3_receiver splunk_receiver sumo_logic_receiver]\n Send logs to NewRelic",
+            "x-displayname": "NewRelic Receiver",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverNewRelicConfig"
+              }
+            ]
           },
           "ns_all": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ns_current ns_list]\n",
+            "x-displayname": "Select logs from all namespaces",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ns_current": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [ns_all ns_list]\n",
+            "x-displayname": "Select logs from current namespace",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "ns_list": {
-            "$ref": "#/components/schemas/global_log_receiverNSList"
+            "description": "Exclusive with [ns_all ns_current]\n",
+            "x-displayname": "Select logs in specific namespaces",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverNSList"
+              }
+            ]
           },
           "qradar_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverQRadarConfig"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_event_hubs_receiver azure_receiver datadog_receiver gcp_bucket_receiver http_receiver kafka_receiver new_relic_receiver s3_receiver splunk_receiver sumo_logic_receiver]\n Send logs to IBM QRadar",
+            "x-displayname": "IBM QRadar Receiver",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverQRadarConfig"
+              }
+            ]
           },
           "request_logs": {
-            "$ref": "#/components/schemas/global_log_receiverRequestLogsConfig"
+            "description": "Exclusive with [audit_logs dns_logs security_events]\n Send Request Logs (corresponding to Load Balancer access logs).\n Allows selection between sampled or unsampled (full) logs.",
+            "x-displayname": "Request Logs",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverRequestLogsConfig"
+              }
+            ]
           },
           "s3_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverS3Config"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_event_hubs_receiver azure_receiver datadog_receiver gcp_bucket_receiver http_receiver kafka_receiver new_relic_receiver qradar_receiver splunk_receiver sumo_logic_receiver]\n Send logs to an AWS S3 bucket",
+            "x-displayname": "S3 Receiver",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverS3Config"
+              }
+            ]
           },
           "security_events": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [audit_logs dns_logs request_logs]\n Send Security Events (corresponding to e.g. WAF blocked events or malicious requests)",
+            "x-displayname": "Security Events",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "splunk_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverSplunkConfig"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_event_hubs_receiver azure_receiver datadog_receiver gcp_bucket_receiver http_receiver kafka_receiver new_relic_receiver qradar_receiver s3_receiver sumo_logic_receiver]\n Send logs to a Splunk HEC Logs service",
+            "x-displayname": "Splunk Receiver",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverSplunkConfig"
+              }
+            ]
           },
           "sumo_logic_receiver": {
-            "$ref": "#/components/schemas/global_log_receiverSumoLogicConfig"
+            "description": "Exclusive with [aws_cloud_watch_receiver azure_event_hubs_receiver azure_receiver datadog_receiver gcp_bucket_receiver http_receiver kafka_receiver new_relic_receiver qradar_receiver s3_receiver splunk_receiver]\n Send logs to SumoLogic",
+            "x-displayname": "SumoLogic Receiver",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverSumoLogicConfig"
+              }
+            ]
           }
         }
       },
@@ -2218,10 +3029,24 @@
         "x-ves-proto-message": "ves.io.schema.global_log_receiver.RequestLogsConfig",
         "properties": {
           "sampled": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [unsampled]\n Forward a sample of logs. Recommended for trend analysis and troubleshooting.",
+            "title": "Sampled Request Logs",
+            "x-displayname": "Sampled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "unsampled": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [sampled]\n Forward all logs. Recommended for deep analysis and compliance, but will increase cost due to higher log volume.",
+            "title": "Unsampled Request Logs",
+            "x-displayname": "Unsampled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -2233,7 +3058,18 @@
         "x-ves-proto-message": "ves.io.schema.global_log_receiver.S3Config",
         "properties": {
           "aws_cred": {
-            "$ref": "#/components/schemas/schemaviewsObjectRefType"
+            "description": " Reference to AWS Cloud Credentials for access to the S3 bucket\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "AWS Cloud Credentials",
+            "x-displayname": "AWS Cloud Credentials",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaviewsObjectRefType"
+              }
+            ]
           },
           "aws_region": {
             "type": "string",
@@ -2248,7 +3084,14 @@
             }
           },
           "batch": {
-            "$ref": "#/components/schemas/global_log_receiverBatchOptionType"
+            "description": " Batch Options allow tuning of the conditions for how batches of logs are sent to the endpoint",
+            "title": "Batch Options",
+            "x-displayname": "Batch Options",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverBatchOptionType"
+              }
+            ]
           },
           "bucket": {
             "type": "string",
@@ -2267,10 +3110,24 @@
             }
           },
           "compression": {
-            "$ref": "#/components/schemas/global_log_receiverCompressionType"
+            "description": " Compression Options allows selection of how data should be compressed when sent to the endpoint",
+            "title": "Compression Options",
+            "x-displayname": "Compression Options",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverCompressionType"
+              }
+            ]
           },
           "filename_options": {
-            "$ref": "#/components/schemas/global_log_receiverFilenameOptionsType"
+            "description": " Filename Options allow customization of filename and folder paths for the bucket",
+            "title": "Filename Options",
+            "x-displayname": "Filename Options",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverFilenameOptionsType"
+              }
+            ]
           }
         }
       },
@@ -2283,10 +3140,24 @@
         "x-ves-proto-message": "ves.io.schema.global_log_receiver.SplunkConfig",
         "properties": {
           "batch": {
-            "$ref": "#/components/schemas/global_log_receiverBatchOptionType"
+            "description": " Batch Options allow tuning of the conditions for how batches of logs are sent to the endpoint",
+            "title": "Batch Options",
+            "x-displayname": "Batch Options",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverBatchOptionType"
+              }
+            ]
           },
           "compression": {
-            "$ref": "#/components/schemas/global_log_receiverCompressionType"
+            "description": " Compression Options allows selection of how data should be compressed when sent to the endpoint",
+            "title": "Compression Options",
+            "x-displayname": "Compression Options",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverCompressionType"
+              }
+            ]
           },
           "endpoint": {
             "type": "string",
@@ -2301,13 +3172,38 @@
             }
           },
           "no_tls": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [use_tls]\n Do not use TLS for the client connection",
+            "title": "No TLS",
+            "x-displayname": "Disable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "splunk_hec_token": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " Splunk HEC Logs secret Token\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Splunk HEC token",
+            "x-displayname": "Splunk HEC token",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "use_tls": {
-            "$ref": "#/components/schemas/global_log_receiverTLSConfigType"
+            "description": "Exclusive with [no_tls]\n Use TLS for client connections to the endpoint",
+            "title": "Use TLS",
+            "x-displayname": "Use TLS",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverTLSConfigType"
+              }
+            ]
           }
         }
       },
@@ -2337,7 +3233,14 @@
             "x-displayname": "Conditions"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaStatusMetaType"
+            "description": " Standard status's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusMetaType"
+              }
+            ]
           },
           "object_refs": {
             "type": "array",
@@ -2358,7 +3261,14 @@
         "x-ves-proto-message": "ves.io.schema.global_log_receiver.StatusValue",
         "properties": {
           "status": {
-            "$ref": "#/components/schemas/global_log_receiverStatus"
+            "description": " Status",
+            "title": "Status",
+            "x-displayname": "Status",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverStatus"
+              }
+            ]
           },
           "timestamp": {
             "type": "number",
@@ -2378,7 +3288,20 @@
         "x-ves-proto-message": "ves.io.schema.global_log_receiver.SumoLogicConfig",
         "properties": {
           "url": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " The HTTP Source Address URL for the desired SumoLogic HTTP Collector\n\nExample: ` \"https://endpoint4.collection.sumologic.com/receiver/v1/http/[UniqueHTTPCollectorCode]\"`\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n  ves.io.schema.rules.string.uri_ref: true\n",
+            "title": "HTTP Source Address URL",
+            "x-displayname": "HTTP Source Address URL",
+            "x-ves-example": "https://endpoint4.collection.sumologic.com/receiver/v1/http/[UniqueHTTPCollectorCode]",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true",
+              "ves.io.schema.rules.string.uri_ref": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           }
         }
       },
@@ -2401,7 +3324,14 @@
             }
           },
           "key_url": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " Client private key file containing data in PEM format including the PEM headers.\n The data in this key file has to match accompanying certificate.\n The data may be optionally secured using BlindFold.",
+            "title": "Private Key",
+            "x-displayname": "Client Private Key",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           }
         }
       },
@@ -2417,25 +3347,74 @@
         "x-ves-proto-message": "ves.io.schema.global_log_receiver.TLSConfigType",
         "properties": {
           "disable_verify_certificate": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_verify_certificate]\n",
+            "title": "Skip Server Certificate Verification",
+            "x-displayname": "Skip Server Certificate Verification",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "disable_verify_hostname": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_verify_hostname]\n",
+            "title": "Skip Verify Server Hostname",
+            "x-displayname": "Skip Server Hostname Verification",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "enable_verify_certificate": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [disable_verify_certificate]\n",
+            "title": "Use Server Certificate Verification",
+            "x-displayname": "Perform Server Certificate Verification",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "enable_verify_hostname": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [disable_verify_hostname]\n",
+            "title": "Enable Server Hostname Verification",
+            "x-displayname": "Enable Server Hostname Verification",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "mtls_disabled": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [mtls_enable]\n mTLS is disabled",
+            "title": "mTLS is Disabled",
+            "x-displayname": "mTLS is Disabled",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "mtls_enable": {
-            "$ref": "#/components/schemas/global_log_receiverTLSClientConfigType"
+            "description": "Exclusive with [mtls_disabled]\n Enable mTLS configuration",
+            "title": "Enable mTLS configuration",
+            "x-displayname": "Enable mTLS",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverTLSClientConfigType"
+              }
+            ]
           },
           "no_ca": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [trusted_ca_url]\n Do not use a CA Certificate",
+            "title": "No CA Certificate",
+            "x-displayname": "No CA Certificate",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "trusted_ca_url": {
             "type": "string",
@@ -2494,7 +3473,14 @@
         "x-ves-proto-message": "ves.io.schema.global_log_receiver.TestGlobalLogReceiverResponse",
         "properties": {
           "status": {
-            "$ref": "#/components/schemas/global_log_receiverTestConnectionStatus"
+            "description": " Status",
+            "title": "Status",
+            "x-displayname": "Status",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/global_log_receiverTestConnectionStatus"
+              }
+            ]
           }
         }
       },
@@ -2734,10 +3720,24 @@
         "x-ves-proto-message": "ves.io.schema.ErrorType",
         "properties": {
           "code": {
-            "$ref": "#/components/schemas/schemaErrorCode"
+            "description": " A simple general code by category",
+            "title": "code",
+            "x-displayname": "Code",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaErrorCode"
+              }
+            ]
           },
           "error_obj": {
-            "$ref": "#/components/schemas/protobufAny"
+            "description": " A structured error object for machine parsing",
+            "title": "error_obj",
+            "x-displayname": "Error Object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protobufAny"
+              }
+            ]
           },
           "message": {
             "type": "string",
@@ -2780,7 +3780,14 @@
             "x-displayname": "Pending"
           },
           "result": {
-            "$ref": "#/components/schemas/schemaStatusType"
+            "description": " If result is set with the Failure field, the object will be persisted to storage and then deleted,\n ensuring that other clients can observe the deletion.",
+            "title": "result",
+            "x-displayname": "Result",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusType"
+              }
+            ]
           }
         }
       },
@@ -3007,13 +4014,34 @@
         "x-ves-proto-message": "ves.io.schema.SecretType",
         "properties": {
           "blindfold_secret_info": {
-            "$ref": "#/components/schemas/schemaBlindfoldSecretInfoType"
+            "description": "Exclusive with [clear_secret_info none]\n Blindfold Secret is used for the secrets managed by F5XC Secret Management Service",
+            "title": "Blindfold Secret",
+            "x-displayname": "Blindfold Secret",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaBlindfoldSecretInfoType"
+              }
+            ]
           },
           "clear_secret_info": {
-            "$ref": "#/components/schemas/schemaClearSecretInfoType"
+            "description": "Exclusive with [blindfold_secret_info none]\n Clear Secret is used for the secrets that are not encrypted",
+            "title": "Clear Secret",
+            "x-displayname": "Clear Secret",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaClearSecretInfoType"
+              }
+            ]
           },
           "none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [blindfold_secret_info clear_secret_info]\n No private key will be stored or used. Choose this only when you need a public certificate for verification (e.g., validating SAML/JWT signatures). Not suitable for TLS or any use case that requires presenting a certificate, those will fail without a private key.",
+            "title": "None",
+            "x-displayname": "None",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -3046,7 +4074,14 @@
             "x-ves-example": "ver-instance-1"
           },
           "publish": {
-            "$ref": "#/components/schemas/schemaStatusPublishType"
+            "description": " Decides wether this status object will be propagated to user.",
+            "title": "publish",
+            "x-displayname": "Publish",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusPublishType"
+              }
+            ]
           },
           "status_id": {
             "type": "string",
@@ -3161,7 +4196,14 @@
             "x-ves-example": "value"
           },
           "initializers": {
-            "$ref": "#/components/schemas/schemaInitializersType"
+            "description": " An initializer is a controller which enforces some system invariant at object creation time.\n This field is a list of initializers that have not yet acted on this object. If nil or empty,\n this object has been completely initialized. Otherwise, the object is considered uninitialized\n and is hidden (in list/watch and get calls) from clients that haven't explicitly asked to\n observe uninitialized objects.\n\n When an object is created, the system will populate this list with the current set of initializers.\n Only privileged users may set or modify this list. Once it is empty, it may not be modified further\n by any user.",
+            "title": "initializers",
+            "x-displayname": "Initializers",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaInitializersType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -3186,7 +4228,14 @@
             "x-ves-example": "0"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",

@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.discovery",
     "description": "Service discovery in F5XC performs following\n\nDynamic service discovery: Resolving the load balancer endpoints for a ADC cluster\nDynamic VIP discovery: Publishing virtual IP to attract traffic from clients",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -118,6 +117,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-discovery-api-create"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.discovery.API.Create",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -140,11 +144,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-discovery-api-create"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.discovery.API.Create",
         "tags": ["config"]
       },
       "x-displayname": "Discovery",
@@ -172,7 +171,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -182,7 +181,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -192,7 +191,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -202,7 +201,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -212,7 +211,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -222,7 +221,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -232,7 +231,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -242,7 +241,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -258,6 +257,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-discovery-api-replace"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.discovery.API.Replace",
         "parameters": [
           {
             "name": "metadata.namespace",
@@ -290,11 +294,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-discovery-api-replace"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.discovery.API.Replace",
         "tags": ["config"]
       },
       "x-displayname": "Discovery",
@@ -322,7 +321,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -332,7 +331,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -342,7 +341,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -352,7 +351,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -362,7 +361,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -372,7 +371,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -382,7 +381,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -392,7 +391,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -408,6 +407,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-discovery-customapi-downloadcertificates"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.discovery.CustomAPI.DownloadCertificates",
         "parameters": [
           {
             "name": "namespace",
@@ -440,11 +444,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-discovery-customapi-downloadcertificates"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.discovery.CustomAPI.DownloadCertificates",
         "tags": ["config"]
       },
       "x-displayname": "Discovery",
@@ -472,7 +471,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -482,7 +481,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -492,7 +491,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -502,7 +501,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -512,7 +511,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -522,7 +521,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -532,7 +531,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -542,7 +541,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -558,6 +557,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-discovery-api-list"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.discovery.API.List",
         "parameters": [
           {
             "name": "namespace",
@@ -585,12 +589,13 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           },
           {
@@ -599,20 +604,16 @@
             "in": "query",
             "required": false,
             "x-displayname": "Report Status Fields",
+            "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "type": "array"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-discovery-api-list"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.discovery.API.List",
         "tags": ["config"]
       },
       "x-displayname": "Discovery",
@@ -640,7 +641,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -650,7 +651,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -660,7 +661,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -670,7 +671,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -680,7 +681,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -690,7 +691,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -700,7 +701,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -710,7 +711,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -726,6 +727,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-discovery-api-get"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.discovery.API.Get",
         "parameters": [
           {
             "name": "namespace",
@@ -754,7 +760,6 @@
             "required": false,
             "x-displayname": "Broken Referred Objects",
             "schema": {
-              "type": "string",
               "enum": [
                 "GET_RSP_FORMAT_DEFAULT",
                 "GET_RSP_FORMAT_FOR_CREATE",
@@ -764,15 +769,11 @@
                 "GET_RSP_FORMAT_REFERRING_OBJECTS",
                 "GET_RSP_FORMAT_BROKEN_REFERENCES"
               ],
-              "default": "GET_RSP_FORMAT_DEFAULT"
+              "default": "GET_RSP_FORMAT_DEFAULT",
+              "type": "string"
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-discovery-api-get"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.discovery.API.Get",
         "tags": ["config"]
       },
       "delete": {
@@ -793,7 +794,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -803,7 +804,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -813,7 +814,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -823,7 +824,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -833,7 +834,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -843,7 +844,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -853,7 +854,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -863,7 +864,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -879,6 +880,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-discovery-api-delete"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.discovery.API.Delete",
         "parameters": [
           {
             "name": "namespace",
@@ -911,11 +917,6 @@
           },
           "required": true
         },
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-discovery-api-delete"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.discovery.API.Delete",
         "tags": ["config"]
       },
       "x-displayname": "Discovery",
@@ -925,6 +926,7 @@
   },
   "x-displayname": "Discovery",
   "x-ves-proto-package": "ves.io.schema.discovery",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "discoveryCBIPClusterStatus": {
@@ -939,7 +941,14 @@
             "x-displayname": "Cluster Name"
           },
           "condition": {
-            "$ref": "#/components/schemas/schemaConditionType"
+            "description": " Status condition of the BIG-IP cluster",
+            "title": "Status condition",
+            "x-displayname": "Condition",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaConditionType"
+              }
+            ]
           },
           "devices_status": {
             "type": "array",
@@ -1004,10 +1013,24 @@
         "x-ves-proto-message": "ves.io.schema.discovery.ConsulAccessInfo",
         "properties": {
           "connection_info": {
-            "$ref": "#/components/schemas/discoveryRestConfigType"
+            "description": " Configuration details to access Hashicorp Consul API service using REST.",
+            "title": "Connection Parameters",
+            "x-displayname": "Connection Parameters",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/discoveryRestConfigType"
+              }
+            ]
           },
           "http_basic_auth_info": {
-            "$ref": "#/components/schemas/discoveryConsulHttpBasicAuthInfoType"
+            "description": " Username and password used for HTTP/HTTPS access",
+            "title": "Http authentication parameters",
+            "x-displayname": "HTTP Authentication Parameters",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/discoveryConsulHttpBasicAuthInfoType"
+              }
+            ]
           }
         }
       },
@@ -1020,10 +1043,32 @@
         "x-ves-proto-message": "ves.io.schema.discovery.ConsulDiscoveryType",
         "properties": {
           "access_info": {
-            "$ref": "#/components/schemas/discoveryConsulAccessInfo"
+            "description": " Credentials to access Hashicorp Consul service discovery\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Hashicorp Consul Credentials",
+            "x-displayname": "Access Credentials",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/discoveryConsulAccessInfo"
+              }
+            ]
           },
           "publish_info": {
-            "$ref": "#/components/schemas/discoveryConsulVipDiscoveryInfoType"
+            "description": " Configuration to publish VIPs\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "publish info",
+            "x-displayname": "VIP Publishing Configuration",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/discoveryConsulVipDiscoveryInfoType"
+              }
+            ]
           }
         }
       },
@@ -1035,7 +1080,14 @@
         "x-ves-proto-message": "ves.io.schema.discovery.ConsulHttpBasicAuthInfoType",
         "properties": {
           "passwd_url": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " F5XC Secret. URL for password, needs to be fetched from this path",
+            "title": "password",
+            "x-displayname": "Password",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "user_name": {
             "type": "string",
@@ -1059,10 +1111,24 @@
         "x-ves-proto-message": "ves.io.schema.discovery.ConsulVipDiscoveryInfoType",
         "properties": {
           "disable": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [publish]\n Disable VIP Publishing",
+            "title": "disable",
+            "x-displayname": "Disable VIP Publishing",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "publish": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [disable]\n Publish domain to VIP mapping.",
+            "title": "publish",
+            "x-displayname": "Publish domain to VIP mapping",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1074,10 +1140,24 @@
         "x-ves-proto-message": "ves.io.schema.discovery.CreateRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectCreateMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/discoveryCreateSpecType"
+            "description": " Specification of the discovery",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/discoveryCreateSpecType"
+              }
+            ]
           }
         }
       },
@@ -1086,13 +1166,34 @@
         "x-ves-proto-message": "ves.io.schema.discovery.CreateResponse",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/discoveryGetSpecType"
+            "description": " Specification of the discovery",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/discoveryGetSpecType"
+              }
+            ]
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -1115,16 +1216,44 @@
             }
           },
           "discovery_consul": {
-            "$ref": "#/components/schemas/discoveryConsulDiscoveryType"
+            "description": "Exclusive with [discovery_k8s]\n Discovery configuration for Hashicorp Consul",
+            "x-displayname": "Consul Discovery Configuration",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/discoveryConsulDiscoveryType"
+              }
+            ]
           },
           "discovery_k8s": {
-            "$ref": "#/components/schemas/discoveryK8SDiscoveryType"
+            "description": "Exclusive with [discovery_consul]\n Discovery configuration for K8s.",
+            "x-displayname": "K8S Discovery Configuration",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/discoveryK8SDiscoveryType"
+              }
+            ]
           },
           "no_cluster_id": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [cluster_id]\n There is no cluster identifier specified. In this mode all endpoints\n of the site will discover from this discovery object.",
+            "x-displayname": "No cluster identifier",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "where": {
-            "$ref": "#/components/schemas/schemaNetworkSiteRefSelector"
+            "description": " Site for which discovery is valid\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "x-displayname": "Site",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaNetworkSiteRefSelector"
+              }
+            ]
           }
         }
       },
@@ -1308,7 +1437,14 @@
         "x-ves-proto-message": "ves.io.schema.discovery.GetResponse",
         "properties": {
           "create_form": {
-            "$ref": "#/components/schemas/discoveryCreateRequest"
+            "description": "Format used to create a new similar object",
+            "title": "create_form",
+            "x-displayname": "CreateRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/discoveryCreateRequest"
+              }
+            ]
           },
           "deleted_referred_objects": {
             "type": "array",
@@ -1329,7 +1465,14 @@
             "x-displayname": "Disabled Referred Objects"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "referring_objects": {
             "type": "array",
@@ -1341,10 +1484,24 @@
             "x-displayname": "Referring Objects"
           },
           "replace_form": {
-            "$ref": "#/components/schemas/discoveryReplaceRequest"
+            "description": "Format to replace changeable values in object",
+            "title": "replace_form",
+            "x-displayname": "ReplaceRequest Format",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/discoveryReplaceRequest"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/discoveryGetSpecType"
+            "description": " Specification of the discovery",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/discoveryGetSpecType"
+              }
+            ]
           },
           "status": {
             "type": "array",
@@ -1356,7 +1513,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " System generated object's metadata",
+            "title": "system metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           }
         }
       },
@@ -1379,16 +1543,44 @@
             }
           },
           "discovery_consul": {
-            "$ref": "#/components/schemas/discoveryConsulDiscoveryType"
+            "description": "Exclusive with [discovery_k8s]\n Discovery configuration for Hashicorp Consul",
+            "x-displayname": "Consul Discovery Configuration",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/discoveryConsulDiscoveryType"
+              }
+            ]
           },
           "discovery_k8s": {
-            "$ref": "#/components/schemas/discoveryK8SDiscoveryType"
+            "description": "Exclusive with [discovery_consul]\n Discovery configuration for K8s.",
+            "x-displayname": "K8S Discovery Configuration",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/discoveryK8SDiscoveryType"
+              }
+            ]
           },
           "no_cluster_id": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [cluster_id]\n There is no cluster identifier specified. In this mode all endpoints\n of the site will discover from this discovery object.",
+            "x-displayname": "No cluster identifier",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "where": {
-            "$ref": "#/components/schemas/schemaNetworkSiteRefSelector"
+            "description": " Site for which discovery is valid\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "x-displayname": "Site",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaNetworkSiteRefSelector"
+              }
+            ]
           }
         }
       },
@@ -1403,16 +1595,44 @@
         "x-ves-proto-message": "ves.io.schema.discovery.K8SAccessInfo",
         "properties": {
           "connection_info": {
-            "$ref": "#/components/schemas/discoveryRestConfigType"
+            "description": "Exclusive with [kubeconfig_url]\n Provide API server access details (endpoint and TLS parameters)",
+            "title": "REST connection info",
+            "x-displayname": "TLS parameters for HTTP REST",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/discoveryRestConfigType"
+              }
+            ]
           },
           "isolated": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [reachable]\n Specifies Kubernetes POD network is isolated from VER. In this mode\n NodePort is discovered when Kubernetes cluster is external and ClusterIP is\n discovered when Kubernetes cluster is in InCluster mode.",
+            "title": "isolated",
+            "x-displayname": "Kubernetes POD is isolated",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "kubeconfig_url": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": "Exclusive with [connection_info]\n Provide kubeconfig file to connect to K8s cluster",
+            "title": "Kubeconfig",
+            "x-displayname": "Kubeconfig",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "reachable": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [isolated]\n Specifies Kubernetes POD is reachable from VER. When POD is reachable, VER\n always discovers POD IP Address for configured endpoints.",
+            "title": "Kubernetes Pod reachability",
+            "x-displayname": "Kubernetes POD reachable",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1432,7 +1652,18 @@
         "x-ves-proto-message": "ves.io.schema.discovery.K8SDelegationType",
         "properties": {
           "dns_mode": {
-            "$ref": "#/components/schemas/discoveryK8SDNSMode"
+            "description": " Indicates whether external K8S is running core DNS or kube DNS\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "DNS mode",
+            "x-displayname": "DNS Mode",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/discoveryK8SDNSMode"
+              }
+            ]
           },
           "subdomain": {
             "type": "string",
@@ -1458,16 +1689,52 @@
         "x-ves-proto-message": "ves.io.schema.discovery.K8SDiscoveryType",
         "properties": {
           "access_info": {
-            "$ref": "#/components/schemas/discoveryK8SAccessInfo"
+            "description": " Credentials can be kubeconfig file or mTLS using PKI certificates\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "Kubernetes Credentials",
+            "x-displayname": "Access Credentials",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/discoveryK8SAccessInfo"
+              }
+            ]
           },
           "default_all": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [namespace_mapping]\n If configuring in an App Namespace, discovered services across all K8s namespaces will be discovered in the current Namespace",
+            "title": "Default (Automatic)",
+            "x-displayname": "Automatic",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "namespace_mapping": {
-            "$ref": "#/components/schemas/discoveryK8SNamespaceMapping"
+            "description": "Exclusive with [default_all]\n Select the K8s namespaces from which services will be discovered. If configuring in Shared Configuration, services can be discovered in selected App Namespaces. If configuring in App Namespace services will be discovered in the current Namespace.",
+            "title": "Custom",
+            "x-displayname": "Custom",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/discoveryK8SNamespaceMapping"
+              }
+            ]
           },
           "publish_info": {
-            "$ref": "#/components/schemas/discoveryK8SVipDiscoveryInfoType"
+            "description": " Configuration to publish VIPs\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "title": "publish info",
+            "x-displayname": "VIP Publishing Configuration",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/discoveryK8SVipDiscoveryInfoType"
+              }
+            ]
           }
         }
       },
@@ -1554,16 +1821,44 @@
         "x-ves-proto-message": "ves.io.schema.discovery.K8SVipDiscoveryInfoType",
         "properties": {
           "disable": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [dns_delegation publish publish_fqdns]\n Disable VIP Publishing and DNS Delegation",
+            "title": "disable",
+            "x-displayname": "Disable VIP Publishing and DNS Delegation",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "dns_delegation": {
-            "$ref": "#/components/schemas/discoveryK8SDelegationType"
+            "description": "Exclusive with [disable publish publish_fqdns]\n Program DNS delegation for a sub-domain in external cluster",
+            "title": "dns delegation",
+            "x-displayname": "DNS delegation",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/discoveryK8SDelegationType"
+              }
+            ]
           },
           "publish": {
-            "$ref": "#/components/schemas/discoveryK8SPublishType"
+            "description": "Exclusive with [disable dns_delegation publish_fqdns]\n Publish domain to VIP mapping.",
+            "title": "publish",
+            "x-displayname": "Publish domain to VIP mapping",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/discoveryK8SPublishType"
+              }
+            ]
           },
           "publish_fqdns": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [disable dns_delegation publish]\n Use this option to publish domain to VIP mapping when all domains are expected to be fully qualified i.e. they include the namespace.",
+            "title": "publish_fqdns",
+            "x-displayname": "Publish Fully Qualified Domain to VIP mapping",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -1620,7 +1915,14 @@
             "x-displayname": "Disabled"
           },
           "get_spec": {
-            "$ref": "#/components/schemas/discoveryGetSpecType"
+            "description": " If ListRequest has any specified report_fields, it will appear in object",
+            "title": "get_spec",
+            "x-displayname": "Get Specification",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/discoveryGetSpecType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -1629,7 +1931,14 @@
             "x-displayname": "Labels"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectGetMetaType"
+            "description": " If list request has report_fields set then metadata will\n contain all the metadata associated with the object.",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectGetMetaType"
+              }
+            ]
           },
           "name": {
             "type": "string",
@@ -1646,7 +1955,14 @@
             "x-ves-example": "ns1"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "status_set": {
             "type": "array",
@@ -1658,7 +1974,14 @@
             "x-displayname": "Status"
           },
           "system_metadata": {
-            "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+            "description": " If list request has report_fields set then system_metadata will\n contain all the system generated details of this object.",
+            "title": "system_metadata",
+            "x-displayname": "System Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSystemObjectGetMetaType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -1755,10 +2078,24 @@
         "x-ves-proto-message": "ves.io.schema.discovery.ReplaceRequest",
         "properties": {
           "metadata": {
-            "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+            "description": " Standard object's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaObjectReplaceMetaType"
+              }
+            ]
           },
           "spec": {
-            "$ref": "#/components/schemas/discoveryReplaceSpecType"
+            "description": " Specification of the discovery",
+            "title": "spec",
+            "x-displayname": "Spec",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/discoveryReplaceSpecType"
+              }
+            ]
           }
         }
       },
@@ -1785,16 +2122,44 @@
             }
           },
           "discovery_consul": {
-            "$ref": "#/components/schemas/discoveryConsulDiscoveryType"
+            "description": "Exclusive with [discovery_k8s]\n Discovery configuration for Hashicorp Consul",
+            "x-displayname": "Consul Discovery Configuration",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/discoveryConsulDiscoveryType"
+              }
+            ]
           },
           "discovery_k8s": {
-            "$ref": "#/components/schemas/discoveryK8SDiscoveryType"
+            "description": "Exclusive with [discovery_consul]\n Discovery configuration for K8s.",
+            "x-displayname": "K8S Discovery Configuration",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/discoveryK8SDiscoveryType"
+              }
+            ]
           },
           "no_cluster_id": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [cluster_id]\n There is no cluster identifier specified. In this mode all endpoints\n of the site will discover from this discovery object.",
+            "x-displayname": "No cluster identifier",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "where": {
-            "$ref": "#/components/schemas/schemaNetworkSiteRefSelector"
+            "description": " Site for which discovery is valid\n\nRequired: YES\n\nValidation Rules:\n  ves.io.schema.rules.message.required: true\n",
+            "x-displayname": "Site",
+            "x-ves-required": "true",
+            "x-ves-validation-rules": {
+              "ves.io.schema.rules.message.required": "true"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaNetworkSiteRefSelector"
+              }
+            ]
           }
         }
       },
@@ -1820,7 +2185,14 @@
             }
           },
           "tls_info": {
-            "$ref": "#/components/schemas/discoveryTLSClientConfigType"
+            "description": " TLS settings to enable transport layer security",
+            "title": "TLS parameters",
+            "x-displayname": "TLS Parameters",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/discoveryTLSClientConfigType"
+              }
+            ]
           }
         }
       },
@@ -1858,7 +2230,14 @@
             "x-displayname": "Conditions"
           },
           "metadata": {
-            "$ref": "#/components/schemas/schemaStatusMetaType"
+            "description": " Standard status's metadata",
+            "title": "metadata",
+            "x-displayname": "Metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusMetaType"
+              }
+            ]
           },
           "object_refs": {
             "type": "array",
@@ -1870,7 +2249,14 @@
             "x-displayname": "Config Object"
           },
           "ver_status": {
-            "$ref": "#/components/schemas/discoveryVerStatusType"
+            "description": " VerStatusType shows connection status to external cluster and\n list of services discovered on that cluster. This is applicable\n only for k8s and consul discovery.",
+            "title": "ver_status",
+            "x-displayname": "VER Status",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/discoveryVerStatusType"
+              }
+            ]
           }
         }
       },
@@ -1893,7 +2279,14 @@
             }
           },
           "key_url": {
-            "$ref": "#/components/schemas/schemaSecretType"
+            "description": " Client private key file containing data in PEM format including the PEM headers.\n The data in this key file has to match accompanying certificate.\n The data may be optionally secured using BlindFold.",
+            "title": "Private Key",
+            "x-displayname": "Client Private Key",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSecretType"
+              }
+            ]
           },
           "server_name": {
             "type": "string",
@@ -1950,7 +2343,14 @@
             "x-displayname": "Site"
           },
           "type": {
-            "$ref": "#/components/schemas/schemaDiscoveryType"
+            "description": " Service discovery type. Possible values are K8S and Consul",
+            "title": "Type of discovery",
+            "x-displayname": "External Discovery",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaDiscoveryType"
+              }
+            ]
           }
         }
       },
@@ -2199,10 +2599,24 @@
         "x-ves-proto-message": "ves.io.schema.ErrorType",
         "properties": {
           "code": {
-            "$ref": "#/components/schemas/schemaErrorCode"
+            "description": " A simple general code by category",
+            "title": "code",
+            "x-displayname": "Code",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaErrorCode"
+              }
+            ]
           },
           "error_obj": {
-            "$ref": "#/components/schemas/protobufAny"
+            "description": " A structured error object for machine parsing",
+            "title": "error_obj",
+            "x-displayname": "Error Object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/protobufAny"
+              }
+            ]
           },
           "message": {
             "type": "string",
@@ -2245,7 +2659,14 @@
             "x-displayname": "Pending"
           },
           "result": {
-            "$ref": "#/components/schemas/schemaStatusType"
+            "description": " If result is set with the Failure field, the object will be persisted to storage and then deleted,\n ensuring that other clients can observe the deletion.",
+            "title": "result",
+            "x-displayname": "Result",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusType"
+              }
+            ]
           }
         }
       },
@@ -2282,13 +2703,34 @@
         "x-ves-proto-message": "ves.io.schema.NetworkSiteRefSelector",
         "properties": {
           "site": {
-            "$ref": "#/components/schemas/schemaSiteRefType"
+            "description": "Exclusive with [virtual_network virtual_site]\n Direct reference to site object",
+            "title": "site",
+            "x-displayname": "Site",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaSiteRefType"
+              }
+            ]
           },
           "virtual_network": {
-            "$ref": "#/components/schemas/schemaNetworkRefType"
+            "description": "Exclusive with [site virtual_site]\n Direct reference to virtual network object",
+            "title": "virtual_network",
+            "x-displayname": "Virtual Network",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaNetworkRefType"
+              }
+            ]
           },
           "virtual_site": {
-            "$ref": "#/components/schemas/schemaVSiteRefType"
+            "description": "Exclusive with [site virtual_network]\n Direct reference to virtual site object",
+            "title": "virtual_site",
+            "x-displayname": "Virtual Site",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaVSiteRefType"
+              }
+            ]
           }
         }
       },
@@ -2506,13 +2948,34 @@
         "x-ves-proto-message": "ves.io.schema.SecretType",
         "properties": {
           "blindfold_secret_info": {
-            "$ref": "#/components/schemas/schemaBlindfoldSecretInfoType"
+            "description": "Exclusive with [clear_secret_info none]\n Blindfold Secret is used for the secrets managed by F5XC Secret Management Service",
+            "title": "Blindfold Secret",
+            "x-displayname": "Blindfold Secret",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaBlindfoldSecretInfoType"
+              }
+            ]
           },
           "clear_secret_info": {
-            "$ref": "#/components/schemas/schemaClearSecretInfoType"
+            "description": "Exclusive with [blindfold_secret_info none]\n Clear Secret is used for the secrets that are not encrypted",
+            "title": "Clear Secret",
+            "x-displayname": "Clear Secret",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaClearSecretInfoType"
+              }
+            ]
           },
           "none": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [blindfold_secret_info clear_secret_info]\n No private key will be stored or used. Choose this only when you need a public certificate for verification (e.g., validating SAML/JWT signatures). Not suitable for TLS or any use case that requires presenting a certificate, those will fail without a private key.",
+            "title": "None",
+            "x-displayname": "None",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           }
         }
       },
@@ -2525,13 +2988,34 @@
         "x-ves-proto-message": "ves.io.schema.SiteRefType",
         "properties": {
           "disable_internet_vip": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_internet_vip]\n Do not enable advertise on external internet vip.",
+            "title": "Disable advertise on internet vip",
+            "x-displayname": "Disable advertise on internet vip",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "enable_internet_vip": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [disable_internet_vip]\n Enable advertise on internet vip. Only supported for AWS TGW Site or AWS VPC Site.",
+            "title": "Enable advertise on internet vip",
+            "x-displayname": "Enable advertise on internet vip",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "network_type": {
-            "$ref": "#/components/schemas/schemaVirtualNetworkType"
+            "description": " The type of network on the referred site",
+            "title": "network_type",
+            "x-displayname": "Network Type",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaVirtualNetworkType"
+              }
+            ]
           },
           "ref": {
             "type": "array",
@@ -2579,7 +3063,14 @@
             "x-ves-example": "ver-instance-1"
           },
           "publish": {
-            "$ref": "#/components/schemas/schemaStatusPublishType"
+            "description": " Decides wether this status object will be propagated to user.",
+            "title": "publish",
+            "x-displayname": "Publish",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaStatusPublishType"
+              }
+            ]
           },
           "status_id": {
             "type": "string",
@@ -2694,7 +3185,14 @@
             "x-ves-example": "value"
           },
           "initializers": {
-            "$ref": "#/components/schemas/schemaInitializersType"
+            "description": " An initializer is a controller which enforces some system invariant at object creation time.\n This field is a list of initializers that have not yet acted on this object. If nil or empty,\n this object has been completely initialized. Otherwise, the object is considered uninitialized\n and is hidden (in list/watch and get calls) from clients that haven't explicitly asked to\n observe uninitialized objects.\n\n When an object is created, the system will populate this list with the current set of initializers.\n Only privileged users may set or modify this list. Once it is empty, it may not be modified further\n by any user.",
+            "title": "initializers",
+            "x-displayname": "Initializers",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaInitializersType"
+              }
+            ]
           },
           "labels": {
             "type": "object",
@@ -2719,7 +3217,14 @@
             "x-ves-example": "0"
           },
           "owner_view": {
-            "$ref": "#/components/schemas/schemaViewRefType"
+            "description": " Reference to the view object that owns this object.\n If there is no view owner, this field will be nil.\n If not nil, this object can only be edited/deleted through the view",
+            "title": "owner_view",
+            "x-displayname": "Owner View",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaViewRefType"
+              }
+            ]
           },
           "tenant": {
             "type": "string",
@@ -2746,13 +3251,34 @@
         "x-ves-proto-message": "ves.io.schema.VSiteRefType",
         "properties": {
           "disable_internet_vip": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [enable_internet_vip]\n Do not enable advertise on external internet vip.",
+            "title": "Disable advertise on internet vip",
+            "x-displayname": "Disable advertise on internet vip",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "enable_internet_vip": {
-            "$ref": "#/components/schemas/ioschemaEmpty"
+            "description": "Exclusive with [disable_internet_vip]\n Enable advertise on internet vip. Only supported for AWS TGW Site or AWS VPC Site.",
+            "title": "Enable advertise on internet vip",
+            "x-displayname": "Enable advertise on internet vip",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ioschemaEmpty"
+              }
+            ]
           },
           "network_type": {
-            "$ref": "#/components/schemas/schemaVirtualNetworkType"
+            "description": " The type of network on the referred virtual_site",
+            "title": "network_type",
+            "x-displayname": "Network Type",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/schemaVirtualNetworkType"
+              }
+            ]
           },
           "ref": {
             "type": "array",

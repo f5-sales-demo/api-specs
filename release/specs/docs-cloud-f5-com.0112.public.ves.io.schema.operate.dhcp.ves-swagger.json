@@ -1,9 +1,8 @@
 {
-  "openapi": "3.0.0",
   "info": {
     "title": "F5 Distributed Cloud Services API for ves.io.schema.operate.dhcp",
     "description": "Proto definitions for DHCP lease display. All leases provided to\nclients will be displayed.",
-    "version": "2026.12.07",
+    "version": "2027.01.01",
     "contact": {
       "name": "F5 Distributed Cloud",
       "url": "https://docs.cloud.f5.com",
@@ -32,7 +31,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -42,7 +41,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -52,7 +51,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -62,7 +61,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -72,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -82,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -92,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -102,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "format": "string"
+                  "type": "string"
                 }
               }
             }
@@ -118,6 +117,11 @@
             }
           }
         },
+        "externalDocs": {
+          "description": "Examples of this operation",
+          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-operate-dhcp-custompublicapi-showdhcpleases"
+        },
+        "x-ves-proto-rpc": "ves.io.schema.operate.dhcp.CustomPublicAPI.ShowDhcpLeases",
         "parameters": [
           {
             "name": "namespace",
@@ -140,11 +144,6 @@
             }
           }
         ],
-        "externalDocs": {
-          "description": "Examples of this operation",
-          "url": "https://docs.cloud.f5.com/docs-v2/platform/reference/api-ref/ves-io-schema-operate-dhcp-custompublicapi-showdhcpleases"
-        },
-        "x-ves-proto-rpc": "ves.io.schema.operate.dhcp.CustomPublicAPI.ShowDhcpLeases",
         "tags": ["operate"]
       },
       "x-displayname": "Dhcp Leases",
@@ -154,6 +153,7 @@
   },
   "x-displayname": "Dhcp Leases",
   "x-ves-proto-package": "ves.io.schema.operate.dhcp",
+  "openapi": "3.0.0",
   "components": {
     "schemas": {
       "dhcpDhcpKeyValuePair": {

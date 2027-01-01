@@ -95,8 +95,18 @@ def test_committed_artifact_contains_measured_nullable_response_contract() -> No
         matches = list((root / "release" / "specs").glob(f"*{correction['file_pattern']}"))
         assert len(matches) == 1
         spec = json.loads(matches[0].read_text())
-        properties = spec["components"]["schemas"][correction["schema"]]["properties"]
+        schemas = spec["components"]["schemas"]
+        properties = schemas[correction["schema"]]["properties"]
         for name in correction["properties"]:
-            assert properties[name]["nullable"] is True
-            assert len(properties[name]["allOf"]) == 1
-            assert set(properties[name]["allOf"][0]) == {"$ref"}
+            measured = properties[name]
+            assert measured["nullable"] is True
+            assert len(measured["allOf"]) == 1
+            reference = measured["allOf"][0]
+            if "allOf" in reference:
+                # Swagger annotations belong on a Schema Object around the reference.
+                assert set(reference) == {"description", "title", "x-displayname", "allOf"}
+                assert len(reference["allOf"]) == 1
+                reference = reference["allOf"][0]
+            assert set(reference) == {"$ref"}
+            assert reference["$ref"].startswith("#/components/schemas/")
+            assert reference["$ref"].removeprefix("#/components/schemas/") in schemas

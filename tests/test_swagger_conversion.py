@@ -11,7 +11,14 @@ def test_conversion_preserves_refs_security_parameters_and_media():
         "consumes": ["application/example+json"],
         "parameters": [
             {"name": "namespace", "in": "path", "type": "string", "required": True},
-            {"name": "names", "in": "query", "type": "array", "items": {"type": "string"}},
+            {
+                "name": "names",
+                "in": "query",
+                "type": "array",
+                "items": {"type": "string"},
+                "minItems": 1,
+                "maxItems": 3,
+            },
             {
                 "name": "body",
                 "in": "body",
@@ -63,6 +70,7 @@ def test_conversion_preserves_refs_security_parameters_and_media():
     assert post["security"] == []
     assert post["parameters"][0]["schema"] == {"type": "string"}
     assert post["parameters"][1]["explode"] is False
+    assert list(post["parameters"][1]["schema"]) == ["type", "items", "minItems", "maxItems"]
     assert post["requestBody"] == {
         "content": {
             "application/example+json": {"schema": {"$ref": "#/components/schemas/Request"}}

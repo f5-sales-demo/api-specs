@@ -55,7 +55,7 @@ def _schema_type(schema: dict) -> dict:
 def _parameter(parameter: dict, *, header: bool = False) -> dict:
     if "$ref" in parameter:
         raise ValueError("reusable Swagger parameters require a supported component mapping")
-    schema = _schema({key: parameter.pop(key) for key in SCHEMA_FIELDS if key in parameter})
+    schema = _schema({key: parameter.pop(key) for key in tuple(parameter) if key in SCHEMA_FIELDS})
     encoding = parameter.pop("collectionFormat", "csv")
     if schema.get("type") == "array":
         location = "header" if header else parameter.get("in")

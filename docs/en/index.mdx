@@ -1,17 +1,17 @@
 ---
 title: F5 XC API Specs
-description: Validated, enriched, and OAS3-compliant OpenAPI specifications for F5 Distributed Cloud
+description: Verified OpenAPI baseline specifications for F5 Distributed Cloud
 template: splash
 sidebar:
   hidden: true
 hero:
-  tagline: Production-ready OpenAPI specs for F5 Distributed Cloud — validated against the live API, auto-repaired, and enriched with security metadata, server definitions, and operation tags.
+  tagline: Verified OpenAPI 3.2.1 baseline specs built from the Swagger published by F5 Distributed Cloud.
   actions:
     - text: Pipeline Overview
       link: 02-pipeline/
       icon: right-arrow
       variant: primary
-    - text: View Latest Report
+    - text: View Archived Report
       link: 01-validation-report/
       variant: secondary
 ---
@@ -23,8 +23,8 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
     Six-stage automated pipeline: download, validate, lint, reconcile, gate, release.
     [Read more](/api-specs/en/02-pipeline/)
   </Card>
-  <Card title="Fixes Applied" icon="pencil">
-    Constraint repairs, Spectral enrichments, security metadata, and JSON formatting.
+  <Card title="Input and Output" icon="pencil">
+    Before-and-after examples of baseline corrections, plus the evidence for the published release.
     [Read more](/api-specs/en/03-fixes-applied/)
   </Card>
   <Card title="Spectral Rules" icon="warning">
@@ -36,7 +36,7 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
     [Read more](/api-specs/en/05-configuration/)
   </Card>
   <Card title="Validation Report" icon="document">
-    Auto-generated report of all fixes applied in the latest pipeline run.
+    The archived validation report for the earlier baseline.
     [Read more](/api-specs/en/01-validation-report/)
   </Card>
   <Card title="Contributing" icon="github">

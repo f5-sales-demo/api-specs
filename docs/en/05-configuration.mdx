@@ -119,17 +119,9 @@ reconciliation:
 ```yaml
 spectral:
   enabled: true
-  ruleset: "spectral-pipeline.yaml"
-  auto_fix:
-    oas3-api-servers: true
-    info-contact: true
-    operation-tags: true
-    oas3-unused-component: true
-    operation-operationId-unique: true
-    oas3-valid-schema-example: true
-    no-script-tags-in-markdown: true
+  ruleset: "spectral-pipeline.mjs"
   gate:
-    max_errors: null
+    max_errors: 0
     max_warnings: null
   contact:
     name: "F5 Distributed Cloud"
@@ -151,14 +143,17 @@ spectral:
 
 | Field | Description |
 | ------- | ------------- |
-| `enabled` | Toggle Spectral linting entirely. |
-| `ruleset` | Which Spectral config file to use (pipeline uses `spectral-pipeline.yaml`). |
-| `auto_fix` | Map of rule name to boolean. `true` means the reconciler will fix violations. |
-| `gate.max_errors` | Maximum allowed errors in the post-reconcile gate. `null` disables the check. |
-| `gate.max_warnings` | Maximum allowed warnings. `null` disables the check. |
-| `contact` | Contact info injected into `info.contact` by the `info-contact` fixer. |
-| `servers` | Servers array injected by the `oas3-api-servers` fixer. |
-| `security_scheme` | Security scheme definition injected into every spec. |
+| `enabled` | Enables the standalone Spectral adapter used for discovery and local checks. |
+| `ruleset` | Ruleset used by the standalone adapter. |
+| `gate.max_errors` | Error limit for the local `make spectral-gate` domain check. |
+| `gate.max_warnings` | Warning limit for that local check. `null` allows warnings. |
+| `contact` | Contact supplied by the transform. |
+| `servers` | Server template supplied by the transform. |
+| `security_scheme` | Token authentication metadata supplied by the transform. |
+
+The release builder uses `spectral-pipeline.mjs` and requires zero errors for the
+reconciled domains and both aggregate formats. See the
+[Spectral rules and release gate](/api-specs/en/04-spectral-rules/).
 
 ### Report Settings
 
@@ -175,20 +170,10 @@ reports:
 
 ### Release Settings
 
-```yaml
-release:
-  output_dir: "release"
-  include_changelog: true
-  include_validation_report: true
-  version_from: "git"
-```
-
-| Field | Description |
-| ------- | ------------- |
-| `output_dir` | Directory for release artifacts. |
-| `include_changelog` | Include `CHANGELOG.md` in the release package. |
-| `include_validation_report` | Include the validation report in the release package. |
-| `version_from` | Version source. `git` derives version from spec metadata date + patch number. |
+The workflow derives the prerelease tag from the snapshot date, snapshot digest,
+and source commit. The release builder packages the domains, aggregate,
+changelog, validation and quality reports, and manifest.
+[Pipeline overview](/api-specs/en/02-pipeline/)
 
 ## `config/endpoints.yaml`
 
@@ -248,5 +233,5 @@ To add a new endpoint for validation:
 4. Add the endpoint name to `test_order:` in the desired position
 
 :::tip
-The framework validates all 268 specs during reconciliation regardless of what is listed in `endpoints.yaml`. The endpoints config controls which resources get live API testing with Schemathesis.
+The endpoints config selects the resources available for separate live API testing with Schemathesis. The release gate covers the complete published inventory.
 :::

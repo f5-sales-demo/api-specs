@@ -2,27 +2,14 @@
 name: Validate and Release
 
 on:
-  schedule:
-    # Run daily at 6 AM UTC
-    - cron: '0 6 * * *'
-  push:
-    branches:
-      - main
-    paths:
-      - 'scripts/**'
-      - 'config/**'
-      - 'pyproject.toml'
-      - 'uv.lock'
-      - '.python-version'
-      - 'package.json'
-      - 'package-lock.json'
-      - '.github/workflows/validate-and-release.yml'
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: Validate and build without opening PRs or publishing a release
+        type: boolean
+        default: true
 
-# Read-only default; jobs that write declare their own scope: `validate` needs
-# issues: write (it syncs discrepancy issues), `failure-tracker` needs
-# issues: write (it opens, updates and closes the pipeline-failure issue), and
-# `release` needs contents: write (it creates the tag and release).
+# Jobs that write declare their own permissions.
 permissions:
   contents: read
 
@@ -33,23 +20,22 @@ env:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   validate:
     name: Validate Specs
+    if: github.ref == 'refs/heads/main'
     runs-on: managed-socketless
     permissions:
-      contents: read # Checks out the exact source and tag history used as validation inputs.
-    outputs:
-      specs_changed: ${{ steps.check_specs.outputs.changed }}
-      specs_etag: ${{ steps.check_specs.outputs.etag }}
+      contents: read # Checks out the exact source and reads immutable release metadata.
+      deployments: read # Reads the delivery record when verifying the legacy baseline.
 
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0  # Need full history for tags
+          fetch-depth: 0  # Tags and the prior published comparison index
           persist-credentials: false
 
       - name: Set up Python
@@ -94,48 +80,32 @@ jobs:
         run: |
           uv sync --frozen
 
-      - name: Get previous ETag from cache
-        id: prev_etag
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Restore verified upstream bodies
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: .etag_cache
-          key: etag-${{ github.sha }}
-          restore-keys: |
-            etag-
+          path: specs/original
+          key: xc-upstream-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: xc-upstream-
 
       - name: Check upstream specs for changes
         id: check_specs
         run: |
-          # Store previous ETag if exists
-          PREV_ETAG=""
-          if [ -f .etag_cache ]; then
-            PREV_ETAG=$(cat .etag_cache)
-            echo "Previous ETag: ${PREV_ETAG}"
-          fi
-
-          # Download specs (will use ETag for conditional GET)
           runner-profile \
             --name download \
             --output "$RUNNER_TEMP/workload-profile/download.json" \
-            -- uv run --frozen python -m scripts.download --list
+            -- uv run --frozen python -m scripts.download --list \
+              --previous-metadata release/specs/.spec_metadata.json
+          snapshot=$(jq -er '.snapshot_sha256' specs/original/.spec_metadata.json)
+          echo "snapshot=$snapshot" >> "$GITHUB_OUTPUT"
 
-          # Get new ETag
-          NEW_ETAG=""
-          if [ -f .etag_cache ]; then
-            NEW_ETAG=$(cat .etag_cache)
-            echo "Current ETag: ${NEW_ETAG}"
-          fi
-
-          # Compare ETags to detect change
-          if [ "${PREV_ETAG}" != "${NEW_ETAG}" ] || [ -z "${PREV_ETAG}" ]; then
-            echo "Upstream specs have changed"
-            echo "changed=true" >> "${GITHUB_OUTPUT}"
-          else
-            echo "Upstream specs unchanged"
-            echo "changed=false" >> "${GITHUB_OUTPUT}"
-          fi
-
-          echo "etag=${NEW_ETAG}" >> "${GITHUB_OUTPUT}"
+      - name: Compare raw Swagger before conversion
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          base_tag=$(gh release view --json tagName --jq '.tagName')
+          uv run --frozen python -m scripts.upstream_history prepare \
+            --base-tag "$base_tag" --output "$RUNNER_TEMP/upstream-history" \
+            --previous-index "$RUNNER_TEMP/previous-upstream-index"
 
       - name: Transform specs to compliant OAS3
         run: |
@@ -186,6 +156,55 @@ jobs:
           echo "Rejecting realistic UUID and private-address examples..."
           uv run --frozen python -m scripts.example_identifier_safety --spec-dir release/specs
 
+      - name: Prepare change history and check publishable content
+        id: publication_content
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SAVE_CACHE: ${{ !inputs.preview }}
+        run: |
+          uv run --frozen python -m scripts.upstream_history append \
+            --output "$RUNNER_TEMP/upstream-history" --repository "$GITHUB_REPOSITORY"
+          cp specs/original/.spec_metadata.json release/specs/
+          cp release/specs/CHANGELOG.md "$RUNNER_TEMP/upstream-history/CHANGELOG.md"
+          rm "$RUNNER_TEMP/upstream-history/upstream.md"
+
+          gitleaks_dir=$(mktemp -d "$RUNNER_TEMP/gitleaks.XXXXXX")
+          trap 'rm -rf "$gitleaks_dir"' EXIT
+          curl --fail --silent --show-error --location --retry 3 --max-time 60 \
+            -o "$gitleaks_dir/gitleaks.tar.gz" \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          printf '%s  %s\n' 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb \
+            "$gitleaks_dir/gitleaks.tar.gz" | sha256sum --check
+          tar -xzf "$gitleaks_dir/gitleaks.tar.gz" -C "$gitleaks_dir" gitleaks
+          "$gitleaks_dir/gitleaks" dir --redact --config .gitleaks.toml "$RUNNER_TEMP/upstream-history"
+          "$gitleaks_dir/gitleaks" dir --redact --config .gitleaks.toml release/specs
+
+          if [ "$SAVE_CACHE" = true ]; then
+            uv run --frozen python -m scripts.upstream_history prune-cache \
+              --index "$RUNNER_TEMP/upstream-history/upstream"
+            if "$gitleaks_dir/gitleaks" dir --redact --config .gitleaks.toml specs/original > /dev/null 2>&1; then
+              echo "cache_safe=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "::notice::Raw spec bodies were excluded from the shared cache."
+            fi
+          fi
+
+      - name: Save verified upstream bodies
+        if: steps.publication_content.outputs.cache_safe == 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: specs/original
+          # Time-limited cache only. The comparison index in Git is the durable history.
+          key: xc-upstream-snapshot-${{ steps.check_specs.outputs.snapshot }}
+
+      - name: Upload upstream history
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: upstream-history
+          path: ${{ runner.temp }}/upstream-history/
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Verify validation workload profiles
         if: always()
         run: |
@@ -218,6 +237,7 @@ jobs:
         with:
           name: reconciled-specs
           path: release/specs/
+          include-hidden-files: true
           retention-days: 7
 
       - name: Upload spec metadata
@@ -470,6 +490,12 @@ jobs:
             "release/candidate-two/api-specs-v${VERSION}.zip"
           mv "release/candidate-one/api-specs-v${VERSION}.zip" release/
 
+      - name: Download upstream history
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: upstream-history
+          path: ${{ runner.temp }}/upstream-history/
+
       - name: Compare semantic release
         id: check
         env:
@@ -483,6 +509,7 @@ jobs:
             --repository "${GITHUB_REPOSITORY}" \
             --output reports/semantic-release-decision.json \
             --github-output "${GITHUB_OUTPUT}" \
+            --upstream-summary "$RUNNER_TEMP/upstream-history/summary.json" \
             --recovery-directory release
 
       - name: Upload semantic release decision
@@ -503,8 +530,12 @@ jobs:
 
   release:
     name: Create Release
-    needs: [validate, check-release-needed]
-    if: needs.check-release-needed.outputs.should_publish == 'true'
+    needs: [check-release-needed, commit-release-specs]
+    if: >-
+      ${{ !cancelled() && !inputs.preview &&
+          needs.check-release-needed.outputs.should_publish == 'true' &&
+          (needs.commit-release-specs.result == 'success' ||
+           needs.check-release-needed.outputs.resume_publication == 'true') }}
     runs-on: managed-socketless
     environment: repository-settings
     permissions:
@@ -516,6 +547,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Set up Python
@@ -550,21 +582,41 @@ jobs:
           name: semantic-release-decision
           path: reports/
 
+      - name: Download upstream history
+        if: needs.check-release-needed.outputs.new_release_required == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: upstream-history
+          path: ${{ runner.temp }}/upstream-history/
+
       - name: Generate release notes
         if: needs.check-release-needed.outputs.new_release_required == 'true'
         id: release_notes
         env:
           VERSION: ${{ needs.check-release-needed.outputs.version }}
-          SPECS_ETAG: ${{ needs.validate.outputs.specs_etag }}
+          REPORT_COMMIT: ${{ needs.commit-release-specs.outputs.report_commit }}
           REPOSITORY: ${{ github.repository }}
         run: |
           uv run --frozen python -m scripts.semantic_release notes \
             --decision reports/semantic-release-decision.json \
             --version "${VERSION}" \
-            --specs-etag "${SPECS_ETAG}" \
+            --upstream-summary "$RUNNER_TEMP/upstream-history/summary.json" \
+            --report-commit "$REPORT_COMMIT" \
             --repository "${REPOSITORY}" \
             --output release_notes.md
-          cat release_notes.md
+
+      - name: Verify the merged upstream report against the ZIP
+        env:
+          VERSION: ${{ needs.check-release-needed.outputs.version }}
+          REPORT_COMMIT: ${{ needs.commit-release-specs.outputs.report_commit }}
+        run: |
+          git fetch origin main
+          if [ -z "$REPORT_COMMIT" ]; then
+            REPORT_COMMIT=$(git log -1 --diff-filter=A --format=%H FETCH_HEAD -- "release/history/v${VERSION}.md")
+          fi
+          git merge-base --is-ancestor "$REPORT_COMMIT" FETCH_HEAD
+          git show "$REPORT_COMMIT:release/history/v${VERSION}.md" > "$RUNNER_TEMP/merged-report.md"
+          unzip -p "release/api-specs-v${VERSION}.zip" CHANGELOG.md | cmp "$RUNNER_TEMP/merged-report.md" -
 
       - name: Require immutable releases setting
         env:
@@ -573,21 +625,24 @@ jobs:
           # REPO_SETTINGS_TOKEN exists specifically for governed settings.
           GH_TOKEN: ${{ secrets.REPO_SETTINGS_TOKEN }}
         run: |
-          gh api \
+          enabled=$(gh api \
             -H 'X-GitHub-Api-Version: 2026-03-10' \
             "repos/${GITHUB_REPOSITORY}/immutable-releases" \
-            --jq '.enabled == true' | grep -qx true
+            --jq '.enabled == true')
+          test "$enabled" = true
 
       - name: Create GitHub Release
         if: needs.check-release-needed.outputs.new_release_required == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VERSION: ${{ needs.check-release-needed.outputs.version }}
+          RELEASE_COMMIT: ${{ needs.check-release-needed.outputs.release_commit }}
         run: |
           gh release create \
             "v${VERSION}" \
             "release/api-specs-v${VERSION}.zip" \
-            --target "${GITHUB_SHA}" \
+            --target "${RELEASE_COMMIT}" \
+            --latest \
             --title "F5 XC API Specs v${VERSION}" \
             --notes-file release_notes.md
 
@@ -775,7 +830,6 @@ jobs:
     steps:
       - name: Summary
         env:
-          SPECS_CHANGED: ${{ needs.validate.outputs.specs_changed }}
           SEMANTIC_DIGEST: ${{ needs.check-release-needed.outputs.semantic_digest }}
         run: |
           {
@@ -783,7 +837,6 @@ jobs:
             echo ""
             echo "No changes detected in upstream specs or generated output."
             echo ""
-            echo "**Specs Changed**: ${SPECS_CHANGED}"
             echo "**Semantic Digest**: ${SEMANTIC_DIGEST}"
           } >> "${GITHUB_STEP_SUMMARY}"
 
@@ -803,7 +856,7 @@ jobs:
     # healthy; failed or cancelled producer jobs are not. Documentation is
     # deliberately outside this producer/release tracker and has independent
     # ownership.
-    if: ${{ always() }}
+    if: ${{ always() && github.ref == 'refs/heads/main' && !inputs.preview }}
     runs-on: managed-socketless
     # Opens, updates or closes the single pipeline-failure tracking issue.
     permissions:
@@ -917,7 +970,9 @@ jobs:
 
   update-docs:
     name: Update Documentation
-    needs: [validate]
+    needs: [validate, release]
+    if: ${{ !cancelled() && !inputs.preview && needs.validate.result == 'success' &&
+      (needs.release.result == 'success' || needs.release.result == 'skipped') }}
     runs-on: managed-socketless
     environment: api-specs-publication
     permissions:
@@ -1018,7 +1073,11 @@ jobs:
 
   commit-release-specs:
     name: Publish Regenerated Specs
-    needs: [validate]
+    needs: [validate, check-release-needed]
+    if: ${{ !inputs.preview && needs.check-release-needed.outputs.new_release_required == 'true' }}
+    timeout-minutes: 55
+    outputs:
+      report_commit: ${{ steps.wait.outputs.report_commit }}
     runs-on: managed-socketless
     environment: api-specs-publication
     permissions:
@@ -1040,6 +1099,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           token: ${{ secrets.REPO_SYNC_TOKEN }}
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Fail fast if the sync token is absent
@@ -1067,17 +1127,17 @@ jobs:
           name: reconciled-specs
           path: release/specs/
 
-      # A separate artifact because `reconciled-specs` is uploaded without
-      # `include-hidden-files`, so the dot-prefixed provenance record is absent from it. The
-      # artifact must carry it: the drift gate reads spec_date from here to pin info.version.
-      - name: Download spec metadata
+      - name: Download upstream history
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: spec-metadata
-          path: release/specs/
+          name: upstream-history
+          path: ${{ runner.temp }}/upstream-history/
 
       - name: Open a PR if the published specs changed
+        id: submit
         env:
+          VERSION: ${{ needs.check-release-needed.outputs.version }}
+          RELEASE_COMMIT: ${{ needs.check-release-needed.outputs.release_commit }}
           GH_TOKEN: ${{ secrets.REPO_SYNC_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
@@ -1092,31 +1152,37 @@ jobs:
           # shellcheck disable=SC2016
           echo 'echo "${GH_TOKEN}"' >> "${ASKPASS_PATH}"
           chmod 700 "${ASKPASS_PATH}"
-          trap 'rm -f "${ASKPASS_PATH}"' EXIT
+          GENERATED_SPECS=$(mktemp -d "${RUNNER_TEMP}/generated-specs.XXXXXX")
+          trap 'rm -f "${ASKPASS_PATH}"; rm -rf "${GENERATED_SPECS}"' EXIT
           # Bind the lease to the observed branch head, including absence on first creation.
           EXPECTED_HEAD=$(GIT_ASKPASS="${ASKPASS_PATH}" GIT_TERMINAL_PROMPT=0 git ls-remote --heads "https://github.com/${GITHUB_REPOSITORY}.git" "refs/heads/${BRANCH}" | cut -f1)
           GIT_ASKPASS="${ASKPASS_PATH}" GIT_TERMINAL_PROMPT=0 git fetch "https://github.com/${GITHUB_REPOSITORY}.git" +refs/heads/main:refs/remotes/origin/main
 
-          # Preserve the generated artifact, then refresh the candidate from current main.
-          GENERATED_SPECS=$(mktemp -d "${RUNNER_TEMP}/generated-specs.XXXXXX")
+          # Keep the exact validated output while rebuilding from current main.
+          git diff --quiet "$RELEASE_COMMIT" origin/main -- \
+            scripts config pyproject.toml uv.lock package.json package-lock.json \
+            .github/workflows/validate-and-release.yml
           cp -a release/specs/. "${GENERATED_SPECS}/"
           git restore --source=HEAD --staged --worktree release/specs/
           git clean -fd -- release/specs/
           git checkout -B "${BRANCH}" origin/main
-          rm -rf release/specs
-          mkdir -p release/specs
+          rm -rf release/specs release/upstream
           cp -a "${GENERATED_SPECS}/." release/specs/
-          rm -rf "${GENERATED_SPECS}"
-          # -A includes deleted domains. Ignore only download-time metadata churn;
-          # a changed upstream archive receipt must reach main even if specs are identical.
-          git add -A release/specs
-          git show HEAD:release/specs/.spec_metadata.json | jq -S 'del(.download_date, .download_timestamp)' > "${RUNNER_TEMP}/previous-metadata.json"
-          jq -S 'del(.download_date, .download_timestamp)' release/specs/.spec_metadata.json > "${RUNNER_TEMP}/generated-metadata.json"
-          if git diff --cached --quiet -- 'release/specs/*.json' ':(exclude)release/specs/.spec_metadata.json' && cmp -s "${RUNNER_TEMP}/previous-metadata.json" "${RUNNER_TEMP}/generated-metadata.json"; then
-            echo "No spec changes; discarding any metadata-only churn."
-            git restore --source=HEAD --staged --worktree release/specs/
+          cp -a "$RUNNER_TEMP/upstream-history/upstream" release/upstream
+          report="release/history/v${VERSION}.md"
+          if [ -e "$report" ]; then
+            cmp "$report" release/specs/CHANGELOG.md
+          else
+            mkdir -p release/history
+            cp release/specs/CHANGELOG.md "$report"
+          fi
+          cmp "$report" "$RUNNER_TEMP/upstream-history/CHANGELOG.md"
+          git add -A release/specs release/upstream "$report"
+          if git diff --cached --quiet; then
+            echo "The prepared snapshot and report are already on main."
             exit 0
           fi
+          bash scripts/check-pii.sh --scope staged --mode enforce
           git commit -m "chore: publish regenerated release/specs"
 
           GIT_ASKPASS="${ASKPASS_PATH}" GIT_TERMINAL_PROMPT=0 git push --force-with-lease="refs/heads/${BRANCH}:${EXPECTED_HEAD}" "https://github.com/${GITHUB_REPOSITORY}.git" "${BRANCH}"
@@ -1129,4 +1195,40 @@ jobs:
             gh pr edit "${BRANCH}" \
               --body "Auto-generated: the pipeline produced release/specs that differs from the committed artifact. Closes #681."
           fi
-          gh pr merge --auto --squash "${BRANCH}"
+          candidate=$(git rev-parse HEAD)
+          number=$(gh pr view "${BRANCH}" --json number --jq '.number')
+          gh pr merge --auto --squash "${BRANCH}" --match-head-commit "$candidate"
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+          echo "candidate=$candidate" >> "$GITHUB_OUTPUT"
+
+      - name: Wait for the verified generated-spec PR to merge
+        id: wait
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.check-release-needed.outputs.version }}
+          NUMBER: ${{ steps.submit.outputs.number }}
+          CANDIDATE: ${{ steps.submit.outputs.candidate }}
+        run: |
+          if [ -n "$NUMBER" ]; then
+            for _ in $(seq 1 100); do
+              pr=$(gh pr view "$NUMBER" --json state,headRefOid)
+              test "$(jq -r .headRefOid <<< "$pr")" = "$CANDIDATE"
+              state=$(jq -r .state <<< "$pr")
+              if [ "$state" = MERGED ]; then
+                break
+              fi
+              test "$state" = OPEN
+              sleep 30
+            done
+            if [ "$state" != MERGED ]; then
+              echo "::error::Timed out waiting for generated-spec PR #$NUMBER"
+              exit 1
+            fi
+          fi
+          git fetch origin +refs/heads/main:refs/remotes/origin/main
+          report="release/history/v${VERSION}.md"
+          commit=$(git log -1 --diff-filter=A --format=%H origin/main -- "$report")
+          git show "$commit:$report" | cmp "$RUNNER_TEMP/upstream-history/CHANGELOG.md" -
+          git show "origin/main:release/upstream/snapshot.json" | \
+            cmp "$RUNNER_TEMP/upstream-history/upstream/snapshot.json" -
+          echo "report_commit=$commit" >> "$GITHUB_OUTPUT"

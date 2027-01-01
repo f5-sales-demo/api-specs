@@ -26,7 +26,11 @@ from scripts.install_release import (
     install_release_archive,
     write_new_file_atomically,
 )
-from scripts.release_archive import ReleaseArchiveError, validate_release_archive_bytes
+from scripts.release_archive import (
+    ReleaseArchiveError,
+    ValidatedReleaseArchive,
+    validate_release_archive_bytes,
+)
 
 GITHUB_API_VERSION = "2022-11-28"
 SHA256_DIGEST = re.compile(r"sha256:[0-9a-f]{64}")
@@ -197,14 +201,14 @@ def verify_asset_bytes(
     *,
     expected_version: str,
     expected_commit: str,
-) -> None:
+) -> ValidatedReleaseArchive:
     """Verify downloaded bytes against GitHub's digest and strict archive contract."""
     actual_digest = f"sha256:{hashlib.sha256(content).hexdigest()}"
     if actual_digest != expected_digest:
         raise ReleaseVerificationError("downloaded asset digest does not match GitHub's SHA-256")
 
     try:
-        validate_release_archive_bytes(
+        return validate_release_archive_bytes(
             content,
             expected_version=expected_version,
             expected_commit=expected_commit,

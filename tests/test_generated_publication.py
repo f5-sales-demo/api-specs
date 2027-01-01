@@ -41,6 +41,13 @@ def publication_repo(tmp_path: Path):
     _git(seed, "config", "user.email", "publisher@example.com")
     (seed / "release/specs").mkdir(parents=True)
     (seed / "docs/en").mkdir(parents=True)
+    (seed / "scripts").mkdir()
+    (seed / "scripts/check-pii.sh").write_text("#!/bin/sh\nexit 0\n")
+    (seed / "release/specs/CHANGELOG.md").write_text("# Changelog\n")
+    history = runner / "upstream-history"
+    (history / "upstream").mkdir(parents=True)
+    (history / "upstream/snapshot.json").write_text('{"snapshot_sha256":"next"}\n')
+    (history / "CHANGELOG.md").write_text("# Changelog\n")
     (seed / "release/specs/old.json").write_text('{"title": "old"}\n')
     (seed / "release/specs/.spec_metadata.json").write_text(
         json.dumps({"archive_sha256": "old", "download_timestamp": "old"}) + "\n"
@@ -57,6 +64,7 @@ def publication_repo(tmp_path: Path):
         "#!/bin/sh\n"
         'printf "%s\\n" "$*" >> "$GH_CALL_LOG"\n'
         'if [ "$1 $2" = "pr list" ] && [ "${PR_EXISTS:-}" = true ]; then echo 42; fi\n'
+        'if [ "$1 $2" = "pr view" ]; then echo 42; fi\n'
     )
     gh.chmod(0o700)
     env = {
@@ -67,6 +75,9 @@ def publication_repo(tmp_path: Path):
         "GH_TOKEN": "fixture",
         "GH_CALL_LOG": str(tmp_path / "gh.log"),
         "GIT_TERMINAL_PROMPT": "0",
+        "RELEASE_COMMIT": _git(work, "rev-parse", "HEAD"),
+        "VERSION": "2027.01.01-1",
+        "GITHUB_OUTPUT": str(runner / "outputs"),
     }
     return remote, seed, work, env
 
@@ -150,20 +161,27 @@ def test_publication_rejects_a_concurrent_branch_change(publication_repo, job, n
     assert Path(env["GH_CALL_LOG"]).read_text() == before_calls
 
 
-def test_specs_ignore_download_time_churn_but_publish_changed_provenance(publication_repo):
+def test_specs_reuse_already_merged_snapshot_and_report(publication_repo):
     remote, seed, work, env = publication_repo
     job, name, branch, _ = PUBLISHERS[0]
-    metadata = work / "release/specs/.spec_metadata.json"
-    metadata.write_text(json.dumps({"archive_sha256": "old", "download_timestamp": "new"}) + "\n")
     command = _command(job, name, remote)
+    metadata = work / "release/specs/.spec_metadata.json"
+    candidate = {"snapshot_sha256": "next"}
+    metadata.write_text(json.dumps(candidate) + "\n")
     subprocess.run(["bash", "-e", "-o", "pipefail", "-c", command], cwd=work, env=env, check=True)
-    assert not Path(env["GH_CALL_LOG"]).exists()
-    assert _git(work, "status", "--porcelain") == ""
-    metadata.write_text(json.dumps({"archive_sha256": "new", "download_timestamp": "new"}) + "\n")
-    subprocess.run(["bash", "-e", "-o", "pipefail", "-c", command], cwd=work, env=env, check=True)
+
+    first = _git(remote, "rev-parse", f"refs/heads/{branch}")
     assert (
-        json.loads(_git(remote, "show", f"{branch}:release/specs/.spec_metadata.json"))[
-            "archive_sha256"
-        ]
-        == "new"
+        json.loads(_git(remote, "show", f"{branch}:release/specs/.spec_metadata.json")) == candidate
     )
+    assert _git(remote, "show", f"{branch}:release/history/v2027.01.01-1.md") == "# Changelog"
+    _git(seed, "fetch", "origin", f"refs/heads/{branch}")
+    _git(seed, "merge", "--squash", "FETCH_HEAD")
+    _git(seed, "commit", "-m", "chore: merge prepared report")
+    _git(seed, "push", "origin", "main")
+
+    calls = Path(env["GH_CALL_LOG"]).read_text()
+    subprocess.run(["bash", "-e", "-o", "pipefail", "-c", command], cwd=work, env=env, check=True)
+    assert _git(remote, "rev-parse", f"refs/heads/{branch}") == first
+    assert Path(env["GH_CALL_LOG"]).read_text() == calls
+    assert _git(work, "status", "--porcelain") == ""

@@ -19,7 +19,12 @@ import requests
 import yaml
 
 from scripts.dispatch_ack import DeliveryAckError, get_delivery_ack
-from scripts.release_archive import ReleaseArchiveError, validate_release_archive_bytes
+from scripts.release_archive import (
+    ReleaseArchiveError,
+    ValidatedReleaseArchive,
+    validate_release_archive_bytes,
+)
+from scripts.upstream_history import REPORT_SEPARATOR
 from scripts.verify_release import (
     ReleaseVerificationError,
     github_headers,
@@ -32,7 +37,9 @@ SCHEMA_VERSION = 1
 SHA256_PREFIX = "sha256:"
 DOMAIN_PREFIX = "public.ves.io.schema."
 DOMAIN_SUFFIX = ".ves-swagger"
-RELEASE_ONLY_MANIFEST_FIELDS = frozenset({"version", "generated_at", "git_sha"})
+RELEASE_ONLY_MANIFEST_FIELDS = frozenset(
+    {"version", "generated_at", "git_sha", "source_snapshot_sha256"}
+)
 REPORT_GENERATED_LINE = re.compile(r"^\*\*Generated:\*\* .*$", re.MULTILINE)
 RELEASE_VERSION_PATTERN = re.compile(r"[0-9]{4}\.[0-9]{2}\.[0-9]{2}-[1-9][0-9]*")
 
@@ -153,6 +160,9 @@ def _canonical_entry(path: PurePosixPath, content: bytes) -> bytes:
             raise SemanticReleaseError(f"release entry is not valid YAML: {path}") from error
         return _canonical_json(_normalize_openapi(document))
 
+    if path.name == "CHANGELOG.md" and REPORT_SEPARATOR.encode() in content:
+        return (content.decode().split(REPORT_SEPARATOR, 1)[0].rstrip() + "\n").encode()
+
     if path.name == "VALIDATION_REPORT.md":
         try:
             report = content.decode()
@@ -180,24 +190,51 @@ def _snapshot_from_entries(entries: dict[str, bytes]) -> dict[str, Any]:
             }
         ):
             domain = _domain_name(path)
-            if domain in domains:
-                raise SemanticReleaseError(f"release archive contains duplicate domain: {domain}")
-            domains[domain] = {"path": str(path), "digest": digest}
+            domains.setdefault(domain, {})[str(path)] = digest
         else:
             artifacts[str(path)] = digest
 
     if not domains:
         raise SemanticReleaseError("release archive contains no domain specifications")
+    members = {
+        (name if len(files) == 1 else f"{name} ({PurePosixPath(path).name})"): {
+            "path": path,
+            "digest": digest,
+        }
+        for name, files in domains.items()
+        for path, digest in files.items()
+    }
     payload = {
-        "domains": {name: value["digest"] for name, value in sorted(domains.items())},
+        "domains": {name: value["digest"] for name, value in sorted(members.items())},
         "artifacts": dict(sorted(artifacts.items())),
     }
+    upstream = json.loads(entries["manifest.json"]).get("source_snapshot_sha256", "")
+    if upstream and (
+        not isinstance(upstream, str) or re.fullmatch(r"[0-9a-f]{64}", upstream) is None
+    ):
+        raise SemanticReleaseError("release manifest has an invalid upstream snapshot")
     return {
         "schema_version": SCHEMA_VERSION,
         "semantic_digest": _sha256(_canonical_json(payload)),
-        "domains": dict(sorted(domains.items())),
+        "domains": dict(sorted(members.items())),
         "artifacts": dict(sorted(artifacts.items())),
+        **({"source_snapshot_sha256": upstream} if upstream else {}),
     }
+
+
+def _validated_archive(
+    path: Path, *, expected_version: str, expected_commit: str
+) -> ValidatedReleaseArchive:
+    if path.is_symlink() or not path.is_file():
+        raise SemanticReleaseError(f"release archive is missing or unsafe: {path}")
+    try:
+        return validate_release_archive_bytes(
+            path.read_bytes(),
+            expected_version=expected_version,
+            expected_commit=expected_commit,
+        )
+    except (OSError, ReleaseArchiveError) as error:
+        raise SemanticReleaseError(str(error)) from error
 
 
 def semantic_snapshot_from_archive(
@@ -207,34 +244,9 @@ def semantic_snapshot_from_archive(
     expected_commit: str,
 ) -> dict[str, Any]:
     """Return the canonical semantic identity of one release ZIP."""
-    path = Path(archive_path)
-    if path.is_symlink() or not path.is_file():
-        raise SemanticReleaseError(f"release archive is missing or unsafe: {path}")
-    try:
-        validated = validate_release_archive_bytes(
-            path.read_bytes(),
-            expected_version=expected_version,
-            expected_commit=expected_commit,
-        )
-    except (OSError, ReleaseArchiveError) as error:
-        raise SemanticReleaseError(str(error)) from error
-    return _snapshot_from_entries(validated.entries)
-
-
-def _snapshot_from_bytes(
-    content: bytes,
-    *,
-    expected_version: str,
-    expected_commit: str,
-) -> dict[str, Any]:
-    try:
-        validated = validate_release_archive_bytes(
-            content,
-            expected_version=expected_version,
-            expected_commit=expected_commit,
-        )
-    except ReleaseArchiveError as error:
-        raise SemanticReleaseError(str(error)) from error
+    validated = _validated_archive(
+        archive_path, expected_version=expected_version, expected_commit=expected_commit
+    )
     return _snapshot_from_entries(validated.entries)
 
 
@@ -259,34 +271,9 @@ def provenance_timestamp_from_archive(
     expected_commit: str,
 ) -> str:
     """Extract upstream provenance only after validating the whole release archive."""
-    path = Path(archive_path)
-    if path.is_symlink() or not path.is_file():
-        raise SemanticReleaseError(f"release archive is missing or unsafe: {path}")
-    try:
-        validated = validate_release_archive_bytes(
-            path.read_bytes(),
-            expected_version=expected_version,
-            expected_commit=expected_commit,
-        )
-    except (OSError, ReleaseArchiveError) as error:
-        raise SemanticReleaseError(str(error)) from error
-    return _provenance_timestamp_from_manifest(validated.manifest)
-
-
-def _provenance_timestamp_from_bytes(
-    content: bytes,
-    *,
-    expected_version: str,
-    expected_commit: str,
-) -> str:
-    try:
-        validated = validate_release_archive_bytes(
-            content,
-            expected_version=expected_version,
-            expected_commit=expected_commit,
-        )
-    except ReleaseArchiveError as error:
-        raise SemanticReleaseError(str(error)) from error
+    validated = _validated_archive(
+        archive_path, expected_version=expected_version, expected_commit=expected_commit
+    )
     return _provenance_timestamp_from_manifest(validated.manifest)
 
 
@@ -505,7 +492,7 @@ def _latest_verified_snapshot(
     commit = _latest_tag_commit(repository, tag, token)
     version = tag.removeprefix("v")
     try:
-        verify_asset_bytes(
+        archive = verify_asset_bytes(
             content,
             validated["digest"],
             expected_version=version,
@@ -524,18 +511,10 @@ def _latest_verified_snapshot(
         commit=commit,
         asset_name=validated["name"],
         content=content,
-        snapshot=_snapshot_from_bytes(
-            content,
-            expected_version=version,
-            expected_commit=commit,
-        ),
+        snapshot=_snapshot_from_entries(archive.entries),
         receipt=receipt,
         delivery_acknowledged=acknowledged,
-        provenance_timestamp=_provenance_timestamp_from_bytes(
-            content,
-            expected_version=version,
-            expected_commit=commit,
-        ),
+        provenance_timestamp=_provenance_timestamp_from_manifest(archive.manifest),
     )
 
 
@@ -586,9 +565,16 @@ def decide_publication(
     )
     decision["previous_provenance_timestamp"] = previous_provenance_timestamp
     decision["current_provenance_timestamp"] = current_provenance_timestamp
-    if current_provenance_timestamp < previous_provenance_timestamp:
-        raise SemanticReleaseError("upstream provenance timestamp regressed")
-    decision["provenance_changed"] = current_provenance_timestamp > previous_provenance_timestamp
+    upstream = current.get("source_snapshot_sha256")
+    if upstream:
+        decision["source_snapshot_sha256"] = upstream
+        decision["provenance_changed"] = upstream != latest.snapshot.get("source_snapshot_sha256")
+    else:
+        if current_provenance_timestamp < previous_provenance_timestamp:
+            raise SemanticReleaseError("upstream provenance timestamp regressed")
+        decision["provenance_changed"] = (
+            current_provenance_timestamp > previous_provenance_timestamp
+        )
     if decision["changed"]:
         decision.update(
             {
@@ -602,7 +588,7 @@ def decide_publication(
     elif decision["provenance_changed"]:
         decision.update(
             {
-                "release_reason": "provenance-advance",
+                "release_reason": "upstream-snapshot-change" if upstream else "provenance-advance",
                 "publication_mode": "create",
                 "release_version": candidate_version,
                 "release_asset": f"api-specs-v{candidate_version}.zip",
@@ -645,6 +631,8 @@ def render_release_notes(
     version: str,
     specs_etag: str,
     repository: str,
+    upstream_summary: dict | None = None,
+    report_commit: str = "",
 ) -> str:
     """Render release notes for a measured semantic or provenance release."""
     semantic_changed = decision.get("changed")
@@ -686,13 +674,40 @@ def render_release_notes(
                 f"- Upstream source timestamp: {current_provenance}",
             ]
         )
+    if upstream_summary is not None:
+        if re.fullmatch(r"[0-9a-f]{40}", report_commit) is None:
+            raise SemanticReleaseError("upstream report requires a merged commit permalink")
+        lines.extend(["", "### Upstream specifications"])
+        for status, slugs in upstream_summary["specs"].items():
+            label = "Baseline inventory" if status == "baseline" else status.capitalize()
+            if summary_line := _format_measured(label, slugs):
+                lines.append(summary_line)
+        lines.extend(
+            [
+                "",
+                f"Snapshot SHA-256: `{upstream_summary['snapshot_sha256']}`.",
+                f"[Full per-file change report](https://github.com/{repository}/blob/{report_commit}"
+                f"/release/history/v{version}.md)",
+            ]
+        )
+
+    checks = (
+        [
+            "- Spectral quality and identifier example gates: passed",
+            "- Independent release builds: byte-identical",
+        ]
+        if upstream_summary is not None
+        else [
+            "- OpenAPI Spec Validator: passed",
+            "- Schemathesis property-based testing: passed",
+            "- Custom constraint validation: passed",
+        ]
+    )
     lines.extend(
         [
             "",
             "### Validation",
-            "- OpenAPI Spec Validator: passed",
-            "- Schemathesis property-based testing: passed",
-            "- Custom constraint validation: passed",
+            *checks,
             "",
             "### Contents",
             "- `openapi.json` - Merged OpenAPI specification",
@@ -707,7 +722,7 @@ def render_release_notes(
             f"- Release Reason: {release_reason}",
             f"- Previous Upstream Provenance: {previous_provenance}",
             f"- Current Upstream Provenance: {current_provenance}",
-            f"- Specs ETag: {specs_etag}",
+            *([f"- Specs ETag: {specs_etag}"] if specs_etag else []),
             "",
             "---",
             f"Generated by [F5 XC API Validation Framework](https://github.com/{repository})",
@@ -743,20 +758,27 @@ def _write_bytes_atomically(path: Path, content: bytes) -> None:
 
 
 def _compare(args: argparse.Namespace) -> int:
-    current = semantic_snapshot_from_archive(
+    archive = _validated_archive(
         args.current_archive,
         expected_version=args.candidate_version,
         expected_commit=args.source_commit,
     )
-    current_provenance_timestamp = provenance_timestamp_from_archive(
-        args.current_archive,
-        expected_version=args.candidate_version,
-        expected_commit=args.source_commit,
-    )
+    current = _snapshot_from_entries(archive.entries)
+    current_provenance_timestamp = _provenance_timestamp_from_manifest(archive.manifest)
     latest = _latest_verified_snapshot(
         args.repository,
         os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN"),
     )
+    if args.upstream_summary is not None:
+        history = json.loads(args.upstream_summary.read_bytes())
+        if history["snapshot_sha256"] != current.get("source_snapshot_sha256"):
+            raise SemanticReleaseError("history and candidate have different upstream snapshots")
+        if history["base_tag"] != (latest.tag if latest else "") or history[
+            "previous_snapshot_sha256"
+        ] != (latest.snapshot.get("source_snapshot_sha256", "") if latest else ""):
+            raise SemanticReleaseError(
+                "history was prepared against a different published baseline"
+            )
     decision = decide_publication(
         current,
         latest,
@@ -812,6 +834,10 @@ def _notes(args: argparse.Namespace) -> int:
             version=args.version,
             specs_etag=args.specs_etag,
             repository=args.repository,
+            upstream_summary=json.loads(args.upstream_summary.read_bytes())
+            if args.upstream_summary
+            else None,
+            report_commit=args.report_commit,
         )
     )
     return 0
@@ -828,13 +854,16 @@ def main() -> int:
     compare.add_argument("--repository", required=True)
     compare.add_argument("--output", type=Path, required=True)
     compare.add_argument("--github-output", type=Path)
+    compare.add_argument("--upstream-summary", type=Path)
     compare.add_argument("--recovery-directory", type=Path, required=True)
     compare.set_defaults(handler=_compare)
 
     notes = commands.add_parser("notes", help="render notes from a measured semantic decision")
     notes.add_argument("--decision", type=Path, required=True)
     notes.add_argument("--version", required=True)
-    notes.add_argument("--specs-etag", required=True)
+    notes.add_argument("--specs-etag", default="")
+    notes.add_argument("--upstream-summary", type=Path)
+    notes.add_argument("--report-commit", default="")
     notes.add_argument("--repository", required=True)
     notes.add_argument("--output", type=Path, required=True)
     notes.set_defaults(handler=_notes)

@@ -37,16 +37,11 @@ export F5XC_API_TOKEN="your-api-token"
 
 ```yaml
 download:
-  url: "https://docs.cloud.f5.com/docs-v2/downloads/f5-distributed-cloud-open-api.zip"
   output_dir: "specs/original"
-  etag_cache: ".etag_cache"
 ```
 
-| Field | Description |
-| ------- | ------------- |
-| `url` | URL of the official F5 XC OpenAPI spec bundle (ZIP). |
-| `output_dir` | Where extracted specs are stored. |
-| `etag_cache` | File that stores the HTTP ETag for conditional downloads. |
+The downloader uses the [F5 documentation sitemap](https://docs.f5.com/sitemap.xml).
+It keeps the HTTP validators alongside the raw Swagger files in the configured directory.
 
 ### Live Validation Input
 

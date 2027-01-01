@@ -1,326 +1,357 @@
-"""Download and extract F5 XC OpenAPI specifications."""
+"""Refresh F5 XC Swagger files from the API reference sitemap."""
 
 from __future__ import annotations
 
 import argparse
+import fcntl
 import hashlib
-import io
 import json
+import os
+import re
+import shutil
 import sys
-import zipfile
+import tempfile
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
 from pathlib import Path
+from typing import TYPE_CHECKING, Any
+from urllib.parse import urljoin
+from xml.etree import ElementTree
 
 import requests
 import yaml
-from rich.console import Console
-from rich.progress import BarColumn, DownloadColumn, Progress, TransferSpeedColumn
 
-# HTTP status codes
-HTTP_NOT_MODIFIED = 304
+from .utils.strict_data import canonical_json_bytes, strict_json_loads
 
-console = Console()
+if TYPE_CHECKING:
+    from collections.abc import Callable, Mapping
 
-# Default configuration
-DEFAULT_DOWNLOAD_URL = (
-    "https://docs.cloud.f5.com/docs-v2/downloads/f5-distributed-cloud-open-api.zip"
-)
-DEFAULT_OUTPUT_DIR = "specs/original"
-DEFAULT_ETAG_CACHE = ".etag_cache"
+SITEMAP_URL = "https://docs.f5.com/sitemap.xml"
+PAGE_PATTERN = re.compile(r"https://docs\.f5\.com/api/distributed-cloud/([a-z0-9-]+)/")
+FILE_PATTERN = re.compile(r"https://docs\.f5\.com/specs/xc/([A-Za-z0-9][A-Za-z0-9._-]*\.json)")
+SPEC_URL = re.compile(r"""\bspecUrl\s*(?:=|["']?\s*:)\s*["']([^"']+)["']""")
 DEFAULT_METADATA_FILE = ".spec_metadata.json"
+CACHE_FILE = ".source_cache.json"
+MAX_BYTES = 16 * 1024 * 1024
+MAX_WORKERS = 3
+HTTP_OK = 200
+HTTP_NOT_MODIFIED = 304
+RETRYABLE_STATUS = {408, 429, 500, 502, 503, 504}
 
 
-def load_config(config_path: Path) -> dict:
-    """Load configuration from YAML file."""
-    if not config_path.exists():
-        return {}
+@dataclass(frozen=True)
+class FetchResult:
+    """Response bytes and HTTP validators. A missing body denotes HTTP 304."""
 
-    with config_path.open() as f:
-        return yaml.safe_load(f) or {}
-
-
-def get_cached_etag(cache_path: Path) -> str | None:
-    """Get cached ETag from previous download."""
-    if cache_path.exists():
-        return cache_path.read_text().strip()
-    return None
+    body: bytes | None
+    headers: Mapping[str, str]
 
 
-def save_etag(cache_path: Path, etag: str) -> None:
-    """Save ETag to cache file."""
-    cache_path.write_text(etag)
+type Fetcher = Callable[[str, Mapping[str, str]], FetchResult]
 
 
-def save_metadata(
-    output_dir: Path,
-    etag: str | None,
-    last_modified: str | None,
-    file_count: int,
-    archive_sha256: str,
-    archive_size_bytes: int,
-) -> None:
-    """Save download metadata for versioning."""
-    metadata_path = output_dir / DEFAULT_METADATA_FILE
-
-    # Parse Last-Modified header to get the upstream spec date
-    spec_date = None
-    spec_timestamp = None
-    if last_modified:
-        try:
-            dt = parsedate_to_datetime(last_modified)
-            spec_date = dt.strftime("%Y.%m.%d")
-            spec_timestamp = dt.isoformat()
-        except ValueError, TypeError:
-            pass
-
-    # Fallback to download date if Last-Modified not available
-    now = datetime.now(UTC)
-    metadata = {
-        "spec_date": spec_date or now.strftime("%Y.%m.%d"),
-        "spec_timestamp": spec_timestamp,
-        "download_date": now.strftime("%Y.%m.%d"),
-        "download_timestamp": now.isoformat(),
-        "etag": etag,
-        "last_modified": last_modified,
-        "file_count": file_count,
-        "archive_sha256": archive_sha256,
-        "archive_size_bytes": archive_size_bytes,
-        "source_url": DEFAULT_DOWNLOAD_URL,
-    }
-
-    with metadata_path.open("w") as f:
-        # json.dump emits no trailing newline, which fails editorconfig-checker on the
-        # committed copy in release/specs (#716).
-        json.dump(metadata, f, indent=2)
-        f.write("\n")
-
-    console.print(f"[dim]Metadata saved: {metadata_path}[/dim]")
-    if spec_date:
-        console.print(f"[dim]Upstream spec date: {spec_date}[/dim]")
+def read_json(path: Path) -> Any:
+    """Read a pipeline JSON document."""
+    return strict_json_loads(path.read_bytes(), str(path))
 
 
-def load_metadata(output_dir: Path) -> dict | None:
-    """Load download metadata for versioning."""
-    metadata_path = output_dir / DEFAULT_METADATA_FILE
-    if metadata_path.exists():
-        with metadata_path.open() as f:
-            result: dict = json.load(f)
-            return result
-    return None
+def write_json(path: Path, value: Any) -> None:
+    """Write deterministic, newline-terminated JSON."""
+    path.write_text(json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
 
 
-def download_specs(
-    url: str = DEFAULT_DOWNLOAD_URL,
-    output_dir: str | Path = DEFAULT_OUTPUT_DIR,
-    etag_cache: str | Path = DEFAULT_ETAG_CACHE,
-    force: bool = False,
-) -> tuple[bool, list[str]]:
-    """Download and extract OpenAPI specs from F5.
+def sha256(content: bytes) -> str:
+    """Hash the exact upstream bytes."""
+    return hashlib.sha256(content).hexdigest()
 
-    Returns:
-        Tuple of (changed, list of extracted files)
-        - changed: True if new specs were downloaded, False if unchanged
-        - files: List of extracted file paths
-    """
-    output_dir = Path(output_dir)
-    etag_cache = Path(etag_cache)
 
-    # Ensure output directory exists
-    output_dir.mkdir(parents=True, exist_ok=True)
-
-    # Check ETag for incremental updates
-    cached_etag = get_cached_etag(etag_cache) if not force else None
-
-    # Check if output directory has actual spec files
-    existing_files = list(output_dir.glob("*.json"))
-    if cached_etag and not existing_files:
-        console.print(
-            "[yellow]ETag cache exists but no spec files found, forcing download[/yellow]"
-        )
-        cached_etag = None
-
-    headers = {}
-    if cached_etag:
-        headers["If-None-Match"] = cached_etag
-
-    console.print(f"[blue]Downloading specs from: {url}[/blue]")
-
+def _retry_delay(value: str, attempt: int) -> float:
     try:
-        response = requests.get(url, headers=headers, stream=True, timeout=60)
-
-        # Not modified - use cached version
-        if response.status_code == HTTP_NOT_MODIFIED:
-            console.print("[green]Specs unchanged (ETag match), using cached version[/green]")
-            # Return existing files
-            cached_files = [
-                str(f.relative_to(output_dir)) for f in output_dir.glob("**/*") if f.is_file()
-            ]
-            return False, cached_files
-
-        response.raise_for_status()
-
-        # Get total size for progress bar
-        total_size = int(response.headers.get("content-length", 0))
-
-        # Download with progress
-        content = io.BytesIO()
-        with Progress(
-            "[progress.description]{task.description}",
-            BarColumn(),
-            DownloadColumn(),
-            TransferSpeedColumn(),
-            console=console,
-        ) as progress:
-            task = progress.add_task("Downloading...", total=total_size)
-
-            for chunk in response.iter_content(chunk_size=8192):
-                content.write(chunk)
-                progress.update(task, advance=len(chunk))
-
-        # Save new ETag and Last-Modified
-        new_etag = response.headers.get("ETag")
-        last_modified = response.headers.get("Last-Modified")
-        if new_etag:
-            save_etag(etag_cache, new_etag)
-            console.print(f"[dim]ETag saved: {new_etag[:20]}...[/dim]")
-
-        archive_bytes = content.getvalue()
-
-        # Extract ZIP
-        content.seek(0)
-        extracted_files = extract_zip(content, output_dir)
-
-        # Save metadata for versioning (includes upstream Last-Modified date)
-        save_metadata(
-            output_dir,
-            new_etag,
-            last_modified,
-            len(extracted_files),
-            hashlib.sha256(archive_bytes).hexdigest(),
-            len(archive_bytes),
-        )
-
-        console.print(f"[green]Extracted {len(extracted_files)} files to {output_dir}[/green]")
-
-    except requests.exceptions.RequestException as e:
-        console.print(f"[red]Download failed: {e}[/red]")
-        raise
-
-    return True, extracted_files
-
-
-def extract_zip(content: io.BytesIO, output_dir: Path) -> list[str]:
-    """Extract ZIP contents to output directory."""
-    extracted = []
-
-    with zipfile.ZipFile(content) as zf:
-        # List contents
-        for info in zf.infolist():
-            if info.is_dir():
-                continue
-
-            # Extract file
-            filename = Path(info.filename).name
-            output_path = output_dir / filename
-
-            with zf.open(info) as src, output_path.open("wb") as dst:
-                dst.write(src.read())
-
-            extracted.append(filename)
-            console.print(f"  [dim]Extracted: {filename}[/dim]")
-
-    return extracted
-
-
-def list_domain_files(output_dir: Path) -> dict[str, list[str]]:
-    """List domain files and their contained paths."""
-    domains = {}
-
-    for filepath in output_dir.glob("*.json"):
+        delay = float(value)
+    except ValueError:
         try:
-            with filepath.open() as f:
-                spec = json.load(f)
-
-            paths = list(spec.get("paths", {}).keys())
-            domains[filepath.name] = paths[:10]  # First 10 paths as preview
-
-            console.print(f"[cyan]{filepath.name}[/cyan]: {len(paths)} paths")
-
-        except (json.JSONDecodeError, KeyError, OSError) as e:
-            console.print(f"[yellow]Failed to parse {filepath.name}: {e}[/yellow]")
-
-    return domains
+            delay = (parsedate_to_datetime(value) - datetime.now(UTC)).total_seconds()
+        except ValueError, TypeError, OverflowError:
+            delay = 2**attempt
+    return max(0, min(delay, 15))
 
 
-def compute_checksum(filepath: Path) -> str:
-    """Compute SHA256 checksum of a file."""
-    sha256 = hashlib.sha256()
-    with filepath.open("rb") as f:
-        for chunk in iter(lambda: f.read(8192), b""):
-            sha256.update(chunk)
-    return sha256.hexdigest()
+def fetch_url(url: str, headers: Mapping[str, str]) -> FetchResult:
+    """Fetch a bounded HTTPS response with retry on transient failures."""
+    for attempt in range(4):
+        retry_after = ""
+        try:
+            with requests.get(
+                url, headers=headers, timeout=(10, 30), allow_redirects=False, stream=True
+            ) as response:
+                status = response.status_code
+                if status == HTTP_NOT_MODIFIED:
+                    return FetchResult(None, response.headers)
+                if status == HTTP_OK:
+                    body = bytearray()
+                    for chunk in response.iter_content(65536):
+                        body.extend(chunk)
+                        if len(body) > MAX_BYTES:
+                            raise ValueError(f"{url}: response exceeds {MAX_BYTES} bytes")
+                    return FetchResult(bytes(body), response.headers)
+                if status not in RETRYABLE_STATUS or attempt == 3:
+                    raise ValueError(f"{url}: HTTP {status}")
+                retry_after = response.headers.get("Retry-After", "")
+        except requests.RequestException as error:
+            if attempt == 3:
+                raise ValueError(f"{url}: HTTP request failed ({type(error).__name__})") from error
+        time.sleep(_retry_delay(retry_after, attempt))
+    raise AssertionError("HTTP retry loop exhausted")
+
+
+def discover_pages(body: bytes) -> dict[str, str]:
+    """Extract canonical XC API reference pages from the sitemap."""
+    try:
+        xml = body.decode("utf-8")
+    except UnicodeDecodeError as error:
+        raise ValueError(f"{SITEMAP_URL}: sitemap is not UTF-8") from error
+    if re.search(r"<!\s*(?:DOCTYPE|ENTITY)\b", xml, re.IGNORECASE):
+        raise ValueError(f"{SITEMAP_URL}: sitemap contains a DTD")
+    try:
+        root = ElementTree.fromstring(xml)  # nosec B314: DTD and entity declarations are rejected above
+    except ElementTree.ParseError as error:
+        raise ValueError(f"{SITEMAP_URL}: invalid sitemap XML") from error
+    pages = {
+        match[1]: match[0]
+        for element in root.findall("./{*}url/{*}loc")
+        if (match := PAGE_PATTERN.fullmatch((element.text or "").strip()))
+    }
+    if not pages:
+        raise ValueError(f"{SITEMAP_URL}: no XC API reference pages")
+    return dict(sorted(pages.items()))
+
+
+def _unconditional(url: str, fetch: Fetcher) -> bytes:
+    result = fetch(url, {})
+    if result.body is None:
+        raise ValueError(f"{url}: unexpected HTTP 304 without a verified body")
+    return result.body
+
+
+def _resolve(page: str, fetch: Fetcher) -> tuple[str, str]:
+    try:
+        html = _unconditional(page, fetch).decode("utf-8")
+    except UnicodeDecodeError as error:
+        raise ValueError(f"{page}: reference page is not UTF-8") from error
+    matches = {urljoin(page, match) for match in SPEC_URL.findall(html)}
+    if len(matches) != 1:
+        raise ValueError(f"{page}: expected one distinct specUrl, found {len(matches)}")
+    url = matches.pop()
+    filename = FILE_PATTERN.fullmatch(url)
+    if filename is None:
+        raise ValueError(f"{page}: specUrl outside the F5 XC spec directory")
+    return url, filename[1]
+
+
+def _download_file(
+    page: str,
+    url: str,
+    filename: str,
+    original: Path,
+    staging: Path,
+    cached: dict,
+    fetch: Fetcher,
+) -> tuple[dict, dict]:
+    headers = {}
+    old_body = None
+    if cached.get("filename") == filename and (original / filename).is_file():
+        body = (original / filename).read_bytes()
+        if sha256(body) == cached.get("sha256"):
+            old_body = body
+            for source, conditional in (
+                ("ETag", "If-None-Match"),
+                ("Last-Modified", "If-Modified-Since"),
+            ):
+                if cached.get(source):
+                    headers[conditional] = cached[source]
+
+    result = fetch(url, headers)
+    content = result.body
+    if content is None:
+        if not headers or old_body is None:
+            raise ValueError(f"{url}: HTTP 304 without a verified body")
+        content = old_body
+
+    document = strict_json_loads(content, url)
+    if (
+        not isinstance(document, dict)
+        or document.get("swagger") != "2.0"
+        or not isinstance(document.get("info"), dict)
+        or not isinstance(document.get("paths"), dict)
+    ):
+        raise ValueError(f"{url}: expected a Swagger 2.0 document with info and paths")
+
+    (staging / filename).write_bytes(content)
+    entry = {
+        "page_url": page,
+        "spec_url": url,
+        "filename": filename,
+        "sha256": sha256(content),
+    }
+    validators = {
+        header: result.headers.get(header) or (cached.get(header) if result.body is None else None)
+        for header in ("ETag", "Last-Modified")
+    }
+    return entry, {"filename": filename, "sha256": entry["sha256"], **validators}
+
+
+def snapshot_digest(entries: dict[str, dict]) -> str:
+    """Fingerprint sorted slug, filename and byte-hash triples."""
+    rows = [[slug, entry["filename"], entry["sha256"]] for slug, entry in sorted(entries.items())]
+    return sha256(canonical_json_bytes(rows))
+
+
+def _read_cache(path: Path) -> dict:
+    if path.is_file():
+        try:
+            value = read_json(path)
+            if isinstance(value, dict):
+                return value
+        except ValueError:
+            pass  # A disposable cache can always be rebuilt.
+    return {}
+
+
+def _collect(original: Path, staging: Path, fetch: Fetcher, force: bool) -> dict[str, dict]:
+    pages = discover_pages(_unconditional(SITEMAP_URL, fetch))
+    cache = {} if force else _read_cache(original / CACHE_FILE)
+    entries = {}
+    validators = {}
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as workers:
+        resolved = list(workers.map(lambda page: _resolve(page, fetch), pages.values()))
+        filenames: set[str] = set()
+        candidates = {}
+        for page, (url, filename) in zip(pages.values(), resolved, strict=True):
+            if filename in filenames:
+                raise ValueError(f"{page}: duplicate spec filename {url}")
+            filenames.add(filename)
+        for (slug, page), (url, filename) in zip(pages.items(), resolved, strict=True):
+            prior = cache.get(url)
+            future = workers.submit(
+                _download_file,
+                page,
+                url,
+                filename,
+                original,
+                staging,
+                prior if isinstance(prior, dict) else {},
+                fetch,
+            )
+            candidates[future] = slug
+        try:
+            for future in as_completed(candidates):
+                entry, validator = future.result()
+                entries[candidates[future]] = entry
+                validators[entry["spec_url"]] = validator
+        finally:
+            for future in candidates:
+                future.cancel()
+    write_json(staging / CACHE_FILE, validators)
+    return entries
+
+
+def _require_download_directory(directory: Path) -> None:
+    if not directory.exists():
+        return
+    if directory.is_symlink() or not directory.is_dir():
+        raise ValueError(f"{directory}: expected a download directory")
+    metadata = _read_cache(directory / DEFAULT_METADATA_FILE)
+    allowed = {CACHE_FILE, DEFAULT_METADATA_FILE}
+    if isinstance(metadata.get("sources"), dict):
+        allowed.update(entry["filename"] for entry in metadata["sources"].values())
+    elif metadata.get("archive_sha256"):
+        allowed.update(path.name for path in directory.glob("docs-cloud-f5-com.*.ves-swagger.json"))
+    if any(
+        path.name not in allowed or path.is_symlink() or not path.is_file()
+        for path in directory.iterdir()
+    ):
+        raise ValueError(f"{directory}: contains files outside the download snapshot")
+
+
+def refresh(
+    output: Path,
+    *,
+    fetch: Fetcher = fetch_url,
+    force: bool = False,
+    previous: Path | None = None,
+) -> dict:
+    """Replace a complete snapshot only after every page and JSON file validates."""
+    output = output.absolute()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    # Serialize local consumers sharing an output parent without leaving a lock file.
+    descriptor = os.open(output.parent, os.O_RDONLY)
+    try:
+        fcntl.flock(descriptor, fcntl.LOCK_EX)
+        _require_download_directory(output)
+        with tempfile.TemporaryDirectory(prefix=".xc-refresh-", dir=output.parent) as workspace:
+            staging = Path(workspace) / "next"
+            staging.mkdir()
+            entries = _collect(output, staging, fetch, force)
+            digest = snapshot_digest(entries)
+            stamp = datetime.now(UTC).replace(microsecond=0)
+            for path in (previous, output / DEFAULT_METADATA_FILE):
+                if path and path.is_file():
+                    metadata = _read_cache(path)
+                    if metadata.get("snapshot_sha256") == digest:
+                        stamp = datetime.fromisoformat(metadata["spec_timestamp"]).astimezone(UTC)
+                        break
+            metadata = {
+                "spec_date": stamp.strftime("%Y.%m.%d"),
+                "spec_timestamp": stamp.isoformat(),
+                "snapshot_sha256": digest,
+                "file_count": len(entries),
+                "source_url": SITEMAP_URL,
+                "sources": entries,
+            }
+            write_json(staging / DEFAULT_METADATA_FILE, metadata)
+            backup = Path(workspace) / "previous"
+            if output.exists():
+                output.rename(backup)
+            try:
+                staging.rename(output)
+            except OSError:
+                if backup.exists():
+                    backup.rename(output)
+                raise
+            if backup.exists():
+                shutil.rmtree(backup)
+        return metadata
+    finally:
+        os.close(descriptor)
 
 
 def main() -> int:
-    """Main entry point for download command."""
-    parser = argparse.ArgumentParser(description="Download F5 XC OpenAPI specifications")
-    parser.add_argument(
-        "--config",
-        type=Path,
-        default=Path("config/validation.yaml"),
-        help="Configuration file path",
-    )
-    parser.add_argument(
-        "--output-dir",
-        type=Path,
-        default=None,
-        help="Output directory for specs",
-    )
-    parser.add_argument(
-        "--force",
-        action="store_true",
-        help="Force download even if cached",
-    )
-    parser.add_argument(
-        "--list",
-        action="store_true",
-        dest="list_domains",
-        help="List domain files after download",
-    )
-
+    """Refresh the local raw spec directory."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, default=Path("config/validation.yaml"))
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--previous-metadata", type=Path)
+    parser.add_argument("--force", action="store_true")
+    parser.add_argument("--list", action="store_true", dest="list_domains")
     args = parser.parse_args()
 
-    # Load configuration
-    config = load_config(args.config)
-    download_config = config.get("download", {})
-
-    # Determine paths
-    url = download_config.get("url", DEFAULT_DOWNLOAD_URL)
-    output_dir = args.output_dir or Path(download_config.get("output_dir", DEFAULT_OUTPUT_DIR))
-    etag_cache = Path(download_config.get("etag_cache", DEFAULT_ETAG_CACHE))
-
-    # Download specs
-    _changed, files = download_specs(
-        url=url,
-        output_dir=output_dir,
-        etag_cache=etag_cache,
-        force=args.force,
-    )
-
-    if args.list_domains:
-        console.print("\n[bold]Domain Files:[/bold]")
-        list_domain_files(output_dir)
-
-    # Print checksums for verification
-    console.print("\n[bold]File Checksums:[/bold]")
-    for filename in sorted(files):
-        filepath = output_dir / filename
-        if filepath.exists():
-            checksum = compute_checksum(filepath)
-            console.print(f"  {filename}: {checksum[:16]}...")
-
-    return 0 if files else 1
+    try:
+        config = yaml.safe_load(args.config.read_text()) if args.config.is_file() else {}
+        output = args.output_dir or Path(
+            (config or {}).get("download", {}).get("output_dir", "specs/original")
+        )
+        metadata = refresh(output, force=args.force, previous=args.previous_metadata)
+        print(f"Verified {metadata['file_count']} F5 specs, snapshot {metadata['snapshot_sha256']}")
+        if args.list_domains:
+            for slug, entry in metadata["sources"].items():
+                print(f"  {slug} {entry['filename']} {entry['sha256']}")
+    except (OSError, ValueError) as error:
+        print(f"Upstream refresh failed: {error}", file=sys.stderr)
+        return 1
+    return 0
 
 
 if __name__ == "__main__":

@@ -34,6 +34,7 @@ from .utils.map_constraints import project_map, schema_nodes
 from .utils.nullable_response import apply_nullable_response_corrections
 from .utils.spec_loader import save_spec_to_file
 from .utils.spec_sanitizers import strip_scripts_recursive
+from .utils.swagger import HTTP_METHODS, convert_swagger
 from .utils.text_replacements import (
     DEFAULT_EXAMPLE_PLACEHOLDER_FIELDS,
     DEFAULT_SPELLING_TEXT_FIELDS,
@@ -43,9 +44,6 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
 console = Console()
-HTTP_METHODS: frozenset[str] = frozenset(
-    {"get", "post", "put", "delete", "patch", "options", "head", "trace"}
-)
 _TAG_SEGMENT_INDEX = 1
 
 __all__ = [
@@ -434,6 +432,14 @@ class SpecTransformer:
             spec = json.load(fh)
 
         changes: list[dict] = []
+        if spec.get("swagger") == "2.0":
+            try:
+                spec = convert_swagger(spec)
+            except (KeyError, TypeError, ValueError) as error:
+                raise ValueError(
+                    f"https://docs.f5.com/specs/xc/{spec_path.name}: {error}"
+                ) from error
+            changes.append({"transform": "convert_swagger"})
         for name, fn in TRANSFORM_REGISTRY:
             if not self.config.transforms.get(name, True):
                 continue

@@ -1,122 +1,45 @@
 ---
 title: Spectral Linting Rules
-description: Two-config Spectral architecture with base OAS rules and a custom f5-path-params function
+description: The rules and release gates for F5 XC OpenAPI baseline documents
 ---
 
-The project uses [Spectral](https://stoplight.io/open-source/spectral) for OAS3 linting with a two-config architecture that separates CI/external tooling from the pipeline's custom logic.
+[Spectral](https://stoplight.io/open-source/spectral) checks the transformed domains and the
+final release documents. The Node dependency lock pins the ruleset and format packages
+used to recognize OpenAPI 3.2.1. [Locked dependencies](https://github.com/f5-sales-demo/api-specs/blob/main/package-lock.json)
 
-## Two-Config Architecture
+## Rules
 
-### `.spectral.yaml` -- Base Config
+`.spectral.mjs` extends the standard OpenAPI rules. `spectral-pipeline.mjs`
+adds the custom `f5-path-params` rule for F5 parameters such as
+`{metadata.namespace}` and `{metadata.name}`. It matches the entire placeholder
+against path-level and operation-level declarations and flags undeclared placeholders
+and unused declarations.
+[Base rules](https://github.com/f5-sales-demo/api-specs/blob/main/.spectral.mjs) ·
+[Pipeline rules](https://github.com/f5-sales-demo/api-specs/blob/main/spectral-pipeline.mjs)
 
-Used by GitHub Super-Linter and any external CI tool. Extends `spectral:oas` (the built-in OAS ruleset). Contains no custom functions -- this keeps it compatible with tools that run Spectral without access to the `spectral/functions/` directory.
-
-```yaml
-extends:
-  - "spectral:oas"
-
-rules:
-  path-params: "off"
-  operation-tags: warn
-  oas3-api-servers: warn
-  info-contact: warn
-  oas3-unused-component: warn
-  operation-operationId-unique: error
-  oas3-valid-schema-example: error
-  no-script-tags-in-markdown: warn
-  operation-description: info
-  info-description: info
-```
-
-### `spectral-pipeline.yaml` -- Pipeline Config
-
-Used by `scripts/spectral_lint.py` (both discover and gate modes). Extends the base config and adds the custom `f5-path-params` function:
-
-```yaml
-extends:
-  - "./.spectral.yaml"
-
-functionsDir: "./spectral/functions"
-functions:
-  - f5-path-params
-
-rules:
-  f5-path-params:
-    description: "Path parameters must be declared and used"
-    message: "{{error}}"
-    severity: error
-    given: "$.paths[*]"
-    then:
-      function: f5-path-params
-```
-
-## Why `path-params` Is Disabled
-
-Spectral's built-in `path-params` rule incorrectly flags F5 XC APIs that use dotted parameter names like `{metadata.namespace}` and `{metadata.name}`. The built-in rule does not parse dots in parameter names, so it reports them as undeclared.
-
-The custom `f5-path-params` function (`spectral/functions/f5-path-params.js`) correctly handles dotted names by matching the full `{placeholder}` content against declared parameter names. It checks both path-level and operation-level parameters, and reports errors in both directions:
-
-- A placeholder in the URL path that has no matching parameter declaration
-- A declared path parameter that does not appear in the URL path
-
-## Rule Reference
-
-### Auto-Fixable Rules
-
-These rules are auto-fixed by the reconciler when violations are detected. See [Fixes Applied](/api-specs/en/03-fixes-applied/) for details on each fix.
-
-| Rule | Severity | Fix Method | Description |
-| ------ | ---------- | ------------ | ------------- |
-| `oas3-api-servers` | warn | `_add_servers` | Spec must have a `servers` block |
-| `info-contact` | warn | `_add_contact` | `info` must include `contact` |
-| `operation-tags` | warn | `_add_tags` | Every operation must have at least one tag |
-| `oas3-unused-component` | warn | `_remove_unused_component` | No unreferenced component schemas |
-| `operation-operationId-unique` | error | `_deduplicate_operation_id` | All operationIds must be unique |
-| `oas3-valid-schema-example` | error | `_fix_schema_example` | Examples/defaults must match their schema |
-| `no-script-tags-in-markdown` | warn | `_strip_script_tags` | No `<script>` tags in descriptions |
-| `f5-path-params` | error | -- | Path parameters must be declared and used |
-
-:::note
-`f5-path-params` is an error-severity rule but is not auto-fixed. Violations indicate a genuine spec defect that requires manual review.
-:::
-
-### Non-Fixable Rules
-
-These rules are downgraded to `info` severity because they cannot be auto-fixed meaningfully:
-
-| Rule | Severity | Description |
+| Check | Severity | Behavior |
 | --- | --- | --- |
-| `operation-description` | info | Operations should have a description |
-| `info-description` | info | API info should have a description |
+| `operation-operationId-unique` | Error | Every operation ID must be unique within the document. |
+| `oas3-valid-schema-example` | Error | Schema examples and defaults must satisfy their schema. |
+| `oas3-valid-media-example` | Error | Validate examples on media type, header, and parameter objects. Payload properties named `schema` or `examples` retain their normal meaning. |
+| `f5-path-params` | Error | Match every path placeholder to a declaration, including dotted names. |
+| `oas3-api-servers`, `info-contact`, `operation-tags`, `oas3-unused-component` | Warning | Report metadata and unused components. |
+| `no-script-tags-in-markdown`, `sample-resource-example-naming` | Warning | Report script markup and sample-name prefixes. |
+| `operation-description`, `info-description` | Info | Report missing descriptions. |
 
-## Pipeline Integration
+## Where the checks run
 
-The Spectral adapter (`scripts/spectral_lint.py`) runs in two modes:
+1. Discovery runs on `specs/transformed/` and writes `reports/spectral_report.json`.
+   The release workflow invokes reconciliation with its offline validation report.
+2. The release builder lints every reconciled domain and both aggregate files using
+   the pipeline rules. It requires zero Spectral errors, a findings result covering
+   every input, and successful tool execution. It also checks OpenAPI 3.2.1 structure,
+   local references, and aggregate JSON and YAML equivalence.
+3. The final `QUALITY_REPORT.json` records Spectral warnings and informational
+   findings alongside the advisory codespell results. Read it with
+   `CHANGELOG.md` for the per-file summary.
+   [Input and output guide](/api-specs/en/03-fixes-applied/)
 
-### Discover Mode (Pre-Reconcile)
-
-```bash
-make spectral-lint
-# Equivalent to: python -m scripts.spectral_lint --mode discover
-```
-
-Scans `specs/original/` and writes `reports/spectral_report.json`. The reconciler consumes this report alongside the validation report.
-
-### Gate Mode (Post-Reconcile)
-
-```bash
-make spectral-gate
-# Equivalent to: python -m scripts.spectral_lint --mode gate
-```
-
-Scans `release/specs/` and writes `reports/spectral_gate_report.json`. Returns exit code 1 if violations exceed the configured thresholds.
-
-### Violation Mapping
-
-Spectral violations are converted to `Discrepancy` objects with three subtypes:
-
-| Spectral Rule Category | DiscrepancyType | Example Rules |
-| ------------------------ | ----------------- | --------------- |
-| Missing required element | `SPECTRAL_MISSING` | `oas3-api-servers`, `info-contact`, `operation-tags` |
-| Invalid existing element | `SPECTRAL_INVALID` | `oas3-valid-schema-example`, `no-script-tags-in-markdown` |
-| Dead code | `SPECTRAL_UNUSED` | `oas3-unused-component` |
+`make spectral-lint` runs discovery locally. `make spectral-gate` checks the reconciled
+domain directory. The publication workflow runs the complete gate including both
+aggregate formats. [Pipeline overview](/api-specs/en/02-pipeline/)
